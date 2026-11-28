@@ -1,0 +1,400 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.1.2 effective-5.10 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+// swift-module-flags: -target x86_64-apple-ios17.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name Fiserv_QR_SDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -interface-compiler-version 6.1.2
+import AVKit
+import Combine
+@_exported import Fiserv_QR_SDK
+import Foundation
+import ImageIO
+import Swift
+import SwiftUI
+import UIKit
+import _AVKit_SwiftUI
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Approval : Swift.Codable {
+  public let walletId: Swift.String?
+  public let paymentWalletId: Swift.String?
+  public let status: Swift.String?
+  public let amount: Swift.String?
+  public let merchantData: Fiserv_QR_SDK.MerchantData?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+
+
+
+
+public struct CardCompleted : Swift.Codable {
+  public init(cardNumber: Swift.String, expDate: Swift.String, cardHolder: Swift.String, issuerCode: Swift.String, cardType: Swift.String, cvv: Swift.String?, brandCode: Swift.Int)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum BrandCode : Swift.Int, Swift.Codable {
+  case idVisaCredit
+  case idMasterCardCredit
+  case idAmexCredit
+  case idCabalCredit
+  case unknown
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+
+
+@_hasMissingDesignatedInitializers public class ColorSettings {
+  public static func setPrimaryColor(_ color: SwiftUICore.Color)
+  @objc deinit
+}
+public struct ModuleColors {
+}
+extension Swift.Dictionary {
+  public mutating func add(_ dictionary: [Key : Value])
+}
+public protocol InjectionKey {
+  associatedtype Value
+  static var factoryValue: Self.Value { get }
+  static var singletonValue: Self.Value { get set }
+}
+public struct EMVCoQRData : Swift.Codable {
+  public let fixedValue: Swift.String?
+  public let startMethod: Swift.String?
+  public let domainInfo: Fiserv_QR_SDK.DomainInfo?
+  public let acquirerInfo: Fiserv_QR_SDK.AcquirerInfo?
+  public let transactionInfo: Fiserv_QR_SDK.TransactionInfo?
+  public let commerceInfo: Fiserv_QR_SDK.CommerceInfo?
+  public let zipCode: Swift.String?
+  public let countryCode: Swift.String?
+  public let crc: Swift.String?
+  public let customFieldTemplate: Fiserv_QR_SDK.CustomFieldTemplate?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DomainInfo : Swift.Codable {
+  public let reverseDomain: Swift.String?
+  public let adminRUT: Swift.String?
+  public let qrId: Swift.String?
+  public let iban: Swift.String?
+  public let apiResolutionQR: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct AcquirerInfo : Swift.Codable {
+  public let reverseDomain: Swift.String?
+  public let acquirerRUT: Swift.String?
+  public let acquirerQRId: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TransactionInfo : Swift.Codable {
+  public let mccCode: Swift.String?
+  public let iso4217Code: Swift.String?
+  public let amount: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CommerceInfo : Swift.Codable {
+  public let countryCode: Swift.String?
+  public let businessName: Swift.String?
+  public let businessLocation: Swift.String?
+  public let postalCode: Swift.String?
+  public let uniqueBusinessId: Swift.String?
+  public let terminalNumber: Swift.String?
+  public let transactionNumber: Swift.String?
+  public let commerceRUT: Swift.String?
+  public let commerceName: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct AdditionalDataField : Swift.Codable {
+  public let billNumber: Swift.String?
+  public let mobileNumber: Swift.String?
+  public let storeLabel: Swift.String?
+  public let loyaltyNumber: Swift.String?
+  public let referenceLabel: Swift.String?
+  public let customerData: Swift.String?
+  public let terminalLabel: Swift.String?
+  public let purposeOfTransaction: Swift.String?
+  public let merchantTaxID: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CustomFieldTemplate : Swift.Codable {
+  public let customFieldCaja: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+extension Swift.Encodable {
+  public func toJSONData() -> Foundation.Data?
+}
+public struct ErrorInfo : Swift.Codable {
+  public let code: Swift.String?
+  public let message: Swift.String?
+  public let details: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum EnvironmentFlavor {
+  case production
+  case cat
+  case sit
+  case local
+  public static func == (a: Fiserv_QR_SDK.EnvironmentFlavor, b: Fiserv_QR_SDK.EnvironmentFlavor) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers public class FiservSDKAPI {
+  public static func setClientId(_ clientId: Swift.String)
+  public static func setWalletId(_ walletId: Swift.String)
+  public static func setWalletURLId(_ walletIdURLParam: Swift.String)
+  public static func setApiKey(_ apiKey: Swift.String)
+  public static func setUserDocumentation(duType: Swift.String, duNumber: Swift.String)
+  public static func setEnvironment(_ env: Fiserv_QR_SDK.EnvironmentFlavor)
+  public static func setLocalHost(host: Swift.String, port: Swift.Int? = nil)
+  public static func configSDK(_ config: Fiserv_QR_SDK.SDKMinimumConfiguration, localHostConfig: Fiserv_QR_SDK.LocalHostConfig? = nil)
+  public static func setCustomFonts(primaryFontName: Swift.String = FontManager.mainFont, secondaryFontName: Swift.String = FontManager.secondaryFont)
+  public static func setCustomColors(_ colors: Fiserv_QR_SDK.ModuleColors)
+  public static func configureStringResources(_ stringResources: Fiserv_QR_SDK.ModuleStringResources)
+  public static func getQRButton(paymentCheckoutModel: Fiserv_QR_SDK.PaymentCheckoutModel, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> some SwiftUICore.View
+  
+  public static func getUIKitQRButton() -> UIKit.UIButton
+  public static func getQRPaymentFlowScreen(paymentCheckoutModel: Fiserv_QR_SDK.PaymentCheckoutModel, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> some SwiftUICore.View
+  
+  public static func getPaymentFlowUIViewController(paymentCheckoutModel: Fiserv_QR_SDK.PaymentCheckoutModel, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> UIKit.UIViewController
+  public static func getQRButtonFromJson(paymentCheckoutModel: Swift.String, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> (any SwiftUICore.View)?
+  public static func getQRPaymentFlowScreenFromJson(paymentCheckoutModel: Swift.String, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> (any SwiftUICore.View)?
+  public static func getPaymentFlowUIViewControllerFromJson(paymentCheckoutModel: Swift.String, paymentResultDelegate: any Fiserv_QR_SDK.PaymentResultDelegate) -> UIKit.UIViewController?
+  public static func getServiceManager() -> any Fiserv_QR_SDK.PaymentServiceManager
+  public static func startServiceManager()
+  public static func getPaymentMethods() async throws -> [Fiserv_QR_SDK.ProcessedPaymentMethod]
+  public static func getPaymentMethods() async throws -> Swift.String
+  public static func filterAllowedPaymentMethods(for qrId: Swift.String, with merchantRut: Swift.String, qrScannedTime: Swift.String, issuerCodeList: [Swift.String]) async throws -> [Swift.String]
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumberM: Swift.String, cardType: Swift.String, issuerCode: Swift.String) async throws -> Fiserv_QR_SDK.PaymentConfirmResponse?
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumberM: Swift.String, cardType: Swift.String, issuerCode: Swift.String) async -> Fiserv_QR_SDK.Result<Fiserv_QR_SDK.PaymentConfirmResponse>
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumberM: Swift.String, cardType: Swift.String, issuerCode: Swift.String) async throws -> Swift.String
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumberM: Swift.String, cardType: Swift.String, issuerCode: Swift.String) async -> Fiserv_QR_SDK.Result<Swift.String>
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async throws -> Fiserv_QR_SDK.PaymentConfirmResponse?
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async -> Fiserv_QR_SDK.Result<Fiserv_QR_SDK.PaymentConfirmResponse>
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async throws -> Swift.String
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async -> Fiserv_QR_SDK.Result<Swift.String>
+  public static func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async -> Fiserv_QR_SDK.PaymentResultState
+  public static func queryWalletByPurchase(for qrId: Swift.String) async throws -> Fiserv_QR_SDK.QrQueryResponse?
+  public static func queryWalletByPurchase(for qrId: Swift.String) async -> Fiserv_QR_SDK.Result<Fiserv_QR_SDK.QrQueryResponse>
+  public static func queryWalletByPurchase(for qrId: Swift.String) async -> Fiserv_QR_SDK.PaymentResultState
+  public static func queryWalletByPurchase(for qrId: Swift.String) async throws -> Swift.String
+  public static func queryWalletByPurchase(for qrId: Swift.String) async -> Fiserv_QR_SDK.Result<Swift.String>
+  public static func decodeQRCode(_ qrCode: Swift.String) -> Fiserv_QR_SDK.EMVCoQRData
+  public static func decodeQRCodeJson(_ qrCode: Swift.String) -> Swift.String?
+  public static func getCurrentDateTime() -> Swift.String
+  public static func formatDateTime(_ dateTime: Foundation.Date) -> Swift.String
+  @objc deinit
+}
+public struct SDKMinimumConfiguration {
+  public init(environment: Fiserv_QR_SDK.EnvironmentFlavor, apiKey: Swift.String, duType: Swift.String, duNumber: Swift.String, walletId: Swift.String, walletIdURLParam: Swift.String, clientId: Swift.String)
+}
+public struct LocalHostConfig {
+  public init(host: Swift.String, port: Swift.Int? = nil)
+}
+@_hasMissingDesignatedInitializers public class FontManager {
+  public static var mainFont: Swift.String
+  public static var secondaryFont: Swift.String
+  public static func setMainFont(name mainFont: Swift.String)
+  public static func setSecondaryFont(name secondaryFont: Swift.String)
+  public static func registerFonts()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class ImagesResources {
+  public static func setQRIcon(_ imageName: Swift.String)
+  public static func setProcessingPaymentImage(_ imageName: Swift.String)
+  public static func configureImageSet(_ newImageSet: Fiserv_QR_SDK.ModuleDrawableResources)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers final public class AnimationResources {
+  public static func configureAnimationSet(_ newAnimationsSet: Fiserv_QR_SDK.ModuleAnimationResources)
+  @objc deinit
+}
+public enum Result<T> {
+  case success(_: T)
+  case failure(_: Fiserv_QR_SDK.ErrorResponse?)
+}
+public struct MerchantData : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ModuleDrawableResources {
+}
+public struct CardDrawableResources {
+}
+public struct ModuleAnimationResources {
+}
+public struct ModuleStringResources {
+}
+public struct CommonStringResources {
+}
+public struct FormatStringResources {
+}
+public struct ScannerQRScreenStringResources {
+}
+public struct ModuleSummaryScreenStringResources {
+}
+public struct ModuleEnterCVVScreenStringResources {
+}
+public struct ScannerQrScreenStringResources {
+}
+public struct ModuleLoadingPaymentScreenStringResources {
+}
+public struct ModulePaymentResultScreenStringResources {
+}
+public struct ModuleConfirmTransferScreenStringResources {
+}
+public struct ErrorStringResources {
+}
+public struct CardStringResources {
+}
+public struct PaymentFailedStringResources {
+}
+public struct PaymentCheckoutModel : Swift.Codable {
+  public init(availablePaymentMethods: [Fiserv_QR_SDK.CardCompleted]?, addProcessedCards: Swift.Bool = false)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+
+
+
+
+
+public struct PaymentMethodsQrRequest : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentMethodsQRResponse : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentMethodsResponse : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ProcessedPaymentMethod : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentConfirmResponse : Swift.Codable, Swift.Equatable {
+  public static func == (lhs: Fiserv_QR_SDK.PaymentConfirmResponse, rhs: Fiserv_QR_SDK.PaymentConfirmResponse) -> Swift.Bool
+  public var paymentStatus: Fiserv_QR_SDK.PaymentStatus {
+    get
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum PaymentResultState {
+  case Pending(_: Fiserv_QR_SDK.PaymentConfirmResponse)
+  case Failure(_: Fiserv_QR_SDK.PaymentConfirmResponse)
+  case Success(_: Fiserv_QR_SDK.PaymentConfirmResponse)
+  case Error(_: Fiserv_QR_SDK.ErrorInfo, qrId: Swift.String)
+}
+public struct AmountDetails : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum PaymentStatus : Swift.String {
+  case SUCCESS
+  case FAILURE
+  case PENDING
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum TransactionState : Swift.String, Swift.Codable {
+  case PENDING
+  case PROCESSED
+  case INPROCESS
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+
+public protocol PaymentResultDelegate : AnyObject {
+  func onApproval(_ approvalResult: Fiserv_QR_SDK.Approval)
+  func onCancel()
+  func onError(_ errorInfo: Fiserv_QR_SDK.ErrorInfo)
+}
+public protocol PaymentServiceManager {
+  func getPaymentMethods() async throws -> [Fiserv_QR_SDK.ProcessedPaymentMethod]
+  func filterAllowedPaymentMethods(for qrId: Swift.String, with merchantRut: Swift.String, qrScannedTime: Swift.String, issuerCodeList: [Swift.String]) async throws -> [Swift.String]
+  func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumberM: Swift.String, cardType: Swift.String, issuerCode: Swift.String) async throws -> Fiserv_QR_SDK.PaymentConfirmResponse
+  func paymentConfirm(for qrId: Swift.String, qrScannedTime: Swift.String, cardHolder: Swift.String, cardNumber: Swift.String, cardType: Swift.String, issuerCode: Swift.String, dueDate: Swift.String, cardCVV: Swift.String) async throws -> Fiserv_QR_SDK.PaymentConfirmResponse
+  func queryWalletByPurchase(for qrId: Swift.String) async throws -> Fiserv_QR_SDK.QrQueryResponse
+}
+
+@_hasMissingDesignatedInitializers public class QR_Button_UIKit {
+  public static func getScanButton() -> UIKit.UIButton
+  @objc deinit
+}
+@_Concurrency.MainActor @preconcurrency public struct QRPaymentFlowScreen : SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public var body: some SwiftUICore.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s13Fiserv_QR_SDK19QRPaymentFlowScreenV4bodyQrvp", 0) __
+}
+
+public struct QrQueryResponse : Swift.Codable {
+  public var paymentStatus: Fiserv_QR_SDK.PaymentStatus {
+    get
+  }
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ErrorResponse : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+
+
+public struct ResponseHeader : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+extension Swift.String {
+  public func localized() -> Swift.String
+  public func localized(params: [Swift.String]) -> Swift.String
+}
+public struct WalletHolder : Swift.Codable {
+  public init(fullName: Swift.String, duNumber: Swift.String, duType: Fiserv_QR_SDK.DUType)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public enum DUType : Swift.String, Swift.Codable {
+  case DNI
+  case none
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+extension Fiserv_QR_SDK.BrandCode : Swift.Equatable {}
+extension Fiserv_QR_SDK.BrandCode : Swift.Hashable {}
+extension Fiserv_QR_SDK.BrandCode : Swift.RawRepresentable {}
+extension Fiserv_QR_SDK.EnvironmentFlavor : Swift.Equatable {}
+extension Fiserv_QR_SDK.EnvironmentFlavor : Swift.Hashable {}
+extension Fiserv_QR_SDK.PaymentStatus : Swift.Equatable {}
+extension Fiserv_QR_SDK.PaymentStatus : Swift.Hashable {}
+extension Fiserv_QR_SDK.PaymentStatus : Swift.RawRepresentable {}
+extension Fiserv_QR_SDK.TransactionState : Swift.Equatable {}
+extension Fiserv_QR_SDK.TransactionState : Swift.Hashable {}
+extension Fiserv_QR_SDK.TransactionState : Swift.RawRepresentable {}
+extension Fiserv_QR_SDK.QRPaymentFlowScreen : Swift.Sendable {}
+extension Fiserv_QR_SDK.DUType : Swift.Equatable {}
+extension Fiserv_QR_SDK.DUType : Swift.Hashable {}
+extension Fiserv_QR_SDK.DUType : Swift.RawRepresentable {}

@@ -1,0 +1,72 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum TokenStatus {
+  PENDING
+  PROVISIONED
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum ProvisioningAction {
+  INITIATE
+  PROVISION
+  ACTIVATE
+  SUSPEND
+  RESUME
+  DELETE
+}
+
+enum TargetWallet {
+  APPLE_PAY
+  GOOGLE_PAY
+  SAMSUNG_PAY
+  MERCHANT_ON_FILE
+  CUSTOM_APP
+}
+
+model CardToken {
+  id            String         @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  userId        String         @map("user_id") @db.Uuid
+  vtsTraceId    String?        @unique @map("vts_trace_id") @db.VarChar(64)
+  cardLastFour  String         @map("card_last_four") @db.VarChar(4)
+  tokenLastFour String?        @map("token_last_four") @db.VarChar(4)
+  tokenExpMonth Int?           @map("token_exp_month")
+  tokenExpYear  Int?           @map("token_exp_year")
+  targetWallet  TargetWallet   @map("target_wallet")
+  status        TokenStatus    @default(PENDING)
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+
+  history TokenProvisioningHistory[]
+
+  @@index([userId, status], name: "idx_card_tokens_user_status")
+  @@index([vtsTraceId], name: "idx_card_tokens_vts_trace")
+  @@map("card_tokens")
+}
+
+model TokenProvisioningHistory {
+  historyId       String             @id @default(dbgenerated("uuid_generate_v4()")) @map("history_id") @db.Uuid
+  tokenId         String             @map("token_id") @db.Uuid
+  vtsTraceId      String             @map("vts_trace_id") @db.VarChar(64)
+  action          ProvisioningAction
+  status          String             @db.VarChar(32)
+  responseCode    String?            @map("response_code") @db.VarChar(32)
+  responseMessage String?            @map("response_message")
+  rawPayload      Json               @map("raw_payload")
+  eventTimestamp  DateTime           @map("event_timestamp") @db.Timestamptz
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz
+
+  cardToken CardToken @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+
+  @@index([tokenId], name: "idx_token_history_token_id")
+  @@index([vtsTraceId], name: "idx_token_history_trace_id")
+  @@map("token_provisioning_history")
+}

@@ -1,0 +1,1298 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /callback/v1/visaMonetaryNotification:
+    post:
+      tags:
+      - Callback Service
+      summary: visaMonetaryNotification callback API
+      description: "Plan Acceptance callback will be sent out upon successful match\
+        \ of corresponding Auth, this will typically happen within 30 minutes of Plan\
+        \ Acceptance, however it can be longer that 30 minutes under some circumstances.\
+        \ These are API calls initiated by the Visa backend, made to the Visa Partner\u2019\
+        s backend servers."
+      operationId: visaMonetaryNotification_v1_callback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisaMonetaryNotificationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: visaMonetaryNotification
+      x-region:
+      - North America
+      x-display: Callback Service
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        queryParamsMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: This list will be used to read the query parameters that are
+            sent in a request to our RESTful API
+          example: {}
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:50Z'
+    ConsumerInfo:
+      type: object
+      properties:
+        encryptedAccountNumber:
+          type: string
+          description: 'Encrypted Personal Account Number (PAN) using JSON
+
+            Web Encryption using asymmetric/symmetric key
+
+            material made available at time of onboarding.
+
+            It is a standard JWT with a single custom claim,
+
+            accountNumber that has the card number/PAN.
+
+            Example: "encAccountNumber": "nni...12"'
+    InstallmentTransaction:
+      type: object
+      properties:
+        vInstallmentTransactionID:
+          type: string
+          description: '(Conditional) Installment Plan schedule ID. Visa-generated
+            identifier for a clearing
+
+            associated with this plan acceptance.
+
+            Important: This field is required when the clearing is available on VIS.
+
+            This is useful if there is more than one clearing associated with a plan
+            acceptance as
+
+            ISO Transaction is not sufficient to identify a plan acceptance, as there
+            can be more
+
+            than one plan acceptances associated with a single ISO transaction.
+
+            There can be more than one vInstallmentTransactionID per plan acceptance
+            in
+
+            the case of multiple clearings and partial ISO transaction associated
+            with a plan
+
+            acceptance.
+
+            Either vInstallmentTransactionID or status, or a set of
+
+            [clearingAmount, settlementCurrency, and clearingDateTime], is
+
+            conditionally required.
+
+            Should status or the set of [clearingAmount, settlementCurrency, and
+
+            clearingDateTime] be provided, then vInstallmentTransactionID becomes
+
+            optional.
+
+            Format: string($uuid) minLength: 36 maxLength: 36'
+          readOnly: true
+        status:
+          type: string
+          description: "(Conditional) Status of the ISO Transaction's Clearing associated\
+            \ with a plan\nacceptance.\nPENDING_CONFIRMATION \u2013 Authorization\
+            \ is received and waiting for clearing\nmatch in Visa Installments. For\
+            \ Non-Visa based transactions, this should be used\nas a trigger to send\
+            \ the Auth/Clearing feed to Visa Installments\nCONFIRMED - Clearing received\
+            \ and InstallmentTransaction is confirmed\nCANCELLED - Cancel request\
+            \ received and cancelled\nPENDING_CANCELLATION - Cancel request received\
+            \ and waiting for original\nclearing\nPARTIALLY_REFUNDED - Cancel request\
+            \ received and transaction amount partially\nrefunded\nEither vInstallmentTransactionID\
+            \ or status, or a set of\n[clearingAmount, settlementCurrency, and clearingDateTime],\
+            \ is\nconditionally required.\nShould vInstallmentTransactionID or the\
+            \ set of [clearingAmount,\nsettlementCurrency, and clearingDateTime] be\
+            \ provided, then status\nbecomes optional.\nFormat: string(Enum)"
+        clearingAmount:
+          type: integer
+          description: "(Conditional) Clearing amount for the transaction in settlementCurrency.\
+            \ This field\nwill always be populated by Visa Installments when clearing\
+            \ data is available. This\nfield is also used to create Plan Acceptance\
+            \ for a clearing in a Post Purchase\nscenario.\nEither vInstallmentTransactionID\
+            \ or status, or a set of\n[clearingAmount, settlementCurrency, and clearingDateTime],\
+            \ is\nconditionally required.\nShould vInstallmentTransactionID or status\
+            \ be provided, or one of the other\ntwo in the set of [clearingAmount,\
+            \ settlementCurrency, and\nclearingDateTime]be provided, then clearingAmount\
+            \ becomes optional.\nWhen returned in API response or callback notification\
+            \ (During Purchase scenario):\n\u2022 When returned to Merchant in multi-currency\
+            \ scenario, this field will be\npopulated in source currency.\n\u2022\
+            \ When returned to Issuer in multi-currency scenario, this field will\
+            \ be\npopulated in Issuer's currency.\nWhen requested in API request from\
+            \ Issuer (Post Purchase scenario):\n\u2022 This field must always be provided.\n\
+            \u2022 In multi-currency scenario, this field should be populated in Issuer's\n\
+            currency.\nWhen returned in API response or callback notification to Issuer\
+            \ (Post Purchase\nscenario):\n\u2022 In multi-currency scenario, this\
+            \ field will be populated in Issuer's currency.\nFormat: integer($int64)\
+            \ An Amount structure. minLength: 1 maxLength:\n999999999999999"
+          format: int32
+        settlementCurrency:
+          type: string
+          description: '(Conditional) Currency of the clearingAmount and refundAmount.
+            Required when
+
+            clearingAmount is present. The code is in ISO 4217 format.
+
+            Either vInstallmentTransactionID, or a set of [clearingAmount,
+
+            settlementCurrency, and clearingDateTime], is conditionally required.
+
+            Should vInstallmentTransactionID or status be provided, or one of the
+            other
+
+            two in the set of [clearingAmount, settlementCurrency, and
+
+            clearingDateTime] be provided, then settlementCurrency becomes optional.
+
+            Format: string minLength: 3 maxLength: 4'
+        acquirerReferenceNumber:
+          type: string
+          description: '(Optional) Acquirer Reference Number (ARN) is a 23-digit identification
+            number
+
+            associated with every draft and voucher. It consists of a Format Code,
+            BASE
+
+            Identification Number (BIN), Capture Date, Film Locator, and Check Digit.
+            The ARN
+
+            should be unique although duplicate ARNs will not be rejected.
+
+            The acquirerReferenceNumber, clearingSequenceNumber,
+
+            refundAmount, refundAmountInSourceCurrency, sourceCurrency,
+
+            clearingAmountInSourceCurrency, and lastRefundDateTime are optional
+
+            fields in every Object Path.
+
+            Format: string minLength: 1 maxLength: 23'
+        clearingDateTime:
+          type: string
+          description: "(Conditional) Clearing timestamp as set by the card network.\n\
+            \u2022 When returned in the HTTP response body or callback notifications,\
+            \ the\ntime value will default to '00:00:00Z' when only the clearing date\
+            \ is available\nfrom the source system.\n\u2022 When used in the HTTP\
+            \ request body of an API request to Visa\nInstallments, the value must\
+            \ conform to the date-time format.\nTimestamps sent in payloads are only\
+            \ required to follow this format\nyyyy-MM-dd'T'HH:mm:ss'Z'\nEither vInstallmentTransactionID,\
+            \ or a set of [clearingAmount,\nsettlementCurrency, and clearingDateTime],\
+            \ is conditionally required.\nShould vInstallmentTransactionID or status\
+            \ be provided, or one of the other\ntwo in the set of [clearingAmount,\
+            \ settlementCurrency, and\nclearingDateTime] be provided, then clearingDateTime\
+            \ becomes optional.\nFormat: string($date-time)"
+        clearingSequenceNumber:
+          type: string
+          description: "(Optional) Clearing sequence number, provided for multi-clearing\
+            \ scenarios - where a\nsingle transaction corresponds to multiple clearings.\n\
+            \u2022 This field is used to identify the clearings associated with a\
+            \ plan acceptance\nwhen a partial transaction is used to associate with\
+            \ a plan acceptance.\n\u2022 If this field is not provided, a sequence\
+            \ number is generated by Visa\nInstallments.\n\u2022 When used in the\
+            \ response for plan acceptances associated with a partial\ntransaction,\
+            \ this field is populated.\n\u2022 This field will be always populated\
+            \ by Visa Installments when clearing data\nis available.\nNote: When used\
+            \ in the request body for Visa Installment APIs it is highly\nrecommended\
+            \ for the Visa partners to pass this in, if available. Otherwise, it will\
+            \ be\ngenerated by Visa Installments.\nThe acquirerReferenceNumber, clearingSequenceNumber,\n\
+            refundAmount, refundAmountInSourceCurrency, sourceCurrency,\nclearingAmountInSourceCurrency,\
+            \ and lastRefundDateTime are optional\nfields in every Object Path."
+        refundAmount:
+          type: integer
+          description: "(Optional) The amount used for partial or full cancellation\
+            \ of a clearing. This field will\nalways be populated when clearing is\
+            \ in PARTIALLY_REFUNDED or fully CANCELLED\nstate.\nacquirerReferenceNumber,\
+            \ clearingSequenceNumber, refundAmount,\nrefundAmountInSourceCurrency,\
+            \ sourceCurrency,\nclearingAmountInSourceCurrency, and lastRefundDateTime\
+            \ are\noptional fields on all Object Paths.\nThe amount is represented\
+            \ in minor units. It is a numerical value in the minor units of\nthe currency\
+            \ (Cents for USD, for example minor units. If the currency is USD,\n\u201C\
+            214010\u201D is used for representing the amount, \"$2,140.10\".\nNote\
+            \ that there are no fractional minor units represented. They're rounded\
+            \ to the\nnearest whole number in minor units.\nWhen requested in API\
+            \ request from Merchant (During Purchase scenario):\n\u2022 In multi-currency\
+            \ scenario, this field should be populated in source currency.\nWhen returned\
+            \ in API response or callback notification (During Purchase scenario):\n\
+            \u2022 When returned to Merchant in multi-currency scenario, this field\
+            \ will be\npopulated in source currency.\n\u2022 When returned to Issuer\
+            \ in multi-currency scenario, this field will be populated\nin Issuer's\
+            \ currency.\nWhen requested in API request from Issuer (Post Purchase\
+            \ scenario):\n\u2022 In multi-currency scenario, this field should be\
+            \ populated in Issuer's currency.\nWhen returned in API response or callback\
+            \ notification to Issuer (Post Purchase\nscenario):\n\u2022 In multi-currency\
+            \ scenario, this field will be populated in Issuer's currency.\nFormat:\
+            \ integer<int64> minLength: 1 maxLength: 999999999999999"
+          format: int32
+        clearingAmountInSourceCurrency:
+          type: integer
+          description: "(Conditional) The amount (in source currency) used in the\
+            \ Visa ISO transaction\nauthorization and is represented as numerical\
+            \ value in the minor units of the currency\n(Cents for USD, for example\
+            \ minor units).\nWhen returned in API response or callback notification\
+            \ to Issuer (During Purchase\nscenario):\n\u2022 In multi-currency scenario,\
+            \ this field will be populated in the source currency.\nThis field will\
+            \ not be returned to the Issuer in a Post Purchase scenario.\nacquirerReferenceNumber,\
+            \ clearingSequenceNumber, refundAmount,\nrefundAmountInSourceCurrency,\
+            \ sourceCurrency,\nclearingAmountInSourceCurrency, and lastRefundDateTime\
+            \ are\noptional fields on all Object Paths.\nFormat: integer<int64> minLength:\
+            \ 1 maxLength: 999999999999999"
+          format: int32
+        lastRefundDateTime:
+          type: string
+          description: '(Optional) Timestamp of the most recent refund request applied
+            on the clearing. This
+
+            field will be always populated when clearing is in PARTIALLY_REFUNDED
+            or fully
+
+            CANCELLED state.
+
+            Timestamps sent in payloads are only required to follow this format
+
+            yyyy-MM-dd''T''HH:mm:ss''Z''
+
+            The acquirerReferenceNumber, clearingSequenceNumber,
+
+            refundAmount, sourceCurrency, clearingAmountInSourceCurrency,
+
+            and lastRefundDateTime are optional fields in every Object Path.
+
+            Format: string'
+        sourceCurrency:
+          type: string
+          description: '(Conditional) This is the currency of the amount in
+
+            clearingAmountInSourceCurrency and refundAmountInSourceCurrency.
+
+            The currency code is given in ISO 4217 format. This field is always required
+            when the
+
+            clearingAmountInSourceCurrency is specified.
+
+            acquirerReferenceNumber, clearingSequenceNumber, refundAmount,
+
+            refundAmountInSourceCurrency, sourceCurrency,
+
+            clearingAmountInSourceCurrency, and lastRefundDateTime are
+
+            optional fields on all Object Paths.
+
+            Format: string minLength: 3 maxLength: 4'
+        refundAmountInSourceCurrency:
+          type: integer
+          description: "(Optional) The refund amount to be applied for the plan acceptance\
+            \ (as passed-in by\nthe seller) for the above installmentTransaction.\
+            \ Applicable only when the\ninstallmentTransaction status has changed.\
+            \ The messageMetadata.type value is\nalways INSTALLMENT_TRANSACTION_STATUS_UPDATE\
+            \ for these status updates.\n\u2022 If refund amount is exactly equal\
+            \ to the clearing amount, the status of this\ntransaction will be CANCELLED.\
+            \ This amount can never be more than the\nclearing amount.\n\u2022 In\
+            \ the case of a partial refund, the above installmentTransaction has the\n\
+            additional elements identifying the clearing transaction information for\
+            \ which\nthis refund has to be applied.\nacquirerReferenceNumber, clearingSequenceNumber,\
+            \ refundAmount,\nrefundAmountInSourceCurrency, sourceCurrency,\nclearingAmountInSourceCurrency,\
+            \ and lastRefundDateTime are\noptional fields on all Object Paths.\nThe\
+            \ amount is represented in minor units. It is a numerical value in the\
+            \ minor units of\nthe currency (Cents for USD, for example minor units.\
+            \ If the currency is USD,\n\u201C214010\u201D is used for representing\
+            \ the amount, \"$2,140.10\".\nNote that there are no fractional minor\
+            \ units represented. They're rounded to the\nnearest whole number in minor\
+            \ units.\nWhen returned in API response or callback notification to Issuer\
+            \ (During Purchase\nscenario):\n\u2022 In multi-currency scenario, this\
+            \ field will be populated in soure currency.\nThis field will not be returned\
+            \ to Issuer in Post Purchase scenario.\nFormat: integer<int64> minLength:\
+            \ 1 maxLength: 999999999999999"
+          format: int32
+    MessageMetaData:
+      type: object
+      properties:
+        createdDateTime:
+          type: string
+          description: 'Date and time the callback notification was created.
+
+            Example: "createdDateTime": "2019-06-
+
+            26T17:38:44"
+
+            Format: String; ISO date format, e.g., YYYY-MM-
+
+            DDThh:mm:ss.'
+        type:
+          type: string
+          description: "Callback type, which depends on the callback.\nFormat: It\
+            \ is one of the following values:\n\u2022 PlanAcceptance\n\u2022 PlanAcceptanceCancellation\n\
+            \u2022 Eligibility"
+        getvMessageID:
+          type: string
+          description: 'Unique ID for the message.
+
+            Example: "vMessageID": "858...02"
+
+            Format: String; max length 36 characters.'
+    MessageMetadata:
+      type: object
+      properties:
+        createdDateTime:
+          type: string
+          description: "Timestamp of the creation of this message.\nTimestamps sent\
+            \ in payloads are only required to follow this format yyyy-mm-\nddThh:mm:ss:sss.\
+            \ For instance, should the timestamp be 2023-11-\n07T02:24:56.847320213,\
+            \ we request that Issuers truncate any information to the right of\n\u201C\
+            ss:sss\u201D, i.e., in the dateTime example, do not include 320213 since\
+            \ the timestamp of\nmilliseconds ends with sss, namely 847.\nFormat: string"
+        type:
+          type: string
+          description: "Enum: \"BATCH_COMPLETED\",\"ELIGIBILITY\",\"PLANACCEPTANCE_STATUS_UPDAT\n\
+            E\",\"INSTALLMENT_TRANSACTION_STATUS_UPDATE\", and\n\"BILATERAL_PLAN_PARTNER_STATUS_UPDATE\u201D\
+            \ ID values:\n\u2022 BATCH_COMPLETED - For callback when a batch job is\
+            \ completed, and results\nare available.\n\u2022 ELIGIBILITY - For callback\
+            \ when there are eligible transactions for post-\npurchase use cases.\n\
+            \u2022 PLANACCEPTANCE_STATUS_UPDATE - For callback when PlanAcceptance\n\
+            status is updated, and the status updates are subscribed during onboarding.\n\
+            \u2022 INSTALLMENT_TRANSACTION_STATUS_UPDATE - For callback when\nInstallment\
+            \ Transaction status is updated, and the status updates are\nsubscribed\
+            \ during onboarding.\nNote: The Issuer will be subscribed to both\nthe\
+            \ PLANACCEPTANCE_STATUS_UPDATE and\nINSTALLMENT_TRANSACTION_STATUS_UPDATE\
+            \ notifications when Plan\nStatus Change Notification is selected in VDP\
+            \ or during onboarding through\nDCP.\n\u2022 BILATERAL_PLAN_PARTNER_STATUS_UPDATE\
+            \ - For callback when Bilateral\nPlan status is updated, and the status\
+            \ updates are subscribed during\nonboarding.\nFormat: string"
+        getvMessageID:
+          type: string
+          description: 'Generic metadate that is always sent for every postback message
+            from Visa
+
+            to the partners.
+
+            Format: string($uuid) maxLength: 36'
+    OrderInfo:
+      type: object
+      properties:
+        orderAmount:
+          type: string
+          description: 'The amount corresponding to the order for a Plan
+
+            Acceptance. This is the max amount (within a certain
+
+            tolerance percentage) that is enforced for all transactions
+
+            added to this plan acceptance. Example: "orderAamount": "1000000"
+
+            Format: String; max 19 digits before a decimal point and 2
+
+            digits after.'
+        currency:
+          type: string
+          description: 'Currency of the order amount in ISO 4217 format
+
+            (https://www.iban.com/currency-codes).
+
+            Example: "currency": "CAD"
+
+            Format: string minLength: 3 maxLength: 4'
+    PlanAcceptanceDetails:
+      type: object
+      properties:
+        consumerInfo:
+          $ref: '#/components/schemas/ConsumerInfo'
+        acceptedDateTime:
+          type: string
+          description: 'Date and time when plan acceptance was confirmed.
+
+            Example: "acceptedDateTime": "2019-06-
+
+            26T17:38:44"
+
+            Format: String; ISO date format, e.g. YYYY-MM-
+
+            DDThh:mm:ss.'
+        externalClientId:
+          type: string
+          description: 'Client ID of the partner on whose behalf the API is
+
+            called. This field is provided by Visa during onboarding.
+
+            Present if this field is present in the installment
+
+            transaction.
+
+            Format: String; max 100 characters.'
+        issuerID:
+          type: string
+          description: 'Issuer ID.
+
+            Example: "issuerID": "31c...01"
+
+            Format: String; max 50 characters.'
+        planAcceptanceStatus:
+          type: string
+          description: "Status of plan acceptance.\nExample: \"planAcceptanceStatus\"\
+            : \"CONFIRMED\"\nFormat: It is one of the following values:\n\u2022 CONFIRMED\u2014\
+            Cardholder accepted the plan at\ncheckout.\n\u2022 PENDING_CONFIRMATION\u2014\
+            Cardholder accepted\nthe plan at checkout and Visa is waiting to receive\
+            \ the\nclearing message to convert it to confirmed."
+        crossBorder:
+          type: boolean
+          description: 'This field indicates whether Plan Acceptance is Cross-Border
+
+            active. The boolean values of TRUE (active) or FALSE
+
+            (inactive) will indicate whether Cross-Border is active.
+
+            Format: Boolean'
+        planDetails:
+          $ref: '#/components/schemas/PlanDetails'
+        orderInfo:
+          $ref: '#/components/schemas/OrderInfo'
+        transactionInfo:
+          $ref: '#/components/schemas/TransactionInfo'
+        getvInstallmentPlanAcceptanceID:
+          type: string
+          description: 'Installment plan acceptance ID
+
+            Example: "vInstallmentPlanAcceptanceID":
+
+            "3sf...df"
+
+            Format: GUID; max 36 characters.'
+    PlanCancellationDetails:
+      type: object
+      properties:
+        consumerInfo:
+          $ref: '#/components/schemas/ConsumerInfo'
+        acceptedDateTime:
+          type: string
+          description: 'Date and time when plan acceptance was confirmed.
+
+            Example: "acceptedDateTime": "2019-06-
+
+            26T17:38:44"
+
+            Format: String; ISO date format, e.g. YYYY-MM-
+
+            DDThh:mm:ss.'
+        externalClientId:
+          type: string
+          description: 'Client ID of the partner on whose behalf the API is
+
+            called. This field is provided by Visa during onboarding.
+
+            Present if this field is present in the installment
+
+            transaction.
+
+            Format: String; max 100 characters.'
+        issuerID:
+          type: string
+          description: 'Issuer ID.
+
+            Example: "issuerID": "31c...01"
+
+            Format: String; max 50 characters.'
+        planAcceptanceStatus:
+          type: string
+          description: "Status of plan acceptance.\nExample: \"planAcceptanceStatus\"\
+            : \"CONFIRMED\"\nFormat: It is one of the following values:\n\u2022 CONFIRMED\u2014\
+            Cardholder accepted the plan at\ncheckout.\n\u2022 PENDING_CONFIRMATION\u2014\
+            Cardholder accepted\nthe plan at checkout and Visa is waiting to receive\
+            \ the\nclearing message to convert it to confirmed."
+        crossBorder:
+          type: boolean
+          description: 'This field indicates whether Plan Acceptance is Cross-Border
+
+            active. The boolean values of TRUE (active) or FALSE
+
+            (inactive) will indicate whether Cross-Border is active.
+
+            Format: Boolean'
+        planDetails:
+          $ref: '#/components/schemas/PlanDetails'
+        orderInfo:
+          $ref: '#/components/schemas/OrderInfo'
+        transactionInfo:
+          $ref: '#/components/schemas/TransactionInfo'
+        getvInstallmentPlanAcceptanceID:
+          type: string
+          description: 'Installment plan acceptance ID
+
+            Example: "vInstallmentPlanAcceptanceID":
+
+            "3sf...df"
+
+            Format: GUID; max 36 characters.'
+    PlanDetails:
+      type: object
+      properties:
+        installmentFrequency:
+          type: string
+          description: "Preferred frequency of installment payments.\nExample: \"\
+            installmentFrequency\": \"MONTHLY\"\nFormat: It is one of the following\
+            \ values:\n\u2022 WEEKLY \u2014 Payments are made every week\n\u2022 MONTHLY\
+            \ \u2014 Payments are made every month\n\u2022 BIWEEKLY \u2014 Payments\
+            \ are made every two weeks"
+        name:
+          type: string
+          description: 'Name of installment plan; defined by plan creator.
+
+            Example: "name": "Plan6M"
+
+            Format: String; max 100 characters.'
+        numberOfInstallments:
+          type: string
+          description: 'Number of installments.
+
+            Example: "numberOfInstallments": "12"
+
+            Format: String; max 2 characters.'
+        promotionCode:
+          type: string
+          description: 'Issuer-defined promotion code associated with the
+
+            installment plan. Present if there is a promotion code
+
+            associated with the installment plan.'
+        promotionID:
+          type: string
+          description: 'Issuer defined promotion identifier. Present if there is a
+
+            promotion code associated with the installment plan.
+
+            Example: "promotionID": "11"
+
+            Format: String; max 8 characters.'
+        termsAndConditions:
+          type: array
+          description: 'Terms and conditions details.
+
+            Format: A termsAndConditions structure.'
+          items:
+            $ref: '#/components/schemas/TermsAndConditions'
+        type:
+          type: string
+          description: "Plan type.\nExample: \"type\": \"ISSUER_DEFAULT\"\nFormat:\
+            \ It is one of the following values:\n\u2022 ISSUER_DEFAULT \u2014 Issuer-created\
+            \ plan type\nwhere the Issuer defines a consumer fees; available\nto all\
+            \ participating Merchants/ Acquirers.\n\u2022 ISSUER_PROMOTION \u2014\
+            \ Issuer-created plan type\nwith an explicit expiration date sometime\
+            \ in the future\n(minimum 48 hours into the future) with an Issuer-\n\
+            defined fees; available to all participating\nMerchants/Acquirers."
+        getvInstallmentPlanID:
+          type: string
+          description: 'Visa installment plan ID.
+
+            Example: "vInstallmentPlanID": "082...01"
+
+            Format: GUID; max 36 characters.'
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    PromotionInfo:
+      type: object
+      properties:
+        promotionCode:
+          type: string
+          description: "An opaque string (as an external identifier to this plan)\
+            \ provided by the Issuer to Visa that\nidentifies this Installment plan.\n\
+            \u2022 Up to 2 alphanumeric characters\n\u2022 It is typically shared\
+            \ to the Seller by the Financial Institution/Issuer so that it\ncan be\
+            \ passed-in during eligibility checks or plan acceptance.\nFormat: string\
+            \ minLength: 1 maxLength: 2"
+        promotionID:
+          type: string
+          description: "An opaque string (as an external identifier to this plan)\
+            \ provided by the Issuer to Visa that\nidentifies a program or promotion\
+            \ that is setup outside of Visa Installment Services.\n\u2022 Up to 8\
+            \ alphanumeric characters\n\u2022 This identifier is used during plan\
+            \ search or eligibility checks.\nFormat: string minLength: 1 maxLength:\
+            \ 8"
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    TermsAndConditions:
+      type: object
+      properties:
+        status:
+          type: string
+          description: "Status of the installment plan terms and conditions.\nExample:\
+            \ \"type\": \"ACTIVE\"\nFormat: It is one of the following values:\n\u2022\
+            \ ACTIVE\u2014Fee paid by Cardholder\n\u2022 INACTIVE\u2014One-time fee\
+            \ paid by Cardholder upfront\n\u2022 PENDING\u2014Fee Issuer pays to Acquirer\n\
+            \u2022 EXPIRED\u2014Fee Acquirer pays to Issuer"
+        languageCode:
+          type: string
+          description: 'Optional language code for the terms and conditions text
+
+            for installment plans.
+
+            Example: "languageCode": "eng"
+
+            Format: An ISO 639-2 code identified in https://
+
+            www.loc.gov/standards/iso639-2/php/code_list. php'
+        tncUrl:
+          type: string
+          description: 'Terms and Conditions URL provided during plan creation
+
+            by the Issuer. Present if the Issuer provided a URL
+
+            during plan creation. The Terms and Conditions HTTPS
+
+            URL is hosted by the Lender and displayed to the
+
+            Cardholder for acceptance when initiating a plan
+
+            acceptance for this plan.
+
+            This HTTPS URL must not have any executable script
+
+            and must point to an HTML page that displays the Terms
+
+            and Conditions text.
+
+            Example: "tncUrl": "http://www. com"
+
+            Format: String; max 75 characters.'
+        version:
+          type: string
+          description: 'Version of the Terms and Conditions. It will be updated if
+
+            terms and condition is updated for an installment plan by
+
+            the Issuer.
+
+            Example: "version": "1.1"
+
+            Format: String; max 15 characters.'
+        termsAndConditionsText:
+          type: string
+          description: 'Terms and conditions text provided during plan creation.
+
+            Example: "termsAndConditionsText": "Terms and
+
+            conditions"
+
+            Format: String; max 2000 characters.'
+    TransactionAmount:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: 'Amount value.
+
+            Example: "amount": "1000.00"
+
+            Format: String; max 19 digits before a decimal point and 2
+
+            digits after.'
+        currencyCode:
+          type: string
+          description: "Currency code: default is USD. For more information, see\n\
+            Visa Developer Center.\nExample: \"currencyCode\": \"USD\"\nFormat: ISO\
+            \ 42173 3\u20134 character code or 1\u20133 digit numeric\ncode."
+    TransactionInfo:
+      type: object
+      properties:
+        acquirerReferenceID:
+          type: string
+          description: 'Acquirer Reference Number. Present only if it is part of
+
+            the installment transaction.
+
+            Example: "acquirerReferenceID": "110...01"
+
+            Format: String; max length 30 characters.'
+        authCode:
+          type: string
+          description: 'Payment authorization code. Present only if it is part of
+
+            the installment transaction.
+
+            Example: "authCode": "09874C"
+
+            Format: String; 5 or 6 characters.'
+        txnAmount:
+          $ref: '#/components/schemas/TransactionAmount'
+        txnMerchantCategoryCode:
+          type: string
+          description: 'Transaction Merchant Category Code (MCC). Present
+
+            only if it is part of the installment transaction.
+
+            Example: "txnMerchantCategoryCode": "1234"
+
+            Format: String; max 4 characters.'
+        type:
+          type: string
+          description: "Transaction acceptance type.\nExample: \"type\": \"Cleared\"\
+            \nFormat: It is one of the following values:\n\u2022 Authorized\n\u2022\
+            \ Cleared"
+        getvTransactionID:
+          type: string
+          description: 'Visa authorization response transaction ID.
+
+            Example: "vTransactionID": "155...68"
+
+            Format: String; max 20 characters.'
+        getvInstallmentTransactionID:
+          type: string
+          description: 'Visa Installments-generated identifier for each clearing
+
+            corresponding to the plan acceptance. There can be
+
+            multiple InstallmentTransactionIDs per plan
+
+            acceptance. For multiple clearing scenarios, this
+
+            identifier is useful for lenders and lender-partners to
+
+            distinguish clearings for the same ISO transaction
+
+            associated with an installment plan acceptance.
+
+            Format: Visa-generated GUID.'
+        networkTransactionID:
+          type: string
+          description: 'Network transaction identifier (TID). Unique ISO 8583
+
+            transaction identifier created and returned by the network
+
+            as a part of the transaction authorization response
+
+            message.
+
+            This may be the same as vTransactionID when Visa card
+
+            network creates this ID. When a non-Visa network
+
+            creates this ID, then this ID may be different than
+
+            vTransactionID.
+
+            If the Seller did not pass this value for non-Visa cards,
+
+            then they will be required to pass the other fields like
+
+            authCode, transaction amount, and currency. In that
+
+            case, those values will be passed through in the
+
+            callback.
+
+            Format: String; max 50 characters'
+        cardBrand:
+          type: string
+          description: "The card network brand. When no value is provided, it is\n\
+            defaulted to VISA.\nFormat: It is one of the following values:\n\u2022\
+            \ VISA (default)\n\u2022 MASTERCARD\n\u2022 AMERICAN_EXPRESS\n\u2022 DISCOVER\n\
+            \u2022 JCB\n\u2022 UNIONPAY\n\u2022 DINERSCLUB"
+        status:
+          type: string
+          description: "Status of the transaction clearing (a full transaction or\
+            \ a\npartial transaction) associated with the plan acceptance.\nThis is\
+            \ identified by the combination of ISO Transaction +\nClearing Info, or\
+            \ just by vInstallmentTransactionID.\nFormat: It is one of the following\
+            \ values:\n\u2022 PENDING_CONFIRMATION (default)\n\u2022 CONFIRMED\n\u2022\
+            \ PENDING_CANCELLATION\n\u2022 CANCELLED"
+        clearingAmount:
+          $ref: '#/components/schemas/TransactionAmount'
+        clearingDateTime:
+          type: string
+          description: 'Clearing timestamp as set by the card network. This is
+
+            the information in the clearing data sent to the Issuers by
+
+            the card network.
+
+            This is available only in the case of Plan Cancellation
+
+            callbacks, where clearing data is available.
+
+            Format: String; ISO date format, e.g., YYYY-MM-
+
+            DDThh:mm:ss.'
+        clearingSequenceNumber:
+          type: integer
+          description: 'Clearing sequence number, provided for multi-clearing
+
+            scenarios - where a single transaction corresponds to
+
+            multiple clearings.
+
+            This field is used to identify the particular clearings
+
+            associated with a plan acceptance when a partial
+
+            transaction is used to associate with a plan acceptance.
+
+            If this field is not provided, a sequence number is
+
+            generated by Visa Installments.
+
+            When used in the response for plan acceptances
+
+            associated with partial transactions, this field is
+
+            populated.
+
+            This is available only in the case of Plan Cancellation
+
+            callbacks, where clearing data is available.
+
+            Format: Numeric.'
+          format: int32
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    VisaMonetaryNotificationRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        messageMetadata:
+          $ref: '#/components/schemas/MessageMetadata'
+        getvPlanAcceptanceID:
+          type: string
+          description: '(Required) Visa-generated identifier for a plan acceptance.
+
+            Format: string($uuid) maxLength: 36'
+        getvPlanID:
+          type: string
+          description: '(Required) Visa generated identifier for an Installment plan
+
+            Format: string($uuid) maxLength: 36'
+        getvPlanIDRef:
+          type: string
+          description: 'A Visa-generated, alphanumeric, unique, and short human-readable
+            friendly name
+
+            for Installment Plan. This identifier is called Plan Registration System
+            Identifier in
+
+            Auth and Clearing messages. Reference - Field 104 in Auth.Base II TCR
+            D Position
+
+            43-52.SMS Raw Data Financial Transaction record 5 -V22226.
+
+            Format: string minLength: 10 maxLength: 10'
+        encAccountNumber:
+          type: string
+          description: "(Required) Encrypted Personal Account Number (PAN or Card\
+            \ Number)\nJWE - This is a URL-safe base64-encoded string that represents\
+            \ the encrypted\npayload for AccountNumber. The format is the JSON Web\
+            \ Encryption using\nasymmetric/symmetric key material made available at\
+            \ time of onboarding. It is a\nstandard JWT with a single custom AccountNumber\
+            \ claim, \u201CaccountNumber\u201D that\ncontains the card number/PAN.\n\
+            Visa uses JSON Web Encryption (JWE) to encrypt sensitive information in\
+            \ APIs. For\nmore info, see Encryption (JWE) Details.\nImportant: For\
+            \ Non-Visa cards, the most recommended value to be passed in this\nfield\
+            \ is the PAN.\nFormat: string($byte)"
+        encSecondaryAccountNumber:
+          type: string
+          description: "Encrypted Secondary Personal Account Number (PAN or Card Number)\n\
+            JWE - This is a URL-safe base64-encoded string that represents the encrypted\n\
+            payload for AccountNumber. The format is the JSON Web Encryption using\n\
+            asymmetric/symmetric key material made available at time of onboarding.\
+            \ It is a\nstandard JWT with a single custom AccountNumber claim, \u201C\
+            accountNumber\u201D that\ncontains the card number/PAN.\nVisa uses JSON\
+            \ Web Encryption (JWE) to encrypt sensitive information in APIs.\nFor\
+            \ more info, see Encryption (JWE) Details.\nFormat: string($byte)"
+        originalEncSecondaryAccountNumber:
+          type: string
+          description: 'Original Encrypted Secondary Personal Account Number (PAN
+            or Card Number)
+
+            This is a JWE-encrypted Secondary PAN that was mapped to the Primary PAN
+            at
+
+            the point of Plan Acceptance. This will be populated only in cases when
+            the
+
+            Secondary PAN gets updated after the Plan Acceptance.
+
+            Format: string($byte)'
+        externalClientID:
+          type: string
+          description: 'Partner relationship ID. Relationship name identifier of the
+            partner on whose behalf
+
+            the API is called. This identifier is set up during client-partner relationship
+            onboarding
+
+            in Visa Developer Center (aka VDP).
+
+            This value must only be provided when the API caller is invoking this
+            API on behalf
+
+            of some other partner.
+
+            Format: string minLength: 1 maxLength: 100'
+        getvTransactionID:
+          type: string
+          description: '(Conditional) ISO Visa Authorization Transaction ID. A unique
+            value that Visa
+
+            assigns to each transaction and returns to the Acquirer in the authorization
+            response.
+
+            Visa uses this value to maintain an audit trail throughout the life cycle
+            of the
+
+            transaction and all related transactions, such as reversals, adjustments,
+
+            confirmations, and chargebacks.
+
+            In case of Post Purchase scenario, if Visa Transaction ID differs between
+
+            authorization and clearing, this value should refer to clearing Visa Transaction
+            ID.
+
+            Note
+
+            In transactions using Mastercard credentials, where a single transaction
+            ID is not
+
+            available, Participants should use the Mastercard Tran ID field. Tran
+            ID is made
+
+            up of Financial Network Code + Banknet Reference Number +
+
+            MMDD(Transaction Date)concatenated with no spaces.
+
+            Either vTransactionID, or one of authCode, currency,
+
+            transactionAmount, or dateTime are the required fields.
+
+            Should one of the other fields mentioned be provided, then vTransactionID
+            is not
+
+            required and becomes an optional field.
+
+            Important: This field is required when Auth details are available in Visa
+
+            Authorization Transaction ID.
+
+            Format: string maxLength: 20'
+        authCode:
+          type: string
+          description: "(Conditional) ISO transaction auth code (alphanumeric). This\
+            \ Field 38 in ISO 8583\ncontains the response identification assigned\
+            \ by the authorizing institution.\nFor Post Purchase scenario, this field\
+            \ may not be populated if it\u2019s not sent in Plan\nSelection API.\n\
+            Either vTransactionID, or a set of authCode, transactionAmount,\ncurrency,\
+            \ dateTime is required.\nFormat: string minLength: 6 maxLength: 6"
+        transactionAmount:
+          type: integer
+          description: "(Conditional) The amount used in the Visa ISO transaction\
+            \ authorization.\nEither vTransactionID, or a set of authCode, transactionAmount,\n\
+            currency, dateTime is required.\nAll Amount fields use a representation\
+            \ in minor units only. For example, in cents for\nUSD currency.\nThere\
+            \ are no fractional minor units; they are rounded to a whole number in\
+            \ minor\nunits. The currency field contains the number of minor units\
+            \ (per ISO 4217). For\nexample, \u201C123112\u201D in USD represents the\
+            \ amount, USD 1231.12.\nWhen requested in API request from Merchant (During\
+            \ Purchase scenario):\n\u2022 In multi-currency scenario, this field should\
+            \ be populated in source currency\nWhen returned in API response or callback\
+            \ notification to Issuer (During Purchase\nscenario):\n\u2022 When returned\
+            \ to Merchant in multi-currency scenario, this field will be\npopulated\
+            \ in the source currency.\n\u2022 When returned to the Issuer in a multi-currency\
+            \ scenario, this field will be\npopulated in the Issuer\u2019s currency\n\
+            When requested in API request from Issuer (Post Purchase scenario):\n\u2022\
+            \ This field need not be provided and will internally be set as the sum\
+            \ of\nclearing amounts (installmentTransactions.clearingAmount)\nWhen\
+            \ returned in API response or callback notification to Issuer (Post Purchase\n\
+            scenario):\n\u2022 In multi-currency scenario, this field will be populated\
+            \ in the Issuer\u2019s\ncurrency.\nFormat: integer($int64) minLength:\
+            \ 1 maxLength: 999999999999999"
+          format: int32
+        transactionRefundAmount:
+          type: integer
+          description: "(Optional) The amount used for partial or full cancellation\
+            \ of clearings associated\nwith Visa ISO transaction. The amount is represented\
+            \ in minor units. It is a numerical\nvalue in the minor units of the currency\
+            \ (Cents for USD, for example minor units. If\nthe currency is USD, \u201C\
+            214010\u201D is used for representing the amount, \"$2,140.10\".\nNote\
+            \ that there are no fractional minor units represented. They're rounded\
+            \ to the\nnearest whole number of minor units.\nWhen used in the HTTP\
+            \ request body for Visa Installment APIs\n\u2022 This field will be used\
+            \ to specify the refund amount to be split across the\nassociated clearing\
+            \ within a transaction.\n\u2022 If this field is not provided then all\
+            \ clearing associated with the transaction will\nbe fully cancelled based\
+            \ on the Transaction Amount.\nWhen returned in the HTTP response body\
+            \ or callback notifications,\n\u2022 This field is populated if provided\
+            \ by the Merchant/Seller in the request and\nrepresents the refund amount\
+            \ that was split across the associated clearing\nwithin a transaction.\n\
+            When requested in the API request from Merchant (During Purchase scenario)\n\
+            \u2022 In multi-currency scenario, this field should be populated in source\
+            \ currency\nWhen returned in the API response or callback notification\
+            \ (During Purchase\nscenario)\n\u2022 When returned to Merchant in multi-currency\
+            \ scenario, this field will be\npopulated in source currency.\n\u2022\
+            \ When returned to Issuer in multi-currency scenario, this field will\
+            \ be\npopulated in Issuer\u2019s currency.\nWhen requested in API request\
+            \ from Issuer (Post Purchase scenario)\n\u2022 In multi-currency scenario,\
+            \ this field should be populated in Issuer\u2019s currency.\nWhen returned\
+            \ in the API response or callback notification to Issuer (Post Purchase\n\
+            scenario)\n\u2022 In multi-currency scenario, this field will be populated\
+            \ in Issuers\u2019 currency.\nexternalTransactionRef, transactionRefundAmount,\n\
+            transactionRefundAmountInSourceCurrency, sourceCurrency,\ntransactionAmountInSourceCurrency\
+            \ and installmentTransactions\nare Optional fields on both Object Paths.\n\
+            Format: integer($int64) minLength: 1 maxLength: 999999999999999"
+          format: int32
+        transactionRefundAmountInSourceCurrency:
+          type: integer
+          description: "(Optional) The amount (in source currency)used for partial\
+            \ or full cancellation of\nclearings associated with Visa ISO transaction.\
+            \ The amount is represented in minor\nunits. It is a numerical value in\
+            \ the minor units of the currency (Cents for USD, for\nexample minor units.\
+            \ If the currency is USD, \u201C214010\u201D is used for representing\
+            \ the\namount, \"$2,140.10\". Note that there are no fractional minor\
+            \ units represented.\nThey're rounded to the nearest whole number of minor\
+            \ units.\nWhen used in the HTTP request body for Visa Installment APIs\n\
+            \u2022 This field will be used to specify the refund amount to be split\
+            \ across the\nassociated clearing within a transaction.\n\u2022 If this\
+            \ field is not provided then all clearing associated with the transaction\
+            \ will\nbe fully cancelled based on the Transaction Amount.\nWhen returned\
+            \ in the HTTP response body or callback notifications,\n\u2022 This field\
+            \ is populated if provided by the Merchant/Seller in the request and\n\
+            represents the refund amount that was split across the associated clearing\n\
+            within a transaction.\nWhen returned in the API response or callback notification\
+            \ to Issuer (During\nPurchase scenario)\n\u2022 In multi-currency scenario,\
+            \ this field will be populated in source currency.\nThis field will not\
+            \ be returned to the Issuer in a Post Purchase scenario.\nexternalTransactionRef,\
+            \ transactionRefundAmount,\ntransactionRefundAmountInSourceCurrency, sourceCurrency,\n\
+            transactionAmountInSourceCurrency and installmentTransactions\nare Optional\
+            \ fields on both Object Paths.\nFormat: integer($int64) minLength: 1 maxLength:\
+            \ 999999999999999"
+          format: int32
+        promotionInfo:
+          $ref: '#/components/schemas/PromotionInfo'
+        cardBrand:
+          type: string
+          description: 'Default: "VISA"
+
+            ENUM:"VISA", "NON_VISA"
+
+            , "MASTERCARD", "AMERICAN_EXPRESS",
+
+            "DISCOVER", "JCB", "UNIONPAY", "DINERSCLUB"
+
+            The card network brand. When no value is set (or the field is not returned),
+            it should
+
+            be treated as VISA.
+
+            Format: string'
+        cardType:
+          type: string
+          description: 'Default: "CREDIT"
+
+            Enum:"CREDIT", "DEBIT"
+
+            ,
+
+            "PREPAID"
+
+            The card network type. When no value is set, it defaults to CREDIT.
+
+            Format: string'
+        installmentTransaction:
+          $ref: '#/components/schemas/InstallmentTransaction'
+        crossBorder:
+          type: boolean
+          description: 'This field indicates whether Plan Acceptance is Cross-Border
+            supported. The
+
+            boolean values of TRUE or FALSE will indicate whether Cross-Border is
+            supported.
+
+            Format: Boolean'
+        currency:
+          type: string
+          description: "(Conditional) Currency of transactionAmount and\ntransactionRefundAmount.\
+            \ Currency Code in ISO 4217 format.\nConditional Mandatory Field :\n\u2022\
+            \ Always required when transactionAmount is specified\nFormat: string\
+            \ minLength: 3 maxLength: 4"
+        sourceCurrency:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: '(Conditional) This is the currency of the amount in
+
+            transactionAmountInSourceCurrency. The currency code is given in ISO
+
+            4217 format. This field is always required when the
+
+            transactionAmountInSourceCurrency is specified.
+
+            Format: string minLength: 3 maxLength: 4'
+          example: ZNHX
+        transactionAmountInSourceCurrency:
+          type: integer
+          description: "(Conditional) The amount (in source currency) used in the\
+            \ Visa ISO transaction\nauthorization and is represented as numerical\
+            \ value in the minor units of the\ncurrency (Cents for USD, for example\
+            \ minor units).\nWhen returned in API response or callback notification\
+            \ to Issuer (During Purchase\nscenario):\n\u2022 In multi-currency scenario,\
+            \ this field will be populated in the source currency.\nThis field will\
+            \ not be returned to the Issuer in a Post Purchase scenario.\nFormat:\
+            \ integer<int64> minLength: 1 maxLength: 999999999999999"
+          format: int32
+x-original-swagger-version: '2.0'

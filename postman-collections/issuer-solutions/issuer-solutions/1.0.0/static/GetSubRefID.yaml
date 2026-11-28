@@ -1,0 +1,207 @@
+openapi: 3.0.1
+info:
+  title: Contextual Messaging - CBES API
+  description: Explore Contextual Messaging - CBES GET_SUB_REF_ID API Documentation
+    - Due to YAML limitations, we are representing /perform.do?opId=GET_SUB_REF_ID&apiVersion=v2.0
+    as /perform.do?opId=GET_SUB_REFID&apiVersion=v2.0/opId-GET_SUB_REF_ID.
+  version: 23.4.x_CE
+servers:
+- url: https://cat-alertcrtl-ext.fiservapps.com/fiserver/cbes/perform.do?opId=GET_SUB_REFID&apiVersion=v2.0
+tags:
+- name: Contextual Messaging
+  description: perform.do?opId=GET_SUB_REFID&apiVersion=v2.0
+paths:
+  /opId-GET_SUB_REFID:
+    post:
+      tags:
+      - Contextual Messaging
+      summary: Contextual Messaging GET_SUB_REFID API is used to lookup a subscriber
+        reference ID by providing card number as input
+      description: "Contextual Messaging GET_SUB_REFID API is used to lookup a subscriber\
+        \ reference ID by providing card number as input. The card number MUST BE\
+        \ same as the registration token provided when registering using REGISTER_VALID_USER.\
+        \ System will return an error there is no matching subscriber ID exists or\
+        \ of there are multiple subscriber IDs that exist for the same card number.\
+        \ This API is only required if the mobile banking provider does not wish to\
+        \ store the subscriberReferenceID that was returned in the response of the\
+        \ REGISTER_VALUE_USER API that was made to initiate the first time registration.<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>Contextual Messaging API, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMSAPI/resource/CMSAPI.pdf\"\
+        > click here</a>.</div></blockquote>   <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>Contextual Messaging Service, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMS/resource/CMS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      parameters:
+      - name: username
+        in: header
+        description: Basic Auth Username, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: password
+        in: header
+        description: Basic Auth Password, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Request content type
+        schema:
+          type: string
+          default: application/json
+      - name: opId
+        in: header
+        description: Operation Id
+        schema:
+          type: string
+          default: GET_SUB_REFID
+      - name: apiVersion
+        in: header
+        description: apiVersion
+        schema:
+          type: string
+          default: v2.0
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+        required: false
+      responses:
+        200:
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        401:
+          description: 'Unauthorized: Authorization failed due to missing or invalid
+            credentials'
+          content: {}
+        403:
+          description: 'Forbidden: Insufficient access for requested operation'
+          content: {}
+        452:
+          description: 'System Exception: Internal processes not related to client
+            interaction with application are the cause of the failure'
+          content: {}
+        480:
+          description: ' Backend Response Codes and Messages: <BR/><BR/>0 : Success.<BR/>1
+            : Current Session Not Valid.<BR/> 2 : Valid Error to be shown to the user.
+            Use messageCode to map message to be shown to user.<BR/>4 : Partial Success.
+            Applicable for One View implementations only. One of the underlying MCS
+            servers did not send a response. <BR/><BR/>SUBSCIRBER_800 : Subscriber
+            Reference Id fetched successfully. successfully. <BR/>SUBSCRIBER_811 :
+            Failed to fetch card details. <BR/>API_101 : The API Version is not supported.
+            <BR/>SUBSCRIBER_812 : Subscriber is not active. <BR/>SUBSCRIBER_813 :
+            Card registered with multiple subscribers in the request. <BR/> APP_102
+            : Invalid request.'
+      deprecated: false
+      x-proxy-name: GET_SUB_REFID
+      x-region:
+      - North America
+      x-display: GET_SUB_REFID
+      x-codegen-request-body-name: body
+      operationId: opId-GET_SUB_REFID__opId-GET_SUB_RE
+components:
+  schemas:
+    Request:
+      type: object
+      required:
+      - isEncrypted
+      - cardNumber
+      - fiToken
+      - appToken
+      properties:
+        isEncrypted:
+          type: boolean
+          description: Defines whether the card numbers are encrypted. values are
+            True - encrypted or False - clear
+          example: 'false'
+        cardNumber:
+          type: number
+          description: Clear Full Credit/Debit Card Number 15 or 16 digits
+          example: 'false'
+        fiToken:
+          type: string
+          description: Fi Token - unique number to identify an FI. This will be provided
+            by processor
+          example: unified
+        appToken:
+          type: string
+          description: Unique application endpoint identifier provided by FI or processor.
+            All APIs carry the appToken to identify the Mobile/Online Banking Server
+            endpoint
+          example: fdalertsapi
+    Response:
+      type: object
+      properties:
+        apiVersion:
+          type: string
+          description: API Version
+          example: v2.0
+        opId:
+          type: string
+          description: Operation ID
+          example: GET_SUB_REFID
+        responseDataList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseDataList'
+          description: Response Data List
+        responseStatus:
+          $ref: '#/components/schemas/ResponseStatus'
+    ResponseStatus:
+      type: object
+      properties:
+        messageCode:
+          type: string
+          description: Subscriber Reference Id fetched successfully or any issue/exception/error
+          example: Subscriber Reference Id fetched successfully
+        message:
+          type: string
+          description: Details about record
+          example: TXN_100
+        responseCode:
+          type: string
+          description: Response Code
+          example: SUBSCRIBER_800
+        operationTraceId:
+          type: string
+          description: Operation Trace Id for reference API
+          example: 36419497ondotcc761boptrc4602ccapib88089548e2ae1df-7-5-5
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+    AdditionalInfo:
+      type: object
+      properties:
+        FI_NAME:
+          type: string
+          description: FI Name
+          example: UNFCMPCF4
+        FI_CONTACT:
+          type: string
+          description: FI Contact
+          example: ''
+    ResponseDataList:
+      type: object
+      properties:
+        subscriberReferenceId:
+          type: string
+          description: Subscriber Reference ID
+          example: unified-CMSiC2249
+x-config:
+  tryItOut: true
+  tryItOutLogin:
+    enable: true
+    developerApps:
+      enable: false
+      requestHeaderName: x-apikey

@@ -1,0 +1,83 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /offersbatch/v1/convertFeidToVoltage:
+    post:
+      tags:
+      - Offers Batch
+      summary: 'Convert Feaid & Fepid to Voltage '
+      operationId: convertFeidToVoltage_v1_offersbatch
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: convertFeidToVoltage
+      x-region:
+      - North America
+      x-display: Offers Batch
+  /offersbatch/v1/offersPurge:
+    post:
+      tags:
+      - Offers Batch
+      summary: 'Purge Offers based on input parameters '
+      operationId: offersPurge_v1_offersbatch
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: offersPurge
+      x-region:
+      - North America
+      x-display: Offers Batch
+components:
+  schemas:
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+x-original-swagger-version: '2.0'

@@ -1,0 +1,5026 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /merchant/v1/merchantBlockCriteria:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_CRITERIA ODS View
+      description: "Return the data from the table AUTBBFEN. This will mimic the @BFC\
+        \ transaction \nRequired Fields: clientIdentifier<br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>MERCHANT_BLOCK_CRITERIA\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: merchantBlockCriteria_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantViewCommonFields'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantBlockCriteriaResponse'
+      deprecated: false
+      x-proxy-name: merchantBlockCriteria
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockCriteriaAdd:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_CRITERIA_ADD RPC
+      description: "RESTFUL API for the MERCHANT_BLOCK_CRITERIA_ADD , This RPC will\
+        \ mimic the @BFC transaction to add a row of data into the new AUTBBFEN table.\n\
+        The required fields are clientNumber, declineRate, timeLimit, declineReasonCode,\
+        \ expandedDeclineReasonCode, uniqueAccountCountminimumThresholdAmount,authTypeCode,declineDuration<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>MERCHANT_BLOCK_CRITERIA_ADD RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockCriteriaAdd_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantCriteriaAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockCriteriaAdd
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockCriteriaDelete:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_CRITERIA_DELETE RPC
+      description: "MERCHANT_BLOCK_CRITERIA_DELETE RPC, This RPC will mimic the @BFC\
+        \ transaction to delete a row of data into the new AUTBBFEN table.\nRequired\
+        \ Fields: clientIdentifier, declineRate, timeLimit, declineReasonCode, expandedDeclineReasonCode<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>MERCHANT_BLOCK_CRITERIA_DELETE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockCriteriaDelete_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantCriteriaAddOrUpdateOrDeleteCommon'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockCriteriaDelete
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockCriteriaUpdate:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_CRITERIA_UPDATE RPC
+      description: "UPDATES SPECIFIC ROW IN THE TABLE AUTBBFEN BASED ON THE GIVEN\
+        \ PARAMETERS.<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>MERCHANT_BLOCK_CRITERIA_UPDATE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockCriteriaUpdate_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantCriteriaUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantBlockCriteriaUpdateResponse'
+      deprecated: false
+      x-proxy-name: merchantBlockCriteriaUpdate
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockExclusion:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_EXCLUSION ODS View
+      description: "The MERCHANT_BLOCK_EXCLUSION, This will return the data from the\
+        \ table AUTBBFEX.This will mimic the BFX transaction.\nRequired Fields: clientIdentifier<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>MERCHANT_BLOCK_EXCLUSION View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockExclusion_v1_merchant
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantBlockExclusionResponse'
+      deprecated: false
+      x-proxy-name: merchantBlockExclusion
+      x-region:
+      - North America
+      x-display: Merchant
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockExclusionAdd:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_EXCL_ADD ODS View
+      description: "The MERCHANT_BLOCK_EXCL_ADD view This RPC will mimic the @BFX\
+        \ transaction to add a row of data into the new AUTBBFEX table. Required Fields:\
+        \ clientId, merchantId.<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>MERCHANT_BLOCK_EXCL_ADD RPC, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockExclusionAdd_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockExclusionAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockExclusionAdd
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockExclusionDelete:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_EXCL_DELETE RPC
+      description: "Delete a row of data into the new AUTBBFEX table. This will mimic\
+        \ the BFX transaction Required fields: clientIdentifier, merchantIdentifier<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>MERCHANT_BLOCK_EXCL_DELETE RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockExclusionDelete_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockExclusionDeleteRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockExclusionDelete
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockNotification:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCK_NOTIFICATION ODS View
+      description: "The MERCHANT_BLOCK_NOTIFICATION, This view will return the data\
+        \ from the table AUTBBFNF. This will mimic the BFC transaction.\nRequired\
+        \ Fields: clientIdentifier and selectFields<br><br> <b>Relates to:</b>\n \
+        \ \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>MERCHANT_BLOCK_NOTIFICATION\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: merchantBlockNotification_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantViewCommonFields'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantBlockNotificationResponse'
+      deprecated: false
+      x-proxy-name: merchantBlockNotification
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockNotificationAdd:
+    post:
+      tags:
+      - Merchant
+      - Acquirer
+      summary: MERCH_BLOCK_NOTIFICATION_ADD RPC
+      description: "MERCH_BLOCK_NOTIFICATION_ADD RPC, This RPC will mimic the @BFC\
+        \ transaction to add a row of data into the new AUTBBFNF table.\nRequired\
+        \ Fields: clientId and selectFields<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>MERCH_BLOCK_NOTIFICATION_ADD RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockNotificationAdd_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockNotificationAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockNotificationAdd
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+  /merchant/v1/merchantBlockNotificationDelete:
+    post:
+      tags:
+      - Merchant
+      - Acquirer
+      summary: MERCH_BLOCK_NOTIFICATION_DEL RPC
+      description: "This RPC will mimic the @BFC transaction to delete a row of data\
+        \ from the new AUTBBFNF table.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>MERCH_BLOCK_NOTIFICATION_DEL RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockNotificationDelete_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantRpcCommonFields'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockNotificationDelete
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+  /merchant/v1/merchantBlockNotificationUpdate:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCH_BLOCK_NOTIFICATION_UPD RPC
+      description: "MERCH_BLOCK_NOTIFICATION_UPD, This RPC will mimic the @BFC transaction\
+        \ to update a row of data into the new AUTBBFNF table. Required fields: clientIdentifier,\
+        \ notificationEmailAddress<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>MERCH_BLOCK_NOTIFICATION_UPD RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockNotificationUpdate_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockNotificationUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockNotificationUpdate
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockedEntries:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCKED_ENTRIES ODS View
+      description: "Return the data from the table AUTBBFMR. This will mimic the @BFB\
+        \ transaction. Required fields: clientId<br><br> <b>Relates to:</b>\n  \n\
+        \  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>MERCHANT_BLOCKED_ENTRIES\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: merchantBlockedEntries_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockedEntriesRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantBlockedEntriesResponse'
+      deprecated: false
+      x-proxy-name: merchantBlockedEntries
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockedEntryDelete:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCKED_ENTRY_DELETE RPC
+      description: "MERCHANT_BLOCKED_ENTRY_DELETE RPC, This RPC will mimic the @BFB\
+        \ transaction to delete a row of data into the new AUTBBFMR table.\nRequired\
+        \ Fields: clientNumber and merchantNumber<br><br> <b>Relates to:</b>\n  \n\
+        \  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>MERCHANT_BLOCKED_ENTRY_DELETE\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockedEntryDelete_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockEntryDeleteRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockedEntryDelete
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantBlockedEntryUpdate:
+    post:
+      tags:
+      - Merchant
+      - Servicing
+      - Operations & Execution
+      - Acquirer
+      summary: MERCHANT_BLOCKED_ENTRY_UPDATE RPC
+      description: "MERCHANT_BLOCKED_ENTRY_UPDATE RPC, This RPC will mimic the @BFB\
+        \ transaction to update a row of data into the new AUTBBFMR table.\nRequired\
+        \ Fields: clientNumber and merchantNumber<br><br> <b>Relates to:</b>\n  \n\
+        \  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>MERCHANT_BLOCKED_ENTRY_UPDATE\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: merchantBlockedEntryUpdate_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantBlockEntryUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: merchantBlockedEntryUpdate
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /merchant/v1/merchantNewAccount:
+    post:
+      tags:
+      - Merchant
+      summary: MERCHANT_NEW_ACCOUNT RPC
+      description: 'The MERCHANT_NEW_ACCOUNT API will enable you to add new merchant
+        accounts to the System. Required fields: merchantEnteredIdentifier, phoneIdentifier,
+        merchantName, addressContinuationLineOneText, cityName, addressSubdivisionOneText,
+        postalCode, assessmentCode, sparkExclusionIndicatorCode.'
+      operationId: merchantNewAccount_v1_merchant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantNewAccountRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantNewAccountResponse'
+      deprecated: false
+      x-proxy-name: merchantNewAccount
+      x-region:
+      - North America
+      x-display: Merchant
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        queryParamsMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: This list will be used to read the query parameters that are
+            sent in a request to our RESTful API
+          example: {}
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:18Z'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        queryParamsMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: This list will be used to read the query parameters that are
+            sent in a request to our RESTful API
+          example: {}
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:18Z'
+    MerchantBlockCriteriaFields:
+      type: object
+      properties:
+        clientIdentifier:
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, Length 4.
+        systemIdentifier:
+          type: string
+          description: System Identifier, ODS Field SYS_ID. Length 4.
+        principalIdentifier:
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID. Length 4.
+        terminalIdentifier:
+          type: string
+          description: Terminal ID, ODS Field TRMN_ID. Length 4.
+        operatorCode:
+          type: string
+          description: Operator Code, ODS Field OPRT_CD. Length 3.
+        declineRate:
+          type: string
+          description: Decline Rate, ODS field DCLN_RT, Length 3.
+        timeLimit:
+          type: string
+          description: Time Limit, ODS field TIME_LIMT_CT, Length 4.
+        declineReasonCode:
+          type: string
+          description: Decline Reason Code, ODS field DCLN_RESN_CD, Length 2.
+        expandedDeclineReasonCode:
+          type: string
+          description: Expanded Decline Reason Code, ODS field EXPN_DCLN_RESN_CD,
+            Length 4.
+        uniqueAccountCount:
+          type: string
+          description: Unique Account Count, ODS field UNQ_ACCT_CNT, Length 4.
+        minimumThresholdAmount:
+          type: string
+          description: Minimum Threshold Amount, ODS field MIN_THRS_AM, Length 6.
+        authTypeCode:
+          type: string
+          description: Auth Type Code, ODS field AUTH_TYPE_CD, Length 1.
+        declineDuration:
+          type: string
+          description: Decline Duration, ODS field DCLN_DRTN_CT, Length 4.
+        declineReasonCode02:
+          type: string
+          description: 'DECLINE REASON CODE 2, ODS field DCLN_RESN_02_CD, Length 2,
+            Format: Char'
+        expandedDeclineReasoncode02:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  2, ODS field EXPN_DCLN_RESN_02_CD
+            , Length:4, Format: Char'
+        declineReasonCode03:
+          type: string
+          description: 'DECLINE REASON CODE 3, ODS field DCLN_RESN_03_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode03:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE 3, ODS field EXPN_DCLN_RESN_03_CD
+            Length:4, Format: Char'
+        declineReasonCode04:
+          type: string
+          description: 'DECLINE REASON CODE 4, ODS field DCLN_RESN_04_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode04:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  4, ODS field EXPN_DCLN_RESN_04_CD
+            , Length:4, Format: Char'
+        declineReasonCode05:
+          type: string
+          description: 'DECLINE REASON CODE 5, ODS field DCLN_RESN_05_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode05:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  5, ODS field EXPN_DCLN_RESN_05_CD
+            , Length:4, Format: Char'
+        declineReasonCode06:
+          type: string
+          description: 'DECLINE REASON CODE 6, ODS field DCLN_RESN_06_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode06:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  6, ODS field EXPN_DCLN_RESN_06_CD
+            , Length:4, Format: Char'
+        declineReasonCode07:
+          type: string
+          description: 'DECLINE REASON CODE 7, ODS field DCLN_RESN_07_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode07:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  7, ODS field EXPN_DCLN_RESN_07_CD
+            , Length:4, Format: Char'
+        declineReasonCode08:
+          type: string
+          description: 'DECLINE REASON CODE 8, ODS field DCLN_RESN_08_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode08:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  8, ODS field EXPN_DCLN_RESN_08_CD
+            , Length:4, Format: Char'
+        declineReasonCode09:
+          type: string
+          description: 'DECLINE REASON CODE 9, ODS field DCLN_RESN_09_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode09:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  9, ODS field EXPN_DCLN_RESN_09_CD
+            , Length:4, Format: Char'
+        declineReasonCode10:
+          type: string
+          description: 'DECLINE REASON CODE 10, ODS field DCLN_RESN_10_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode10:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  10, ODS field EXPN_DCLN_RESN_10_CD
+            , Length:4, Format: Char'
+        declineReasonCode11:
+          type: string
+          description: 'DECLINE REASON CODE 11, ODS field DCLN_RESN_11_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode11:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  11, ODS field EXPN_DCLN_RESN_11_CD
+            , Length:4, Format: Char'
+        declineReasonCode12:
+          type: string
+          description: 'DECLINE REASON CODE 12, ODS field DCLN_RESN_12_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode12:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  12, ODS field EXPN_DCLN_RESN_12_CD
+            , Length:4, Format: Char'
+        declineReasonCode13:
+          type: string
+          description: 'DECLINE REASON CODE 13, ODS field DCLN_RESN_13_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode13:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  13, ODS field EXPN_DCLN_RESN_13_CD
+            , Length:4, Format: Char'
+        declineReasonCode14:
+          type: string
+          description: 'DECLINE REASON CODE 14 , ODS field DCLN_RESN_14_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode14:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  14, ODS field EXPN_DCLN_RESN_14_CD
+            , Length:4, Format: Char'
+        declineReasonCode15:
+          type: string
+          description: 'DECLINE REASON CODE 15, ODS field DCLN_RESN_15_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode15:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  15, ODS field EXPN_DCLN_RESN_15_CD
+            , Length:4, Format: Char'
+        declineReasonCode16:
+          type: string
+          description: 'DECLINE REASON CODE 16, ODS field DCLN_RESN_16_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode16:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  16, ODS field EXPN_DCLN_RESN_16_CD
+            , Length:4, Format: Char'
+        declineReasonCode17:
+          type: string
+          description: 'DECLINE REASON CODE 17, ODS field DCLN_RESN_17_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode17:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  17, ODS field EXPN_DCLN_RESN_17_CD
+            , Length:2, Format: Char'
+        declineReasonCode18:
+          type: string
+          description: 'DECLINE REASON CODE 18, ODS field DCLN_RESN_18_CD , Length
+            2, Format: Char'
+        expandedDeclineReasoncode18:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  18, ODS field EXPN_DCLN_RESN_18_CD
+            , Length 4, Format: Char'
+        declineReasonCode19:
+          type: string
+          description: 'DECLINE REASON CODE 19, ODS field DCLN_RESN_19_CD , Length:2,
+            Format: Char'
+        expandedDeclineReasoncode19:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  19, ODS field EXPN_DCLN_RESN_19_CD
+            , Length 4, Format: Char'
+        declineReasonCode20:
+          type: string
+          description: 'DECLINE REASON CODE 20, ODS field DCLN_RESN_20_CD , Length:2,
+            Format: Char'
+        expandedDeclineReasoncode20:
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  20, ODS field EXPN_DCLN_RESN_20_CD
+            , Length:4, Format: Char'
+    MerchantBlockCriteriaResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        merchantBlockCriteriaFields:
+          type: array
+          description: List of Merchant Block Criteria Fields
+          items:
+            $ref: '#/components/schemas/MerchantBlockCriteriaFields'
+    MerchantBlockCriteriaUpdateResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    MerchantBlockEntryDeleteRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: " \n\t \t\t\r \n\n \f\v"
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: CaRd
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: 2NQv
+        merchantIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Merchant Identifier/Card Acceptor ID, ODS Field MRCH_ID, Length
+            16
+          example: hzy6SruhcaMiV1to
+    MerchantBlockEntryUpdateRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '4631'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: 9IJB
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: kgSF
+        merchantIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Merchant Identifier/Card Acceptor ID, ODS Field MRCH_ID, Length
+            16
+          example: TEUFFcTg7k4aRsRn
+        merchantName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Merchant Name, ODS field MRCH_NM, length 25.
+          example: SukWzCf40bNEZEPBMNpdeyzy7
+        bruteForceExpiryDate:
+          type: string
+          description: Brute Force Expiry Date, ODS field BRUT_FORC_EXPR_DT, Length
+            8, format MMDDCCYY
+        bruteForceExpiryTime:
+          type: string
+          description: Brute Force Expiry Time, ODS field BRUT_FORC_EXPR_TM, length
+            6, format HHMMSS
+        minimumThresholdAmount:
+          maxLength: 13
+          minLength: 0
+          type: string
+          description: Minimum Threshold Amount, ODS field MIN_THRS_AM, length 13.
+          example: XNJyVZqc9sXuJ
+        maximumThresholdAmount:
+          maxLength: 13
+          minLength: 0
+          type: string
+          description: Maximum Threshold Amount, ODS field MIN_THRS_AM, length 13.
+          example: sgl3vJtZ4mbst
+        bruteForceIndicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Brute Force Indicator, ODS field BRUT_FORC_CD, length 1.
+          example: v
+    MerchantBlockExclusionAddRequest:
+      required:
+      - merchantIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '9945'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: WUo0
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: idy1
+        merchantIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Merchant Identifier , ODS field MRCH_ID, Length 16, Format
+            C
+          example: 8ifA9bxQ34ZtuUCv
+        merchantName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Merchant Name , ODS field MRCH_NM, Length 25, Format C
+          example: RpSBIg17hmAjeB75UsCrwn0KN
+    MerchantBlockExclusionDeleteRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '0626'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: M21w
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: iFSl
+        merchantIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Merchant Number/Card Accepter ID, ODS field MRCH_ID, length
+            16. '
+          example: CtDmTp6xBNbcmAYQ
+    MerchantBlockExclusionField:
+      type: object
+      properties:
+        clientIdentifier:
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, Length 4.
+        systemIdentifier:
+          type: string
+          description: System Identifier, ODS Field SYS_ID. Length 4.
+        principalIdentifier:
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID. Length 4.
+        terminalIdentifier:
+          type: string
+          description: Terminal ID, ODS Field TRMN_ID. Length 4.
+        operatorCode:
+          type: string
+          description: Operator Code, ODS Field OPRT_CD. Length 3.
+        merchantNumber:
+          type: string
+          description: Merchant Number/Card Accepter ID, ODS field MRCH_ID, Length
+            16
+        merchantName:
+          type: string
+          description: Merchant Name, ODS field MRCH_NM, Length 25
+        maintenanceTime:
+          type: string
+          description: Maintenance Time, ODS field MNTN_TS, Length 26
+    MerchantBlockExclusionResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        merchantBlockField:
+          type: array
+          description: List of merchantBlockExclusionField
+          items:
+            $ref: '#/components/schemas/MerchantBlockExclusionField'
+    MerchantBlockNotificationAddRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: "\t\n\f\f\v\f\f\r\v \v\r\t\v \v\t\n\f\v\v\r\t\r\r \n \r\v\v\t \n\
+            \r\v\r \t\n\v\t\f \f\n\n\v\n\f\f\t"
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: Ccau
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: 8jW9
+        notificationEmailAddress:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Notification Email Address, ODS Field EMAL_TX, fixed, Length
+            50
+          example: uGMQjZyku5UBnsmtN9NsIX0YM3LyL6EABS7MiJCBSWl6sooDiV
+    MerchantBlockNotificationFields:
+      type: object
+      properties:
+        clientIdentifier:
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, Length 4.
+        systemIdentifier:
+          type: string
+          description: System Identifier, ODS Field SYS_ID. Length 4.
+        principalIdentifier:
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID. Length 4.
+        terminalIdentifier:
+          type: string
+          description: Terminal ID, ODS Field TRMN_ID. Length 4.
+        operatorCode:
+          type: string
+          description: Operator Code, ODS Field OPRT_CD. Length 3.
+        notificationEmailAddress:
+          type: string
+          description: Notification Email Address, ODS Field EMAL_TX. Length 50.
+    MerchantBlockNotificationResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        merchantBlockNotifications:
+          type: array
+          description: List of Merchant
+          items:
+            $ref: '#/components/schemas/MerchantBlockNotificationFields'
+    MerchantBlockNotificationUpdateRequest:
+      required:
+      - notificationEmailAddress
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '4310'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: SgwB
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: zRxv
+        notificationEmailAddress:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: 'Required, Length: 50, Format: Char'
+          example: mPcSRo7wGgkws3GxZ4FOYiMZBU3LU46VqXcjlgK5aP7oARi9hp
+    MerchantBlockedEntriesFields:
+      type: object
+      properties:
+        clientIdentifier:
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, Length 4.
+        systemIdentifier:
+          type: string
+          description: System Identifier, ODS Field SYS_ID. Length 4.
+        principalIdentifier:
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID. Length 4.
+        terminalIdentifier:
+          type: string
+          description: Terminal ID, ODS Field TRMN_ID. Length 4.
+        operatorCode:
+          type: string
+          description: Operator Code, ODS Field OPRT_CD. Length 3.
+        merchantIdentifier:
+          type: string
+          description: Card Acceptor ID , ODS field MRCH_ID, Length 16, Format C
+        merchantName:
+          type: string
+          description: MERCHANT NUMBER / CARD ACCEPTOR ID , ODS field MRCH_NM, Length
+            25, Format C
+        bruteForceExpiryDate:
+          type: string
+          description: Brute Force Expiry Date , ODS field BRUT_FORC_EXPR_DT, Length
+            25, Format MMDDCCYY
+        bruteForceExpiryTime:
+          type: string
+          description: Brute Force Expiry Time , ODS field BRUT_FORC_EXPR_TM, Length
+            25, Format HHMMSS
+        minimumThresholdAmount:
+          type: string
+          description: MINIMUM THRESHOLD AMOUNT , ODS field MIN_THRS_AM, Length 15,
+            Format 9
+        maximumThresholdAmount:
+          type: string
+          description: MAXIMUM THRESHOLD AMOUNT , ODS field MAX_THRS_AM, Length 15,
+            Format 9
+        bruteForceIndicator:
+          type: string
+          description: BRUTE FORCE INDICATOR , ODS field BRUT_FORC_CD, Length 25,
+            Format C
+    MerchantBlockedEntriesRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '2600'
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: MlSp
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: LXXa
+        merchantIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Merchant Identifier/Card Acceptor ID, ODS Field MRCH_ID, Length
+            16
+          example: 9rAUPTfJ2378YHT7
+        merchantName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Merchant Name, ODS field MRCH_NM, length 25.
+          example: xEBUpLGaPrYgtkmIogtMxyFRo
+        bruteForceExpiryDate:
+          type: string
+          description: Brute Force Expiry Date, ODS field BRUT_FORC_EXPR_DT, Length
+            8, format MMDDCCYY
+        bruteForceExpiryTime:
+          type: string
+          description: Brute Force Expiry Time, ODS field BRUT_FORC_EXPR_TM, length
+            6, format HHMMSS
+        bruteForceIndicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Brute Force Indicator, ODS field BRUT_FORC_CD, length 1.
+          example: t
+    MerchantBlockedEntriesResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        merchantBlockedEntriesFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/MerchantBlockedEntriesFields'
+    MerchantCriteriaAddOrUpdateOrDeleteCommon:
+      required:
+      - declineRate
+      - declineReasonCode
+      - expandedDeclineReasonCode
+      - timeLimit
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '7471'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: zZum
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: OLCj
+        declineRate:
+          pattern: ^\s*|\d{1,3}
+          type: string
+          description: Decline Rate, ODS field DCNL_RT, Length 3, Format 9
+          example: '7'
+        timeLimit:
+          pattern: ^\s*|\d{1,4}
+          type: string
+          description: Time Limit, ODS field TIME_LIMT_CT, Length 4, Format 9
+          example: "\v\n  \r\v\n\f\v\f\v\v\v\f\n  \t\r\n\n\t\r\f\v\n \t\n\r\n\f\t\f\
+            \t\t\v\r\v \t\n \r\v    \r\n\t\f\r\n \t\t \v\f\v\r  \v\v\r\n\v\t\t\r\t\
+            \n\n\v\n\t\t"
+        declineReasonCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Decline Reason Code, ODS field DCLN_RESN_CD, Length 2
+          example: EN
+        expandedDeclineReasonCode:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Expanded Decline Reason Code, ODS field EXPN_DCLN_RESN_CD,
+            Length 4
+          example: 3nWf
+        declineReasonCode02:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 2, ODS field DCLN_RESN_02_CD, Length 2,
+            Format: Char'
+          example: ts
+        expandedDeclineReasoncode02:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  2, ODS field EXPN_DCLN_RESN_02_CD
+            , Length:4, Format: Char'
+          example: YLkf
+        declineReasonCode03:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 3, ODS field DCLN_RESN_03_CD , Length
+            2, Format: Char'
+          example: sW
+        expandedDeclineReasoncode03:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE 3, ODS field EXPN_DCLN_RESN_03_CD
+            Length:4, Format: Char'
+          example: lG0Q
+        declineReasonCode04:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 4, ODS field DCLN_RESN_04_CD , Length
+            2, Format: Char'
+          example: lO
+        expandedDeclineReasoncode04:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  4, ODS field EXPN_DCLN_RESN_04_CD
+            , Length:4, Format: Char'
+          example: AR9D
+        declineReasonCode05:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 5, ODS field DCLN_RESN_05_CD , Length
+            2, Format: Char'
+          example: RF
+        expandedDeclineReasoncode05:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  5, ODS field EXPN_DCLN_RESN_05_CD
+            , Length:4, Format: Char'
+          example: v5xG
+        declineReasonCode06:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 6, ODS field DCLN_RESN_06_CD , Length
+            2, Format: Char'
+          example: il
+        expandedDeclineReasoncode06:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  6, ODS field EXPN_DCLN_RESN_06_CD
+            , Length:4, Format: Char'
+          example: epNq
+        declineReasonCode07:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 7, ODS field DCLN_RESN_07_CD , Length
+            2, Format: Char'
+          example: US
+        expandedDeclineReasoncode07:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  7, ODS field EXPN_DCLN_RESN_07_CD
+            , Length:4, Format: Char'
+          example: v7rS
+        declineReasonCode08:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 8, ODS field DCLN_RESN_08_CD , Length
+            2, Format: Char'
+          example: NU
+        expandedDeclineReasoncode08:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  8, ODS field EXPN_DCLN_RESN_08_CD
+            , Length:4, Format: Char'
+          example: 1aLu
+        declineReasonCode09:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 9, ODS field DCLN_RESN_09_CD , Length
+            2, Format: Char'
+          example: e6
+        expandedDeclineReasoncode09:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  9, ODS field EXPN_DCLN_RESN_09_CD
+            , Length:4, Format: Char'
+          example: CMd4
+        declineReasonCode10:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 10, ODS field DCLN_RESN_10_CD , Length
+            2, Format: Char'
+          example: hf
+        expandedDeclineReasoncode10:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  10, ODS field EXPN_DCLN_RESN_10_CD
+            , Length:4, Format: Char'
+          example: Q1Js
+        declineReasonCode11:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 11, ODS field DCLN_RESN_11_CD , Length
+            2, Format: Char'
+          example: pC
+        expandedDeclineReasoncode11:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  11, ODS field EXPN_DCLN_RESN_11_CD
+            , Length:4, Format: Char'
+          example: hcdb
+        declineReasonCode12:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 12, ODS field DCLN_RESN_12_CD , Length
+            2, Format: Char'
+          example: cY
+        expandedDeclineReasoncode12:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  12, ODS field EXPN_DCLN_RESN_12_CD
+            , Length:4, Format: Char'
+          example: IPUO
+        declineReasonCode13:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 13, ODS field DCLN_RESN_13_CD , Length
+            2, Format: Char'
+          example: '78'
+        expandedDeclineReasoncode13:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  13, ODS field EXPN_DCLN_RESN_13_CD
+            , Length:4, Format: Char'
+          example: X1u0
+        declineReasonCode14:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 14 , ODS field DCLN_RESN_14_CD , Length
+            2, Format: Char'
+          example: 7a
+        expandedDeclineReasoncode14:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  14, ODS field EXPN_DCLN_RESN_14_CD
+            , Length:4, Format: Char'
+          example: yZw9
+        declineReasonCode15:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 15, ODS field DCLN_RESN_15_CD , Length
+            2, Format: Char'
+          example: '95'
+        expandedDeclineReasoncode15:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  15, ODS field EXPN_DCLN_RESN_15_CD
+            , Length:4, Format: Char'
+          example: fMpV
+        declineReasonCode16:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 16, ODS field DCLN_RESN_16_CD , Length
+            2, Format: Char'
+          example: sH
+        expandedDeclineReasoncode16:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  16, ODS field EXPN_DCLN_RESN_16_CD
+            , Length:4, Format: Char'
+          example: daNi
+        declineReasonCode17:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 17, ODS field DCLN_RESN_17_CD , Length
+            2, Format: Char'
+          example: OH
+        expandedDeclineReasoncode17:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  17, ODS field EXPN_DCLN_RESN_17_CD
+            , Length:4, Format: Char'
+          example: v6Ld
+        declineReasonCode18:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 18, ODS field DCLN_RESN_18_CD , Length
+            2, Format: Char'
+          example: hC
+        expandedDeclineReasoncode18:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  18, ODS field EXPN_DCLN_RESN_18_CD
+            , Length 4, Format: Char'
+          example: A2pP
+        declineReasonCode19:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 19, ODS field DCLN_RESN_19_CD , Length:2,
+            Format: Char'
+          example: HJ
+        expandedDeclineReasoncode19:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  19, ODS field EXPN_DCLN_RESN_19_CD
+            , Length 4, Format: Char'
+          example: xc6M
+        declineReasonCode20:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 20, ODS field DCLN_RESN_20_CD , Length:2,
+            Format: Char'
+          example: am
+        expandedDeclineReasoncode20:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  20, ODS field EXPN_DCLN_RESN_20_CD
+            , Length:4, Format: Char'
+          example: ajXz
+    MerchantCriteriaAddRequest:
+      required:
+      - authTypeCode
+      - declineDuration
+      - declineRate
+      - declineReasonCode
+      - expandedDeclineReasonCode
+      - minimumThresholdAmount
+      - timeLimit
+      - uniqueAccountCount
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: " \v\f  \v\f\t\t \f\n\n\t \t\r\t\f  \n\n\t \v\f\r\v\f\n\t\n\v\r"
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: zCaS
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: '0OxJ'
+        declineRate:
+          pattern: ^\s*|\d{1,3}
+          type: string
+          description: Decline Rate, ODS field DCNL_RT, Length 3, Format 9
+          example: '3'
+        timeLimit:
+          pattern: ^\s*|\d{1,4}
+          type: string
+          description: Time Limit, ODS field TIME_LIMT_CT, Length 4, Format 9
+          example: '9548'
+        declineReasonCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Decline Reason Code, ODS field DCLN_RESN_CD, Length 2
+          example: Cc
+        expandedDeclineReasonCode:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Expanded Decline Reason Code, ODS field EXPN_DCLN_RESN_CD,
+            Length 4
+          example: JAer
+        declineReasonCode02:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 2, ODS field DCLN_RESN_02_CD, Length 2,
+            Format: Char'
+          example: RT
+        expandedDeclineReasoncode02:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  2, ODS field EXPN_DCLN_RESN_02_CD
+            , Length:4, Format: Char'
+          example: UxHc
+        declineReasonCode03:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 3, ODS field DCLN_RESN_03_CD , Length
+            2, Format: Char'
+          example: uT
+        expandedDeclineReasoncode03:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE 3, ODS field EXPN_DCLN_RESN_03_CD
+            Length:4, Format: Char'
+          example: IQff
+        declineReasonCode04:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 4, ODS field DCLN_RESN_04_CD , Length
+            2, Format: Char'
+          example: F2
+        expandedDeclineReasoncode04:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  4, ODS field EXPN_DCLN_RESN_04_CD
+            , Length:4, Format: Char'
+          example: '0E43'
+        declineReasonCode05:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 5, ODS field DCLN_RESN_05_CD , Length
+            2, Format: Char'
+          example: '61'
+        expandedDeclineReasoncode05:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  5, ODS field EXPN_DCLN_RESN_05_CD
+            , Length:4, Format: Char'
+          example: vmOl
+        declineReasonCode06:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 6, ODS field DCLN_RESN_06_CD , Length
+            2, Format: Char'
+          example: '16'
+        expandedDeclineReasoncode06:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  6, ODS field EXPN_DCLN_RESN_06_CD
+            , Length:4, Format: Char'
+          example: kGLU
+        declineReasonCode07:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 7, ODS field DCLN_RESN_07_CD , Length
+            2, Format: Char'
+          example: vH
+        expandedDeclineReasoncode07:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  7, ODS field EXPN_DCLN_RESN_07_CD
+            , Length:4, Format: Char'
+          example: '0oRs'
+        declineReasonCode08:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 8, ODS field DCLN_RESN_08_CD , Length
+            2, Format: Char'
+          example: qu
+        expandedDeclineReasoncode08:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  8, ODS field EXPN_DCLN_RESN_08_CD
+            , Length:4, Format: Char'
+          example: cDoS
+        declineReasonCode09:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 9, ODS field DCLN_RESN_09_CD , Length
+            2, Format: Char'
+          example: '72'
+        expandedDeclineReasoncode09:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  9, ODS field EXPN_DCLN_RESN_09_CD
+            , Length:4, Format: Char'
+          example: bCYq
+        declineReasonCode10:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 10, ODS field DCLN_RESN_10_CD , Length
+            2, Format: Char'
+          example: VC
+        expandedDeclineReasoncode10:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  10, ODS field EXPN_DCLN_RESN_10_CD
+            , Length:4, Format: Char'
+          example: '0TFf'
+        declineReasonCode11:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 11, ODS field DCLN_RESN_11_CD , Length
+            2, Format: Char'
+          example: qm
+        expandedDeclineReasoncode11:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  11, ODS field EXPN_DCLN_RESN_11_CD
+            , Length:4, Format: Char'
+          example: nAoW
+        declineReasonCode12:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 12, ODS field DCLN_RESN_12_CD , Length
+            2, Format: Char'
+          example: Yh
+        expandedDeclineReasoncode12:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  12, ODS field EXPN_DCLN_RESN_12_CD
+            , Length:4, Format: Char'
+          example: r5WH
+        declineReasonCode13:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 13, ODS field DCLN_RESN_13_CD , Length
+            2, Format: Char'
+          example: NJ
+        expandedDeclineReasoncode13:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  13, ODS field EXPN_DCLN_RESN_13_CD
+            , Length:4, Format: Char'
+          example: X7Ln
+        declineReasonCode14:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 14 , ODS field DCLN_RESN_14_CD , Length
+            2, Format: Char'
+          example: Zs
+        expandedDeclineReasoncode14:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  14, ODS field EXPN_DCLN_RESN_14_CD
+            , Length:4, Format: Char'
+          example: dXS8
+        declineReasonCode15:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 15, ODS field DCLN_RESN_15_CD , Length
+            2, Format: Char'
+          example: ly
+        expandedDeclineReasoncode15:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  15, ODS field EXPN_DCLN_RESN_15_CD
+            , Length:4, Format: Char'
+          example: xzqx
+        declineReasonCode16:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 16, ODS field DCLN_RESN_16_CD , Length
+            2, Format: Char'
+          example: 9s
+        expandedDeclineReasoncode16:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  16, ODS field EXPN_DCLN_RESN_16_CD
+            , Length:4, Format: Char'
+          example: TY4i
+        declineReasonCode17:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 17, ODS field DCLN_RESN_17_CD , Length
+            2, Format: Char'
+          example: Wq
+        expandedDeclineReasoncode17:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  17, ODS field EXPN_DCLN_RESN_17_CD
+            , Length:4, Format: Char'
+          example: i9JL
+        declineReasonCode18:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 18, ODS field DCLN_RESN_18_CD , Length
+            2, Format: Char'
+          example: XW
+        expandedDeclineReasoncode18:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  18, ODS field EXPN_DCLN_RESN_18_CD
+            , Length 4, Format: Char'
+          example: v51X
+        declineReasonCode19:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 19, ODS field DCLN_RESN_19_CD , Length:2,
+            Format: Char'
+          example: tq
+        expandedDeclineReasoncode19:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  19, ODS field EXPN_DCLN_RESN_19_CD
+            , Length 4, Format: Char'
+          example: 9j2v
+        declineReasonCode20:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 20, ODS field DCLN_RESN_20_CD , Length:2,
+            Format: Char'
+          example: Rd
+        expandedDeclineReasoncode20:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  20, ODS field EXPN_DCLN_RESN_20_CD
+            , Length:4, Format: Char'
+          example: s50q
+        uniqueAccountCount:
+          pattern: ^\s*|\d{1,4}
+          type: string
+          description: Unique Account Count, ODS field UNQ_ACCT_CNT, Length 4, Format
+            9
+          example: "\r\n\t \f \n\t\f\n\t\n\f \t\t\v\f\n\f\n \t\v\v\t\t \t \t\r \v\t\
+            \ \v\n\r\f\r\r\v\r \n\r\r \n \n\f\f\n\v\v\n\r \v\n\n\n\f\t\n \t\r\r\f "
+        minimumThresholdAmount:
+          pattern: ^\s*|\d{1,6}
+          type: string
+          description: Minimum Threshold Amount, ODS field MIN_THRS_AM, Length 6,
+            Format 9
+          example: '3905'
+        authTypeCode:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Auth Type Code, ODS field AUTH_TYPE_CD, Length 1
+          example: F
+        declineDuration:
+          pattern: ^\s*|\d{1,4}
+          type: string
+          description: Decline Duration, ODS field DCLN_DRTN_CT, Length 4, Format
+            9
+          example: "\v\t\v"
+    MerchantCriteriaUpdateRequest:
+      required:
+      - declineRate
+      - declineReasonCode
+      - expandedDeclineReasonCode
+      - timeLimit
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: '3490'
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: Eq30
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: pnEK
+        declineRate:
+          pattern: ^\s*|\d{1,3}
+          type: string
+          description: Decline Rate, ODS field DCNL_RT, Length 3, Format 9
+          example: '156'
+        timeLimit:
+          pattern: ^\s*|\d{1,4}
+          type: string
+          description: Time Limit, ODS field TIME_LIMT_CT, Length 4, Format 9
+          example: "\r \n\v\t\v \f\n\t\t\v\t\f\f\r  \f\t \r\n\f\v\t\r\v\f\n\r\n\r\n\
+            \t\f\v\t\r\v\n\t "
+        declineReasonCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Decline Reason Code, ODS field DCLN_RESN_CD, Length 2
+          example: mQ
+        expandedDeclineReasonCode:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Expanded Decline Reason Code, ODS field EXPN_DCLN_RESN_CD,
+            Length 4
+          example: 3qrQ
+        declineReasonCode02:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 2, ODS field DCLN_RESN_02_CD, Length 2,
+            Format: Char'
+          example: tS
+        expandedDeclineReasoncode02:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  2, ODS field EXPN_DCLN_RESN_02_CD
+            , Length:4, Format: Char'
+          example: tCmZ
+        declineReasonCode03:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 3, ODS field DCLN_RESN_03_CD , Length
+            2, Format: Char'
+          example: U3
+        expandedDeclineReasoncode03:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE 3, ODS field EXPN_DCLN_RESN_03_CD
+            Length:4, Format: Char'
+          example: jSD8
+        declineReasonCode04:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 4, ODS field DCLN_RESN_04_CD , Length
+            2, Format: Char'
+          example: '60'
+        expandedDeclineReasoncode04:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  4, ODS field EXPN_DCLN_RESN_04_CD
+            , Length:4, Format: Char'
+          example: MJkZ
+        declineReasonCode05:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 5, ODS field DCLN_RESN_05_CD , Length
+            2, Format: Char'
+          example: 5R
+        expandedDeclineReasoncode05:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  5, ODS field EXPN_DCLN_RESN_05_CD
+            , Length:4, Format: Char'
+          example: AjNB
+        declineReasonCode06:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 6, ODS field DCLN_RESN_06_CD , Length
+            2, Format: Char'
+          example: fc
+        expandedDeclineReasoncode06:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  6, ODS field EXPN_DCLN_RESN_06_CD
+            , Length:4, Format: Char'
+          example: V7XU
+        declineReasonCode07:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 7, ODS field DCLN_RESN_07_CD , Length
+            2, Format: Char'
+          example: 8p
+        expandedDeclineReasoncode07:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  7, ODS field EXPN_DCLN_RESN_07_CD
+            , Length:4, Format: Char'
+          example: XUV1
+        declineReasonCode08:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 8, ODS field DCLN_RESN_08_CD , Length
+            2, Format: Char'
+          example: WQ
+        expandedDeclineReasoncode08:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  8, ODS field EXPN_DCLN_RESN_08_CD
+            , Length:4, Format: Char'
+          example: kinQ
+        declineReasonCode09:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 9, ODS field DCLN_RESN_09_CD , Length
+            2, Format: Char'
+          example: Gw
+        expandedDeclineReasoncode09:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  9, ODS field EXPN_DCLN_RESN_09_CD
+            , Length:4, Format: Char'
+          example: f8to
+        declineReasonCode10:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 10, ODS field DCLN_RESN_10_CD , Length
+            2, Format: Char'
+          example: Dt
+        expandedDeclineReasoncode10:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  10, ODS field EXPN_DCLN_RESN_10_CD
+            , Length:4, Format: Char'
+          example: 9jQE
+        declineReasonCode11:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 11, ODS field DCLN_RESN_11_CD , Length
+            2, Format: Char'
+          example: tE
+        expandedDeclineReasoncode11:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  11, ODS field EXPN_DCLN_RESN_11_CD
+            , Length:4, Format: Char'
+          example: NOWh
+        declineReasonCode12:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 12, ODS field DCLN_RESN_12_CD , Length
+            2, Format: Char'
+          example: cQ
+        expandedDeclineReasoncode12:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  12, ODS field EXPN_DCLN_RESN_12_CD
+            , Length:4, Format: Char'
+          example: 7Nbj
+        declineReasonCode13:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 13, ODS field DCLN_RESN_13_CD , Length
+            2, Format: Char'
+          example: K9
+        expandedDeclineReasoncode13:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  13, ODS field EXPN_DCLN_RESN_13_CD
+            , Length:4, Format: Char'
+          example: csLp
+        declineReasonCode14:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 14 , ODS field DCLN_RESN_14_CD , Length
+            2, Format: Char'
+          example: BS
+        expandedDeclineReasoncode14:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  14, ODS field EXPN_DCLN_RESN_14_CD
+            , Length:4, Format: Char'
+          example: vlBl
+        declineReasonCode15:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 15, ODS field DCLN_RESN_15_CD , Length
+            2, Format: Char'
+          example: hE
+        expandedDeclineReasoncode15:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  15, ODS field EXPN_DCLN_RESN_15_CD
+            , Length:4, Format: Char'
+          example: YSBh
+        declineReasonCode16:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 16, ODS field DCLN_RESN_16_CD , Length
+            2, Format: Char'
+          example: AX
+        expandedDeclineReasoncode16:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  16, ODS field EXPN_DCLN_RESN_16_CD
+            , Length:4, Format: Char'
+          example: '0O0L'
+        declineReasonCode17:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 17, ODS field DCLN_RESN_17_CD , Length
+            2, Format: Char'
+          example: iK
+        expandedDeclineReasoncode17:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  17, ODS field EXPN_DCLN_RESN_17_CD
+            , Length:4, Format: Char'
+          example: ayTw
+        declineReasonCode18:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 18, ODS field DCLN_RESN_18_CD , Length
+            2, Format: Char'
+          example: kc
+        expandedDeclineReasoncode18:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  18, ODS field EXPN_DCLN_RESN_18_CD
+            , Length 4, Format: Char'
+          example: B4mS
+        declineReasonCode19:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 19, ODS field DCLN_RESN_19_CD , Length:2,
+            Format: Char'
+          example: ix
+        expandedDeclineReasoncode19:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  19, ODS field EXPN_DCLN_RESN_19_CD
+            , Length 4, Format: Char'
+          example: 7ZEv
+        declineReasonCode20:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: 'DECLINE REASON CODE 20, ODS field DCLN_RESN_20_CD , Length:2,
+            Format: Char'
+          example: '0t'
+        expandedDeclineReasoncode20:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'EXPANDED DECLINE REASON CODE  20, ODS field EXPN_DCLN_RESN_20_CD
+            , Length:4, Format: Char'
+          example: RcD1
+        uniqueAccountCount:
+          pattern: ^\s*|\d{0,4}
+          type: string
+          description: Unique Account Count, ODS field UNQ_ACCT_CNT, Length 4, Format
+            9
+          example: '43'
+        minimumThresholdAmount:
+          pattern: ^\s*|\d{0,6}
+          type: string
+          description: Minimum Threshold Amount, ODS field MIN_THRS_AM, Length 6,
+            Format 9
+          example: "\r\v \v\r\r\f\t\v\r\f\f \n\n\r \r\n\r\t\t\n\n\f\n \v\n \n\v\r\n\
+            \f\v\v\n\n \n\t \v\n\f\n\n\n\r\t\f\r\t\v\f\n\r\r\v\v\f\n\n\v\r\n  \f\r\
+            \r "
+        authTypeCode:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Auth Type Code, ODS field AUTH_TYPE_CD, Length 1
+          example: C
+        declineDuration:
+          pattern: ^\s*|\d{0,4}
+          type: string
+          description: Decline Duration, ODS field DCLN_DRTN_CT, Length 4, Format
+            9
+          example: "\f\r\v\t\t\t\v\f\f\t\t\v\r\t\n\f\r\r\f\n\n\r\n"
+    MerchantNewAccountRecord:
+      type: object
+      properties:
+        merchantAccountIdentifier:
+          type: string
+          description: Merchant Account Identifier, ODS field MRCH_ACCT_ID
+        merchantCancelText:
+          type: string
+          description: Merchant Cancel Text, ODS field MRCH_CNCL_TX
+    MerchantNewAccountRequest:
+      required:
+      - addressContinuationLineOneText
+      - addressSubdivisionOneText
+      - assessmentCode
+      - cityName
+      - merchantEnteredIdentifier
+      - merchantName
+      - odsDestination
+      - odsElements
+      - phoneIdentifier
+      - postalCode
+      - sparkExclusionIndicatorCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        odsDestination:
+          type: string
+          description: 'Select: View to retrieve data from; Execute: RPC to invoke. '
+        odsElements:
+          type: array
+          description: 'Select: Fields to retrieve; Execute: List where the first
+            element is the record to be updated followed by pairs with the field and
+            value to update it to. '
+          items:
+            type: string
+        criteria:
+          type: string
+          description: 'The where clause of your query. This is unique to each view.
+            Required for select. Not applicable for Execute. '
+        merchantEnteredIdentifier:
+          maxLength: 16
+          minLength: 1
+          type: string
+          description: Merchant Entered Identifier, ODS field MRCH_ENTR_ID, Required
+          example: wavXEXAvRACEktft
+        phoneIdentifier:
+          maxLength: 20
+          minLength: 1
+          type: string
+          description: Phone Identifier, ODS field PHON_ID, Required
+          example: jmSWYURwO2jt8sAapm2i
+        merchantTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Merchant Type Code, ODS field MRCH_TYPE_CD, Optional
+          example: Q
+        merchantName:
+          maxLength: 30
+          minLength: 1
+          type: string
+          description: Merchant Name, ODS field MRCH_NM, Required
+          example: dxZO2xn4vjMC26PlADofdR9Xakr8ZZ
+        addressContinuationLineOneText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Address Continuation Line Two Text, ODS field ADDR_CNTN_LINE_ONE_TX,
+            Required
+          example: 2P0sgfqQRMMFvORAGfGU4r8jdPquLuamAgUByg
+        addressContinuationLineTwoText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Address Continuation Line Two Text, ODS field ADDR_CNTN_LINE_TWO_TX,
+            Optional
+          example: vVzK7K7BJPC6IzK1fpuvrzptw19hIwXocRbhWZ
+        addressContinuationLineThreeText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Address Continuation Line Three Text, ODS field ADDR_CNTN_LINE_THRE_TX,
+            Optional
+          example: oTuy1wke4w1A5ISs2paGvGCXLxuV2fvfODNtv2
+        addressContinuationLineFourText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Address Continuation Line Four Text, ODS field ADDR_CNTN_LINE_FOUR_TX,
+            , Optional.
+          example: aQQACHbnCfam3LGAEhoTEhOtiQZxskudjrb2Kr
+        cityName:
+          maxLength: 32
+          minLength: 1
+          type: string
+          description: City Name, ODS field CITY_NM, Required
+          example: 47mzJxkvk4pfqz9QSLALIlhqPMhaqIoa
+        addressSubdivisionOneText:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Address Subdivision One Text, ODS field ADDR_SBDV_ONE_TX, Required
+          example: 5mZvx7BxA5UcwZ7LnaVbAjmV6
+        postalCode:
+          maxLength: 14
+          minLength: 1
+          type: string
+          description: Postal Code, ODS field PSTL_CD, Required
+          example: GzRDWXJrYJ4riX
+        countryIdentifier:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Country Identifier, ODS field CTRY_ID, Optional
+          example: 7e8AjUso22aQqJgvKr3WKarV8
+        cityExemptIdentifier:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: City Exempt Identifier, ODS field CITY_EXMP_ID, Optional
+          example: RVpvO
+        countyExemptIdentifier:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: County Exempt Identifier, ODS field CNTY_EXMP_ID, Optional
+          example: 4Jy
+        attentionLineText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Attention Line Text, ODS field ATTN_LINE_TX, Optional
+          example: zvcqI3mkPGE4nNAma9vLFAqewuNNXEoAbOpsme
+        contactName:
+          maxLength: 50
+          minLength: 1
+          type: string
+          description: Contact Name, ODS field CNTC_NM, Optional
+          example: mpCwwDeQrzcmXfR36Wgjl0jMhtWouvN3AEcQhM1HmN65A22JBt
+        contactPhoneIdentifier:
+          maxLength: 20
+          minLength: 1
+          type: string
+          description: Contact Phone Identifier, ODS field CNTC_PHON_ID Optional.
+          example: SJu1WYNCcZ8lJCUBGmlP
+        chainCode:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Chain Code, ODS field CHAN_CD ,Optional.
+          example: EGefS
+        emailAddressText:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: Email Address Text , ODS field EMAL_ADDR_TX ,Optional.
+          example: h8ikdFp222PkBwnzwXqUwHuP7irtO4JVaG52QVUI
+        bankcardDoingBusinessAsNameText:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Bankcard Doing Business As, ODS field BNKC_DBA_NAME_TX Optional.
+          example: Y34OgrM0lwGD3e2FoSeJiPq9f
+        bankcardDoingBusinessAsCityIdentifier:
+          maxLength: 13
+          minLength: 1
+          type: string
+          description: Bankcard Doing Business As City Identifier, ODS field BNKC_DBA_CITY_ID
+            Optional.
+          example: 7OfBb4oZcItFJ
+        bankcardDoingBusinessAsAddressSubdivisionOneText:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Bankcard Doing Business As Address Subdivision One Text , ODS
+            field BNKC_DBA_ADDR_SBDV_ONE_TX Optional.
+          example: uy
+        retailDoingBusinessAsText:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: Retail Doing Business As Text, ODS field RETL_DBA_TX Optional.
+          example: 6EFvO1Z7rsbBNh8kmtKKkGeLyBiyvxkJJR4IwGhc
+        legalBusinessName:
+          maxLength: 30
+          minLength: 1
+          type: string
+          description: Legal Business Name , ODS field LEGL_BSNS_NM Optional.
+          example: 86PR4IXRCK7x1UbH8iw9LUd6XVV1LK
+        corporateName:
+          maxLength: 30
+          minLength: 1
+          type: string
+          description: Corporate Name, ODS field CORP_NM Optional.
+          example: Ssql8frDZEqtqjYH2RVQouB4obQoe8
+        corporateAddressContinuationLineOneText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Corporate Address Continuation Line One Text, ODS field CORP_ADDR_CNTN_LINE_ONE_TX
+            Optional.
+          example: XS3cQ2TTt0PIxhphu25E1COpn4LUjNKMTuSUfu
+        corporateAddressContinuationLineTwoText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Corporate Address Continuation Line Two Text, ODS field CORP_ADDR_CNTN_LINE_TWO_TX
+            Optional.
+          example: 7crPGmF2fdLbIutK5DqkpGT8tlYEFozf5y8gdu
+        corporateAddressContinuationLineThreeText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Corporate Address Line Three, ODS field CORP_ADDR_CNTN_LINE_THRE_TX
+            Optional.
+          example: JylgHSrUWBRjB1rXLza2OrjLT1hpV7Rk5TBtUb
+        corporateAddressContinuationLineFourText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Corporate Address Continuation, ODS field CORP_ADDR_CNTN_LINE_FOUR_TX
+            Optional.
+          example: JzPxJ9WZBdTbYZ2znSGxAhJubCmhD7BBJvzIMv
+        corporateCityName:
+          maxLength: 32
+          minLength: 1
+          type: string
+          description: Corporate City Name , ODS field CORP_CITY_NM Optional.
+          example: xwy306ceLeju98gGs9dwsDp2BuA6bFpk
+        corporateAddressSubdivisionOneText:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Corporate Address Subdivision One Text, ODS field CORP_ADDR_SBDV_ONE_TX
+            Optional.
+          example: XxaPuINHmtkZlhnzI4VIHrLoM
+        corporatePostalCode:
+          maxLength: 14
+          minLength: 1
+          type: string
+          description: Corporate Postal Code , ODS field CORP_PSTL_CD Optional.
+          example: CmaElfgTz9ZpBk
+        corporateCountryText:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Corporate Country Text, ODS field CORP_CTRY_TX Optional.
+          example: PEXCZRV9oHetAMxztz9icXJfx
+        corporateAttentionLineText:
+          maxLength: 38
+          minLength: 1
+          type: string
+          description: Corporate Attention Line Text, ODS field CORP_ATTN_LINE_ONE_TX
+            Optional.
+          example: VqlR4tK9TiBHPyWTmcJg5Jplhd9I5itoY2WrjK
+        storeNumber:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Store Number, ODS field STOR_NR Optional.
+          example: Uuz6
+        suppressRetrievalCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Suppress Retrieval Code, ODS field SPPR_RTRV_CD Optional.
+          example: C
+        tapeConfirmationDetailCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Tape Confirmation Detail Code, ODS field TAPE_CNFR_DETL_CD
+            Optional.
+          example: V
+        imprinterCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Imprinter Count, ODS field IMPR_CT Optional.
+          example: vPL
+        imprinterIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Imprinter Income Billing Code, ODS field IMPR_INCM_BLLN_CD
+            Optional.
+          example: z
+        imprinterExpenseBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Imprinter Expense Billing Code, ODS field IMPR_EXP_BLLN_CD
+            Optional.
+          example: R
+        settlementAdvicesMailTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Settlement Advices Mail Type Code, ODS field STTL_ADVS_MAIL_TYPE_CD
+            Optional.
+          example: O
+        mastercardWarningBulletinCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Mastercard Warning Bulletin Count, ODS field MC_WB_CT Optional.
+          example: PEi
+        visaWarningBulletinCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Visa Warning Bulletin Count, ODS field VISA_WB_CT Optional.
+          example: RQL
+        warningBulletinMailCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Warning Bulletin Mail Code, ODS field WB_MAIL_CD Optional.
+          example: m
+        statementMailToCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Mail To Code, ODS field STMT_MAIL_TO_CD Optional.
+          example: V
+        statementHoldCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Hold Code, ODS field STMT_HOLD_CD Optional.
+          example: W
+        etcConfirmationLetterCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ETC Confirmation Letter Code, ODS field ETC_CNFR_LTTR_CD Optional.
+          example: l
+        retailConfirmationSuppressPrintMailCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Retail Confirmation Suppress Print Mail Code, ODS field RETL_CNFR_SPPR_PRNT_MAIL_CD
+            Optional.
+          example: Q
+        salesResponsibilityCode:
+          maxLength: 4
+          minLength: 1
+          type: string
+          description: Sales Responsibility Code, ODS field SALS_RPRS_CD Optional.
+          example: JNzq
+        statementDailyDepositSummaryCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Daily Deposit Summary Code, ODS field STMT_DALY_DPST_SMMR_CD
+            Optional.
+          example: '9'
+        allowNegativeIncomeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Allow Negative Income Code, ODS field ALLW_NGTV_INCM_CD Optional.
+          example: k
+        statementInterchangePrintOptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Interchange Print Option Code, ODS field STMT_ICHG_PRNT_OPTN_CD
+            Optional.
+          example: L
+        taxpayerIdentifier:
+          maxLength: 13
+          minLength: 1
+          type: string
+          description: Taxpayer Identifier, ODS field TXPY_ID Optional.
+          example: ozdCAVVCczrET
+        plasticCount:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Plastic Count, ODS field PLST_CT Optional.
+          example: '4'
+        merchantAdvantageProgramCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Merchant Advantage Program Code, ODS field MRCH_ADVN_PGM_CD
+            Optional.
+          example: '2'
+        profitGridIdentifier:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: Profit Grid Identifier, ODS field PRFT_GRID_ID Optional.
+          example: 27E
+        taxIdentificationNumberTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Tax Identification Number Type Code, ODS field TIN_TYPE_CD
+            Optional.
+          example: i
+        automaticPostMerchantCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Automatic Post Merchant Code, ODS field ATMT_POST_MRCH_CD Optional.
+          example: X
+        inStorePaymentIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: In Store Payment Indicator, ODS field IN_STOR_PYMT_IN Optional.
+          example: '0'
+        inStorePaymentMerchantIdentifier:
+          maxLength: 16
+          minLength: 1
+          type: string
+          description: In Store Payment Merchant Identifier, ODS field IN_STOR_PYMT_MRCH_ID
+            Optional.
+          example: 2DNW1i9Ln53eIOTm
+        languageCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Language Code, ODS field LNGG_CD Optional.
+          example: De
+        platformFraudCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Platform Fraud Code, ODS field PLTF_FRAD_CD Optional.
+          example: u
+        workstationCode:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Workstation Code, ODS field WRKS_CD Optional.
+          example: JMo
+        reservePlanIdentifier:
+          maxLength: 8
+          minLength: 1
+          type: string
+          description: Reserve Plan Identifier, ODS field RSRV_PLAN_ID Optional.
+          example: 7UjlEkws
+        reserveActiveCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Reserve Active Code, ODS field RSRV_ACTV_CD Optional.
+          example: n
+        confirmationNoticeDistributionMethodCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Confirmation Notice Distribution Method Code, ODS field CN_DSTR_MTHD_CD
+            Optional.
+          example: Y
+        monthlyRecapDistributionMethodCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Monthly Recap Distribution Method Code, ODS field MR_DSTR_MTHD_CD
+            Optional.
+          example: N
+        confirmationNoticeDataFileCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Confirmation Notice Data File Code, ODS field CN_DATA_FILE_CD
+            Optional.
+          example: p
+        monthlyRecapConfirmationNoticeDataFileCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Monthly Recap Confirmation Notice Data File Code, ODS field
+            MR_DATA_FILE_CD Optional.
+          example: '5'
+        statementOnlineDebitFeePrintOptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Online Debit Fee Print Option Code, ODS field STMT_ONLN_DBT_FEE_PRNT_OPT_CD
+            Optional.
+          example: a
+        faxPhoneCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Fax Phone Code, ODS field FAX_PHON_CD Optional.
+          example: '4'
+        faxPhoneIdentifier:
+          maxLength: 20
+          minLength: 1
+          type: string
+          description: Fax Phone Identifier, ODS field FAX_PHON_ID Optional.
+          example: lnHSr8AuugzUr6YwWibl
+        retrievalFaxReportCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Retrieval Fax Report Code, ODS field RTRV_FAX_RPRT_CD Optional.
+          example: 6m
+        assessmentCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Assessment Code, ODS field ASMT_CD Required.
+          example: pp
+        countyCode:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: County Code, ODS field CNTY_CD Optional.
+          example: 2qM
+        merchantLocationCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Merchant Location Code, ODS field MRCH_LCTN_CD Optional.
+          example: yI
+        depositTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Deposit Type Code, ODS field DPST_TYPE_CD Optional.
+          example: z
+        authorizationChainCode:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Authorization Chain Code, ODS field AUTH_CHAN_CD Optional.
+          example: IlW
+        currencyCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Currency Code, ODS field CNCY_CD Optional.
+          example: q
+        etcCardTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ETC Card Type Code, ODS field ETC_TYPE_CD Optional.
+          example: d
+        etcCutoffTimeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ETC Cutoff Time Code, ODS field ETC_CTFF_TIME_CD Optional.
+          example: O
+        merchantDescriptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Merchant Description Code, ODS field MRCH_DSCR_CD Optional.
+          example: f
+        cashAdvanceDescriptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Cash Advance Description Code, ODS field CASH_ADVN_DSCR_CD
+            Optional.
+          example: E
+        depositFloatDaysCount:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Deposit Float Days Count, ODS field DPST_FLOT_DAYS_CT Optional.
+          example: '4'
+        tapeReferenceVariableLocationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Tape Reference Variable Location Code, ODS field TAPE_REF_VRBL_LCTN_CD
+            Optional.
+          example: y
+        paymentDescriptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Payment Description Code, ODS field PYMT_DSCR_CD Optional.
+          example: v
+        excludeAdjustmentChargebackIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Exclude Adjustment Chargeback Indicator, ODS field EXCL_ADJ_CB_IN
+            Optional.
+          example: N
+        transitRoutingIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: Transit Routing Identifier, ODS field TNST_RTNG_ID Optional.
+          example: 3dGicf3LC
+        merchantDdaIdentifier:
+          maxLength: 17
+          minLength: 1
+          type: string
+          description: Merchant DDA Identifier, ODS field MRCH_DDA_ID Optional.
+          example: VGyXEyzvCL9hBxlq3
+        financialAccountTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Financial Account Type Code, ODS field FNNC_ACCT_TYPE_CD Optional.
+          example: K
+        alternateDepositMediaCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Alternate Deposit Media Code, ODS field ALTR_DPST_MEDI_CD Optional.
+          example: T
+        alternateTransitRoutingIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: Alternate Transit Routing Identifier, ODS field ALTR_TNST_RTNG_ID
+            Optional.
+          example: BRHOUDqDP
+        alternateDoaGeneralLedgerIdentifier:
+          maxLength: 17
+          minLength: 1
+          type: string
+          description: Alternate DOA General Ledger Identifier, ODS field ALTR_DDA_GNRL_LDGR_ID
+            Optional.
+          example: GFqzc9eiPGrb9TdgK
+        alternateFinancialAccountTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Alternate Financial Account Type code, ODS field ALTR_FNNC_ACCT_TYPE_CD
+            Optional.
+          example: '7'
+        disbursementDailyDepositCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Daily Deposit Code, ODS field DSBR_DALY_DPST_CD
+            Optional.
+          example: f
+        disbursementDailyAdjustmentCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Daily Adjustment Code, ODS field DSBR_DALY_ADJ_CD
+            Optional.
+          example: W
+        disbursementDailyDiscountCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Daily Discount Code, ODS field DSBR_DALY_DSCN_CD
+            Optional.
+          example: C
+        disbursementDailyDebitCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Daily Debit Code, ODS field DSBR_DALY_DBT_CD Optional.
+          example: h
+        disbursementDailyAchDetailSwitchCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Daily ACH Detail Switch Code, ODS field DSBR_DALY_ACH_DETL_SWTC_CD
+            Optional.
+          example: '3'
+        disbursementAchDeficitprocessCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement ACH Deficit process Code, ODS field DSBR_ACH_DFCT_PRCS_CD
+            Optional.
+          example: K
+        achDaysHoldCount:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: ACH Days Hold Count, ODS field ACH_DAYS_HOLD_CT Optional.
+          example: nj
+        achMonthHoldCount:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ACH Month Hold Count, ODS field ACH_MNTH_HOLD_CT Optional.
+          example: G
+        headquarterDiscountCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Headquarter Discount Code, ODS field HDQR_DSCN_CD Optional.
+          example: '9'
+        twelvebLetterTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Twelve B Letter Type Code, ODS field TWELVE_B_LTTR_TYPE_CD
+            Optional.
+          example: y
+        twelvebMailCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Twelve B Mail Code, ODS field TWELVE_B_MAIL_CD Optional.
+          example: h
+        twelvebVendorIdentifier:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Twelve B Vendor Identifier, ODS field TWELVE_B_VNDR_ID Optional.
+          example: b2qd3
+        achDistributionDestinationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ACH Distribution Destination Code, ODS field ACH_DSTR_DSTN_CD
+            Optional.
+          example: '7'
+        etcNonFdrCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ETC Non FDR Code, ODS field ETC_NON_FDR_CD Optional.
+          example: j
+        etcVendorIdentifier:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: ETC Vendor Identifier, ODS field ETC_VNDR_ID Optional.
+          example: fDd
+        statementAdditionalPageCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Additional Page Code, ODS field STMT_ADDL_PAGE_CD
+            Optional.
+          example: w
+        disbursementMethodCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Method Code, ODS field DSBR_MTHD_CD Optional.
+          example: X
+        calculationRebateIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Calculation Rebate Indicator, ODS field CALC_REBT_IN Optional.
+          example: B
+        firstPostRebateProcessingMerchantIdentifier:
+          maxLength: 16
+          minLength: 1
+          type: string
+          description: First Post Rebate Processing Merchant Identifier, ODS field
+            FRST_PST_REBT_PRCS_MRCH_ID Optional.
+          example: tMlUyKiI8kxQufvz
+        secondPostRebateProcessingMerchantIdentifier:
+          maxLength: 16
+          minLength: 1
+          type: string
+          description: Second Post Rebate Processing Merchant Identifier, ODS field
+            SCND_PST_REBT_PRCS_MRCH_ID Optional.
+          example: hxXhlJRKA3wSsVbg
+        remoteEntryCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Remote Entry Code, ODS field REMT_ENTR_CD Optional.
+          example: s
+        disbursementFrequencyCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Frequency Code, ODS field DSBR_FRQN_CD Optional.
+          example: h
+        disbursementDayCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Disbursement Day Code, ODS field DSBR_DAY_CD Optional.
+          example: Za
+        discountBreakoutCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Breakout Code, ODS field DSCN_BRKT_CD Optional.
+          example: F
+        supplyCreditAdjustmentCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Supply Credit Adjustment Code, ODS field SPPL_CRDT_ADJ_CD Optional.
+          example: n
+        discountFactorRangeOneAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Discount Factor Range One Amount, ODS field DSCN_FCTR_RANG_ONE_AM
+            Optional.
+          example: OxTUqI70xbw
+        discountFactorRangeTwoAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Discount Factor Range Two Amount, ODS field DSCN_FCTR_RANG_TWO_AM
+            Optional.
+          example: 2vVHA6Tjij7
+        discountFactorRangeThreeAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Discount Factor Range Three Amount, ODS field DSCN_FCTR_RANG_THRE_AM
+            Optional.
+          example: auIGNwcr6pE
+        discountFactorRangeFourAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Discount Factor Range Four Amount, ODS field DSCN_FCTR_RANG_FOUR_AM
+            Optional.
+          example: Wzx2kLlrrbX
+        discountFactorRangeFiveAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Discount Factor Range Five Amount, ODS field DSCN_FCTR_RANG_FIVE_AM
+            Optional.
+          example: mo6ryNr70EP
+        discountRangePercentAmountCalculationOneCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Range Percent Amount Calculation One Code, ODS field
+            DSCN_RANG_PCT_AMT_CALC_1_CD Optional.
+          example: '9'
+        discountRangePercentAmountCalculationTwoCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Range Percent Amount Calculation Two Code, ODS field
+            DSCN_RANG_PCT_AMT_CALC_2_CD Optional.
+          example: b
+        discountRangePercentAmountCalculationThreeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Range Percent Amount Calculation Three Code, ODS field
+            DSCN_RANG_PCT_AMT_CALC_3_CD Optional.
+          example: H
+        discountRangePercentAmountCalculationFourCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Range Percent Amount Calculation Four Code, ODS field
+            DSCN_RANG_PCT_AMT_CALC_4_CD Optional.
+          example: W
+        discountRangePercentAmountCalculationFiveCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Range Percent Amount Calculation Five Code, ODS field
+            DSCN_RANG_PCT_AMT_CALC_5_CD Optional.
+          example: R
+        discountCalculationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Calculation Code, ODS field DSCN_CALC_CD Optional.
+          example: r
+        roundDiscountIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Round Discount Indicator, ODS field ROND_DSCN_IN Optional.
+          example: A
+        discountPercentDollarOneRate:
+          maxLength: 13
+          minLength: 5
+          type: string
+          description: Discount Percent Dollar One Rate, ODS field DSCN_PCT_DLLR_ONE_RT
+            Optional.
+          example: qxULWvpojJgxs
+        discountPercentDollarTwoRate:
+          maxLength: 13
+          minLength: 5
+          type: string
+          description: Discount Percent Dollar Two Rate, ODS field DSCN_PCT_DLLR_TWO_RT
+            Optional.
+          example: 64hIwI4cbSSpT
+        discountPercentDollarThreeRate:
+          maxLength: 13
+          minLength: 5
+          type: string
+          description: Discount Percent Dollar Three Rate, ODS field DSCN_PCT_DLLR_THRE_RT
+            Optional.
+          example: fXAw0ftRXwD4R
+        discountPercentDollarFourRate:
+          maxLength: 13
+          minLength: 5
+          type: string
+          description: Discount Percent Dollar Four Rate, ODS field DSCN_PCT_DLLR_FOUR_RT
+            Optional.
+          example: kNo2D8Vd12SCn
+        discountPercentDollarFiveRate:
+          maxLength: 13
+          minLength: 5
+          type: string
+          description: Discount Percent Dollar Five Rate, ODS field DSCN_PCT_DLLR_FIVE_RT
+            Optional.
+          example: ksRJjsIFuwtw3
+        discountEntryIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Discount Entry Indicator, ODS field DSCN_ENTR_IN Optional.
+          example: '4'
+        headquarterPaymentRate:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: Headquarter Payment Rate, ODS field HDQR_PYMT_RT Optional.
+          example: epq
+        departmentCodeRequiredCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Department Code Required Code, ODS field DEPT_CODE_RQRD_CD
+            Optional.
+          example: R
+        helpCenterCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Help Center Code, ODS field HELP_CNTR_CD Optional.
+          example: r
+        nextReviewDate:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Next Review Date, ODS field NEXT_REVW_DT Optional.
+          example: oOc0
+        posDeviceTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: POS Device Type Code, ODS field POS_DEVC_TYPE_CD Optional.
+          example: E
+        posDeviceCvvMagnetStripeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: POS Device CVV Magnet Stripe Code, ODS field POS_DEVC_CVV_MGNT_STRP_CD
+            Optional.
+          example: d
+        posDeviceCapabilityCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: POS Device Capability Code, ODS field POS_DEVC_CPBL_CD Optional.
+          example: h
+        posDeviceEntryModePinCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: POS Device Entry Mode Pin Code, ODS field POS_DEVC_ENTR_MODE_PIN_CD
+            Optional.
+          example: W
+        visaRiskCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Risk Code, ODS field VISA_RISK_CD Optional.
+          example: B
+        visaMerchantRiskCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Merchant Risk Code, ODS field VISA_MRCH_RIS_CD Optional.
+          example: g
+        visaWarningBulletinDistributionCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Visa Warning Bulletin Distribution Code, ODS field VISA_WB_DSTR_CD
+            Optional.
+          example: pQ
+        visaWarningBulletinReportFrequencyCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Warning Bulletin Report Frequency Code, ODS field VISA_WB_RPRT_FRQN_CD
+            Optional.
+          example: E
+        visaWarningBulletinReportFormatCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Warning Bulletin Report Format Code, ODS field VISA_WB_RPRT_FRMT_CD
+            Optional.
+          example: j
+        visaWarningBulletinReportListMerchantCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Warning Bulletin Report List Merchant Code, ODS field
+            VISA_WB_RPRT_LIST_MRCH_CD Optional.
+          example: S
+        visaWarningBulletinMicroficheCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Visa Warning Bulletin Microfiche Code, ODS field VISA_WB_MCRF_CD
+            Optional.
+          example: B
+        supplementFeeIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Supplement Fee Income Billing Code, ODS field SPPL_FEE_INCM_BLLN_CD
+            Optional.
+          example: m
+        automaticDeclineCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Automatic Decline Code, ODS field ATMT_DCLN_CD Optional.
+          example: w
+        authorizationDeviceCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Authorization Device Code, ODS field AUTH_DEVC_CD Optional.
+          example: wx
+        rebateCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Rebate Code, ODS field REBT_CD Optional.
+          example: n
+        rebatePeriodCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Rebate Period Code, ODS field REBT_PERD_CD Optional.
+          example: '0'
+        rebateDistributionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Rebate Distribution Code, ODS field REBT_DSTR_CD Optional.
+          example: F
+        etcRetrievalCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ETC Retrieval Code, ODS field ETC_RTRV_CD Optional.
+          example: '9'
+        electronicTerminalIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Electronic Terminal Indicator, ODS field ELCT_TRMN_IN Optional.
+          example: '5'
+        voucherNumberCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Voucher Number Code, ODS field VCHR_NMBR_CD Optional.
+          example: Yg
+        specialFlagOneCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag One Code, ODS field SPCL_FLAG_ONE_CD Optional.
+          example: k
+        specialFlagTwoCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Two Code, ODS field SPCL_FLAG_TWO_CD Optional.
+          example: N
+        specialFlagThreeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Three Code, ODS field SPCL_FLAG_THRE_CD Optional.
+          example: Y
+        specialFlagFourCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Four Code, ODS field SPCL_FLAG_FOUR_CD Optional.
+          example: '3'
+        specialFlagFiveCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Five Code, ODS field SPCL_FLAG_FIVE_CD Optional.
+          example: Y
+        specialFlagSixCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Six Code, ODS field SPCL_FLAG_SIX_CD Optional.
+          example: p
+        specialFlagSevenCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Seven Code, ODS field SPCL_FLAG_SEVN_CD Optional.
+          example: z
+        specialFlagEightCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Special Flag Eight Code, ODS field SPCL_FLAG_EGHT_CD Optional.
+          example: v
+        minimumVolumeIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Minimum Volume Income Billing Code, ODS field MIN_VOLM_INCM_BLLN_CD
+            Optional.
+          example: T
+        miscellaneousFieldOneCode:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Miscellaneous Field One Code, ODS field MISC_FILD_ONE_CD Optional.
+          example: D6G
+        miscellaneousFieldTwoCode:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Miscellaneous Field Two Code, ODS field MISC_FILD_TWO_CD Optional.
+          example: '0dC'
+        chargebackAdviceMailCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Chargeback Advice Mail Code, ODS field CB_ADVC_MAIL_CD Optional.
+          example: d
+        seasonalFlagCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Seasonal Flag Code, ODS field SSNL_FLAG_CD Optional.
+          example: M
+        achFeeIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ACH Fee Indicator, ODS field ACH_FEE_IN Optional.
+          example: Q
+        terminalCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Terminal Count, ODS field TRMN_CT Optional.
+          example: UYT
+        terminalExpenseBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Terminal Expense Billing Code, ODS field TRMN_EXP_BLLN_CD Optional.
+          example: A
+        terminalIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Terminal Income Billing Code, ODS field TRMN_INCM_BLLN_CD Optional.
+          example: '7'
+        oneTimeIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: One Time Income Billing Code, ODS field ONE_TIME_INCM_BLLN_CD
+            Optional.
+          example: E
+        printerCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Printer Count, ODS field PRNT_CT Optional.
+          example: q3f
+        printerExpenseBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Printer Expense Billing Code, ODS field PRNT_EXP_BLLN_CD Optional.
+          example: M
+        printerIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Printer Income Billing Code, ODS field PRNT_INCM_BLLN_CD Optional.
+          example: '5'
+        oneTimeExpenseBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: One Time Expense Billing Code, ODS field ONE_TIME_EXP_BLLN_CD
+            Optional.
+          example: p
+        prepaidCardCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Prepaid Card Code, ODS field PRPD_CARD_CD Optional.
+          example: g
+        releaseInformationIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Release Information Indicator, ODS field RELS_INFR_IN Optional.
+          example: f
+        customerServiceTelephoneNumber:
+          maxLength: 20
+          minLength: 1
+          type: string
+          description: Customer Service Telephone Number, ODS field CUST_SRVC_TLPH_NR
+            Optional.
+          example: D4cDtvFP2CJo5I3IJXBL
+        setupIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Setup Income Billing Code, ODS field SETP_INCM_BLLN_CD Optional.
+          example: V
+        equipmentFeeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Equipment Fee Code, ODS field EQPM_FEE_CD Optional.
+          example: Z
+        merchantVerificationValueIdentifier:
+          maxLength: 10
+          minLength: 10
+          type: string
+          description: Merchant Verification Value Identifier, ODS field MRCH_VRFC_VALU_ID
+            Optional.
+          example: eAK6IvdAtK
+        soleProprietaryLastName:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Sole Proprietary Last Name, ODS field SOLE_PRPR_LAST_NM Optional.
+          example: qRTjYFMN0KuDbvCTlQ1Bpv5s2
+        soleProprietaryFirstName:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Sole Proprietary First Name, ODS field SOLE_PRPR_FRST_NM Optional.
+          example: TmykmCz3N56ul8aJfFyru9w8S
+        soleProprietaryMiddleInitialName:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Sole Proprietary Middle Initial Name, ODS field SOLE_PRPR_MDDL_INIT_NM
+            Optional.
+          example: N
+        mastercardTieredIdentifier:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Mastercard Tiered Identifier, ODS field MC_TIRD_ID Optional.
+          example: 9mptOb
+        batchHeaderIncomeAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Batch Header Income Amount, ODS field BTCH_HEDR_INCM_AM Optional.
+          example: yQYIVVqjWnEu6av
+        salesIncomeAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Sales Income Amount, ODS field SALS_INCM_AM Optional.
+          example: wkzlaw5t3p6Rl1X
+        returnIncomeAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Return Income Amount, ODS field RTRN_INCM_AM Optional.
+          example: XgEwccHJI906Pzy
+        terminalIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Terminal Income Amount, ODS field TRMN_INCM_AM Optional.
+          example: WI6G7SW2UrXv4
+        terminalIncomeStartBillingDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Terminal Income Start Billing Date, ODS field TRMN_INCM_STRT_BLLN_DT
+            Optional.
+          example: A0u00N
+        terminalIncomeStopBillingDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Terminal Income Stop Billing Date, ODS field TRMN_INCM_STOP_BLLN_DT
+            Optional.
+          example: yxjAdb
+        returnRAndCIncomeAmount:
+          maxLength: 14
+          minLength: 4
+          type: string
+          description: Return R and C Income Amount, ODS field RTRN_CRRC_INCM_AM Optional.
+          example: 1WPemRpQ1bY7KX
+        chargebackIncomeAmount:
+          maxLength: 14
+          minLength: 4
+          type: string
+          description: Chargeback Income Amount, ODS field CB_INCM_AM Optional.
+          example: FZV4ZN8bKdEkWU
+        imprinterIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Imprinter Income Amount, ODS field IMPR_INCM_AM Optional.
+          example: LSk27k1Ur7Fc6
+        warningBulletinIncomeAmount:
+          maxLength: 14
+          minLength: 4
+          type: string
+          description: Warning Bulletin Income Amount, ODS field WB_INCM_AM Optional.
+          example: E0lIiueg61Ex1H
+        accountFeeOneIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Account Fee One Income Amount, ODS field ACCT_FEE_ONE_INCM_AM
+            Optional.
+          example: uPG7JOFcdQcIC
+        accountFeeOneIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Account Fee One Income Billing Code, ODS field ACCT_FEE_ONE_INCM_BLLN_CD
+            Optional.
+          example: V
+        accountFeeOneIncomeStartDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee One Income Start Date, ODS field ACCT_FEE_ONE_INCM_STRT_DT
+            Optional.
+          example: 72h2Cf
+        accountFeeOneIncomeStopDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee One Income Stop Date, ODS field ACCT_FEE_ONE_INCM_STOP_DT
+            Optional.
+          example: GohdsT
+        accountFeeTwoIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Account Fee Two Income Amount, ODS field ACCT_FEE_TWO_INCM_AM
+            Optional.
+          example: GgSnX4vbPVYF0
+        accountFeeTwoIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Account Fee Two Income Billing Code, ODS field ACCT_FEE_TWO_INCM_BLLN_CD
+            Optional.
+          example: M
+        accountFeeTwoIncomeStartDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Two Income Start Date, ODS field ACCT_FEE_TWO_INCM_STRT_DT
+            Optional.
+          example: AwdRLv
+        accountFeeTwoIncomeStopDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Two Income Stop Date, ODS field ACCT_FEE_TWO_INCM_STOP_DT
+            Optional.
+          example: z5H0B5
+        onetimeIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: One time Income Amount, ODS field ONE_TIME_INCM_AM Optional.
+          example: 3TLVxJ6BhPmxab
+        confirmationLetterIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Confirmation Letter Income Amount, ODS field CNFR_LTTR_INCM_AM
+            Optional.
+          example: L5Trl02ml3g1MJ
+        printerIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Printer Income Amount, ODS field PRNT_INCM_AM Optional.
+          example: y771F3ZRSBI3bc
+        helpCenterIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Help Center Income Amount, ODS field HELP_CNTR_INCM_AM Optional.
+          example: IHHV57FFtA6ZAj
+        serviceAssistanceIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Service Assistance Income Amount, ODS field SRVC_ASSS_INCM_AM
+            Optional.
+          example: wePlHOSt4LpcNA
+        twelveBLetterIncomeAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Twelve B Letter Income Amount, ODS field TWELVE_B_LTTR_INCM_AM
+            Optional.
+          example: tYsNBsondvRPFH
+        otherItemIncomeAmount:
+          maxLength: 16
+          minLength: 5
+          type: string
+          description: Other Item Income Amount, ODS field OTHR_ITEM_INCM_AM Optional.
+          example: OC0mTE7FcRAesofY
+        addressVerificationIncomeAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Address Verification Income Amount, ODS field ADDR_VRFC_INCM_AM
+            Optional.
+          example: 4VvHHlLZUVeNapY
+        merchantAdvantageProgramIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Merchant Advantage Program Income Amount, ODS field MRCH_ADVN_PGM_INCM_AM
+            Optional.
+          example: h7MDqWmPovIeh
+        achIncomeAmount:
+          maxLength: 13
+          minLength: 4
+          type: string
+          description: ACH Income Amount, ODS field ACH_INCM_AM Optional.
+          example: kPOFa0bK8rkun
+        minimumVolumeIncomeAmount:
+          maxLength: 13
+          minLength: 4
+          type: string
+          description: Minimum Volume Income Amount, ODS field MIN_VOLM_INCM_AM Optional.
+          example: VdQVTr3AihLM7
+        minimumVolumeIncomeThresholdAmount:
+          maxLength: 11
+          minLength: 4
+          type: string
+          description: Minimum Volume Income Threshold Amount, ODS field MIN_VOLM_INCM_THRS_AM
+            Optional.
+          example: sBhKbXNsjuP
+        equipmentIncomeAmount:
+          maxLength: 13
+          minLength: 4
+          type: string
+          description: Equipment Income Amount, ODS field EQPM_INCM_AM Optional.
+          example: JlqjMBHOCf1b6
+        supplementalFeeIncomeRate:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Supplemental Fee Income Rate, ODS field SPPL_FEE_INCM_RT Optional.
+          example: bjDja
+        setupIncomeAmount:
+          maxLength: 13
+          minLength: 4
+          type: string
+          description: Setup Income Amount, ODS field SETP_INCM_AM Optional.
+          example: WkzSQAzc0CJJC
+        intraAssociationFeeCalculationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Intra Association Fee Calculation Code, ODS field INTR_ASSC_FEE_CALC_CD
+            Optional.
+          example: e
+        authorizationIncomeGridSelectCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Authorization Income Grid Select Code, ODS field AUTH_INCM_GRID_SLCT_CD
+            Optional.
+          example: d
+        authorizationIncomeGridIdentifier:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Authorization Income Grid Identifier, ODS field AUTH_INCM_GRID_ID
+            Optional.
+          example: UFj
+        floatFeeIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Float Fee Indicator, ODS field FLOT_FEE_IN Optional.
+          example: j
+        volumePercentageIncomeRate:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: Volume Percentage Income Rate, ODS field VOLM_PCT_INCM_RT Optional.
+          example: jRV1N
+        userDefinedIncomeGridSelectCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: User Defined Income Grid Select Code, ODS field UDEF_INCM_GRID_SLCT_CD
+            Optional.
+          example: q
+        userDefinedIncomeGridIdentifier:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: User Defined Income Grid Identifier, ODS field UDEF_INCM_GRID_ID
+            Optional.
+          example: 9g3
+        batchHeaderExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Batch Header Expense Amount, ODS field BTCH_HEDR_EXP_AM Optional.
+          example: BlycJLo7UYF07nb
+        interchangeItemExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Interchange Item Expense Amount, ODS field ICHG_ITEM_EXP_AM
+            Optional.
+          example: wulB7MNABWtD4Hx
+        intrasystemItemExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Intrasystem Item Expense Amount, ODS field INTR_ITEM_EXP_AM
+            Optional.
+          example: nIxautzevFniGIR
+        tapeExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Tape Expense Amount, ODS field TAPE_EXP_AM Optional.
+          example: Y3j77pqNWHEcLMy
+        terminalExpenseAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Terminal Expense Amount, ODS field TRMN_EXP_AM Optional.
+          example: hWGf0SjM2xBhg
+        returnCreditExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Return Credit Expense Amount, ODS field RTRN_CRRT_EXP_AM Optional.
+          example: 5AGSH6BXVRUd2y
+        chargebackExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Chargeback Expense Amount, ODS field CB_EXP_AM Optional.
+          example: MKOCF3wWUSz7UB
+        imprinterExpenseAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Imprinter Expense Amount, ODS field IMPR_EXP_AM Optional.
+          example: rSC7PgrLM93Di
+        mastercardWarningBulletinExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Mastercard Warning Bulletin Expense Amount, ODS field MC_WB_EXP_AM
+            Optional.
+          example: 1DOpwIoTCFgkaW
+        visaWarningBulletinExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Visa Warning Bulletin Expense Amount, ODS field VISA_WB_EXP_AM
+            Optional.
+          example: 3DZTyxSTZej6a1
+        fixedExpenseAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Fixed Expense Amount, ODS field FIXD_EXP_AM Optional.
+          example: AjIuJWuHALxvJ
+        otherItemExpenseAmount:
+          maxLength: 16
+          minLength: 5
+          type: string
+          description: Other Item Expense Amount, ODS field OTHR_ITEM_EXP_AM Optional.
+          example: wK5TEPJCl62Mhcz5
+        etcItemExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: ETC Item Expense Amount, ODS field ETC_ITEM_EXP_AM Optional.
+          example: 6abQOBhWgmNZSnz
+        oneTimeExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: One Time Expense Amount, ODS field ONE_TIME_EXP_AM Optional.
+          example: WGHFaAugqD8snO
+        confirmationLetterExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Confirmation Letter Expense Amount, ODS field CONR_LTTR_EXP_AM
+            Optional.
+          example: yOtC7vSkswZZis
+        printerExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Printer Expense Amount, ODS field PRNT_EXP_AM Optional.
+          example: Mxb3OSzMjEdMZN
+        helpCenterExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Help Center Expense Amount, ODS field HELP_CNTR_EXP_AM Optional.
+          example: gJ7auj8a8iqTvH
+        serviceAssistanceExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Service Assistance Expense Amount, ODS field SRVC_ASSS_EXP_AM
+            Optional.
+          example: PLdfcPhZmnRmnH
+        twelvebLetterExpenseAmount:
+          maxLength: 14
+          minLength: 3
+          type: string
+          description: Twelve B Letter Expense Amount, ODS field 12B_LTTR_EXP_AM Optional.
+          example: l2Vdxg2bkbGKBa
+        addressVerificationExpenseAmount:
+          maxLength: 15
+          minLength: 4
+          type: string
+          description: Address Verification Expense Amount, ODS field ADDR_VRFC_EXP_AM
+            Optional.
+          example: 77M5f7ErNAJkMV2
+        merchantAdvantageProgramExpenseAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Merchant Advantage Program Expense Amount, ODS field MRCH_ADVN_PGM_EXP_AM
+            Optional.
+          example: mqrNNBf8gWtwM
+        userDefinedExpenseGridSelectCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: User Defined Expense Grid Select Code, ODS field UDEF_EXP_GRID_SLCT_CD
+            Optional.
+          example: h
+        userDefinedExpenseGridIdentifier:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: User Defined Expense Grid Identifier, ODS field UDEF_EXP_GRID_ID
+            Optional.
+          example: ka4
+        authorizationExpenseGridSelectCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Authorization Expense Grid Select Code, ODS field AUTH_EXP_GRID_SLCT_CD
+            Optional.
+          example: k
+        authorizationExpenseGridIdentifier:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Authorization Expense Grid Identifier, ODS field AUTH_EXP_GRID_ID
+            Optional.
+          example: Vs4
+        otherExpensePercentageRate:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: Other Expense Percentage Rate, ODS field OTHR_EXP_PCT_RT Optional.
+          example: 9aH3c
+        supplementalCreditAdjustmentExpenseRate:
+          maxLength: 15
+          minLength: 9
+          type: string
+          description: Supplemental Credit Adjustment Expense Rate, ODS field SPPL_CRDT_ADJ_EXP_RT
+            Optional.
+          example: OWrQlLwGQf3x3NG
+        weeklyDepositExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Weekly Deposit Exception Amount, ODS field WKLY_DPST_EXCP_AM
+            Optional.
+          example: xSdTYAbTjKndaK2
+        averageTicketExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Average Ticket Exception Amount, ODS field AVRG_TCKT_EXCP_AM
+            Optional.
+          example: UNSaGbFYCDfg5UG
+        dailyAuthorizationExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Daily Authorization Exception Amount, ODS field DALY_AUTH_EXCP_AM
+            Optional.
+          example: FKFWD84IfQgESmh
+        dailyAuthorizationDeclineExceptionPercentageRate:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Daily Authorization Decline Exception Percentage Rate, ODS
+            field DALY_AUTH_DCLN_EXCP_PCT_RT Optional.
+          example: b6Y
+        dailyDepositExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Daily Deposit Exception Amount, ODS field DALY_DPST_EXCP_AM
+            Optional.
+          example: F3zSQajft6dJeH5
+        dailyMaximumAuthorizationExceptionCount:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Daily Maximum Authorization Exception Count, ODS field DALY_MAX_AUTH_EXCP_CT
+            Optional.
+          example: c3uvx
+        dailyMaxAuthorizationCustomerExceptionCount:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Daily Max Authorization Customer Exception Count, ODS field
+            DALY_MAX_AUTH_CUST_EXCP_CT Optional.
+          example: jhFjh
+        belowFloorLimitExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Below Floor Limit Exception Percentage Rate, ODS field BELW_FLOR_LIMT_EXCP_PCT_RT
+            Optional.
+          example: na
+        keyEnteredTicketExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Key Entered Ticket Exception Percentage Rate, ODS field KEY_ENTR_TCKT_EXCP_PCT_RT
+            Optional.
+          example: SJ
+        sameDollarAmountExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Same Dollar Amount Exception Percentage Rate, ODS field SAME_DLLR_AMNT_EXCP_PCT_RT
+            Optional.
+          example: 7s
+        disbursementIncludeExcludeExceptionCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Disbursement Include Exclude Exception Code, ODS field DSBR_INCL_EXCL_EXCP_CD
+            Optional.
+          example: m
+        maximumReturnVolumeExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Maximum Return Volume Exception Percentage Rate, ODS field
+            MAXM_RTRN_VOLM_EXCP_PCT_RT Optional.
+          example: sR
+        maximumReturnCountExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Maximum Return Count Exception Percentage Rate, ODS field MAXM_RTRN_CONT_EXCP_PCT_RT
+            Optional.
+          example: VZ
+        maximumTicketExceptionCount:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Maximum Ticket Exception Count, ODS field MAX_TCKT_EXCP_CT
+            Optional.
+          example: Pw
+        mtdChargebackExceptionPercentageRate:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: MTD Chargeback Exception Percentage Rate, ODS field MTD_CB_EXCP_PCT_RT
+            Optional.
+          example: xE
+        cardholderBatchExceptionCount:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Cardholder Batch Exception Count, ODS field CHDR_BTCH_EXCP_CT
+            Optional.
+          example: 2R
+        weeklyBatchExceptionCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Weekly Batch Exception Count, ODS field WKLY_BTCH_EXCP_CT Optional.
+          example: OV6
+        dailyTransactionPerCardExceptionCount:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Daily Transaction Per Card Exception Count, ODS field DALY_TRNS_PER_CARD_EXCP_CT
+            Optional.
+          example: uy
+        maximumAuthorizationExceptionAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Maximum Authorization Exception Amount, ODS field MAXM_AUTH_EXCP_AM
+            Optional.
+          example: bA1KVY5ziRH
+        sameAuthorizationAmountExceptionCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Same Authorization Amount Exception Count, ODS field SAME_AUTH_AMNT_EXCP_CT
+            Optional.
+          example: XAV
+        maximumDailyVoiceAuthorizationExceptionPercentageRate:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: Maximum Daily Voice Authorization Exception Percentage Rate,
+            ODS field MAX_DLY_VOIC_AUTH_EXCP_PCT_RT Optional.
+          example: Ixm
+        maximumDailyRetrievalExceptionCount:
+          maxLength: 3
+          minLength: 1
+          type: string
+          description: Maximum Daily Retrieval Exception Count, ODS field MAX_DLY_RTVL_EXCP_CT
+            Optional.
+          example: U9V
+        maximumDailyRetrievalExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Maximum Daily Retrieval Exception Amount, ODS field MAX_DLY_RTVL_EXCP_AM
+            Optional.
+          example: wvYHKh7VNCY77hD
+        maximumBatchReturnExceptionCount:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: Maximum Batch Return Exception Count, ODS field MAX_BTCH_RTRN_EXCP_CT
+            Optional.
+          example: 3ooqw
+        maximumBatchReturnExceptionAmount:
+          maxLength: 15
+          minLength: 2
+          type: string
+          description: Maximum Batch Return Exception Amount, ODS field MAX_BTCH_RTRN_EXCP_AM
+            Optional.
+          example: znCImjx1Cfo6717
+        maximumSaleExceptionAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Maximum Sale Exception Amount, ODS field MAXM_SALE_EXCP_AM
+            Optional.
+          example: hcH9xFRLxeo
+        maximumReturnExceptionAmount:
+          maxLength: 11
+          minLength: 2
+          type: string
+          description: Maximum Return Exception Amount, ODS field MAXM_RTRN_EXCP_AM
+            Optional.
+          example: GLbmv6zYcI3
+        loyaltyProcessingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Loyalty Processing Code, ODS field LYLT_PRCS_CD Optional.
+          example: I
+        posPromotionalValidationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: POS Promotional Validation Code, ODS field POS_PRMT_VLDT_CD
+            Optional.
+          example: Q
+        minimumVolumeFeeAchIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Minimum Volume Fee ACH Indicator, ODS field MIN_VOLM_FEE_ACH_IN
+            Optional.
+          example: S
+        accountFeeThreeIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Account Fee Three Income Billing Code, ODS field ACCT_FEE_THRE_INCM_BLLN_CD
+            Optional.
+          example: T
+        accountFeeThreeIncomeStartDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Three Income Start Date, ODS field ACCT_FEE_THRE_INCM_STRT_DT
+            Optional.
+          example: Im6Qaa
+        accountFeeThreeIncomeStopDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Three Income Stop Date, ODS field ACCT_FEE_THRE_INCM_STOP_DT
+            Optional.
+          example: juVtJN
+        accountFeeThreeIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Account Fee Three Income Amount, ODS field ACCT_FEE_THRE_INCM_AM
+            Optional.
+          example: AEu5DUiwR5RsF
+        accountFeeFourIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Account Fee Four Income Billing Code, ODS field ACCT_FEE_FOUR_INCM_BLLN_CD
+            Optional.
+          example: '7'
+        accountFeeFourIncomeStartDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Four Income Start Date, ODS field ACCT_FEE_FOUR_INCM_STRT_DT
+            Optional.
+          example: Oxn0cV
+        accountFeeFourIncomeStopDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Four Income Stop Date, ODS field ACCT_FEE_FOUR_INCM_STOP_DT
+            Optional.
+          example: aLuzGY
+        accountFeeFourIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Account Fee Four Income Amount, ODS field ACCT_FEE_FOUR_INCM_AM
+            Optional.
+          example: wfOUkpoaEiKgZ
+        recurringFeeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Recurring Fee Code, ODS field RCRR_FEE_CD Optional.
+          example: A
+        recurringFeeNumber:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Recurring Fee Number, ODS field RCRR_FEE_NR Optional.
+          example: AX
+        recurringFeeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Recurring Fee Amount, ODS field RCRR_FEE_AM Optional.
+          example: vxpCPpDLhIyaY
+        recurringFeeDescription:
+          maxLength: 18
+          minLength: 1
+          type: string
+          description: Recurring Fee Description, ODS field RCRR_FEE_DSCR Optional.
+          example: ULGV5BCr5dNkRX6JsE
+        irsName:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: IRS Name, ODS field IRS_NM Optional.
+          example: ep4VivIiLomol6AO7saGlUvquPxpC3xH7ZHGnayP
+        sparkExclusionIndicatorCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Spark Exclusion Indicator Code, ODS field SPRK_EXCL_INDC_CD
+            , Required
+          example: '1'
+        incomeInvalidTinFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Income Invalid TIN Fee Amount, ODS field INCM_INVL_TIN_FEE_AM
+            Optional.
+          example: bGGhVCNgtKv7
+        incomeTinStorageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Income TIN Storage Fee Amount, ODS field INCM_TIN_STRG_FEE_AM
+            Optional.
+          example: td2X0osXqwFv
+        incomeWebSiteUsageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Income Web Site Usage Fee Amount, ODS field INCM_WBST_USAG_FEE_AM
+            Optional.
+          example: clUPoOeqGmvW
+        incomeIvrUsageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Income IVR Usage Fee Amount, ODS field INCM_IVR_USAG_FEE_AM
+            Optional.
+          example: xEjzVFmh2Ttg
+        expenseInvalidTinFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Expense Invalid TIN Fee Amount, ODS field EXP_INVL_TIN_FEE_AM
+            Optional.
+          example: kkNZXDSktaPA
+        expenseTinStorageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Expense TIN Storage Fee Amount, ODS field EXP_TIN_STRG_FEE_AM
+            Optional.
+          example: Sm9HYkajElUz
+        expenseWebSiteUsageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Expense Web Site Usage Fee Amount, ODS field EXP_WBST_USAG_FEE_AM
+            Optional.
+          example: CBR57goTy5ej
+        expenseIvrUsageFeeAmount:
+          maxLength: 12
+          minLength: 1
+          type: string
+          description: Expense IVR Usage Fee Amount, ODS field EXP_IVR_USAG_FEE_AM
+            Optional.
+          example: bitBBab78MbA
+        statementBundleCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Statement Bundle Code, ODS field STMT_BNDL_CD Optional.
+          example: F
+        bundlePercentRate:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: Bundle Percent Rate, ODS field BNDL_PRCN_RT Optional.
+          example: lBJpF
+        bundleItemChargeAmount:
+          maxLength: 7
+          minLength: 7
+          type: string
+          description: Bundle Item Charge Amount, ODS field BNDL_ITEM_CHRG_AM Optional.
+          example: 4v3zoBs
+        unregulatedPercentRate:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: Unregulated Percent Rate, ODS field UNRG_PRCN_RT Optional.
+          example: ZGrwZ
+        unregulatedItemChargeAmount:
+          maxLength: 7
+          minLength: 7
+          type: string
+          description: Unregulated Item Charge Amount, ODS field UNRG_ITEM_CHRG_AM
+            Optional.
+          example: aUieYLo
+        regulatedPercentRate:
+          maxLength: 5
+          minLength: 5
+          type: string
+          description: Regulated Percent Rate, ODS field RGLT_PRCN_RT Optional.
+          example: bN5Wz
+        regulatedItemChargeAmount:
+          maxLength: 7
+          minLength: 7
+          type: string
+          description: Regulated Item Charge Amount, ODS field RGLT_ITEM_CHRG_AM Optional.
+          example: R2TPxKs
+        accountFeeFiveIncomeBillingCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Account Fee Five Income Billing Code, ODS field ACCT_FEE_FIVE_INCM_BLLN_CD
+            Optional.
+          example: r
+        accountFeeFiveIncomeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Account Fee Five Income Amount, ODS field ACCT_FEE_FIVE_INCM_AM
+            Optional.
+          example: h4KtMRo1xEE4p
+        accountFeeFiveIncomeStartDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Five Income Start Date, ODS field ACCT_FEE_FIVE_INCM_STRT_DT
+            Optional.
+          example: 2Hvh9y
+        accountFeeFiveIncomeStopDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Account Fee Five Income Stop Date, ODS field ACCT_FEE_FIVE_INCM_STOP_DT
+            Optional.
+          example: F91MSI
+        achRejectFeeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: ACH Reject Fee Amount, ODS field ACH_RJCT_FEE_AM Optional.
+          example: iMAT8JFPH2ArN
+        achRejectCostAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: ACH Reject Cost Amount, ODS field ACH_RJCT_COST_AM Optional.
+          example: '0w1o4kIN1Vueq'
+        aggregatorMerchantIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Aggregator Merchant Indicator, ODS field AGGR_MRCH_IN Optional.
+          example: a
+        globalGatewayE4SetUpFeeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Global Gateway e4 Set Up Fee Amount, ODS field GGE4_SET_UP_FEE_AM
+            Optional.
+          example: '0JPGgAOCNJfd3'
+        globalGatewayE4MonthlyFeeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Global Gateway e4 Monthly Fee Amount, ODS field GGE4_MNTH_FEE_AM
+            Optional.
+          example: cxUfiCaou5U0D
+        globalGatewayE4SetUpCostAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Global Gateway e4 Set Up Cost Amount, ODS field GGE4_SET_UP_COST_AM
+            Optional.
+          example: 7E7z35GLmS8bC
+        globalGatewayE4MonthlyCostAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: Global Gateway e4 Monthly Cost Amount, ODS field GGE4_MNTH_COST_AM
+            Optional.
+          example: bOQ8yXdbGU7jI
+        globalGatewayE4Indicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Global Gateway e4 Indicator, ODS field GGE4_IN Optional.
+          example: n
+        globalGatewayE4EffectiveDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Global Gateway e4 Effective Date, ODS field GGE4_EFFC_DT Optional.
+          example: SzHWlO
+        transArmorSecurityLevelCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: TransArmor Security Level Code, ODS field TRNS_ARMR_SCRT_LEVL_CD
+            Optional.
+          example: yb
+        monthlyPciComplianceServiceIncomeAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Monthly PCI Compliance Service Income Amount, ODS field MNTH_PCI_CMPL_SRVC_INCM_AM
+            Optional.
+          example: TTPiE
+        quarterlyPciComplianceServiceIncomeAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Quarterly PCI Compliance Service Income Amount, ODS field QRTR_PCI_CMPL_SRVC_INCM_AM
+            Optional.
+          example: DXKXS
+        annualPciComplianceServiceIncomeAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Annual PCI Compliance Service Income Amount, ODS field ANNL_PCI_CMPL_SRVC_INCM_AM
+            Optional.
+          example: GGt3H
+        nonReceiptofPciValidationIncomeAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Non Receipt of PCI Validation Income Amount, ODS field NON_RCPT_PCI_VLDT_INCM_AM
+            Optional.
+          example: jJgdX
+        dataSecurityProtectionServiceIncomeAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Data Security Protection Service Income Amount (This parameter
+            is reserved for future use.), ODS field DATA_SCRT_PRTC_SRVC_INCM_AM Optional.
+          example: vOfVo
+        monthlyPciComplianceServiceExpenseAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Monthly PCI Compliance Service Expense Amount, ODS field MNTH_PCI_CMPL_SRVC_EXP_AM
+            Optional.
+          example: nCuw4
+        quarterlyPciComplianceServiceExpenseAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Quarterly PCI Compliance Service Expense Amount (This parameter
+            is reserved for future use.), ODS field QRTR_PCI_CMPL_SRVC_EXP_AM Optional.
+          example: BA7HD
+        annualPciComplianceServiceExpenseAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: ' Annual PCI Compliance Service Expense Amount (This parameter
+            is reserved for future use.), ODS field ANNL_PCI_CMPL_SRVC_EXP_AM Optional.'
+          example: 6R6TA
+        nonReceiptofPciValidationExpenseAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Non Receipt of PCI Validation Expense Amount, ODS field NON_RCPT_PCI_VLDT_EXP_AM
+            Optional.
+          example: m8Qbf
+        dataSecurityProtectionServiceExpenseAmount:
+          maxLength: 5
+          minLength: 2
+          type: string
+          description: Data Security Protection Service Expense Amount (This parameter
+            is reserved for future use.), ODS field DATA_SCRT_PRTC_SRVC_EXP_AM Optional.
+          example: QL9xc
+        encryptionTypeCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Encryption Type Code, ODS field ENCR_TYPE_CD Optional.
+          example: 7M
+        tokenIndicatorCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Token Indicator Code, ODS field TOKN_INDC_CD Optional.
+          example: '4'
+        thirdPartyProcessorOneCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Third Party Processor One Code, ODS field THRD_PRTY_PRCS_ONE_CD
+            Optional.
+          example: '69'
+        thirdPartyProcessorTwoCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Third Party Processor Two Code, ODS field THRD_PRTY_PRCS_TWO_CD
+            Optional.
+          example: qr
+        thirdPartyProcessorThreeCode:
+          maxLength: 2
+          minLength: 1
+          type: string
+          description: Third Party Processor Three Code, ODS field THRD_PRTY_PRCS_THRE_CD
+            Optional.
+          example: hj
+        thirdPartyProcessorText:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: Third Party Processor Text, ODS field THRD_PRTY_PRCS_TX Optional.
+          example: Nwdg1ta0qZ4jXIAoQ8VcMT9N1
+        merchantFeeControlGridIdentifier:
+          maxLength: 8
+          minLength: 1
+          type: string
+          description: Merchant Fee Control Grid Identifier, ODS field MFC_GRID_ID
+            Optional.
+          example: c1nvAUM0
+        taxUpdateReasonFieldCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Tax Update Reason Field Code, ODS field TURF_CD Optional.
+          example: k
+        taxUpdateReasonFieldEffectiveDate:
+          maxLength: 8
+          minLength: 8
+          type: string
+          description: Tax Update Reason Field Effective Date, ODS field TURF_EFFC_DT
+            Optional.
+          example: LDsC5IMJ
+        urlAddressText:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: URL Address Text, ODS field URL_ADDR_TX Optional.
+          example: 9AdrcWvsdx4p5xqpKZZyaPFd9JXfJD4JNIrHPV5q
+        electronicTicketCaptureBypassIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Electronic Ticket Capture Bypass Indicator, ODS field ETC_BYPS_IN
+            Optional.
+          example: c
+        plateTypeCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Plate Type Code, ODS field PLAT_TYPE_CD Optional.
+          example: jQ
+        plateCount:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: Plate Count, ODS field PLAT_CT Optional.
+          example: 4H
+        plateField01Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 01 Text, ODS field PLAT_FILD_01_TX Optional.
+          example: UqB0WEUe9hCEBX2CnDSPMR4z33k
+        plateField02Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 02 Text, ODS field PLAT_FILD_02_TX Optional.
+          example: '0oiLbUKM6fjQO03rFwhKuNImwAR'
+        plateField03Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 03 Text, ODS field PLAT_FILD_03_TX Optional.
+          example: WvTbfSJi9jeSuEWdqsvxw6PL89T
+        plateField04Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 04 Text, ODS field PLAT_FILD_04_TX Optional.
+          example: vDOC7esRQscjwwGjoyk6vc3Pa0s
+        plateField05Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 05 Text, ODS field PLAT_FILD_05_TX Optional.
+          example: ER5vo5WIoQ0AoNxqBPu1rW3d85O
+        plateField06Text:
+          maxLength: 27
+          minLength: 1
+          type: string
+          description: Plate Field 06 Text, ODS field PLAT_FILD_06_TX Optional.
+          example: V3xi7FvBzIVL9NoWtil57NBSsWA
+        finalAuthorizationCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Final Authorization Code, ODS field FINL_AUTH_CD Optional.
+          example: o
+        geteIdsIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: eIDS Indicator, ODS field EIDS_IN Optional.
+          example: J
+        geteIdsChargeAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: eIDS Charge Amount, ODS field EIDS_CHRG_AM Optional.
+          example: BQEETkYF3yfBU
+        geteIdsCostAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: eIDS Cost Amount, ODS field EIDS_COST_AM Optional.
+          example: LuMpKN5P59YXQ
+        analyticsOptOutCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Analytics Opt Out Code, ODS field ANLY_OPT_OUT_CD Optional.
+          example: J
+        analyticsProductTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Analytics Product Type Code, ODS field ANLY_PRDT_TYPE_CD Optional.
+          example: e
+        pcrPercentageRate:
+          maxLength: 5
+          minLength: 1
+          type: string
+          description: PCR Percentage Rate, ODS field PCR_PRCN_RT Optional.
+          example: G00q3
+        pcrSecurityMerchantIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: PCR Security Merchant Indicator, ODS field PCR_SCRT_MRCH_IN
+            Optional.
+          example: C
+        pcrMinimumSecurityDepositAmount:
+          maxLength: 13
+          minLength: 2
+          type: string
+          description: PCR Minimum Security Deposit Amount, ODS field PCR_MIN_SCRT_DPST_AM
+            Optional.
+          example: Kb5hfYHwFVeso
+        fiveHundredOneCTaxExemptCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: Five Hundred One Tax Exempt Code, ODS field FIVE_HUNDRED_ONE_C_TAX_EXMP_CD
+            Optional.
+          example: G
+        tokenTypeCode:
+          maxLength: 4
+          minLength: 1
+          type: string
+          description: Token Type Code, ODS field TOKN_TYPE_CD Optional.
+          example: RITm
+    MerchantNewAccountResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        merchantNewAccountDetailsList:
+          type: array
+          description: List of Merchant Account Records
+          items:
+            $ref: '#/components/schemas/MerchantNewAccountRecord'
+        message:
+          type: array
+          description: List of response messages from ODS
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    MerchantRpcCommonFields:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: "\f\v\r \t\r\r\n\f\f\r\f \f\t\f\r\v\f\f\v\v \r\t \r\v\n\r  \n\r\
+            \r\n\f\n\t\n\r\n\n\r\t\f\f\t\f\t\t\v\r\f\v \r\v\f\n\v\v\v\r\t\n\t\f\t\n\
+            \r\n\t\t\n\v \f\f\n\r   \v \r\n\n\r"
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: 9Xe4
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: UhLo
+    MerchantViewCommonFields:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        clientIdentifier:
+          pattern: ^\s*|\d{4,4}
+          type: string
+          description: Client Identifier, ODS field CLNT_ID, length 4.
+          example: "\r\f \f\r \v\r\r\v\t\n\t\v\n\t \v\f\f \t\t\r \t \t\n\v\t\n\f\v\
+            \t\f\r\n  \f \n\v\r\t\v\t\r\r\t\n\f\n\n\f\r\t\r"
+        systemIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: System Identifier, ODS Field SYS_ID, Length 4
+          example: m7TY
+        principalIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Principal Identifier, ODS Field PRIN_ID, Length 4
+          example: kZEm
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    QManagerRequest:
+      required:
+      - jmsIds
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jmsIds:
+          type: array
+          description: List of jms Ids to be verified.
+          items:
+            type: string
+    QManagerResponse:
+      type: object
+      properties:
+        jmsIds:
+          type: object
+          additionalProperties:
+            type: boolean
+          example: {}
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+x-original-swagger-version: '2.0'

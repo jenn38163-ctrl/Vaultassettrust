@@ -1,0 +1,16 @@
+//
+//  Dev.xcconfig
+//  Fiserv_QR_SDK
+//
+//  Created by Ariel Scarafia on 11/12/2024.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+
+SCHEME = https
+HOST = cert.api.firstdata.com
+//PORT = 8080
+ENV_ABR = C
+APIGEE_API_KEY = YGLq0e6BonVN9kZNPhLkokKXDQRizjv2
+APIGEE_SECRET_KEY = AbpdyTHigI7M3C9fioAJ3Ps5QeaT5p5ZuhRWydhGWtV

@@ -1,0 +1,287 @@
+openapi: 3.1.0
+info:
+  title: JMG REMIC Ticker API
+  version: 1.0.0
+servers:
+  - url: https://api.jmgremic.com/api/v1
+
+paths:
+  /ticker/{ticker}:
+    get:
+      summary: Get security or series
+      parameters:
+        - name: ticker
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Security object
+        "404":
+          description: Not found
+
+  /identifiers/{ticker}:
+    put:
+      summary: Update CUSIP / ISIN
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cusip:
+                  type: string
+                isin:
+                  type: string
+      responses:
+        "200":
+          description: Updated
+
+  /governance/entities:
+    get:
+      summary: Retrieve all governed entities (S-Corps, Trusts, SPVs)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of controlled entities
+    post:
+      summary: Create or register a new governed corporate or trust entity
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - legalName
+                - entityType
+              properties:
+                legalName:
+                  type: string
+                entityType:
+                  type: string
+                  enum: [S-Corp, Trust, LLC, Foundation]
+                jurisdiction:
+                  type: string
+                formationDate:
+                  type: string
+      responses:
+        "200":
+          description: Entity successfully registered
+
+  /governance/roles:
+    get:
+      summary: List all governance roles and authority scopes
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of roles mapped to authorities
+    post:
+      summary: Assign an authority role to an individual/user
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - entityId
+                - userId
+                - roleType
+              properties:
+                entityId:
+                  type: string
+                userId:
+                  type: string
+                roleType:
+                  type: string
+                  enum: [Owner, Trustee, Officer, Signer, Counsel, Auditor]
+                authorityScope:
+                  type: object
+      responses:
+        "200":
+          description: Role successfully mapped
+
+  /governance/assets:
+    get:
+      summary: List physical and digital assets under corporate/trust custody
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of controlled assets
+    post:
+      summary: Register a controlled asset under an entity
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - entityId
+                - assetType
+                - assetName
+                - valuation
+              properties:
+                entityId:
+                  type: string
+                assetType:
+                  type: string
+                assetName:
+                  type: string
+                valuation:
+                  type: number
+                custodyReference:
+                  type: string
+      responses:
+        "200":
+          description: Asset registered successfully
+
+  /governance/ip:
+    get:
+      summary: Get all registered intellectual property (IP) assets
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of intellectual property assets
+    post:
+      summary: Register software codebases, patents, or copyright assets
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                entityId:
+                  type: string
+                name:
+                  type: string
+                category:
+                  type: string
+                version:
+                  type: string
+                repositoryReference:
+                  type: string
+      responses:
+        "200":
+          description: IP asset registered successfully
+
+  /governance/documents:
+    get:
+      summary: List agreements and corporate/trust resolutions in the vault
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of legal documents
+    post:
+      summary: Register a document with cryptographic hash anchoring
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - documentType
+                - documentHash
+              properties:
+                entityId:
+                  type: string
+                documentType:
+                  type: string
+                documentHash:
+                  type: string
+                version:
+                  type: string
+      responses:
+        "200":
+          description: Legal document securely anchored in vault
+
+  /governance/workflows:
+    get:
+      summary: List active approval and fiduciary workflows
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of workflows
+    post:
+      summary: Initiate an approval workflow
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - workflowType
+              properties:
+                entityId:
+                  type: string
+                workflowType:
+                  type: string
+      responses:
+        "200":
+          description: Workflow initiated
+
+  /governance/approve:
+    post:
+      summary: Approve or sign a pending workflow step
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - workflowId
+              properties:
+                workflowId:
+                  type: string
+                step:
+                  type: number
+      responses:
+        "200":
+          description: Step approved and signed
+
+  /governance/audit:
+    get:
+      summary: Retrieve the immutable audit trail of all governance mutations
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of verifiable governance audit logs
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

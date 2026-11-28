@@ -1,0 +1,11 @@
+{
+  "name": "Sovereign Trust OS v5.0",
+  "description": "The Autonomous Institutional Operating Platform: Orchestrating global trust, liquidity, and intelligence through self-healing autonomous engines, production Fiserv OAuth2 gateways, and quantum-safe security architecture.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

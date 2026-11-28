@@ -1,0 +1,829 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /is/auth/v1/retail-link:
+    post:
+      tags:
+      - Auth Retail Link
+      summary: This API allows to initiate the retail authorization transactions to
+        Fiserv Optis authorization platform. This API supports all the retail authorization
+        message types including purchase, refund, void, pre-auth, completion etc.
+        that are supported through ISO 054 message format
+      operationId: retail-link_v1_is/auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Iso054'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Iso054'
+      deprecated: false
+      x-proxy-name: retail-link
+      x-region:
+      - North America
+      x-display: Auth Retail Link
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AdditionalAmountSegment:
+      type: object
+      properties:
+        accountType:
+          type: string
+          description: "Account type\n\t* Field Id: 1\n\t* Max Length: 2"
+          example: '"20"'
+        amountType:
+          type: string
+          description: "Amount type\n\t* Field Id: 2\n\t* Max Length: 2"
+          example: '"92"'
+        currencyCode:
+          type: string
+          description: "Currency code\n\t* Field Id: 3\n\t* Max Length: 3"
+          example: '"840"'
+        amountSign:
+          type: string
+          description: "Amount Sign\n\t* Field Id: 4\n\t* Max Length: 1"
+          example: '"C"'
+        amount:
+          type: string
+          description: "Amount\n\t* Field Id: 5\n\t* Max Length: 12"
+          example: '"000000012750"'
+    DataLinkElements:
+      type: object
+      properties:
+        dataLinkElement1340:
+          type: string
+          description: "Data Link Element Id 1\n\t* Field Id: 1\n\t* Max Length: 8"
+          example: '""'
+        dataLinkElement1341:
+          type: string
+          description: "Data Link Element Id 2\n\t* Field Id: 2\n\t* Max Length: 8"
+          example: '""'
+        dataLinkElement1342:
+          type: string
+          description: "Data Link Element Id 3\n\t* Field Id: 3\n\t* Max Length: 8"
+          example: '""'
+        dataLinkElement1343:
+          type: string
+          description: "Data Link Element Id 4\n\t* Field Id: 4\n\t* Max Length: 8"
+          example: '""'
+        dataLinkElement1344:
+          type: string
+          description: "Data Link Element Id 5\n\t* Field Id: 5\n\t* Max Length: 5"
+          example: '""'
+        dataLinkElement1345:
+          type: string
+          description: "Data Link Element Id 6\n\t* Field Id: 6\n\t* Max Length: 5"
+          example: '""'
+        dataLinkElement1346:
+          type: string
+          description: "Data Link Element Id 7\n\t* Field Id: 7\n\t* Max Length: 5"
+          example: '""'
+        dataLinkElement1347:
+          type: string
+          description: "Data Link Element Id 8\n\t* Field Id: 8\n\t* Max Length: 3"
+          example: '""'
+        dataLinkElement1348:
+          type: string
+          description: "Data Link Element Id 9\n\t* Field Id: 9\n\t* Max Length: 3"
+          example: '""'
+        dataLinkElement1349:
+          type: string
+          description: "Data Link Element Id 10\n\t* Field Id: 10\n\t* Max Length:\
+            \ 3"
+          example: '""'
+        dataLinkElement6629:
+          type: string
+          description: "Data Link Element Id 11\n\t* Field Id: 11\n\t* Max Length:\
+            \ 8"
+          example: '""'
+        dataLinkElement6630:
+          type: string
+          description: "Data Link Element Id 12\n\t* Field Id: 12\n\t* Max Length:\
+            \ 8"
+          example: '""'
+        dataLinkElement6631:
+          type: string
+          description: "Data Link Element Id 13\n\t* Field Id: 13\n\t* Max Length:\
+            \ 8"
+          example: '""'
+        dataLinkElement6632:
+          type: string
+          description: "Data Link Element Id 14\n\t* Field Id: 14\n\t* Max Length:\
+            \ 8"
+          example: '""'
+        dataLinkElement6633:
+          type: string
+          description: "Data Link Element Id 15\n\t* Field Id: 15\n\t* Max Length:\
+            \ 5"
+          example: '""'
+        dataLinkElement6634:
+          type: string
+          description: "Data Link Element Id 16\n\t* Field Id: 16\n\t* Max Length:\
+            \ 5"
+          example: '""'
+        dataLinkElement6639:
+          type: string
+          description: "Data Link Element Id 17\n\t* Field Id: 17\n\t* Max Length:\
+            \ 5"
+          example: '""'
+        dataLinkElement6673:
+          type: string
+          description: "Data Link Element Id 18\n\t* Field Id: 18\n\t* Max Length:\
+            \ 3"
+          example: '""'
+        dataLinkElement6674:
+          type: string
+          description: "Data Link Element Id 19\n\t* Field Id: 19\n\t* Max Length:\
+            \ 3"
+          example: '""'
+        dataLinkElement6675:
+          type: string
+          description: "Data Link Element Id 20\n\t* Field Id: 20\n\t* Max Length:\
+            \ 3"
+          example: '""'
+        dataLinkElement6676:
+          type: string
+          description: "Data Link Element Id 21\n\t* Field Id: 21\n\t* Max Length:\
+            \ 10"
+          example: '""'
+        dataLinkElement6677:
+          type: string
+          description: "Data Link Element Id 22\n\t* Field Id: 22\n\t* Max Length:\
+            \ 10"
+          example: '""'
+        dataLinkElement6678:
+          type: string
+          description: "Data Link Element Id 23\n\t* Field Id: 23\n\t* Max Length:\
+            \ 10"
+          example: '""'
+        dataLinkElement6679:
+          type: string
+          description: "Data Link Element Id 24\n\t* Field Id: 24\n\t* Max Length:\
+            \ 10"
+          example: '""'
+        dataLinkElement6690:
+          type: string
+          description: "Data Link Element Id 25\n\t* Field Id: 25\n\t* Max Length:\
+            \ 10"
+          example: '""'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:58Z'
+    Iso054:
+      type: object
+      properties:
+        messageTypeIndicator:
+          type: string
+          description: "Message Type Indicator \n\t* Applicable Message type(s):0100,0110,0120,0130,0200,0210\
+            \ \n\t* Field Id: 0\n\t* Max Length: 4"
+          example: '"0100"'
+        merchantProcessingIndicator:
+          type: string
+          description: "Merchant Indicator \n\t* This field holds a merchant indicator\
+            \ code.\n\t* 'M' means - All merchant information is contained in the\
+            \ message, but the merchant is not on the FDR file.\n\t* 'P' means - The\
+            \ merchant is on the FDR file and the merchant information is contained\
+            \ in the message.\n\t* Applicable Message type(s):0100,0110,0120,0130,0200,0210,0302,0312,0400,0410,0420,0430,0800,0810\n\
+            \t* Field Id: 0\n\t* Max Length: 1"
+          example: '"P"'
+        extendedBitMap:
+          type: string
+          description: "Extended Bit Map\n\t* Applicable Message type(s):0100,0110,0120,0130,0200,0210,0302,0312,0400,0410,0420,0430,0800,0810\n\
+            \t* Field Id: 1\n\t* Max Length: 8"
+          example: '"-"'
+        primaryAccountNumber:
+          type: string
+          description: "The primary account number (PAN) is the number embossed on\
+            \ the card.\nThis number is called the presentation instrument ID (PIID).\
+            \ First Data PIIDs have a\nlength of 16.\n\t* Applicable Message type(s):0100,0110,0120,0130,0200,0210,0302,0312,0400,0410,0420,0430\\\
+            *,\n\t* Field Id: 2\n\t* Max Length: 19"
+          example: '"xxxxxxx007383520"'
+        processingCode:
+          type: string
+          description: "The processing code is a set of digits that describes the\
+            \ transaction and\nconsumer account types. The first two positions specify\
+            \ the transaction type,\nthe third and fourth positions contain a code\
+            \ for the from account type, and\nthe last two positions contain a code\
+            \ for the to account type if needed.\nThe consumer account numbers can\
+            \ be placed in fields 102 and 103, respectively.\n\t* Applicable Message\
+            \ type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\\*,\n\t*\
+            \ Field Id: 3\n\t* Max Length: 6"
+          example: '"402009"'
+        transactionAmount:
+          type: string
+          description: "Amount of the request in the local currency of the acquirer,\
+            \ excluding\ntransaction fees, which are in field 028. This amount must\
+            \ not change\nthroughout the life of the transaction.\n\t* Applicable\
+            \ Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\\\
+            *,\n\t* Field Id: 4\n\t* Max Length: 12"
+          example: '"000000005927"'
+        transmissionDateAndTime:
+          type: string
+          description: "Transmission date and time (MMDDHHMMSS) in Coordinated Universal\
+            \ Time\n(UTC) or Greenwich Mean Time (GMT). For example, 1025102211 is\
+            \ October 25\nat 10:22:11 UT. First Data passes the content of this field\
+            \ to the requesting\nassociation/network.\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0302,0312,0400,0410,0420,0430,0800,0810\n\
+            \t* Field Id: 7\n\t* Max Length: 10"
+          example: '"1025102211"'
+        systemTraceAuditNumber:
+          type: string
+          description: "A number assigned by a message initiator to identify uniquely\
+            \ a transaction\nThe trace number remains unchanged for all messages throughout\
+            \ the life of the transaction\nHowever, 0120 and 0400 messages are considered\
+            \ to be new transactions\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0302,0312\n\
+            \t* Field Id: 11\n\t* Max Length: 6"
+          example: '"127791"'
+        expirationDate:
+          type: string
+          description: "The year and month (YYMM) after which the card expires as\
+            \ entered or read at\nthe point of sale. For the example, the card will\
+            \ expire on June 1, 2006.\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 14\n\t* Max Length: 4"
+          example: '"0605"'
+        settlementDate:
+          type: string
+          description: "The month and day (MMDD) that funds will be transferred between\
+            \ acquirer\nand card issuer or any intermediate network facility.\n\t\
+            * Applicable Message type(s): 0100,0110,0200,0210,0410\n\t* Field Id:\
+            \ 15\n\t* Max Length: 4"
+          example: '"0521"'
+        merchantType:
+          type: string
+          description: "The Standard Industrial Classification (SIC)\ncode for the\
+            \ merchant\u2019s type of business or service.\n\t* Applicable Message\
+            \ type(s): 0100,0110,0120,0130,0200,0302,0400,0410,0420,0430\n\t* Field\
+            \ Id: 18\n\t* Max Length: 4"
+          example: '"5818"'
+        acquiringInstitutionCountryCode:
+          type: string
+          description: "Country code of the acquirer.\n\t* Applicable Message type(s):\
+            \ 0100,0120,0130,0200,0400,0420,0430\n\t* Field Id: 19\n\t* Max Length:\
+            \ 4"
+          example: '"0840"'
+        posEntryMode:
+          type: string
+          description: "This data element contains two types of information, subdivided\
+            \ as follows\nPos 1 - 2 -> Indicates how the primary account number (PAN)\
+            \ was entered into\nthe system.\nPos 3 -> Indicates how and if the PIN\
+            \ was entered.\n\t* Applicable Message type(s): 0100,0120,0130,0200,0400,0420,0430\n\
+            \t* Field Id: 22\n\t* Max Length: 3"
+          example: '"020"'
+        posConditionCode:
+          type: string
+          description: "Identifies the condition under which the transaction takes\
+            \ place at the point of service.\n\t* Applicable Message type(s): 0100,0120,0130,0200,0400,0410,0420,0430\n\
+            \t* Field Id: 25\n\t* Max Length: 2"
+          example: '"03"'
+        track2Data:
+          type: string
+          description: "Information encoded on track 2 of the card magnetic stripe\n\
+            \t* Applicable Message type(s): 0100,0120,0130,0200,0400,0420,0430\n\t\
+            * Field Id: 35\n\t* Max Length: 37"
+          example: '"321234560023123456990520220000493"'
+        retrievalReferenceNumber:
+          type: string
+          description: "Reference number generated by the message originator.\n\t\
+            * Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 37\n\t* Max Length: 12"
+          example: '"1203E-011237"'
+        authorizationIdentificationResponse:
+          type: string
+          description: "Authorization response code assigned by the authorizing institution.\n\
+            \t* Applicable Message type(s): 0110,0120,0130,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 38\n\t* Max Length: 6"
+          example: '"000123"'
+        responseCode:
+          type: string
+          description: "Code describing the response to a request message.\n\t* Applicable\
+            \ Message type(s): 0110,0120,0130,0210,0302,0312,0400,0410,0420,0430\n\
+            \t* Field Id: 39\n\t* Max Length: 2"
+          example: '"00"'
+        cardAcceptorTerminalIdentification:
+          type: string
+          description: "Unique code identifying a terminal at the Card Acceptor Location.\n\
+            \t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 41\n\t* Max Length: 8"
+          example: '"AMD3"'
+        cardAcceptorIdentificationCode:
+          type: string
+          description: "Merchant number assigned by the acquirer. Identifies the point\
+            \ of the\ntransaction in local and interchange environments.\n\t* Applicable\
+            \ Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 42\n\t* Max Length: 16"
+          example: '"521164"'
+        cardAcceptorLocation:
+          type: string
+          description: "The name and location of the card acceptor that defines the\
+            \ point of sale in\nboth a local and interchange environment. Internationally\
+            \ acquired transactions\nmay not contain all the Reg E data listed below\
+            \ (i.e. State).\n\t* Applicable Message type(s): 0100,0120,0130,0200,0400,0420,0430\n\
+            \t* Field Id: 43\n\t* Max Length: 40"
+          example: '"4XX7 PRXXXIE LANE"'
+        additionalResponseData:
+          $ref: '#/components/schemas/SubField44'
+        track1Data:
+          type: string
+          description: "Track 1 data\n\t* Applicable Message type(s): 0100,0120,0130,0200,0400,0420,0430\n\
+            \t* Field Id: 45\n\t* Max Length: 76"
+          example: '"B511XXXXXX2265034^840RAXXXLL/PAXXXXXXXXA^9902201100000001000000000000"'
+        additionalData:
+          type: string
+          description: "Additional Private Data.\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 48\n\
+            \t* Max Length: 255"
+          example: '"123456789012345"'
+        personalIdentificationNumber:
+          type: string
+          description: "A number assigned to a cardholder intended to uniquely identify\
+            \ that\ncardholder at the point of service.\n\t* Applicable Message type(s):\
+            \ 0100,0120,0130,0200\n\t* Field Id: 52\n\t* Max Length: 16"
+          example: '"123456789ABCDEF0"'
+        securityRelatedControlInformation:
+          type: string
+          description: "Security related control information\n\t* Applicable Message\
+            \ type(s): 0100,0120,0130,0200\n\t* Field Id: 53\n\t* Max Length: 16"
+          example: '"01"'
+        additionalAmountList:
+          type: array
+          description: "Contains balance amounts list that First Data and issuers\
+            \ use for making\nauthorization decisions and for cardholder balance displays.\n\
+            \t* Applicable Message type(s): 0110\n\t* Field Id: 54\n\t* Max Length:\
+            \ 120"
+          example:
+          - accountType: '20'
+            amountType: '92'
+            currencyCode: '840'
+            amountSign: C
+            amount: '000000012750'
+          - accountType: '20'
+            amountType: '02'
+            currencyCode: '840'
+            amountSign: D
+            amount: '000000000500'
+          items:
+            $ref: '#/components/schemas/AdditionalAmountSegment'
+        integratedCircuitCardData:
+          type: string
+          description: "Field 55 is for EMV card data. The EMV field can be transmitted\
+            \ in a binary or\ncharacter data format.\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0400,0410,0420,0430\n\t* Field Id: 55\n\t* Max Length:\
+            \ 254"
+          example: '"XF1F0F182023900950580800400009A031504019C01015F2A0202149F020600
+
+            00000500009F03060000000000009F10120110A00001240000000000000000
+
+            000000FF9F1A0202149F2608EEE850F288B3C62E9F2701809F34034203009F3
+
+            60200049F370446073956"'
+        etcData:
+          $ref: '#/components/schemas/SubField60'
+        cashBackAmount:
+          type: string
+          description: "Cash back amount for Visa Supermarket Cash Back program\n\t\
+            * Applicable Message type(s): 0100,0110,0200,0210,0400\n\t* Field Id:\
+            \ 61\n\t* Max Length: 12"
+          example: '"000000005927"'
+        customPaymentServiceFields:
+          $ref: '#/components/schemas/SubField62'
+        networkManagementInformationCode:
+          type: string
+          description: "Identifies the network management function and whether the\
+            \ function applies\nto the issuing/card processing or acquiring/terminal\
+            \ processing.\n\t* Applicable Message type(s): 0800,0810\n\t* Field Id:\
+            \ 70\n\t* Max Length: 3"
+          example: '"001"'
+        replacementAmounts:
+          type: string
+          description: "The new actual amount data elements necessary to perform an\
+            \ adjustment of\nthe amount of a financial transaction.\nA 0400 series\
+            \ message without this field is a full reversal of the amount in field\
+            \ 4.\nAmount, transaction 12 bytes\nAmount, settlement 12 bytes (must\
+            \ be zero) \nAmount, transaction fee x+8 bytes (must be zero) Amount,\
+            \ settlement fee x+8 bytes (must be zero) X is \u201CC\u201D for credit\
+            \ or \u201CD\u201D for debit.\n\t* Applicable Message type(s): 0110,0120,0400,0420,0430\n\
+            \t* Field Id: 95\n\t* Max Length: 42"
+          example: '"000000015347000000000000000000000000000000"'
+        accountIdentification1:
+          type: string
+          description: "Contains the account number for all single account transactions,\
+            \ such as\nwithdrawals, purchases, balance inquiries, returns, and deposits.\n\
+            For transfer transactions, place the from account number in this field.\n\
+            \t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 102\n\t* Max Length: 28"
+          example: '"163375123412340000"'
+        supportingRespInformation:
+          type: string
+          description: "Supporting Response Information in tag-length-value(TLV) format.\n\
+            \t* Applicable Message type(s): 0110,0210\n\t* Field Id: 110\n\t* Max\
+            \ Length: 255"
+          example: '"163375123412340000"'
+        addressVerificationData:
+          type: string
+          description: "Address Verification Service (AVS), This field contains the\
+            \ cardholder\u2019s\nZIP Code and up to twenty characters of the cardholder\u2019\
+            s address.\nNine digits of ZIP Code (5 numeric + 4 blanks for 5 digit\
+            \ ZIP Codes) followed by up to the first 5 consecutive numerics of the\
+            \ address line.\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210\n\
+            \t* Field Id: 123\n\t* Max Length: 29"
+          example: '"68135    12345678901234567890"'
+        supportingInformation:
+          $ref: '#/components/schemas/SubField125'
+        cvv2Data:
+          $ref: '#/components/schemas/SubField126'
+        nonMonUpdateInformation:
+          type: string
+          description: "Non-mon update information.The first four bytes will be non-mon\
+            \ type followed by non-mon data upto 250 bytes.\n\t* Applicable Message\
+            \ type(s): 0302,0312\n\t* Field Id: 127\n\t* Max Length: 255"
+          example: '""'
+    SubField125:
+      type: object
+      properties:
+        transponderData:
+          type: string
+          description: "Client defined data.\n\t* Field Id: 2\n\t* Applicable Message\
+            \ type(s): 0100,0110\n\t* Max Length: 19"
+          example: '"510020003000"'
+        productCode:
+          type: string
+          description: "Client defined data.\n\t* Field Id: 3\n\t* Applicable Message\
+            \ type(s): 0100,0110\n\t* Max Length: 15"
+          example: '""'
+        miscellaneousAmount:
+          type: string
+          description: "Client defined data, amount contains dollars and cents\n\t\
+            * Field Id: 3\n\t* Applicable Message type(s): 0100,0110\n\t* Max Length:\
+            \ 16"
+          example: '""'
+        atmPinChange:
+          type: string
+          description: "ATM PIN Change.\n\t* Field Id: 4\n\t* Applicable Message type(s):\
+            \ 0100,0110\n\t* Max Length: 20"
+          example: '""'
+        gforceData:
+          type: string
+          description: "G Force Data.\n\t* Field Id: 5\n\t* Applicable Message type(s):\
+            \ 0100,0110\n\t* Max Length: 15"
+          example: '""'
+        transactionGroupId:
+          type: string
+          description: "Client-defined value that identifies a transaction as belonging\
+            \ to a specific group or type of transactions.\n\t* Field Id: 6\n\t* Applicable\
+            \ Message type(s): 0100,0110\n\t* Max Length: 12"
+          example: '""'
+        departmentCodes:
+          type: string
+          description: "Client-defined codes representing the departments where the\
+            \ customer made a promotional purchase.\n\t* Field Id: 7\n\t* Applicable\
+            \ Message type(s): 0100,0110\n\t* Max Length: 94"
+          example: '""'
+        authLifeCycle:
+          type: string
+          description: "Authorization Life Cycle\n\t* Field Id: 8\n\t* Applicable\
+            \ Message type(s): 0100,0110\n\t* Max Length: 7"
+          example: '""'
+        transactionData:
+          type: string
+          description: "Transaction Defined Data.\n\t* Field Id: 10\n\t* Applicable\
+            \ Message type(s): 0100,0110\n\t* Max Length: 64"
+          example: '""'
+        tokenData:
+          type: string
+          description: "Token Data.\n\t* Field Id: 11\n\t* Applicable Message type(s):\
+            \ 0100,0110\n\t* Max Length: 39"
+          example: '""'
+    SubField126:
+      type: object
+      properties:
+        cvv2PresenceIndicator:
+          type: string
+          description: "A code provided by the merchant to indicate that the CVV2/\
+            \ CVC2/CID/CSC value is on the card.\n\t* Applicable Message type(s):\
+            \ 0100\n\t* Field Id: 1\n\t* Max Length: 1"
+          example: '""'
+        cvv2Value:
+          type: string
+          description: "CVV2/CVC2/CID/CSC imprint on card\n\t* Applicable Message\
+            \ type(s): 0100\n\t* Field Id: 2\n\t* Max Length: 4"
+          example: '""'
+    SubField44:
+      type: object
+      properties:
+        declineReasonCode:
+          type: string
+          description: "Original VISA/MasterCard Response. Always present when authorization\
+            \ or transaction were processed by processor other than FDR.\n\t* Applicable\
+            \ Message type(s): 0100,0110,0200,0210,0400\n\t* Field Id: 1\n\t* Max\
+            \ Length: 1"
+          example: '"FD"'
+        addressVerificationResponseCode:
+          type: string
+          description: "The address verification response (AVS) - code identifying\
+            \ response to address verification request\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 2\n\t* Max Length: 1"
+          example: '"A"'
+        magStripErrorCode:
+          type: string
+          description: "Magnetic Strip Error Code\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 3\n\t* Max Length: 1"
+          example: '""'
+        pinVerificationResult:
+          type: string
+          description: "Pin Verification Result.\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 4\n\t* Max Length: 1"
+          example: '""'
+        cvvVerificationResult:
+          type: string
+          description: "CVV Verification Result\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 5\n\t* Max Length: 1"
+          example: '""'
+        cvv2VerificationResult:
+          type: string
+          description: "CVV2/CVC2/CID Verification Result\n\t* Applicable Message\
+            \ type(s): 0100,0110,0200,0210,0400\n\t* Field Id: 6\n\t* Max Length:\
+            \ 1"
+          example: '""'
+        merchantAdviceResponseCode:
+          type: string
+          description: "Merchant Advice Response Code\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 7\n\t* Max Length: 2"
+          example: '"NONE"'
+        expandedDeclineReasonCode:
+          type: string
+          description: "Expanded Decline Reason Code\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 8\n\t* Max Length: 4"
+          example: '"NONE"'
+        pbmIndicator:
+          type: string
+          description: "PBM Indicator\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 9\n\t* Max Length: 1"
+          example: '"NONE"'
+        ucafMerchantField:
+          type: string
+          description: "UCAF Merchant Field\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 10\n\t* Max Length: 1"
+          example: '"NONE"'
+        ucafResultField:
+          type: string
+          description: "UCAF Result Field\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 11\n\t* Max Length: 1"
+          example: '"NONE"'
+        iiasTranTypeCode:
+          type: string
+          description: "IIAS Transaction Type Code\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 12\n\t* Max Length: 1"
+          example: '"NONE"'
+        visaWatchScore:
+          type: string
+          description: "VISA Watch Score\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 13\n\t* Max Length: 3"
+          example: '"NONE"'
+        acquirerNetworkId:
+          type: string
+          description: "Acquirer Network ID\n\t* Applicable Message type(s): 0100,0110,0200,0210,0400\n\
+            \t* Field Id: 14\n\t* Max Length: 3"
+          example: '"NONE"'
+        arqcResponse:
+          type: string
+          description: "ARQC Response for Mexico\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0210,0400\n\t* Field Id: 15\n\t* Max Length: 1"
+          example: '"NONE"'
+    SubField60:
+      type: object
+      properties:
+        etcTransactionType:
+          type: string
+          description: "ETC transaction type\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 1\n\t* Max Length: 2"
+          example: '"00"'
+        etcDescriptorCode:
+          type: string
+          description: "ETC descriptor code\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 2\n\t* Max Length: 8"
+          example: '""'
+        etcInvoiceNumber:
+          type: string
+          description: "ETC invoice number\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 3\n\t* Max Length: 6"
+          example: '""'
+        electronicCommerceIndicator:
+          type: string
+          description: "Electronic Commerce Indicator\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 4\n\
+            \t* Max Length: 2"
+          example: '""'
+        cashOverPartialIndicator:
+          type: string
+          description: "Cash Over Partial Indicator\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 5\n\
+            \t* Max Length: 1"
+          example: '"2"'
+        posTerminalCapabilityCode:
+          type: string
+          description: "POS Terminal Capability Code\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 6\n\
+            \t* Max Length: 1"
+          example: '"1"'
+        giftCardIndicator:
+          type: string
+          description: "AMEX Gift Card Indicator\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 7\n\
+            \t* Max Length: 1"
+          example: '""'
+        transitAccessTerminalIndicator:
+          type: string
+          description: "AMEX Transit Access Terminal Indicator\n\t* Applicable Message\
+            \ type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field\
+            \ Id: 8\n\t* Max Length: 1"
+          example: '""'
+        masterCardWalletIdentifier:
+          type: string
+          description: "MasterCard Wallet Identifier\n\t* Applicable Message type(s):\
+            \ 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\t* Field Id: 9\n\
+            \t* Max Length: 3"
+          example: '""'
+        posTypeCode:
+          type: string
+          description: "POS Type code\n\t* Applicable Message type(s): 0100,0110,0120,0130,0200,0210,0400,0410,0420,0430\n\
+            \t* Field Id: 10\n\t* Max Length: 1"
+          example: '""'
+    SubField62:
+      type: object
+      properties:
+        authorizationCharacteristicsIndicator:
+          type: string
+          description: "Authorization Characteristics Indicator\n\t* Applicable Message\
+            \ type(s): 0100,0110,0200,0420\n\t* Field Id: 1\n\t* Max Length: 1"
+          example: '"I"'
+        transactionIdentifier:
+          type: string
+          description: "Industry Transaction Identifier\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0420\n\t* Field Id: 2\n\t* Max Length: 15"
+          example: '"2002840C00000002"'
+        validationCode:
+          type: string
+          description: "Validation Code\n\t* Applicable Message type(s): 0100,0110,0200,0420\n\
+            \t* Field Id: 3\n\t* Max Length: 4"
+          example: '"0000"'
+        marketSpecificData:
+          type: string
+          description: "Market Specific Data\n\t* Applicable Message type(s): 0100,0110,0200,0420\n\
+            \t* Field Id: 4\n\t* Max Length: 1"
+          example: '"A"'
+        stayDuration:
+          type: string
+          description: "Duration of stay field for Hotels and Auto Rentals in CPS\n\
+            \t* Applicable Message type(s): 0100,0110,0200,0420\n\t* Field Id: 5\n\
+            \t* Max Length: 1"
+          example: '"2"'
+        prestigiousPropertyIndicator:
+          type: string
+          description: "Prestigious Property Indicator\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0420\n\t* Field Id: 6\n\t* Max Length: 1"
+          example: '"H"'
+        cardLevelProductIdentifier:
+          type: string
+          description: "Code that is used for product identification at the card level\
+            \ for U.S. consumer credit products\n\t* Applicable Message type(s): 0100,0110,0200,0420\n\
+            \t* Field Id: 7\n\t* Max Length: 2"
+          example: '"NONE"'
+        riskScoreCode:
+          type: string
+          description: "Risk Score Code\n\t* Applicable Message type(s): 0100,0110,0200,0420\n\
+            \t* Field Id: 8\n\t* Max Length: 4"
+          example: '"NONE"'
+        riskConditionCode:
+          type: string
+          description: "Risk Condition Code\n\t* Applicable Message type(s): 0100,0110,0200,0420\n\
+            \t* Field Id: 9\n\t* Max Length: 6"
+          example: '"NONE"'
+        incrementalAuthTraceId:
+          type: string
+          description: "Incremental Auth Trace ID\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0420\n\t* Field Id: 10\n\t* Max Length: 15"
+          example: '"NONE"'
+        transitData:
+          type: string
+          description: "Transit Type and Transport Mode\n\t* Applicable Message type(s):\
+            \ 0100,0110,0200,0420\n\t* Field Id: 11\n\t* Max Length: 4"
+          example: '"NONE"'
+        dataLinkElements:
+          $ref: '#/components/schemas/DataLinkElements'
+x-original-swagger-version: '2.0'

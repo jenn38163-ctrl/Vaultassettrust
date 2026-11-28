@@ -1,0 +1,32 @@
+{
+  "name": "expo-fiserv-sdk-plugin",
+  "version": "1.0.0",
+  "description": "Expo plugin for Fiserv SDK integration",
+  "main": "index.js",
+  "types": "build/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('build', { recursive: true, force: true })\"",
+    "test": "echo No tests specified",
+    "postinstall": "node scripts/android-native-scripts.js && node scripts/ios-native-scripts.js" 
+  },
+  "keywords": [
+    "expo",
+    "fiserv",
+    "sdk",
+    "plugin"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@expo/config-plugins": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "expo-module-scripts": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "expo": ">=49.0.0"
+  }
+}

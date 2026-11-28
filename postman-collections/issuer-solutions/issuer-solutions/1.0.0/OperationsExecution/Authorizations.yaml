@@ -1,0 +1,4462 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /authorizations/v2/acsAuthorizationControls:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      - Strategy
+      - Strategies
+      - VBSF E
+      summary: The ACS_AUTHORIZATION_CONTROLS
+      description: "The ACS_AUTHORIZATION_CONTROLS view provides access to Adaptive\
+        \ Control authorization strategy settings.\nRequired Fields: common.accountId\
+        \ or common.presentationId.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>ACS_AUTHORIZATION_CONTROLS View, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: acsAuthorizationControls_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcsAuthorizationControlsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcsAuthorizationControlsResponse'
+      deprecated: false
+      x-proxy-name: acsAuthorizationControls
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/amexCardSecurityDetail:
+    post:
+      tags:
+      - Authorizations
+      - External Agencies
+      - Reference Data
+      - Security
+      - Security Code
+      - CVV
+      - CVC
+      - XSC
+      summary: AMEX_CARD_SECURITY_DETAIL view
+      description: "The AMEX_CARD_SECURITY_DETAIL view allows access to CVV/CVC encoding\
+        \ values and CVC indent values.\nRequired Fields: common.presentationId, cardExpirationDate.<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>AMEX_CARD_SECURITY_DETAIL View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: amexCardSecurityDetail_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AmexCardSecurityDetailRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AmexCardSecurityDetailResponse'
+      deprecated: false
+      x-proxy-name: amexCardSecurityDetail
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: External Agencies
+      x-child-product-name: Reference Data
+  /authorizations/v2/authHistory:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      - ATI
+      - CAI
+      - CDA
+      summary: Search ORIGINAL_AUTH_HISTORY and CARDHOLDER_AUTHORIZATIONS views
+      description: "This service enables you to access details about authorizations\
+        \ and to research authorization history files in both the ORIGINAL_AUTH_HISTORY\
+        \ and the CARDHOLDER_AUTHORIZATIONS views. Results from both views are combined\
+        \ and duplicates are filtered out. Required Fields: common.accountId, selectFields.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>ORIGINAL_AUTH_HISTORY View, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div><div>CARDHOLDER_AUTHORIZATIONS View, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: authHistory_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OriginalAuthorizationHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OriginalAuthorizationHistoryResponse'
+      deprecated: false
+      x-proxy-name: authHistory
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/authTransactionInfo:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      summary: The AUTH_TRANSACTION_INFO
+      description: "The AUTH_TRANSACTION_INFO view emulates the 3270 ATI transaction\
+        \ that displays the Strategy information for each Authorization check transaction.\n\
+        Required fields: common.presentationId/common.accountId, authorizationDate,\
+        \ authorizationTime, issuerTraceNumber<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>AUTH_TRANSACTION_INFO View, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: authTransactionInfo_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthTransactionInfoRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTransactionInfoResponse'
+      deprecated: false
+      x-proxy-name: authTransactionInfo
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/cardAuth:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      - ATI
+      - CAI
+      - CDA
+      summary: CARDHOLDER_AUTHORIZATIONS ODS View
+      description: "This service enables you to access details about authorizations\
+        \ and to research authorization history files.<br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>CARDHOLDER_AUTHORIZATIONS\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: cardAuth_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardAuthorizationsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardAuthorizationsResponse'
+      deprecated: false
+      x-proxy-name: cardAuth
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/cardVerification:
+    post:
+      tags:
+      - Authorizations
+      - Servicing
+      - Operations & Execution
+      - Security
+      - Security Code
+      - CVV
+      - CVC
+      - CVV2/CVC2
+      summary: CARD_SECURITY_VERIFICATION ODS View
+      description: "This service enables you to determine whether a value that you\
+        \ enter is a valid Visa Card Verification Value 2 (CVV2) or MasterCard Card\
+        \ Validation Code 2 (CVC2) for a plastic.<br><br> <b>Relates to:</b>\n  \n\
+        \  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>CARD_SECURITY_VERIFICATION\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: cardVerification_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardSecurityVerificationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardSecurityVerificationResponse'
+      deprecated: false
+      x-proxy-name: cardVerification
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/companyAuthStrategyDetail:
+    post:
+      tags:
+      - Authorizations
+      - Card Type
+      - Sales & Product Management
+      - Company
+      - Commercial
+      - Small Business
+      - CV2
+      - CV7
+      summary: COMPANY_AUTH_STRATEGY_DETAIL ODS View
+      description: "The COMPANY_AUTH_STRATEGY_DETAIL view provides access to active\
+        \ and pending records within an authorization strategy. This view returns\
+        \ one line for each detail row on the master record, then one for each detail\
+        \ row on any pending record.\nUsing keyword combinations you enter, this view\
+        \ also can provide a cross-reference list allowing you to view the strategies\
+        \ that use a specified vendor list, spending limit, or authorization parameter\
+        \ set. This view is available at the system level or at the company level.\
+        \ The syntax you use determines whether you view information for a system-level\
+        \ or company-level authorization strategy.\n\nRequired Fields: systemIdentifier,\
+        \ authorizationStrategyIdentifiers OR systemIdentifier, principalIdentifier.\
+        \ \nOptional Fields: agentIdentifier, companyIdentifier. \nauthorizationStrategyIdentifiers:\
+        \ A list field with either two or one strategy identifiers. \nExamples\nUse\
+        \ Two identifiers for BETWEEN - authorizationStrategyIdentifiers: [\"AAAA\"\
+        , \"ZZZZ\"] \nUse One identifier for EQUALS - authorizationStrategyIdentifiers:\
+        \ [\"AAAA\"]<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>COMPANY_AUTH_STRATEGY_DETAIL View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: companyAuthStrategyDetail_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyAuthStrategyRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyAuthStrategyDetailResponse'
+      deprecated: false
+      x-proxy-name: companyAuthStrategyDetail
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /authorizations/v2/companyAuthStrategySummary:
+    post:
+      tags:
+      - Authorizations
+      - Card Type
+      - Sales & Product Management
+      - Company
+      - Commercial
+      - Small Business
+      - CV1
+      summary: COMPANY_AUTH_STRATEGY_SUMMARY ODS View
+      description: "The COMPANY_AUTH_STRATEGY_SUMMARY view provides access to a list\
+        \ of authorization strategies within a system. This view also provides information\
+        \ about the maintenance status of pending changes within a system. This view\
+        \ is available at the system level or at the company level. The syntax you\
+        \ use determines whether you view information for a system-level or company-level\
+        \ authorization strategy.\n Required Fields: systemIdentifier, authorizationStrategyIdentifiers\
+        \ OR systemIdentifier, principalIdentifier.\n\nOptional Fields: agentIdentifier,\
+        \ companyIdentifier. \nauthorizationStrategyIdentifiers: A list field with\
+        \ either two or one strategy identifiers. \nExamples\nUse Two identifiers\
+        \ for BETWEEN - authorizationStrategyIdentifiers: [\"AAAA\", \"ZZZZ\"] \n\
+        Use One identifier for EQUALS - authorizationStrategyIdentifiers: [\"AAAA\"\
+        ]<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>COMPANY_AUTH_STRATEGY_SUMMARY View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: companyAuthStrategySummary_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyAuthStrategyRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyAuthStrategySummaryResponse'
+      deprecated: false
+      x-proxy-name: companyAuthStrategySummary
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /authorizations/v2/companyAuthStrategyUpdate:
+    post:
+      tags:
+      - Authorizations
+      - Card Type
+      - Sales & Product Management
+      - Company
+      - Commercial
+      - Small Business
+      summary: COMPANY_AUTH_STRATEGY_UPDATE RPC
+      description: "The COMPANY_AUTH_STRATEGY_UPDATE function enables you to update\
+        \ an authorization strategy. A strategy consists of up to 400 detail records\
+        \ with authorization requirements for specific Merchant Category Code (MCC),\
+        \ country code, and postal code combinations. \nThis RPC enables you to add,\
+        \ update, or delete up to 20 detail records at one time using repeating parameters.\n\
+        This function is available at the system level and at the company level. The\
+        \ syntax you use determines whether you update a system-level or company-level\
+        \ authorization strategy.\nThis function emulates the @CV2 and @CVF transactions.\n\
+        \nRequired Fields: systemIdentifier, authorizationStrategyIdentifier, recordSourceCode\n\
+        Optional Fields: principalIdentifier, agentIdentifier, companyIdentifier<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>COMPANY_AUTH_STRATEGY_UPDATE, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: companyAuthStrategyUpdate_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyAuthStrategyUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: companyAuthStrategyUpdate
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /authorizations/v2/originalAuthorization:
+    post:
+      tags:
+      - Authorizations
+      summary: Search ORIGINAL_AUTHORIZATION view
+      description: 'The ORIGINAL_AUTHORIZATIONS view displays the original authorization
+        information on matched tickets from the Ticket Information Database Required
+        Fields : common.accountId or common.presentationId, transactionIdentifier'
+      operationId: originalAuthorization_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OriginalAuthorizationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OriginalAuthorizationMultilineResponse'
+      deprecated: false
+      x-proxy-name: originalAuthorization
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+  /authorizations/v2/outstandingAuthorizations:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      - AOT
+      summary: OUTSTANDING_AUTHORIZATIONS ODS View
+      description: "This resource provides outstanding authorizations<br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>OUTSTANDING_AUTHORIZATIONS\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: outstandingAuthorizations_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutstandingAuthorizationsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutstandingAuthorizationsResponse'
+      deprecated: false
+      x-proxy-name: outstandingAuthorizations
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/overrideDeclinedAuthorization:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Auth
+      - Auths
+      - Authorization
+      - Pending
+      summary: AUTHORIZATION_OVERRIDE RPC
+      description: "The AUTHORIZATION_OVERRIDE function provides the ability to override\
+        \ declined authorizations on transactions that meet specific criteria. This\
+        \ function emulates the CDO transaction.Required Fields: common.presentationId,\
+        \ transactionAmount, authorizationCode <br><br> <b>Relates to:</b>\n  \n \
+        \ <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>AUTHORIZATION_OVERRIDE\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: overrideDeclinedAuthorization_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OverrideDeclinedAuthorizationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: overrideDeclinedAuthorization
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/overrideDeclinedCashAuthorizations:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      summary: COTRAN RPC
+      description: "The Override Declined Cash Authorizations Service calls the COTRAN\
+        \ (Override Declined Cash Authorizations) function, which allows loan officers\
+        \ to override a declined cash advance authorization and receive a System-generated\
+        \ authorization number. This function emulates the CO transaction. Required\
+        \ Fields: common.presentationId, merchantAccountIdentifier, transactionAmount,\
+        \ loanOfficerIdentificationNumber. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>COTRAN RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: overrideDeclinedCashAuthorizations_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OverrideDeclinedAuthorizationsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RpcDataResponse'
+      deprecated: false
+      x-proxy-name: overrideDeclinedCashAuthorizations
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/overrideDeclinedMerchandiseAuthorizations:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      summary: MOTRAN RPC
+      description: "The Override Declined Merchandise Authorizations Service calls\
+        \ the MOTRAN (Override Declined Merchandise Authorizations) function, which\
+        \ allows loan officers at institutions to override a declined merchandise\
+        \ advance authorization and receive a System-generated authorization number.\
+        \ This function emulates the MO transaction. Required Fields: common.presentationId,\
+        \ merchantAccountIdentifier, transactionAmount, loanOfficerIdentificationNumber.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>MOTRAN RPC, <a target=\"_blank\" title=\"Click to open in a new tab\"\
+        \ href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click\
+        \ here</a>.</div></blockquote>"
+      operationId: overrideDeclinedMerchandiseAuthorizations_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OverrideDeclinedAuthorizationsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RpcDataResponse'
+      deprecated: false
+      x-proxy-name: overrideDeclinedMerchandiseAuthorizations
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /authorizations/v2/stopPayment:
+    post:
+      tags:
+      - Authorizations
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      summary: SPMPROC RPC
+      description: "The SPMPROC function enables authorized personnel to enter, update,\
+        \ or manually delete stop payment records for individual convenience checks\
+        \ and debit checks.\n\nRequired Fields: common.accountId, actionCode\nOptional\
+        \ Fields: checkNumber, amount, payeeNameOrRange, expirationDate, firstPresentmentDate,\
+        \ secondPresentmentDate, thirdPresentmentDate<br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>SPMPROC RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: stopPayment_v2_authorizations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopPaymentMaintenanceRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: stopPayment
+      x-region:
+      - North America
+      x-display: Authorizations
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+    AcsAuthorizationControls:
+      type: object
+      properties:
+        acctId:
+          type: string
+          description: ODS field ACCT_ID, Length 16
+        chdAcctId:
+          type: string
+          description: ODS field CHD_ACCT_ID, Length 16
+        cashExpnAm:
+          type: string
+          description: ODS field CASH_EXPN_AM, Length 15, Format 999999999999999
+        cashExpnFailCd:
+          type: string
+          description: ODS field CASH_EXPN_FAIL_CD, Length 1
+        cashExpnRt:
+          type: string
+          description: ODS field CASH_EXPN_RT, Length 3, Format 999
+        cashTotlLimtAm:
+          type: string
+          description: ODS field CASH_TOTL_LIMT_AM, Length 15, Format 999999999999999
+        cashTotlLimtFailCd:
+          type: string
+          description: ODS field CASH_TOTL_LIMT_FAIL_CD, Length 1
+        cashTotlLimtRt:
+          type: string
+          description: ODS field CASH_TOTL_LIMT_RT, Length 3, Format 999
+        cnvnChckExpnAm:
+          type: string
+          description: ODS field CNVN_CHCK_EXPN_AM , Length 15, Format 999999999999999
+        cnvnChckExpnFailCd:
+          type: string
+          description: ODS field CNVN_CHCK_EXPN_FAIL_CD, Length 1
+        cnvnChckExpnRt:
+          type: string
+          description: ODS field CNVN_CHCK_EXPN_RT, Length 3, Format 999
+        cnvnChckTotlAm:
+          type: string
+          description: ODS field CNVN_CHCK_TOTL_AM, Length 15, Format 999999999999999
+        cnvnChckTotlFailCd:
+          type: string
+          description: ODS field CNVN_CHCK_TOTL_FAIL_CD, Length 1
+        cnvnChckTotlRt:
+          type: string
+          description: ODS field CNVN_CHCK_TOTL_RT, Length 3, Format 999
+        cnvrEntrId:
+          type: string
+          description: ODS field CNVR_ENTR_ID, Length 19
+        entrId:
+          type: string
+          description: ODS field ENTR_ID, Length 19
+        expnAuthDclnResnCd:
+          type: string
+          description: ODS field EXPN_AUTH_DCLN_RESN_CD, Length 4
+        mrchExpnAm:
+          type: string
+          description: ODS field MRCH_EXPN_AM, Length 15, Format 999999999999999
+        mrchExpnFailCd:
+          type: string
+          description: ODS field MRCH_EXPN_FAIL_CD, Length 1
+        mrchExpnRt:
+          type: string
+          description: ODS field MRCH_EXPN_RT, Length 3, Format 999
+        mrchTotlLimtAm:
+          type: string
+          description: ODS field MRCH_TOTL_LIMT_AM, Length 15, Format 999999999999999
+        mrchTotlLimtFailCd:
+          type: string
+          description: ODS field MRCH_TOTL_LIMT_FAIL_CD, Length 1
+        mrchTotlLimtRt:
+          type: string
+          description: ODS field MRCH_TOTL_LIMT_RT, Length 3, Format 999
+        openToBuyAm:
+          type: string
+          description: ODS field OPEN_TO_BUY_AM, Length 16, Format 9999999999999999
+    AcsAuthorizationControlsRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+    AcsAuthorizationControlsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        acsAuthorizationControlsList:
+          type: array
+          xml:
+            wrapped: true
+          items:
+            $ref: '#/components/schemas/AcsAuthorizationControls'
+    AmexCardSecurityDetailRequest:
+      required:
+      - cardExpirationDate
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - FjMW0ClACB
+          - XxxMg6gTTx
+          - hA1VJMPdmc
+          - DrePADGn4c
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '7'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '194283161137002063293366429328157355119624122130407262394929771811726265579092976'
+        cardExpirationDate:
+          type: string
+          description: 'Card Expiration Date, ODS Format: YYMM.'
+    AmexCardSecurityDetailResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        cardExpirationDate:
+          type: string
+          description: Card Expiration Date. ODS field CRD_EXP_DT, Length 4.
+        cardSecurityCode3Id:
+          type: string
+          description: Card Security Code 3 Identifier. ODS field CSC_3_ID, Length
+            3.
+        cardSecurityCode4Id:
+          type: string
+          description: Card Security Code 4 Identifier. ODS field CSC_4_ID, Length
+            4.
+        cardSecurityCode5Id:
+          type: string
+          description: Card Security Code 5 Identifier. ODS field CSC_5_ID, Length
+            5.
+        convertedEnteredId:
+          type: string
+          description: Converted Entered Identifier. ODS field CNVR_ENTR_ID, Length
+            19.
+        enteredPresentationInstrumentId:
+          type: string
+          description: Entered Presentation Instrument Identifier. ODS field ENTR_PI_ID,
+            Length 19.
+    AuthTransactionInfoFields:
+      type: object
+      properties:
+        enteredId:
+          type: string
+          description: Entered Identifier. ODS field name ENTR_ID, Length 19
+        systemId:
+          type: string
+          description: System Identifier. ODS field name SYS_ID, Length 4
+        principalId:
+          type: string
+          description: Principal Identifier. ODS field name PRIN_ID, Length 4
+        agentId:
+          type: string
+          description: Agent Identifier. ODS field name AGNT_ID, Length 4
+        accountId:
+          type: string
+          description: Account Identifier. ODS field name ACCT_ID, Length 16
+        clientId:
+          type: string
+          description: Client Identifier. ODS field name CLNT_ID, Length 4
+        authorizationDate:
+          type: string
+          description: Authorization Date. ODS field name AUTH_DT, Length 6
+        authorizationTime:
+          type: string
+          description: Authorization Time. ODS field name AUTH_TM, Length 6
+        issuerTraceNumber:
+          type: string
+          description: Issuer Trace Number. ODS field name ISSR_TRAC_NR, Length 15
+        balanceActionDescText:
+          type: string
+          description: Balance Action Description Text. ODS field name BAL_ACTN_DSCR_TX,
+            Length 79
+        actionHedrText:
+          type: string
+          description: Action Header Text. ODS field name ACTN_HEDR_TX, Length 79
+        actionDescText:
+          type: string
+          description: Action Description  Text. ODS field name ACTN_DSCR_TX, Length
+            79
+    AuthTransactionInfoRequest:
+      required:
+      - authorizationDate
+      - authorizationTime
+      - endSequence
+      - issuerTraceNumber
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - yAH8ZPjJPu
+          - sdQAFt4tk2
+          - dFIqIj3cJH
+          - iF1gSrugUi
+          - f6aZvBjHCX
+          - nknJbmbN5O
+          - j8HmosAdeR
+          - rdryZPbkBV
+          - mBLgD7Df7v
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '13900818736880589950422585181817386029630847'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '47211876751065028117502587378395584038477947570322103276'
+        authorizationDate:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: ODS field AUTH_DT, Length 6, Format YYMMDD
+          example: MQWoIx
+        authorizationTime:
+          pattern: ^([0-1]\d|2[0-3])([0-5]\d)([0-5]\d)$
+          type: string
+          description: ODS field AUTH_TM, Length 6, Format HHMMSS
+          example: '214205'
+        issuerTraceNumber:
+          pattern: \d{15}
+          type: string
+          description: ODS field ISSR_TRAC_NR, Length 15
+          example: '056022541597165'
+    AuthTransactionInfoResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        authTransactionInfoFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthTransactionInfoFields'
+    CardAuthorizations:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        acquirerIcaBin:
+          type: string
+          description: 'ODS field ACQR_ICA_BIN_NR, Length 6. '
+        acquirerNetworkIdentifier:
+          type: string
+          description: 'ODS field ACQR_NTWK_ID, Length 3. '
+        addressVerificationServiceResponseCode:
+          type: string
+          description: 'ODS field ADDR_VRFC_CD, Length 1. '
+        adviceStandInReasonCode:
+          type: string
+          description: 'ODS field ADVC_STND_RESN_CD, Length 1. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGNT_NR, Length 4. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID, Length 19. '
+        authorizationApprovalCode:
+          type: string
+          description: 'ODS field APPR_CD, Length 6. '
+        authorizationActionCode:
+          type: string
+          description: 'ODS field AUTH_ACTN_CD, Length 1. '
+        authorizationAmount:
+          type: string
+          description: 'ODS field AUTH_AM, Length 17, Format 99999999999999.99. '
+        authorizationCharacteristicsIndicator:
+          type: string
+          description: 'ODS field AUTH_CHRC_INDC_CD, Length 1. '
+        authorizationDate:
+          type: string
+          description: 'ODS field AUTH_DT, Length 6, Format YYMMDD. '
+        authorizationFilterCode:
+          pattern: 'A|D|P| '
+          type: string
+          description: 'ODS field AUTH_FLTR_CD, Length 1. '
+          example: ' '
+        authorizationLevelCode:
+          type: string
+          description: 'ODS field AUTH_LEVL_CD, Length 1. '
+        authorizationLifeCycleCode:
+          type: string
+          description: 'ODS field AUTH_LIFE_CYCL_CD, Length 1. '
+        authorizationLifeCycleCount:
+          type: string
+          description: 'ODS field AUTH_LIFE_CYCL_CT, Length 2. '
+        authorizationLineId:
+          type: string
+          description: 'ODS field AUTH_LINE_ID, Length 4. '
+        authorizationMethodCode:
+          type: string
+          description: 'ODS field AUTH_MTHD_CD, Length 1. '
+        authorizationOverrideStrategyId:
+          type: string
+          description: 'ODS field AUTH_OVRR_STRT_ID, Length 4. '
+        debitCardAdviceStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_ADVC_STRT_RULE_ID, Length 4. '
+        debitCardBalanceStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_BAL_STRT_RULE_ID, Length 4. '
+        debitCardClassStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_CLSS_STRT_RULE_ID, Length 4. '
+        debitCardLimitStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_LIMT_STRT_RULE_ID, Length 4. '
+        debitCardStrategyEffectiveDate:
+          type: string
+          description: 'ODS field AUTH_PLUS_STRT_EFFC_DT, Length 10, Format YYYY-MM-DD. '
+        debitCardStrategyRollbackIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_STRT_RLLB_ID, Length 1. '
+        authorizationProcessingFromAccountCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_ACCT_CD, Length 2. '
+        authorizationProcessingToAccountCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_TO_ACCT_CD, Length 2. '
+        authorizationProcessingTransactionCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_TRAN_CD, Length 2. '
+        authorizationRegionUsedCode:
+          type: string
+          description: 'ODS field AUTH_REGN_USED_CD, Length 1. '
+        authorizationReferralQueueCode:
+          type: string
+          description: 'ODS field AUTH_RFRR_QUE_CD, Length 1. '
+        authorizationResponseDescriptionText:
+          type: string
+          description: 'ODS field AUTH_RSPN_DSCR_TX, Length 27. '
+        authorizationTime:
+          type: string
+          description: 'ODS field AUTH_TM, Length 6, Format HHMMSS. '
+        availableNetFundLimitAmount:
+          type: string
+          description: 'ODS field AVLB_NET_FUND_LIMT_AM, Length 17, Format 99999999999999.99. '
+        beforeAuthorizationAvailableCreditAmount:
+          type: string
+          description: 'ODS field BEFR_AUTH_AVLB_CRDT_AM, Length 16, Format 9999999999999999. '
+        behaviorScore:
+          type: string
+          description: 'ODS field BHVR_SCOR_NR, Length 3. '
+        cardSequenceNumber:
+          type: string
+          description: 'ODS field CARD_SQNC_NR, Length 3. '
+        cashDepositAmount:
+          type: string
+          description: 'ODS field CASH_DPST_AM, Length 15, Format 999999999999.99. '
+        cavvUcafAuthorizationResultCode:
+          type: string
+          description: 'ODS field CAVV_UCAF_AUTH_RSLT_CD, Length 1. '
+        checkDepositAmount:
+          type: string
+          description: 'ODS field CHCK_DPST_AM, Length 15, Format 999999999999.99. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CHD_ACCT_NR, Length 16. '
+        cardholderFileUsedCode:
+          type: string
+          description: 'ODS field CHD_FILE_USED_CD, Length 1. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        clientNumber:
+          type: string
+          description: 'ODS field CLNT_NR, Length 4. '
+        commercialCardDeclineReasonCode:
+          type: string
+          description: 'ODS field CMMR_DCLN_RESN_CD, Length 2. '
+        companyLevelDeclineReasonCode:
+          type: string
+          description: 'ODS field CMPN_LEVL_DCLN_RESN_CD, Length 1. '
+        companyLevelOverrideStrategyIdentifier:
+          type: string
+          description: 'ODS field CMPN_LEVL_OVRR_STGY_ID, Length 4. '
+        companyLevelOverrideStrategyLevelCode:
+          type: string
+          description: 'ODS field CMPN_LEVL_OVRR_STGY_LEVL_CD, Length 1. '
+        companyLevelSpendingLimitName:
+          type: string
+          description: 'ODS field CMPN_LEVL_SPND_LIMT_NM, Length 10. '
+        companyOverrideStrategyLevelCode:
+          type: string
+          description: 'ODS field CMPN_OVRR_STGY_LEVL_CD, Length 1. '
+        controlAccountAvailableCreditAmount:
+          type: string
+          description: 'ODS field CNTL_ACCT_AVLB_CRDT_AM, Length 16, Format 9999999999999999. '
+        controlAccountNumber:
+          type: string
+          description: 'ODS field CNTL_ACCT_NR, Length 16. '
+        controlIdentifier:
+          type: string
+          description: 'ODS field CNTL_ID, Length 5. '
+        cardVerificationValue:
+          type: string
+          description: 'ODS field CVV_PRCS_CD, Length 1. '
+        cardholderAuthenticationVerificationValue:
+          type: string
+          description: 'ODS field CVV_VRFC_CD, Length 1. '
+        debitAtmCashCheckCode:
+          type: string
+          description: 'ODS field DBT_ATM_CASH_CHCK_CD, Length 2. '
+        debitCardAuthorizationAdviceFlag:
+          type: string
+          description: 'ODS field DBT_AUTH_ADVC_CD, Length 1. '
+        debitPinAuthorizationSettlementDate:
+          type: string
+          description: 'ODS field DBT_AUTH_STTL_DT, Length 5, Format MM-DD. '
+        debitCardAvailableFundsAmount:
+          type: string
+          description: 'ODS field DBT_AVLB_FNDS_AM, Length 17, Format -9999999999999.99. '
+        debitCardBalanceSourceIdentifier:
+          type: string
+          description: 'ODS field DBT_BAL_SORC_LINE_ID, Length 4. '
+        debitCashBackAmount:
+          type: string
+          description: 'ODS field DBT_CASH_BACK_AM, Length 12, Format 999999999.99. '
+        debitCardDeclineReasonCode:
+          type: string
+          description: 'ODS field DBT_DCLN_RESN_CD, Length 2. '
+        debitCardFloorLimitCode:
+          type: string
+          description: 'ODS field DBT_FLOR_LIMT_CD, Length 1. '
+        debitCardLimitValidityCode:
+          type: string
+          description: 'ODS field DBT_LIMT_EDIT_CD, Length 1. '
+        debitCardPointOfSalePosEntryMode:
+          type: string
+          description: 'ODS field DBT_POS_ENTR_MODE_CD, Length 3. '
+        debitStandInReasonCode:
+          type: string
+          description: 'ODS field DBT_STND_RESN_CD, Length 1. '
+        debitTraceNumber:
+          type: string
+          description: 'ODS field DBT_TRAC_NR, Length 15. '
+        debitCardTransactionClassCode:
+          type: string
+          description: 'ODS field DBT_TRAN_INDC_CD, Length 4. '
+        declineLevelCode:
+          type: string
+          description: 'ODS field DCLN_LEVL_CD, Length 1. '
+        declineReasonCode:
+          type: string
+          description: 'ODS field DCLN_RESN_CD, Length 2. '
+        demandDepositAccountIdentifier:
+          type: string
+          description: 'ODS field DDA_ID, Length 17. '
+        departmentCode:
+          type: string
+          description: 'ODS field DEPT_CD, Length 5. '
+        departmentClassCode:
+          type: string
+          description: 'ODS field DEPT_CLSS_CD, Length 5. '
+        departmentSubClassCode:
+          type: string
+          description: 'ODS field DEPT_SUB_CLSS_CD, Length 5. '
+        debitConsumerAccountStatusIdentifier:
+          type: string
+          description: 'ODS field DPST_ACCT_STTS_ID, Length 1. '
+        depositLimitNumber:
+          type: string
+          description: 'ODS field DPST_LIMT_NR, Length 13, Format 9999999999999. '
+        depositLimitReasonCode:
+          type: string
+          description: 'ODS field DPST_LIMT_RESN_CD, Length 1. '
+        diversionEnteredUsageId:
+          type: string
+          description: 'ODS field DVRS_ENTR_USAG_ID, Length 1. '
+        diversionAccountNumber:
+          type: string
+          description: 'ODS field DVRT_ACCT_NR, Length 16. '
+        editLimitNumber:
+          type: string
+          description: 'ODS field EDIT_LIMT_NR, Length 16, Format 9999999999999999. '
+        editTestNumber:
+          type: string
+          description: 'ODS field EDIT_TEST_NR, Length 16, Format 9999999999999999. '
+        emvApplicationId:
+          type: string
+          description: 'ODS field EMV_APPL_ID, Length 1. '
+        emvCardVerificationMethodCode:
+          type: string
+          description: 'ODS field EMV_CVM_CD, Length 6. '
+        emvCardVerificationResultsCode:
+          type: string
+          description: 'ODS field EMV_CVR_CD, Length 12. '
+        emvTerminalCapabilityResults:
+          type: string
+          description: 'ODS field EMV_TRM_CD, Length 6. '
+        emvTerminalVerificationResultsCode:
+          type: string
+          description: 'ODS field EMV_TVR_CD, Length 12. '
+        enteredExpirationDate:
+          type: string
+          description: 'ODS field ENTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        expandedAuthorizationDeclineReasonCode:
+          type: string
+          description: 'ODS field EXPN_AUTH_DCLN_RESN_CD, Length 4. '
+        externalStatusCode:
+          type: string
+          description: 'ODS field EXTR_STTS_CD, Length 1. '
+        firstDataWalletIdentifier:
+          type: string
+          description: 'ODS field FD_WLLT_ID, Length 3. '
+        falconScoreCode:
+          type: string
+          description: 'ODS field FLCN_SCOR_CD, Length 1. '
+        fleetCode:
+          type: string
+          description: 'ODS field FLET_CD, Length 1. '
+        fleetIdentifier:
+          type: string
+          description: 'ODS field FLET_ID, Length 17. '
+        fraudScore:
+          type: string
+          description: 'ODS field FRAD_SCOR_NR, Length 3. '
+        highRiskIndicator:
+          type: string
+          description: 'ODS field HRSK_INDC_CD, Length 2. '
+        industryTransactionIdentifier:
+          type: string
+          description: 'ODS field INDS_TRAN_ID, Length 15. '
+        internalStatusCode:
+          type: string
+          description: 'ODS field INRL_STTS_CD, Length 1. '
+        issuerTraceNumber:
+          type: string
+          description: 'ODS field ISSR_TRAC_NR, Length 15. '
+        debitLedgerBalanceAmount:
+          type: string
+          description: 'ODS field LDGR_BAL_AM, Length 17, Format 99999999999999.99. '
+        depositLedgerBalanceCode:
+          type: string
+          description: 'ODS field LDGR_DPST_CD, Length 1. '
+        miscellaneousRecordNumber:
+          type: string
+          description: 'ODS field MISC_NR, Length 8. '
+        mixedDepositIndicator:
+          type: string
+          description: 'ODS field MIXD_DPST_IN, Length 1. '
+        merchantCity:
+          type: string
+          description: 'ODS field MRCH_CITY_NM, Length 13. '
+        merchantCategoryCode:
+          type: string
+          description: 'ODS field MRCH_CTGR_CD, Length 4. '
+        merchantCountryCode:
+          type: string
+          description: 'ODS field MRCH_CTRY_CD, Length 3. '
+        merchantName:
+          type: string
+          description: 'ODS field MRCH_NM, Length 25. '
+        merchantNumber:
+          type: string
+          description: 'ODS field MRCH_NR, Length 16. '
+        merchantPostalCode:
+          type: string
+          description: 'ODS field MRCH_PSTL_CD, Length 10. '
+        merchantStateProvince:
+          type: string
+          description: 'ODS field MRCH_ST_CD, Length 2. '
+        merchantZipCode:
+          type: string
+          description: 'ODS field MRCH_ZIP_CD, Length 9. '
+        companyAccountAvailableCreditAmount:
+          type: string
+          description: 'ODS field MSTR_ACCT_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        companyAccountNumber:
+          type: string
+          description: 'ODS field MSTR_ACCT_NR, Length 8. '
+        multipleDeclineAuthorizationLevel1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_1_CD, Length 1. '
+        multipleDeclineAuthorizationLevel2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_2_CD, Length 1. '
+        multipleDeclineAuthorizationLevel3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_3_CD, Length 1. '
+        multipleDeclineAuthorizationLevel4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_4_CD, Length 1. '
+        multipleDeclineLevel1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_1_CD, Length 1. '
+        multipleDeclineLevel2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_2_CD, Length 1. '
+        multipleDeclineLevel3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_3_CD, Length 1. '
+        multipleDeclineLevel4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_4_CD, Length 1. '
+        multipleDeclineLimit1Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_1_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit2Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_2_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit3Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_3_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit4Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_4_AM, Length 9, Format 999999.99. '
+        multipleDeclineReason1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_1_CD, Length 2. '
+        multipleDeclineReason2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_2_CD, Length 2. '
+        multipleDeclineReason3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_3_CD, Length 2. '
+        multipleDeclineReason4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_4_CD, Length 2. '
+        multipleDeclineReason1Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_1_TX, Length 27. '
+        multipleDeclineReason2Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_2_TX, Length 27. '
+        multipleDeclineReason3Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_3_TX, Length 27. '
+        multipleDeclineReason4Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_4_TX, Length 27. '
+        multipleDeclineTest1Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_1_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest2Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_2_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest3Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_3_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest4Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_4_AM, Length 9, Format 999999.99. '
+        multipleExtensionDeclineReason1Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_1_CD, Length 4. '
+        multipleExtensionDeclineReason2Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_2_CD, Length 4. '
+        multipleExtensionDeclineReason3Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_3_CD, Length 4. '
+        multipleExtensionDeclineReason4Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_4_CD, Length 4. '
+        netAvailableDepositAmount:
+          type: string
+          description: 'ODS field NET_DPST_AM, Length 15, Format 999999999999.99. '
+        originalAuthorizationAdjustmentAmountAppliedAmount:
+          type: string
+          description: 'ODS field ORGN_AUTH_ADJ_AM, Length 17, Format 99999999999999.99. '
+        overdraftCode:
+          type: string
+          description: 'ODS field OVER_DRFT_CD, Length 1. '
+        overdraftFeeAmount:
+          type: string
+          description: 'ODS field OVER_DRFT_FEE_AM, Length 15, Format 999999999999.99. '
+        payeeDataText:
+          type: string
+          description: 'ODS field PAYE_DATA_ID, Length 25. '
+        pinProcessorCode:
+          type: string
+          description: 'ODS field PIN_PRCS_CD, Length 1. '
+        pinUsageCode:
+          type: string
+          description: 'ODS field PIN_USAGE_CD, Length 1. '
+        pinVerificationCode:
+          type: string
+          description: 'ODS field PIN_VRFC_CD, Length 1. '
+        presentationInstrumentTypeCode:
+          type: string
+          description: 'ODS field PI_TYPE_CD, Length 2. '
+        trackDataCode:
+          type: string
+          description: 'ODS field PLST_TRCK_DATA_CD, Length 1. '
+        track1NameMatchCode:
+          type: string
+          description: 'ODS field PLST_TRCK_NAME_MTCH_CD, Length 1. '
+        posEntryModeCode:
+          type: string
+          description: 'ODS field POS_ENTR_MODE_CD, Length 2. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field PRIN_NR, Length 4. '
+        paymentSourceCode:
+          type: string
+          description: 'ODS field PYMT_SORC_CD, Length 2. '
+        paymentTypeCode:
+          type: string
+          description: 'ODS field PYMT_TYPE_CD, Length 2. '
+        reissueControlCode:
+          type: string
+          description: 'ODS field RESS_CNTL_CD, Length 1. '
+        requestorIdentifier:
+          type: string
+          description: 'ODS field RQST_ID, Length 11. '
+        splitShipmentCount:
+          type: string
+          description: 'ODS field SPLT_SHPM_CT, Length 3, Format 999. '
+        splitShipmentNumber:
+          type: string
+          description: 'ODS field SPLT_SHPM_NR, Length 3, Format 999. '
+        spendingLimitName:
+          type: string
+          description: 'ODS field SPND_LIMT_NM, Length 10. '
+        serviceRestrictionCode:
+          type: string
+          description: 'ODS field SRVC_RSTR_CD, Length 3. '
+        starAuthenticationProgramIdentifier:
+          type: string
+          description: 'ODS field STAR_ATHN_PGM_ID, Length 1. '
+        starProductIdentifier:
+          type: string
+          description: 'ODS field STAR_PRDT_ID, Length 1. '
+        superCompanyAvailableCreditAmount:
+          type: string
+          description: 'ODS field SUPR_CMPN_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        superCompanyIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_ID, Length 8. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYS_NR, Length 4. '
+        transitTransportationModeCode:
+          type: string
+          description: 'ODS field TNST_TRAN_MODE_CD, Length 2. '
+        transitTransactionTypeCode:
+          type: string
+          description: 'ODS field TNST_TRAN_TYPE_CD, Length 2. '
+        totalOutstandingDebitCheckAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DBT_CHCK_AM, Length 15, Format -99999999999.99. '
+        totalOutstandingDebitTransactionAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DBT_TRAN_AM, Length 17, Format -9999999999999.99. '
+        totalOutstandingDepositAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DPST_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingDepositCount:
+          type: string
+          description: 'ODS field TOTL_OTST_DPST_CT, Length 5, Format 99999. '
+        totalOutstandingNetDepositAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_NET_DPST_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingNetTransferAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_NET_TRNS_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingPinAuthorizationAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_PIN_AUTH_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingPreAuthorizationAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_PRTH_AM, Length 17, Format 99999999999999.99. '
+        transactedAccountNumber:
+          type: string
+          description: 'ODS field TRAN_ACCT_NR, Length 19. '
+        transactionCode:
+          type: string
+          description: 'ODS field TRAN_CD, Length 2. '
+        transactionSourceIdentifier:
+          type: string
+          description: 'ODS field TRAN_SORC_ID, Length 3. '
+        terminalIdentifier:
+          type: string
+          description: 'ODS field TRMN_ID, Length 4. '
+        transferToConsumerAccount:
+          type: string
+          description: 'ODS field TRNS_TO_DDA_ACCT_ID, Length 17. '
+        walletBusinessName:
+          type: string
+          description: 'ODS field WLLT_BSNS_NM, Length 30. '
+        walletIdentifier:
+          type: string
+          description: 'ODS field WLLT_ID, Length 3. '
+        onlineRegionIdentifier:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Online Region Identifier. ODS field name ONLN_REGN_ID, Length
+            3
+          example: IaY
+        approveDecIineIndicator:
+          type: string
+          description: Approve Decline Indicator. ODS field name APPR_DEC_IN, Length
+            1
+        authRequestTypeCode:
+          type: string
+          description: Auth request Type Code. ODS field name AUTH_RQST_TYPE_CD, Length
+            1
+        bruteForceCode:
+          type: string
+          description: Brute Force Code. ODS field name BRUT_FORC_CD, Length 1
+        powerMethodUseCode:
+          type: string
+          description: Power Method Use Code. ODS field name PWR_MTHD_USE_CD, Length
+            1
+        accountNumber:
+          type: string
+          description: 'ODS field ACCT_NR, Length 19. '
+        authPlusResultCode:
+          type: string
+          description: 'ODS field AUTH_PLUS_RSLT_CD, Length 1. '
+        authorizationTypeCode:
+          type: string
+          description: 'ODS field AUTH_TYPE_CD, Length 1. '
+        debitDropMessageDate:
+          type: string
+          description: 'ODS field DBT_ACH_DROP_DT, Length 10, Format YYYY-MM-DD. '
+        debitDropMessageTime:
+          type: string
+          description: 'ODS field DBT_ACH_DROP_TM, Length 8, Format HH:MM:SS. '
+        debitCheckAccountEditResultCode:
+          type: string
+          description: 'ODS field DBT_CHCK_ACCT_EDIT_RSLT_CD, Length 1. '
+        debitCheckAdvancedCustomerSupportCode:
+          type: string
+          description: 'ODS field DBT_CHCK_ADVN_CUST_SPPR_CD, Length 1. '
+        debitCheckAvailableFundsAffectedCode:
+          type: string
+          description: 'ODS field DBT_CHCK_AVLB_FUND_AFFC_CD, Length 1. '
+        debitCheckBalanceSourceCode:
+          type: string
+          description: 'ODS field DBT_CHCK_BAL_SORC_CD, Length 4. '
+        debitCheckClientPaymentDecisionCode:
+          type: string
+          description: 'ODS field DBT_CHCK_CLNT_PYMT_DCSN_CD, Length 1. '
+        debitCheckClientReturnReasonCode:
+          type: string
+          description: 'ODS field DBT_CHCK_CLNT_RTRN_RESN_CD, Length 1. '
+        debitCheckClientTransmissionCode:
+          type: string
+          description: 'ODS field DBT_CHCK_CLNT_TRMS_CD, Length 1. '
+        debitCheckCompareSignatureCode:
+          type: string
+          description: 'ODS field DBT_CHCK_CMPR_SGNT_CD, Length 1. '
+        debitCheckCurrentBatchNumber:
+          type: string
+          description: 'ODS field DBT_CHCK_CRRN_BTCH_NR, Length 13. '
+        debitCheckDemandDepositAccountId:
+          type: string
+          description: 'ODS field DBT_CHCK_DDA_ID, Length 17. '
+        debitCheckDemandDepositAccountLevelCode:
+          type: string
+          description: 'ODS field DBT_CHCK_DDA_LEVL_CD, Length 1. '
+        debitCheckEditStrategyLineIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_EDIT_STGY_LINE_ID, Length 4. '
+        debitCheckFileAccountResultCode:
+          type: string
+          description: 'ODS field DBT_CHCK_FILE_ACCT_RSLT_CD, Length 1. '
+        debitCheckFundResultCode:
+          type: string
+          description: 'ODS field DBT_CHCK_FUND_RSLT_CD, Length 1. '
+        debitCheckHandlingStrategyLineIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_HNDL_STGY_LINE_ID, Length 4. '
+        debitCheckMicrAccountNumber:
+          type: string
+          description: 'ODS field DBT_CHCK_MICR_ACCT_NR, Length 17. '
+        debitCheckNumber:
+          type: string
+          description: 'ODS field DBT_CHCK_NR, Length 15. '
+        debitCheckOptionClientFileOneCode:
+          type: string
+          description: 'ODS field DBT_CHCK_OPTN_CLNT_FILE_ONE_CD, Length 1. '
+        debitCheckOptionClientFileTwoCode:
+          type: string
+          description: 'ODS field DBT_CHCK_OPTN_CLNT_FILE_TWO_CD, Length 1. '
+        debitCheckOriginIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_ORGN_ID, Length 1. '
+        debitCheckPayeeDate:
+          type: string
+          description: 'ODS field DBT_CHCK_PAYE_DT, Length 5, Format MM-DD. '
+        debitCheckPayeeTaxCode:
+          type: string
+          description: 'ODS field DBT_CHCK_PAYE_TAX_CD, Length 3. '
+        debitCheckPendingEditCode:
+          type: string
+          description: 'ODS field DBT_CHCK_PNDN_EDIT_CD, Length 1. '
+        debitCheckPostDate:
+          type: string
+          description: 'ODS field DBT_CHCK_POST_DT, Length 10, Format YYYY-MM-DD. '
+        debitCheckPrimaryClientFileCode:
+          type: string
+          description: 'ODS field DBT_CHCK_PRMR_CLNT_FILE_CD, Length 1. '
+        debitCheckPaymentStrategyLineIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_PYMN_STGY_LINE_ID, Length 4. '
+        debitCheckRangeResultCode:
+          type: string
+          description: 'ODS field DBT_CHCK_RANG_RSLT_CD, Length 1. '
+        debitCheckRangeStrategyLineIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_RANG_STGY_LINE_ID, Length 4. '
+        debitCheckSegmentIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_SGMN_ID, Length 2. '
+        debitCheckSpecialHandlingOneCode:
+          type: string
+          description: 'ODS field DBT_CHCK_SPCL_HNDL_ONE_CD, Length 2. '
+        debitCheckSpecialHandlingTwoCode:
+          type: string
+          description: 'ODS field DBT_CHCK_SPCL_HNDL_TWO_CD, Length 2. '
+        debitCheckSpecialHandlingThreeCode:
+          type: string
+          description: 'ODS field DBT_CHCK_SPCL_HNDL_THRE_CD, Length 2. '
+        debitCheckSpecialHandlingFourCode:
+          type: string
+          description: 'ODS field DBT_CHCK_SPCL_HNDL_FOUR_CD, Length 2. '
+        debitCheckStatementCode:
+          type: string
+          description: 'ODS field DBT_CHCK_STMT_CD, Length 1. '
+        debitCheckStopPaymentResultCode:
+          type: string
+          description: 'ODS field DBT_CHCK_STOP_PAY_RSLT_CD, Length 1. '
+        debitCheckStatusCode:
+          type: string
+          description: 'ODS field DBT_CHCK_STTS_CD, Length 2. '
+        debitCheckTransactionCode:
+          type: string
+          description: 'ODS field DBT_CHCK_TRAN_CD, Length 2. '
+        debitCheckTransactionNetFundsAmount:
+          type: string
+          description: 'ODS field DBT_CHCK_TRAN_NET_FUND_AM, Length 15, Format -99999999999.99. '
+        debitCheckTransitRoutingNumber:
+          type: string
+          description: 'ODS field DBT_CHCK_TRNS_RTNG_NR, Length 9. '
+        debitCheckUniqueItemIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_UNIQ_ITEM_ID, Length 17. '
+        debitCheckUniversalStrategyLineIdentifier:
+          type: string
+          description: 'ODS field DBT_CHCK_UNVR_STGY_LINE_ID, Length 4. '
+        debitCheckWorkDate:
+          type: string
+          description: 'ODS field DBT_CHCK_WORK_DT, Length 7, Format YYYYDDD. '
+        debitCourtesyFundAmount:
+          type: string
+          description: ODS field DBT_CRTS_FND_AM, Length 17, Format 9999999999999.99
+        debitCourtesyFundChangeAmount:
+          type: string
+          description: ODS field DBT_CRTS_FND_CHNG_AM, Length 17, Format 9999999999999.99
+        debitGrossFundChangeAmount:
+          type: string
+          description: ODS field DBT_GRSS_FND_CHNG_AM, Length 17, Format 99999999999999.99
+        debitOverdraftFundAmount:
+          type: string
+          description: ODS field DBT_OVRD_FND_AM, Length 17, Format 99999999999999.99
+        debitOverdraftFundChangeAmount:
+          type: string
+          description: ODS field DBT_OVRD_FND_CHNG_AM, Length 17, Format 99999999999999.99
+        debitOverdraftTypeCode:
+          type: string
+          description: 'ODS field DBT_OVRD_TYPE_CD, Length 2. '
+        fraudulentAuthorizationIndicator:
+          type: string
+          description: 'ODS field FRDL_AUTH_IN, Length 1. '
+        fsaEligibleAmount:
+          type: string
+          description: 'ODS field FSA_ELGB_AM, Length 15, Format 999999999999.99. '
+        fundBalanceAuthorizationOneAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_ONE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceAuthorizationTwoAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_TWO_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceAuthorizationThreeAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_THRE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceAuthorizationFourAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_FOUR_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceAuthorizationFiveAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_FIVE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceAuthorizationSixAmount:
+          type: string
+          description: 'ODS field FUND_BAL_AUTH_SIX_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuyOneAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_ONE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuyTwoAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_TWO_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuyThreeAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_THRE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuyFourAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_FOUR_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuyFiveAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_FIVE_AM, Length 17, Format 99999999999999.99. '
+        fundBalanceOpenToBuySixAmount:
+          type: string
+          description: 'ODS field FUND_BAL_OTB_SIX_AM, Length 17, Format 99999999999999.99. '
+        healthcareDentalAmount:
+          type: string
+          description: 'ODS field HC_DNTL_AM, Length 15, Format 999999999999.99. '
+        healthcareIiasTransactionTypeCode:
+          type: string
+          description: 'ODS field HC_IIAS_TRAN_TYPE_CD, Length 1. '
+        healthcareMedicalAmount:
+          type: string
+          description: 'ODS field HC_MDCL_AM, Length 15, Format 999999999999.99. '
+        healthcarePrescriptionAmount:
+          type: string
+          description: 'ODS field HC_PRSC_AM, Length 15, Format 999999999999.99. '
+        healthcareVisionAmount:
+          type: string
+          description: 'ODS field HC_VISN_AM, Length 15, Format 999999999999.99. '
+        merchantCategoryOverrideCode:
+          type: string
+          description: 'ODS field MCC_OVRR_CD, Length 4. '
+        merchantTerminalIdentifier:
+          type: string
+          description: 'ODS field MRCH_TRMN_ID, Length 8. '
+        multipurseRecordSequenceNumber:
+          type: string
+          description: 'ODS field MTP_RCRD_SQNC_NR, Length 5. '
+        multipurseTableIdentifier:
+          type: string
+          description: 'ODS field MTP_TABL_ID, Length 8. '
+        pharmacyBenefitsManagerClaimMatchCode:
+          type: string
+          description: 'ODS field PHRM_BNFT_MNGR_MTCH_CD, Length 1. '
+        pinAuthorizationMessageCode:
+          type: string
+          description: 'ODS field PIN_AUTH_MSSG_CD, Length 2. '
+        promotionBalanceOneIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_ONE_ID, Length 7, Format 9999999. '
+        promotionBalanceTwoIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_TWO_ID, Length 7, Format 9999999. '
+        promotionBalanceThreeIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_THRE_ID, Length 7, Format 9999999. '
+        promotionBalanceFourIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_FOUR_ID, Length 7, Format 9999999. '
+        promotionBalanceFiveIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_FIVE_ID, Length 7, Format 9999999. '
+        promotionBalanceSixIdentifier:
+          type: string
+          description: 'ODS field PRMT_BAL_SIX_ID, Length 7, Format 9999999. '
+        promotionOneIdentifier:
+          type: string
+          description: 'ODS field PRMT_ONE_ID, Length 8. '
+        promotionTwoIdentifier:
+          type: string
+          description: 'ODS field PRMT_TWO_ID, Length 8. '
+        promotionThreeIdentifier:
+          type: string
+          description: 'ODS field PRMT_THRE_ID, Length 8. '
+        promotionFourIdentifier:
+          type: string
+          description: 'ODS field PRMT_FOUR_ID, Length 8. '
+        promotionFiveIdentifier:
+          type: string
+          description: 'ODS field PRMT_FIVE_ID, Length 8. '
+        promotionSixIdentifier:
+          type: string
+          description: 'ODS field PRMT_SIX_ID, Length 8. '
+        rightTimeMultipurseDecrementCode:
+          type: string
+          description: 'ODS field RT_MTP_DCRM_CD, Length 1. '
+        spendingLimitAccumulatorAmount:
+          type: string
+          description: 'ODS field SPND_LIMT_ACCM_AM, Length 17, Format 99999999999999999. '
+        spendingLimitAmount:
+          type: string
+          description: 'ODS field SPND_LIMT_AM, Length 15, Format 999999999999999. '
+        totalOutstandingDebitAuthorizationAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DBT_AUTH_AM, Length 17, Format -9999999999999.99. '
+        superCompanySystemIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_SYS_ID, Length 4. '
+        superCompanyPrincipalIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_PRIN_ID, Length 4. '
+        superCompanyAgentIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_AGNT_ID, Length 4. '
+        enteredNontransactingTokenIdentifier:
+          type: string
+          description: ODS field TOKN_ENTR_ID, Length 19
+        accountNontransactingTokenIdentifier:
+          type: string
+          description: ODS field TOKN_ACCT_ID, Length 19
+        controlAccountNontransactingTokenIdentifier:
+          type: string
+          description: ODS field TOKN_CNTL_ACCT_NR, Length 19
+        diversionAccountNontransactingTokenIdentifier:
+          type: string
+          description: ODS field TOKN_DVRT_ACCT_NR, Length 19
+        transactedAccountNontransactingTokenIdentifier:
+          type: string
+          description: ODS field TOKN_TRAN_ACCT_NR, Length 19
+        cardholderVerificationMethod1Code:
+          type: string
+          description: 'Cardholder Verification Method 1 Code. ODS field name CHD_VRFC_MTHD_1_CD,
+            Length 1 Code representing the first cardholder verification method used
+            for authorization transactions initiated from a cardholder device at a
+            point-of-sale. Valid values are:
+
+            0 = Default
+
+            1 = Unknown
+
+            2 = None
+
+            3 = Signature
+
+            4 = Online PIN
+
+            5 = Offline PIN or passcode
+
+            6 = Cardholder device code
+
+            7 = Fingerprint biometric verified by cardholder device
+
+            8 = Cardholder device pattern'
+        cardholderVerificationMethod2Code:
+          type: string
+          description: 'Cardholder Verification Method 2 Code. ODS field name CHD_VRFC_MTHD_2_CD,
+            Length 1 Code representing the second cardholder verification method used
+            for authorization transactions initiated from a cardholder device at a
+            point-of-sale. Valid values are:
+
+            0 = Default
+
+            1 = Unknown
+
+            2 = None
+
+            3 = Signature
+
+            4 = Online PIN
+
+            5 = Offline PIN or passcode
+
+            6 = Cardholder device code
+
+            7 = Fingerprint biometric verified by cardholder device
+
+            8 = Cardholder device pattern'
+        accountFundingTransactionIndicator:
+          type: string
+          description: "  ODS field name ACCT_FNDN_TRAN_IN, Length 1 Code representing\
+            \ whether the transaction is an account funding transaction.\n Valid codes:\n\
+            \ N - Not an account funding transaction\n Y - Account funding transaction"
+        actionNumber:
+          type: string
+          description: '  ODS field name ACTN_NR, Length 5 Reserved for restricted
+            use.'
+        authorizationRequestCryptogramVerificationResultCode:
+          type: string
+          description: '  ODS field name ARQC_RSLT_CD, Length 1 Code representing
+            the result of the authorization request cryptogram verification.'
+        businessRuleIdentifier:
+          type: string
+          description: '  ODS field name BSNS_RULE_ID, Length 4 Reserved for restricted
+            use.'
+        buyerIdentifier:
+          type: string
+          description: '  ODS field name BUYR_ID, Length 5 Reserved for restricted
+            use.'
+        cardVerificationValue2ResultCode:
+          type: string
+          description: "  ODS field name CVV2_CVC2_RSLT_CD, Length 1 Code representing\
+            \ the response returned in the authorization response message.\n Valid\
+            \ codes: C - The dCVV2 value matched. \nD - The dCVV2 value did not match.\
+            \ \nK - The dCVV2 value matched with merchant participation.\n  L - The\
+            \ dCVV2 value did not match with merchant participation. \nM - The CVV2/CVC2\
+            \ value matched the value on the account record.\n  N - The CVV2/CVC2\
+            \ value did not match the value on the account record.\n  P - The CVV2/CVC2\
+            \ value was not processed. \nS - The CVV2 value was on the plastic, but\
+            \ it was not submitted with the authorization request."
+        emvDiscoverContactlessCardVerificationResultCode:
+          type: string
+          description: "  ODS field name EMV_CVR_DISC_CTL_CD , Length 4 Code representing\
+            \ Europay Mastercard Visa (EMV) Card Verification Results\n (CVR) information\
+            \ for Discover contactless transactions "
+        visaExtendedStandInProcessingDeclinedReasonCode:
+          type: string
+          description: "  ODS field name EXTN_STIP_RESN_CD, Length 1 Visa-assigned\
+            \ code identifying the extended STIP/Switch reason code for a declined\
+            \ transaction.\n\n Valid codes:\n 2 - Missing expiration date\n 3 - VSDC\
+            \ default response code decline (CAM fail)\n 4 - CVV2 default response\
+            \ code decline\n 5 - Declined key-entered transaction in STIP\n 6 - Risky\
+            \ country response code\n 7 - Interlink pre-authorization completion history\n\
+            \ 8 - OCT rule decline\n 9 - Domestic PIN at POS set to decline in STIP\n\
+            \ A - AA score greater than value specified by issuer\n B - AA score greater\
+            \ than STIP MCC threshold\n C - Processed by Smarter STIP\n blank - Data\
+            \ not present."
+        fiservTokenProvisioningResponseCode:
+          type: string
+          description: '  ODS field name FD_RSPN_CD, Length 2 Identifier of the Fiserv-assigned
+            response code for token provisioning transactions'
+        fraudMethodUseCode:
+          type: string
+          description: '  ODS field name FRAD_MTHD_USE_CD, Length 1 This field is
+            reserved for internal Fiserv use.'
+        letterPageLineCount:
+          type: string
+          description: '  ODS field name LINE_NR, Length 5 Number of Lines Total count
+            of lines on the specified page of a letter'
+        merchantAcquirerIdentifier:
+          type: string
+          description: "  ODS field name MRCH_ACQR_ID, Length 6 Merchant\u2019s identifier\
+            \ of the acquirer."
+        tokenMessageReasonCode:
+          type: string
+          description: "  ODS field name MSSG_RESN_CD , Length 4  Code describing\
+            \ the action taken by Visa or Mastercard on the token message.\n\n Visa\
+            \ valid codes:\n 3700 - The token was created.\n The System logs this\
+            \ message reason code as a TN token type.\n 3701 - The token was deactivated.\n\
+            \ The System logs this message reason code as a TM token type."
+        provisionResultCode:
+          type: string
+          description: '  ODS field name PRVS_RSLT_CD, Length 1  Reserved for restricted
+            use'
+        visaStandInProcessingReasonCode:
+          type: string
+          description: '  ODS field name STIP_SWTC_RESN_CD, Length 4 Code representing
+            the reason Visa STIP responded for the issuer or the reason Visa Switch
+            generated an advice. '
+        tokenStatusCode:
+          type: string
+          description: "  ODS field name TOKN_STTS_CD, Length 2 American Express valid\
+            \ codes:\n 00 - Active\n Visa valid codes:\n A - Active for payment\n\
+            \ I - Inactive for payment, not yet activated"
+        traumaIndicator:
+          type: string
+          description: "  ODS field name TRAM_IN, Length 1  Code representing whether\
+            \ the vendor product response code or trauma rule was used to make the\
+            \ authorization decision.\n\nValid values are:\n T = Trauma is used\n\
+            \ Space = No trauma used\n Default value is: Space."
+    CardAuthorizationsRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        authorizationApprovalCode:
+          pattern: ^.{0,6}?$
+          type: string
+          description: 'Authorization approval code, Length 6. '
+          example: '*'
+        authorizationTypeCode:
+          pattern: ^.{0,1}?$
+          type: string
+          description: "Authorization type code, Length 1.\n#### Valid Codes:\n**E**\
+            \ \u2013 Estimated.\n**I** \u2013 Incremental. "
+          example: ''
+        authorizationDate:
+          pattern: ^[0-9|\-]{0,10}?$
+          type: string
+          description: 'Date the authorization occurred. Format YYMMDD. '
+          example: 66167||4
+        authorizationDateEnd:
+          pattern: ^[0-9|\-]{0,10}?$
+          type: string
+          description: 'End date the authorization occurred, when authorizationDateRelationalOperator
+            is BETWEEN. Format YYMMDD. '
+          example: 696562--11
+        authorizationDateRelationalOperator:
+          type: string
+          description: 'Authorization date relational operator. Default is EQUAL. '
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: LESS_THAN_OR_EQUAL
+        authorizationAmount:
+          pattern: ^([0-9]|\.|\s){0,17}$
+          type: string
+          description: 'Amount of the authorization. Format 99999999999999.99. '
+          example: "00\t83268\v86\v"
+        authorizationAmountEnd:
+          pattern: ^([0-9]|\.|\s){0,17}$
+          type: string
+          description: 'End amount of the authorization, when authorizationAmountRelationalOperator
+            is BETWEEN. Format 99999999999999.99. '
+          example: "216\t76"
+        authorizationAmountRelationalOperator:
+          type: string
+          description: 'Authorization amount relational operator. Default is EQUAL. '
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: LESS_THAN
+        authorizationTime:
+          pattern: ^(([0-2][0-9])([0-6][0-9])([0-6][0-9]))?$
+          type: string
+          description: 'Authorization time, Format HHMMSS. '
+          example: '244137'
+        authorizationResponseDescriptionText:
+          pattern: ^.{0,27}?$
+          type: string
+          description: 'Text stating whether the authorization was granted or declined.
+            Length 27. '
+          example: "_7\vO(s,&zvqr^E4>r#V"
+        debitCardLimitStrategyRuleIdentifier:
+          pattern: ^.{0,4}?$
+          type: string
+          description: 'Identifier of a debit card''s authorization limit strategy.
+            Length 4. '
+          example: '@4@'
+        authorizationOverrideStrategyIdentifier:
+          pattern: ^.{0,4}?$
+          type: string
+          description: 'Client-defined identifier of the authorization override (AOV),
+            Commercial Card authorization override (COV), or Debit Auth Plus strategy
+            used. Length 4. '
+          example: wMOB
+        authorizationLifeCycleCount:
+          pattern: ^.{0,2}?$
+          type: string
+          description: 'Count of day, hours, or minutes when the preauthorization
+            debit transaction and the holding of available funds expires. The value
+            in the authorizationLifeCycleCode field determines whether this field
+            is days, hours, or minutes. Length 2. '
+          example: "\f"
+        authorizationLifeCycleCountEnd:
+          pattern: ^.{0,2}?$
+          type: string
+          description: 'End count of day, hours, or minutes when the preauthorization
+            debit transaction and holding of available funds expires, when authorizationLifeCycleCountRelationalOperator
+            is BETWEEN. Length 2. '
+          example: '>'
+        authorizationLifeCycleCountRelationalOperator:
+          type: string
+          description: 'Authorization life cycle count relational operator. Default
+            is EQUAL. '
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: BETWEEN
+        addressVerificationServiceResponseCode:
+          pattern: ^[A-Z|\s]{0,1}?$
+          type: string
+          description: 'Visa-assigned code representing Address Verification Service
+            (AVS) response.
+
+            #### Valid Codes:
+
+            **A** - Address matches; ZIP code does not match.
+
+            **B** - Street addresses match for international transaction, postal code
+            not verified due to incompatible formats.
+
+            **C** - Street address and postal code not verified for international
+            transaction due to incompatible formats.
+
+            **D** - Street addresses and postal codes match for international transaction.
+
+            **E** - Transaction ineligible for AVS.
+
+            **F** - Address does not compare and five-digit ZIP code does compare.
+            This code is valid for Visa transactions initiated by First Data merchants.
+
+            **G** - Address information not verified for international transaction;
+            global non-AVS participant.
+
+            **I** - Reserved for future use.
+
+            **M** - Street addresses and postal codes match for international transaction.
+            This code is valid for Visa transactions initiated by First Data merchants.
+
+            **N** - Neither address nor ZIP code matches.
+
+            **P** - Postal codes match for international transaction, street address
+            not verified due to incompatible formats.
+
+            **R** - Reenter; AVS unavailable.
+
+            **S** - AVS is not supported.
+
+            **U** - Address information not verified for domestic transaction.
+
+            **W** - Nine-digit ZIP code matches; address does not match.
+
+            **X** - Address and 9-digit ZIP code match.
+
+            **Y** - Address and 5-digit ZIP code match.
+
+            **Z** - Three- or five-digit ZIP code matches; address does not match. '
+          example: ''
+        acquirerNetworkIdentifier:
+          pattern: ^[A-Z|\s]{0,3}$
+          type: string
+          description: 'Code representing the network or network''s service that accepted
+            the transaction for authorization processing.
+
+            #### Valid Codes:
+
+            **AXS** - STAR AccessSM solution.
+
+            **SRF** - STAR RapidFlashSM solution.
+
+            **STR** - STAR Network.
+
+            Additional network and service codes may appear in this field. '
+          example: "\vN"
+        demandDepositAccountIdentifier:
+          pattern: ^.{0,17}?$
+          type: string
+          description: 'Identifier of the demand deposit account. Length 17. '
+          example: "O''{.X,\t8DFYZ\t"
+        debitCardDeclineReasonCode:
+          pattern: ^.{0,2}?$
+          type: string
+          description: 'Code representing why a debit card authorization was declined.
+            Length 2. '
+          example: "\f"
+        debitCardBalanceSourceIdentifier:
+          pattern: ^.{0,4}?$
+          type: string
+          description: 'Code representing the line used to supply the balance for
+            this transaction. Length 4. '
+          example: ''
+        transactionCode:
+          pattern: ^.{0,2}?$
+          type: string
+          description: 'Code representing the type of transaction authorization.
+
+            #### Valid Codes:
+
+            **AA** - Authorization adjustment.
+
+            **AP** - Preauthorization request approved.
+
+            **CA** - Cash advance authorization approved.
+
+            **CD** - Cash advance authorization declined.
+
+            **CE** - Cash advance authorization approved by expansion.
+
+            **CO** - Override declined cash advance.
+
+            **CP** - Cash advance authorization approved by positive identification.
+
+            **CS** - Cash referral.
+
+            **CT** - Cash advance authorization approved by name.
+
+            **CV** - Cash approval by VIP.
+
+            **CX** - Cash advance authorization manually declined.
+
+            **DA** - Duplicate authorization.
+
+            **DC** - Cash authorization approved without issuer contact.
+
+            **DM** - Merchandise authorization approved without issuer contact.
+
+            **DP** - Preauthorization request denied.
+
+            **IA** - Issuer''s adjustment.
+
+            **MA** - Merchandise authorization approved.
+
+            **MC** - In-store return.
+
+            **MD** - Merchandise authorization declined.
+
+            **ME** - Merchandise authorization approved by expansion.
+
+            **MI** - Right-time payment.
+
+            **MO** - Override declined merchandise authorization.
+
+            **MP** - Merchandise authorization approved by positive identification.
+
+            **MR** - Right-time pay/reversal.
+
+            **MS** - Merchandise referral.
+
+            **MT** - Merchandise authorization approved by name.
+
+            **MV** - Merchandise approval by VIP.
+
+            **MX** - Merchandise authorization manually declined.
+
+            **PA** - Permanent authorization request.
+
+            **PP** - Visa(R) and MasterCard(R) person-to-person payment transaction
+            approval.
+
+            **PR** - Visa and MasterCard person-to-person payment transaction reversal.
+
+            **PX** - Visa and MasterCard person-to-person payment transaction decline.
+
+            **PZ** - Permanent authorization adjustment.
+
+            **QD** - Reserved for restricted use.
+
+            **QQ** - Reserved for restricted use.
+
+            **QR** - Reserved for restricted use.
+
+            **VA** - Private label ETC return posted at the time of return.
+
+            **XC** - Manual override cash advance authorization.
+
+            **XM** - Manual override merchandise authorization. '
+          example: cy
+        merchantCategoryCode:
+          pattern: ^.{0,4}?$
+          type: string
+          description: 'Code representing the merchant''s line of business. Length
+            4. '
+          example: X5`q
+        pinVerificationCode:
+          pattern: ^[A-Z|\s]{0,1}?$
+          type: string
+          description: 'Code indicating whether a PIN was verified.
+
+            #### Valid Codes:
+
+            **I** - Verification performed by Interchange.
+
+            **O** - Verification performed using method other than PIN.
+
+            **R** - Verification performed by CPU acquirer.
+
+            **U** - First Data unable to perform verification.
+
+            **V** - Verification performed by First Data.
+
+            **X** - Declined PIN on ATM balance inquiry. '
+          example: ''
+        posEntryModeCode:
+          pattern: ^.{0,2}?$
+          type: string
+          description: 'Code representing how the merchant entered the transaction
+            at the point of sale.
+
+            #### Valid Codes for MasterCard:
+
+            **00** - Entry mode unknown.
+
+            **01** - Manual input; no terminal.
+
+            **02** - Magnetic stripe reader input.
+
+            **03** - Entry via bar code reader.
+
+            **04** - Entry via optical character recognition (OCR).
+
+            **05** - Entry via chip.
+
+            **06** - Key-entered input.
+
+            **07** - PAN auto-entry via contactless M/Chip.
+
+            **09** - PAN entry via electronic commerce, including remote chip.
+
+            **79** - Chip card at a chip-capable terminal was unable to process transaction
+            using data on the chip or magnetic stripe; entry was manual.
+
+            **80** - Chip card at a chip-capable terminal was unable to process transactions
+            using data on the chip; terminal defaulted to magnetic stripe read.
+
+            **81** - Entry via electronic commerce, including chip.
+
+            **90** - Automatic entry via magnetic stripe; full track data has been
+            read without alteration or truncation.
+
+            **91** - PAN auto-entry via contactless magnetic stripe.
+
+            **S** - Electronic commerce, no security, channel encrypted, or SET without
+            cardholder certificate.
+
+            **T** - Electronic commerce, SET with cardholder certificate.
+
+            #### Valid Codes for Visa:
+
+            **00** - Terminal not used.
+
+            **01** - Key-entered input.
+
+            **02** - Magnetic stripe read; track 2 when known or when the terminal
+            makes no distinction between track 1 and track 2.
+
+            **03** - Entry via bar code read.
+
+            **04** - Entry via optical character recognition (OCR).
+
+            **05** - Integrated circuit card read; CVV or ICVV data reliable.
+
+            **06** - Track 1 read.
+
+            **07** - Proximity payment originating using VSDC chip data rules.
+
+            **84** - MICR reader.
+
+            **90** - Complete magnetic stripe read and transmitted (CVV).
+
+            **91** - Proximity payment originating using magnetic stripe data rules.
+
+            **95** - Integrated circuit card read; CVV or ICVV data unreliable. This
+            code is used to indicate the magnetic stripe image may be unreliable and
+            that accurate CVV or iCVV processing may not be possible.
+
+            **96** - Stored value from pre-registered checkout service. '
+          example: +
+        walletIdentifier:
+          pattern: ^.{0,3}?$
+          type: string
+          description: 'Code representing the origination of a MasterCard(R) or American
+            Express wallet transaction.
+
+            #### Valid Codes:
+
+            **FX** - Android Pay.
+
+            **YK** - Apple Pay.
+
+            **103** - Wallet Service Provider 1 - This value is present in issuer-optional,
+            real-time messages for tokenization requests and notification. '
+          example: xH,
+        authorizationFilterCode:
+          pattern: ^(A|D|P| )?$
+          type: string
+          description: "Valid codes: A - Aged\nD - Declined/Does not affect account\n\
+            P - Pending\n Whitespace - Affects account\n"
+          example: ''
+        powerMethodUseCode:
+          pattern: ^.{0,1}?$
+          type: string
+          description: 'Power Method Use Code, Length 1.
+
+            '
+          example: x
+        merchantName:
+          pattern: ^.{0,25}?$
+          type: string
+          description: 'Code representing the merchant''s name. Length 25.
+
+            '
+          example: '%\2^fJ[mbp?T''YZ!6a["7'
+        merchantNumber:
+          pattern: ^.{0,16}?$
+          type: string
+          description: 'Code representing the merchant''s number. Length 16.
+
+            '
+          example: $RZp0#og>@y,
+    CardAuthorizationsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        authorizations:
+          type: array
+          xml:
+            wrapped: true
+          items:
+            $ref: '#/components/schemas/CardAuthorizations'
+    CardSecurityVerification:
+      type: object
+      properties:
+        cardExpirationDate:
+          type: string
+          description: Card Expiration Date. ODS field CRD_EXP_DT, Length 4.
+        cardSecurityReturnNumber:
+          type: string
+          description: Card Security Return Number
+        cardSecurityReturnText:
+          type: string
+          description: Card Security Return Text
+        convertedEnteredId:
+          type: string
+          description: Converted Entered Identifier. ODS field CNVR_ENTR_ID, Length
+            19.
+        enteredPiId:
+          type: string
+          description: Entered Presentation  Instrument Identifier , Identifierof
+            the customer's presentation instrument
+    CardSecurityVerificationRequest:
+      required:
+      - cardSecurityCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/PresentationIdOnlyHeader'
+        cardSecurityCode:
+          type: string
+          description: Numeric value to be validated as the CVV2/CVC2 for the plastic
+        expirationDate:
+          type: string
+          description: 'Date the customer plastic expires. Format MMYY. If you do
+            not enter a month and year, this parameter defaults to zeros. '
+        expirationDateYyMm:
+          type: string
+          description: 'Date the customer plastic expires. Format YYMM. If you do
+            not enter a month and year, this parameter defaults to zeros. '
+        omaha:
+          type: boolean
+          description: 'Boolean switch to hit Omaha or NE Network. Default: true for
+            omaha.'
+        verifyCard:
+          type: boolean
+          description: Boolean value true by defaulttrue  -> returns true or falsefalse
+            -> returns list of verified card details
+    CardSecurityVerificationResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        valid:
+          type: boolean
+          description: Is the security code for the entered plastic valid
+        cardSecurityVerificationList:
+          type: array
+          description: List of CardSecurityVerification SOAP needs
+          items:
+            $ref: '#/components/schemas/CardSecurityVerification'
+    CompanyAuthStrategyDetailFields:
+      type: object
+      properties:
+        agentIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a Principal Identifier
+            that is used to group accounts together for processing and reporting,
+            Length 4
+        authorizationParameterIdentifier:
+          type: string
+          description: Client-defined identifier of the authorization parameter set,
+            Length 4
+        authorizationStrategyIdentifier:
+          type: string
+          description: Client-defined identifier of the authorization strategy, Length
+            4
+        companyIdentifier:
+          type: string
+          description: Identifier of the company, Length 8
+        countryCode:
+          type: string
+          description: Code representing the country in which a transaction must take
+            place in order for the authorization request to be processed according
+            to this strategy record, Length 3
+        dayHourIdentifier:
+          type: string
+          description: Client-defined identifier of the assigned authorization day
+            hour restriction, Length 8
+        decisionTableRangeZipCode:
+          type: string
+          description: "First three digits of the ZIP or postal code area in which\
+            \ a transaction must take place in order to be processed according to\
+            \ this strategy record. \nThe universal code (999) represents all ZIP\
+            \ and postal code areas."
+        descriptionText:
+          type: string
+          description: Client-defined text describing the item, Length 40
+        detailStatusCode:
+          type: string
+          description: 'Code on a pending record representing the type of changes
+            displayed in a detail row, Length 15.
+
+            #### Valid codes:
+
+            **PENDING** - Existing item that will be added during nightly processing
+            ADD
+
+            **PENDING** - Existing item that will be changed during nightly processing
+            UPDATE
+
+            Spaces in this field indicate no pending changes.'
+        diversionAccountIdentifier:
+          type: string
+          description: "Identifier of the account to which customer transactions are\
+            \ diverted\n You cannot enter a subaccount number in this field, Length\
+            \ 16"
+        fleetDataIndicator:
+          type: string
+          description: 'Code representing how the System responds when a vehicle or
+            driver ID is missing from an authorization request, Length 1
+
+            #### Valid codes:
+
+            **A** - Override the value set in the Missing Fleet Data Option parameter
+            in the Commercial Card section (AO AC CC) of the Product Control File
+            and approve the authorization if the vehicle or driver ID is not sent
+            with the authorization.
+
+            **D** - Override the value set in the Missing Fleet Data Option parameter
+            in the Commercial Card section (AO AC CC) of the Product Control File
+            and decline the authorization if the vehicle or driver ID is not sent
+            with the authorization.
+
+            **blank** - Use the value set in the Missing Fleet Data Option parameter.'
+        includeExcludeCode:
+          type: string
+          description: "Code determining whether to approve (include) or decline (exclude)\
+            \ authorizations for the MCC, country, and ZIP code in the MRCH_CTGR_CODE_RANG_TX,\
+            \ ISO_CTRY_CD, and PSTL_CD fields, Length 1 \n#### Valid codes:\n**E**\
+            \ - Exclude transactions with this MCC, country, and ZIP code combination.\
+            \ Decline the authorization.\n**I** - Include transactions with this MCC,\
+            \ country, and ZIP code combination. Continue processing the authorization."
+        lastUpdateDate:
+          type: string
+          description: Date this item was last updated, Length 8
+        lastUpdateTime:
+          type: string
+          description: Time this item was last updated, Length 6
+        merchantCategoryCodeRangeIdentifier:
+          type: string
+          description: Range of merchant category codes in which a transaction must
+            take place in order for the authorization request to be processed according
+            to this strategy record. The universal code (9999) represents all MCC
+            codes, Length 8
+        principalIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting,
+            Length 4
+        recordSourceCode:
+          type: string
+          description: 'Code representing the type of record, Length 8
+
+            #### Valid codes:
+
+            **MASTER** - Master record
+
+            **PENDING** - Pending record'
+        recordStatusCode:
+          type: string
+          description: "Code representing the status of a record, Length 1\n#### Valid\
+            \ codes: \n **A** - Added **D** - Deleted **U** - Updated"
+        spendingLimitDiversionUsageCode:
+          type: string
+          description: 'Code determining whether the System checks the spending limits
+            for the diversion or entered account when processing an authorization,
+            Length 1
+
+            #### Valid codes:
+
+            **D** - Use the diversion account
+
+            **E** - Use the entered account'
+        spendingLimitGroupIdentifier:
+          type: string
+          description: Client-defined identifier of the commercial card spending limit
+            group, Length 10
+        strategyInUseCode:
+          type: string
+          description: "Code designating whether a record is in use.\n #### Valid\
+            \ Codes: \n **0** - Record not in use\n**1** - Record in use"
+        systemIdentifier:
+          type: string
+          description: First Data-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting, Length 4
+        vendorListIdentifier:
+          type: string
+          description: Client-defined identifier of a specific list of merchants at
+            which employees can use their commercial cards, Length 4
+    CompanyAuthStrategyDetailResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        companyAuthStrategyDetailFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanyAuthStrategyDetailFields'
+    CompanyAuthStrategyRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - 6kHvda8GTq
+          - gO7laZZKcH
+          - nKABKeT45j
+          - H6VRlwTT89
+          - S0XKFWSfr5
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '53195152927038039965'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '37262727838305960755615100'
+        systemIdentifier:
+          type: string
+          description: First Data-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting, Length 4
+        principalIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting,
+            Length 4
+        agentIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a Principal Identifier
+            that is used to group accounts together for processing and reporting,
+            Length 4
+        companyIdentifier:
+          type: string
+          description: Identifier of the company, Length 8
+        authorizationStrategyIdentifiers:
+          type: array
+          description: A List of One or Two Client-defined identifier(s) of the authorization
+            strategy, Length 4
+          items:
+            type: string
+    CompanyAuthStrategySummaryFields:
+      type: object
+      properties:
+        agentIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a Principal Identifier
+            that is used to group accounts together for processing and reporting,
+            Length 4
+        authorizationStrategyIdentifier:
+          type: string
+          description: Client-defined identifier of the authorization strategy, Length
+            4
+        companyIdentifier:
+          type: string
+          description: Identifier of the company, Length 8
+        descriptionText:
+          type: string
+          description: Client-defined text describing the item, Length 40
+        lastUpdateDate:
+          type: string
+          description: Date this item was last updated, Length 8
+        lastUpdateOperatorIdentifier:
+          type: string
+          description: Code representing the person who last updated this item, Length
+            3
+        lastUpdateTerminalIdentifier:
+          type: string
+          description: Code representing the terminal used to last update this item,
+            Length 4
+        lastUpdateTime:
+          type: string
+          description: Time this item was last updated, Length 6
+        principalIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting,
+            Length 4
+        strategyInUseCode:
+          type: string
+          description: "Code designating whether a record is in use.\n #### Valid\
+            \ Codes: \n **0** - Record not in use\n**1** - Record in use"
+        summaryStatusCode:
+          type: string
+          description: "Code on a summary list representing the status of any pending\
+            \ changes to a record, Length 15. \n#### Valid Codes: \n**PENDING ADD**\
+            \ - New item that will be added during nightly processing \n**PENDING**\
+            \ - Existing item that will be deleted during nightly processing DELETE\n\
+            **PENDING** - Existing item that will be changed during nightly processing\
+            \ UPDATE\nSpaces in this field indicate no pending changes.\nThe System\
+            \ creates a pending record when you add, update, or delete a master record.\
+            \ A pending record becomes part of the master record after nightly processing.\
+            \ \nThe System only uses master records when processing authorizations."
+        systemIdentifier:
+          type: string
+          description: First Data-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting, Length 4
+    CompanyAuthStrategySummaryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        companyAuthStrategySummaryFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanyAuthStrategySummaryFields'
+    CompanyAuthStrategyUpdateRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        systemIdentifier:
+          type: string
+          description: First Data-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting, Length 4
+        principalIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting,
+            Length 4
+        agentIdentifier:
+          type: string
+          description: Client-defined identifier of the level within a Principal Identifier
+            that is used to group accounts together for processing and reporting,
+            Length 4
+        companyIdentifier:
+          type: string
+          description: Identifier of the company, Length 8
+        authorizationStrategyIdentifier:
+          type: string
+          description: A Client-defined identifier of the authorization strategy,
+            Length 4
+        recordSourceCode:
+          type: string
+          description: 'Code representing the type of record, Length 8
+
+            #### Valid codes:
+
+            **MASTER** - Master record
+
+            **PENDING** - Pending record'
+        descriptionText:
+          type: string
+          description: Client-defined text describing the item, Length 40
+        oldMerchantCategoryCodeRangeText:
+          type: array
+          description: Old Range of merchant category codes in which a transaction
+            must take place in order for the authorization request to be processed
+            according to this strategy record. The universal code (9999) represents
+            all MCC codes, Length 8
+          items:
+            type: string
+        oldIsoCountryCode:
+          type: array
+          description: Old Code representing the country in which a transaction must
+            take place in order for the authorization request to be processed according
+            to this strategy record, Length 3
+          items:
+            type: string
+        oldPostalCode:
+          type: array
+          description: "Old First three digits of the ZIP or postal code area in which\
+            \ a transaction must take place in order to be processed according to\
+            \ this strategy record. \nThe universal code (999) represents all ZIP\
+            \ and postal code areas."
+          items:
+            type: string
+        newMerchantCategoryCodeRangeText:
+          type: array
+          description: New Range of merchant category codes in which a transaction
+            must take place in order for the authorization request to be processed
+            according to this strategy record. The universal code (9999) represents
+            all MCC codes, Length 8
+          items:
+            type: string
+        newIsoCountryCode:
+          type: array
+          description: New Code representing the country in which a transaction must
+            take place in order for the authorization request to be processed according
+            to this strategy record, Length 3
+          items:
+            type: string
+        newPostalCode:
+          type: array
+          description: "New First three digits of the ZIP or postal code area in which\
+            \ a transaction must take place in order to be processed according to\
+            \ this strategy record. \nThe universal code (999) represents all ZIP\
+            \ and postal code areas."
+          items:
+            type: string
+        includeExcludeCode:
+          type: array
+          description: "Code determining whether to approve (include) or decline (exclude)\
+            \ authorizations for the MCC, country, and ZIP code in the MRCH_CTGR_CODE_RANG_TX,\
+            \ ISO_CTRY_CD, and PSTL_CD fields, Length 1 \n#### Valid codes:\n**E**\
+            \ - Exclude transactions with this MCC, country, and ZIP code combination.\
+            \ Decline the authorization.\n**I** - Include transactions with this MCC,\
+            \ country, and ZIP code combination. Continue processing the authorization."
+          items:
+            type: string
+        authorizationParameterIdentifier:
+          type: array
+          description: Client-defined identifier of the authorization parameter set,
+            Length 4
+          items:
+            type: string
+        spendingLimitGroupIdentifier:
+          type: array
+          description: Client-defined identifier of the commercial card spending limit
+            group, Length 10
+          items:
+            type: string
+        vendorListIdentifier:
+          type: array
+          description: Client-defined identifier of a specific list of merchants at
+            which employees can use their commercial cards, Length 4
+          items:
+            type: string
+        diversionAccountIdentifier:
+          type: array
+          description: "Identifier of the account to which customer transactions are\
+            \ diverted\n You cannot enter a subaccount number in this field, Length\
+            \ 16"
+          items:
+            type: string
+        diversionEnterCode:
+          type: array
+          items:
+            type: string
+        dayHourIdentifier:
+          type: array
+          description: Client-defined identifier of the assigned authorization day
+            hour restriction, Length 8
+          items:
+            type: string
+        fleetDataIndicator:
+          type: array
+          description: 'Code representing how the System responds when a vehicle or
+            driver ID is missing from an authorization request, Length 1
+
+            #### Valid codes:
+
+            **A** - Override the value set in the Missing Fleet Data Option parameter
+            in the Commercial Card section (AO AC CC) of the Product Control File
+            and approve the authorization if the vehicle or driver ID is not sent
+            with the authorization.
+
+            **D** - Override the value set in the Missing Fleet Data Option parameter
+            in the Commercial Card section (AO AC CC) of the Product Control File
+            and decline the authorization if the vehicle or driver ID is not sent
+            with the authorization.
+
+            **blank** - Use the value set in the Missing Fleet Data Option parameter.'
+          items:
+            type: string
+    OriginalAuthorizationHistoryFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        acquirerIcaBin:
+          type: string
+          description: 'ODS field ACQR_ICA_BIN_NR, Length 6. '
+        acquirerNetworkIdentifier:
+          type: string
+          description: 'ODS field ACQR_NTWK_ID, Length 3. '
+        addressVerificationServiceResponseCode:
+          type: string
+          description: 'ODS field ADDR_VRFC_CD, Length 1. '
+        adviceStandInReasonCode:
+          type: string
+          description: 'ODS field ADVC_STND_RESN_CD, Length 1. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGNT_NR, Length 4. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID, Length 19. '
+        authorizationApprovalCode:
+          type: string
+          description: 'ODS field APPR_CD, Length 6. '
+        authorizationActionCode:
+          type: string
+          description: 'ODS field AUTH_ACTN_CD, Length 1. '
+        authorizationAmount:
+          type: string
+          description: 'ODS field AUTH_AM, Length 17, Format 99999999999999.99. '
+        authorizationCharacteristicsIndicator:
+          type: string
+          description: 'ODS field AUTH_CHRC_INDC_CD, Length 1. '
+        authorizationDate:
+          type: string
+          description: 'ODS field AUTH_DT, Length 6, Format YYMMDD. '
+        authorizationFilterCode:
+          pattern: 'A|D|P| '
+          type: string
+          description: 'ODS field AUTH_FLTR_CD, Length 1. '
+          example: A
+        authorizationLevelCode:
+          type: string
+          description: 'ODS field AUTH_LEVL_CD, Length 1. '
+        authorizationLifeCycleCode:
+          type: string
+          description: 'ODS field AUTH_LIFE_CYCL_CD, Length 1. '
+        authorizationLifeCycleCount:
+          type: string
+          description: 'ODS field AUTH_LIFE_CYCL_CT, Length 2. '
+        authorizationLineId:
+          type: string
+          description: 'ODS field AUTH_LINE_ID, Length 4. '
+        authorizationMethodCode:
+          type: string
+          description: 'ODS field AUTH_MTHD_CD, Length 1. '
+        authorizationOverrideStrategyId:
+          type: string
+          description: 'ODS field AUTH_OVRR_STRT_ID, Length 4. '
+        debitCardAdviceStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_ADVC_STRT_RULE_ID, Length 4. '
+        debitCardBalanceStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_BAL_STRT_RULE_ID, Length 4. '
+        debitCardClassStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_CLSS_STRT_RULE_ID, Length 4. '
+        debitCardLimitStrategyRuleIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_LIMT_STRT_RULE_ID, Length 4. '
+        debitCardStrategyEffectiveDate:
+          type: string
+          description: 'ODS field AUTH_PLUS_STRT_EFFC_DT, Length 10, Format YYYY-MM-DD. '
+        debitCardStrategyRollbackIdentifier:
+          type: string
+          description: 'ODS field AUTH_PLUS_STRT_RLLB_ID, Length 1. '
+        authorizationProcessingFromAccountCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_ACCT_CD, Length 2. '
+        authorizationProcessingToAccountCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_TO_ACCT_CD, Length 2. '
+        authorizationProcessingTransactionCode:
+          type: string
+          description: 'ODS field AUTH_PRCS_TRAN_CD, Length 2. '
+        authorizationRegionUsedCode:
+          type: string
+          description: 'ODS field AUTH_REGN_USED_CD, Length 1. '
+        authorizationReferralQueueCode:
+          type: string
+          description: 'ODS field AUTH_RFRR_QUE_CD, Length 1. '
+        authorizationResponseDescriptionText:
+          type: string
+          description: 'ODS field AUTH_RSPN_DSCR_TX, Length 27. '
+        authorizationTime:
+          type: string
+          description: 'ODS field AUTH_TM, Length 6, Format HHMMSS. '
+        availableNetFundLimitAmount:
+          type: string
+          description: 'ODS field AVLB_NET_FUND_LIMT_AM, Length 17, Format 99999999999999.99. '
+        beforeAuthorizationAvailableCreditAmount:
+          type: string
+          description: 'ODS field BEFR_AUTH_AVLB_CRDT_AM, Length 16, Format 9999999999999999. '
+        behaviorScore:
+          type: string
+          description: 'ODS field BHVR_SCOR_NR, Length 3. '
+        cardSequenceNumber:
+          type: string
+          description: 'ODS field CARD_SQNC_NR, Length 3. '
+        cashDepositAmount:
+          type: string
+          description: 'ODS field CASH_DPST_AM, Length 15, Format 999999999999.99. '
+        cavvUcafAuthorizationResultCode:
+          type: string
+          description: 'ODS field CAVV_UCAF_AUTH_RSLT_CD, Length 1. '
+        checkDepositAmount:
+          type: string
+          description: 'ODS field CHCK_DPST_AM, Length 15, Format 999999999999.99. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CHD_ACCT_NR, Length 16. '
+        cardholderFileUsedCode:
+          type: string
+          description: 'ODS field CHD_FILE_USED_CD, Length 1. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        clientNumber:
+          type: string
+          description: 'ODS field CLNT_NR, Length 4. '
+        commercialCardDeclineReasonCode:
+          type: string
+          description: 'ODS field CMMR_DCLN_RESN_CD, Length 2. '
+        companyLevelDeclineReasonCode:
+          type: string
+          description: 'ODS field CMPN_LEVL_DCLN_RESN_CD, Length 1. '
+        companyLevelOverrideStrategyIdentifier:
+          type: string
+          description: 'ODS field CMPN_LEVL_OVRR_STGY_ID, Length 4. '
+        companyLevelOverrideStrategyLevelCode:
+          type: string
+          description: 'ODS field CMPN_LEVL_OVRR_STGY_LEVL_CD, Length 1. '
+        companyLevelSpendingLimitName:
+          type: string
+          description: 'ODS field CMPN_LEVL_SPND_LIMT_NM, Length 10. '
+        companyOverrideStrategyLevelCode:
+          type: string
+          description: 'ODS field CMPN_OVRR_STGY_LEVL_CD, Length 1. '
+        controlAccountAvailableCreditAmount:
+          type: string
+          description: 'ODS field CNTL_ACCT_AVLB_CRDT_AM, Length 16, Format 9999999999999999. '
+        controlAccountNumber:
+          type: string
+          description: 'ODS field CNTL_ACCT_NR, Length 16. '
+        controlIdentifier:
+          type: string
+          description: 'ODS field CNTL_ID, Length 5. '
+        cardVerificationValue:
+          type: string
+          description: 'ODS field CVV_PRCS_CD, Length 1. '
+        cardholderAuthenticationVerificationValue:
+          type: string
+          description: 'ODS field CVV_VRFC_CD, Length 1. '
+        debitAtmCashCheckCode:
+          type: string
+          description: 'ODS field DBT_ATM_CASH_CHCK_CD, Length 2. '
+        debitCardAuthorizationAdviceFlag:
+          type: string
+          description: 'ODS field DBT_AUTH_ADVC_CD, Length 1. '
+        debitPinAuthorizationSettlementDate:
+          type: string
+          description: 'ODS field DBT_AUTH_STTL_DT, Length 5, Format MM-DD. '
+        debitCardAvailableFundsAmount:
+          type: string
+          description: 'ODS field DBT_AVLB_FNDS_AM, Length 17, Format -9999999999999.99. '
+        debitCardBalanceSourceIdentifier:
+          type: string
+          description: 'ODS field DBT_BAL_SORC_LINE_ID, Length 4. '
+        debitCashBackAmount:
+          type: string
+          description: 'ODS field DBT_CASH_BACK_AM, Length 12, Format 999999999.99. '
+        debitCardDeclineReasonCode:
+          type: string
+          description: 'ODS field DBT_DCLN_RESN_CD, Length 2. '
+        debitCardFloorLimitCode:
+          type: string
+          description: 'ODS field DBT_FLOR_LIMT_CD, Length 1. '
+        debitCardLimitValidityCode:
+          type: string
+          description: 'ODS field DBT_LIMT_EDIT_CD, Length 1. '
+        debitCardPointOfSalePosEntryMode:
+          type: string
+          description: 'ODS field DBT_POS_ENTR_MODE_CD, Length 3. '
+        debitStandInReasonCode:
+          type: string
+          description: 'ODS field DBT_STND_RESN_CD, Length 1. '
+        debitTraceNumber:
+          type: string
+          description: 'ODS field DBT_TRAC_NR, Length 15. '
+        debitCardTransactionClassCode:
+          type: string
+          description: 'ODS field DBT_TRAN_INDC_CD, Length 4. '
+        declineLevelCode:
+          type: string
+          description: 'ODS field DCLN_LEVL_CD, Length 1. '
+        declineReasonCode:
+          type: string
+          description: 'ODS field DCLN_RESN_CD, Length 2. '
+        demandDepositAccountIdentifier:
+          type: string
+          description: 'ODS field DDA_ID, Length 17. '
+        departmentCode:
+          type: string
+          description: 'ODS field DEPT_CD, Length 5. '
+        departmentClassCode:
+          type: string
+          description: 'ODS field DEPT_CLSS_CD, Length 5. '
+        departmentSubClassCode:
+          type: string
+          description: 'ODS field DEPT_SUB_CLSS_CD, Length 5. '
+        debitConsumerAccountStatusIdentifier:
+          type: string
+          description: 'ODS field DPST_ACCT_STTS_ID, Length 1. '
+        depositLimitNumber:
+          type: string
+          description: 'ODS field DPST_LIMT_NR, Length 13, Format 9999999999999. '
+        depositLimitReasonCode:
+          type: string
+          description: 'ODS field DPST_LIMT_RESN_CD, Length 1. '
+        diversionEnteredUsageId:
+          type: string
+          description: 'ODS field DVRS_ENTR_USAG_ID, Length 1. '
+        diversionAccountNumber:
+          type: string
+          description: 'ODS field DVRT_ACCT_NR, Length 16. '
+        editLimitNumber:
+          type: string
+          description: 'ODS field EDIT_LIMT_NR, Length 16, Format 9999999999999999. '
+        editTestNumber:
+          type: string
+          description: 'ODS field EDIT_TEST_NR, Length 16, Format 9999999999999999. '
+        emvApplicationId:
+          type: string
+          description: 'ODS field EMV_APPL_ID, Length 1. '
+        emvCardVerificationMethodCode:
+          type: string
+          description: 'ODS field EMV_CVM_CD, Length 6. '
+        emvCardVerificationResultsCode:
+          type: string
+          description: 'ODS field EMV_CVR_CD, Length 12. '
+        emvTerminalCapabilityResults:
+          type: string
+          description: 'ODS field EMV_TRM_CD, Length 6. '
+        emvTerminalVerificationResultsCode:
+          type: string
+          description: 'ODS field EMV_TVR_CD, Length 12. '
+        enteredExpirationDate:
+          type: string
+          description: 'ODS field ENTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        expandedAuthorizationDeclineReasonCode:
+          type: string
+          description: 'ODS field EXPN_AUTH_DCLN_RESN_CD, Length 4. '
+        externalStatusCode:
+          type: string
+          description: 'ODS field EXTR_STTS_CD, Length 1. '
+        firstDataWalletIdentifier:
+          type: string
+          description: 'ODS field FD_WLLT_ID, Length 3. '
+        falconScoreCode:
+          type: string
+          description: 'ODS field FLCN_SCOR_CD, Length 1. '
+        fleetCode:
+          type: string
+          description: 'ODS field FLET_CD, Length 1. '
+        fleetIdentifier:
+          type: string
+          description: 'ODS field FLET_ID, Length 17. '
+        fraudScore:
+          type: string
+          description: 'ODS field FRAD_SCOR_NR, Length 3. '
+        highRiskIndicator:
+          type: string
+          description: 'ODS field HRSK_INDC_CD, Length 2. '
+        industryTransactionIdentifier:
+          type: string
+          description: 'ODS field INDS_TRAN_ID, Length 15. '
+        internalStatusCode:
+          type: string
+          description: 'ODS field INRL_STTS_CD, Length 1. '
+        issuerTraceNumber:
+          type: string
+          description: 'ODS field ISSR_TRAC_NR, Length 15. '
+        debitLedgerBalanceAmount:
+          type: string
+          description: 'ODS field LDGR_BAL_AM, Length 17, Format 99999999999999.99. '
+        depositLedgerBalanceCode:
+          type: string
+          description: 'ODS field LDGR_DPST_CD, Length 1. '
+        miscellaneousRecordNumber:
+          type: string
+          description: 'ODS field MISC_NR, Length 8. '
+        mixedDepositIndicator:
+          type: string
+          description: 'ODS field MIXD_DPST_IN, Length 1. '
+        merchantCity:
+          type: string
+          description: 'ODS field MRCH_CITY_NM, Length 13. '
+        merchantCategoryCode:
+          type: string
+          description: 'ODS field MRCH_CTGR_CD, Length 4. '
+        merchantCountryCode:
+          type: string
+          description: 'ODS field MRCH_CTRY_CD, Length 3. '
+        merchantName:
+          type: string
+          description: 'ODS field MRCH_NM, Length 25. '
+        merchantNumber:
+          type: string
+          description: 'ODS field MRCH_NR, Length 16. '
+        merchantPostalCode:
+          type: string
+          description: 'ODS field MRCH_PSTL_CD, Length 10. '
+        merchantStateProvince:
+          type: string
+          description: 'ODS field MRCH_ST_CD, Length 2. '
+        merchantZipCode:
+          type: string
+          description: 'ODS field MRCH_ZIP_CD, Length 9. '
+        companyAccountAvailableCreditAmount:
+          type: string
+          description: 'ODS field MSTR_ACCT_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        companyAccountNumber:
+          type: string
+          description: 'ODS field MSTR_ACCT_NR, Length 8. '
+        multipleDeclineAuthorizationLevel1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_1_CD, Length 1. '
+        multipleDeclineAuthorizationLevel2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_2_CD, Length 1. '
+        multipleDeclineAuthorizationLevel3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_3_CD, Length 1. '
+        multipleDeclineAuthorizationLevel4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_AUTH_LEVL_4_CD, Length 1. '
+        multipleDeclineLevel1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_1_CD, Length 1. '
+        multipleDeclineLevel2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_2_CD, Length 1. '
+        multipleDeclineLevel3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_3_CD, Length 1. '
+        multipleDeclineLevel4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_LEVL_4_CD, Length 1. '
+        multipleDeclineLimit1Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_1_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit2Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_2_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit3Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_3_AM, Length 9, Format 999999.99. '
+        multipleDeclineLimit4Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_LIMT_4_AM, Length 9, Format 999999.99. '
+        multipleDeclineReason1Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_1_CD, Length 2. '
+        multipleDeclineReason2Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_2_CD, Length 2. '
+        multipleDeclineReason3Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_3_CD, Length 2. '
+        multipleDeclineReason4Code:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_4_CD, Length 2. '
+        multipleDeclineReason1Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_1_TX, Length 27. '
+        multipleDeclineReason2Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_2_TX, Length 27. '
+        multipleDeclineReason3Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_3_TX, Length 27. '
+        multipleDeclineReason4Text:
+          type: string
+          description: 'ODS field MULT_DCLN_RESN_4_TX, Length 27. '
+        multipleDeclineTest1Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_1_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest2Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_2_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest3Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_3_AM, Length 9, Format 999999.99. '
+        multipleDeclineTest4Amount:
+          type: string
+          description: 'ODS field MULT_DCLN_TEST_4_AM, Length 9, Format 999999.99. '
+        multipleExtensionDeclineReason1Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_1_CD, Length 4. '
+        multipleExtensionDeclineReason2Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_2_CD, Length 4. '
+        multipleExtensionDeclineReason3Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_3_CD, Length 4. '
+        multipleExtensionDeclineReason4Code:
+          type: string
+          description: 'ODS field MULT_EXTN_DCLN_RESN_4_CD, Length 4. '
+        netAvailableDepositAmount:
+          type: string
+          description: 'ODS field NET_DPST_AM, Length 15, Format 999999999999.99. '
+        originalAuthorizationAdjustmentAmountAppliedAmount:
+          type: string
+          description: 'ODS field ORGN_AUTH_ADJ_AM, Length 17, Format 99999999999999.99. '
+        overdraftCode:
+          type: string
+          description: 'ODS field OVER_DRFT_CD, Length 1. '
+        overdraftFeeAmount:
+          type: string
+          description: 'ODS field OVER_DRFT_FEE_AM, Length 15, Format 999999999999.99. '
+        payeeDataText:
+          type: string
+          description: 'ODS field PAYE_DATA_ID, Length 25. '
+        pinProcessorCode:
+          type: string
+          description: 'ODS field PIN_PRCS_CD, Length 1. '
+        pinUsageCode:
+          type: string
+          description: 'ODS field PIN_USAGE_CD, Length 1. '
+        pinVerificationCode:
+          type: string
+          description: 'ODS field PIN_VRFC_CD, Length 1. '
+        presentationInstrumentTypeCode:
+          type: string
+          description: 'ODS field PI_TYPE_CD, Length 2. '
+        trackDataCode:
+          type: string
+          description: 'ODS field PLST_TRCK_DATA_CD, Length 1. '
+        track1NameMatchCode:
+          type: string
+          description: 'ODS field PLST_TRCK_NAME_MTCH_CD, Length 1. '
+        posEntryModeCode:
+          type: string
+          description: 'ODS field POS_ENTR_MODE_CD, Length 2. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field PRIN_NR, Length 4. '
+        paymentSourceCode:
+          type: string
+          description: 'ODS field PYMT_SORC_CD, Length 2. '
+        paymentTypeCode:
+          type: string
+          description: 'ODS field PYMT_TYPE_CD, Length 2. '
+        reissueControlCode:
+          type: string
+          description: 'ODS field RESS_CNTL_CD, Length 1. '
+        requestorIdentifier:
+          type: string
+          description: 'ODS field RQST_ID, Length 11. '
+        splitShipmentCount:
+          type: string
+          description: 'ODS field SPLT_SHPM_CT, Length 3, Format 999. '
+        splitShipmentNumber:
+          type: string
+          description: 'ODS field SPLT_SHPM_NR, Length 3, Format 999. '
+        spendingLimitName:
+          type: string
+          description: 'ODS field SPND_LIMT_NM, Length 10. '
+        serviceRestrictionCode:
+          type: string
+          description: 'ODS field SRVC_RSTR_CD, Length 3. '
+        starAuthenticationProgramIdentifier:
+          type: string
+          description: 'ODS field STAR_ATHN_PGM_ID, Length 1. '
+        starProductIdentifier:
+          type: string
+          description: 'ODS field STAR_PRDT_ID, Length 1. '
+        superCompanyAvailableCreditAmount:
+          type: string
+          description: 'ODS field SUPR_CMPN_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        superCompanyIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_ID, Length 8. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYS_NR, Length 4. '
+        transitTransportationModeCode:
+          type: string
+          description: 'ODS field TNST_TRAN_MODE_CD, Length 2. '
+        transitTransactionTypeCode:
+          type: string
+          description: 'ODS field TNST_TRAN_TYPE_CD, Length 2. '
+        totalOutstandingDebitCheckAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DBT_CHCK_AM, Length 15, Format -99999999999.99. '
+        totalOutstandingDebitTransactionAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DBT_TRAN_AM, Length 17, Format -9999999999999.99. '
+        totalOutstandingDepositAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_DPST_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingDepositCount:
+          type: string
+          description: 'ODS field TOTL_OTST_DPST_CT, Length 5, Format 99999. '
+        totalOutstandingNetDepositAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_NET_DPST_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingNetTransferAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_NET_TRNS_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingPinAuthorizationAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_PIN_AUTH_AM, Length 17, Format 99999999999999.99. '
+        totalOutstandingPreAuthorizationAmount:
+          type: string
+          description: 'ODS field TOTL_OTST_PRTH_AM, Length 17, Format 99999999999999.99. '
+        transactedAccountNumber:
+          type: string
+          description: 'ODS field TRAN_ACCT_NR, Length 19. '
+        transactionCode:
+          type: string
+          description: 'ODS field TRAN_CD, Length 2. '
+        transactionSourceIdentifier:
+          type: string
+          description: 'ODS field TRAN_SORC_ID, Length 3. '
+        terminalIdentifier:
+          type: string
+          description: 'ODS field TRMN_ID, Length 4. '
+        transferToConsumerAccount:
+          type: string
+          description: 'ODS field TRNS_TO_DDA_ACCT_ID, Length 17. '
+        walletBusinessName:
+          type: string
+          description: 'ODS field WLLT_BSNS_NM, Length 30. '
+        walletIdentifier:
+          type: string
+          description: 'ODS field WLLT_ID, Length 3. '
+        onlineRegionIdentifier:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Online Region Identifier. ODS field name ONLN_REGN_ID, Length
+            3
+          example: aOF
+        approveDecIineIndicator:
+          type: string
+          description: Approve Decline Indicator. ODS field name APPR_DEC_IN, Length
+            1
+        authRequestTypeCode:
+          type: string
+          description: Auth request Type Code. ODS field name AUTH_RQST_TYPE_CD, Length
+            1
+        bruteForceCode:
+          type: string
+          description: Brute Force Code. ODS field name BRUT_FORC_CD, Length 1
+        powerMethodUseCode:
+          type: string
+          description: Power Method Use Code. ODS field name PWR_MTHD_USE_CD, Length
+            1
+    OriginalAuthorizationHistoryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        acquirerNetworkIdentifier:
+          type: string
+          description: 'Code representing the network or network''s service that accepted
+            the transaction for authorization processing. Valid Codes: AXS - STAR
+            AccessSM solution. SRF - STAR RapidFlashSM solution. STR - STAR Network.
+            blank - Unidentified network or service. Additional network and service
+            codes may appear in this field. Length 3. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'Client-assigned alternate account identifier. Length 19. '
+        presentationInstrumentTypeCode:
+          type: string
+          description: 'Code determining the categorization of a Presentation Instrument
+            by its primary physical or virtual characteristics. Valid Codes: 01 -
+            Plastic Card, 02 - Smart Card (Chip Enabled), 03 - Check (includes Convenience
+            Check), 04 - Coupon, 05 - Transponder (Chip Enabled), 06 - E-Wallet, 07
+            - Virtual Plastic, 08 - Mini Card, 99 - Default Value Fraud Detection
+            Work Center. '
+        authorizationDate:
+          type: string
+          description: 'Date the authorization occurred. ODS Default Format: YYMMDD. '
+        authorizationDateEnd:
+          type: string
+          description: 'End date the authorization occurred. When provided, the service
+            will use BETWEEN with authorizationDate and authorizationDateEnd. ODS
+            Default Format: YYMMDD. '
+        authorizationTime:
+          type: string
+          description: 'Authorization time, Format HHMMSS. '
+        issuerTraceNumber:
+          type: string
+          description: 'First Data-assigned identifier of a transaction associated
+            with an authorization. Length 15. '
+        authorizationAmount:
+          type: string
+          description: 'Amount of the authorization. Format 99999999999999.99. '
+        authorizationAmountEnd:
+          type: string
+          description: 'End amount of the authorization when authorizationAmountRelationalOperator
+            is BETWEEN. Format 99999999999999.99. '
+        authorizationAmountRelationalOperator:
+          type: string
+          description: 'Authorization amount relational operator. Default is EQUAL. '
+          enum:
+          - GREATER_THAN_EQUAL
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - LESS_THAN_EQUAL
+          - LESS_THAN
+          example: GREATER_THAN_EQUAL
+        merchantNumber:
+          type: string
+          description: 'Number identifying the merchant requesting an authorization.
+            Length 16. '
+        merchantName:
+          type: string
+          description: 'Name of the merchant. Length 25. '
+        declineReason:
+          type: string
+          description: 'Code representing the reason the authorization was declined.
+            Valid Codes: 00-99, FD - First Data defined, CD - Client-defined. '
+        powerMethodUseCode:
+          type: string
+          description: 'Power Method Use Code, Length 1.
+
+            '
+        authorizationFilterCode:
+          pattern: 'A|D|P| '
+          type: string
+          description: "Valid codes: A - Aged\nD - Declined/Does not affect account\n\
+            P - Pending\n Whitespace - Affects account\n"
+          example: P
+    OriginalAuthorizationHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        authorizations:
+          type: array
+          items:
+            $ref: '#/components/schemas/OriginalAuthorizationHistoryFields'
+    OriginalAuthorizationMultilineResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        odsViewList:
+          type: array
+          items:
+            $ref: '#/components/schemas/OriginalAuthorizationResponse'
+    OriginalAuthorizationRequest:
+      required:
+      - selectFields
+      - transactionIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - 3BeIuUGz3k
+          - gPwjlWv6Zd
+          - tGB9HjQdv1
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        transactionIdentifier:
+          type: string
+          description: First Data-assigned identifier of the transaction.  Format
+            is X.
+    OriginalAuthorizationResponse:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        addressVerificationResponseCode:
+          type: string
+          description: ODS field AVS_RSPN_CD, Length 1, Format X
+        agentIdentifier:
+          type: string
+          description: ODS field AGNT_ID, Length 4, Format X
+        agentNumber:
+          type: string
+          description: ODS field AGNT_NR, Length 4, Format X
+        authorizationAmount:
+          type: string
+          description: ODS field AUTH_AM, Length 13, Format 9999999999.99
+        authorizationCurrencyCode:
+          type: string
+          description: ODS field AUTH_CNCY_CD, Length 3, Format X
+        authorizationDate:
+          type: string
+          description: ODS field AUTH_DT, Length 6, Format YYMMDD
+        authorizationElectronicCommerceCode:
+          type: string
+          description: ODS field AUTH_ECMM_CD, Length 1, Format X
+        authorizationEmvPresentIndicator:
+          type: string
+          description: ODS field AEMV_PRSN_IN, Length 1, Format X
+        authorizationId:
+          type: string
+          description: ODS field AUTH_ID, Length 6, Format X
+        authorizationResponse:
+          type: string
+          description: ODS field AUTH_RSPN_DSPS_CD, Length 2, Format X
+        authorizationResponseCode:
+          type: string
+          description: ODS field AUTH_RSPN_CD, Length 2, Format X
+        authorizationStatusCode:
+          type: string
+          description: ODS field AUTH_STTS_CD, Length 1, Format X
+        cardType:
+          type: string
+          description: ODS field CARD_TYPE_CD, Length 3, Format X
+        cardValidationCodeCvcInvalidIndicator:
+          type: string
+          description: ODS field CVC_VLDT_CD, Length 1, Format X
+        cardVerificationValueCvv2CardValidationCodeCvc2Presence:
+          type: string
+          description: ODS field CVV2_CVC2_PRSN_CD, Length 1, Format 9
+        cardVerificationValueCvv2CardValidationCodeCvc2Response:
+          type: string
+          description: ODS field CVV2_CVC2_RSLT_CD, Length 1, Format X
+        cardVerificationValueResultCode:
+          type: string
+          description: ODS field CVV_RSLT_CD, Length 1, Format X
+        cardholderActivatedTerminalLevelIndicator:
+          type: string
+          description: ODS field POS_CHD_ACTV_TRMN_LEVL_CD, Length 1, Format X
+        finalAuthorizationIndicator:
+          type: string
+          description: ODS field FINL_AUTH_IN, Length 1, Format X
+        industryTransactionIdentifier:
+          type: string
+          description: ODS field INDS_TRAN_ID, Length 15, Format X
+        mailTelephoneIndicator:
+          type: string
+          description: ODS field MAIL_TLPH_INDC_CD, Length 1, Format X
+        merchantCategoryCode:
+          type: string
+          description: ODS field MRCH_CTGR_CD, Length 4, Format X
+        pinPresentIndicator:
+          type: string
+          description: ODS field PIN_PRSN_IN, Length 1, Format X
+        pointOfSaleCardCaptureCapabilityIndicator:
+          type: string
+          description: ODS field POS_CARD_CPTR_CPBL_CD, Length 1, Format 9
+        pointOfSaleCardDataTerminalInputCapabilityIndicator:
+          type: string
+          description: ODS field POS_CARD_TRMN_INPT_CD, Length 1, Format 9
+        pointOfSaleElectronicCommerceCode:
+          type: string
+          description: ODS field POS_ELCT_CMMR_CD, Length 2, Format X
+        pointOfSalePinCaptureCapabilityCode:
+          type: string
+          description: ODS field POS_PIN_CPTR_CPBL_CD, Length 1, Format X
+        pointOfSalePosConditionCode:
+          type: string
+          description: ODS field POS_CNDT_CD, Length 2, Format X
+        pointOfSalePresenceCode:
+          type: string
+          description: ODS field POS_CHD_PRSN_CD, Length 1, Format X
+        pointOfSaleStatusCode:
+          type: string
+          description: ODS field POS_STTS_CD, Length 1, Format X
+        pointOfSaleTerminalAttendanceCode:
+          type: string
+          description: ODS field POS_TRMN_ATTN_CD, Length 1, Format X
+        pointOfSaleTerminalLocationIndicator:
+          type: string
+          description: ODS field POS_TRMN_LCTN_CD, Length 1, Format 9
+        pointOfSaleTerminalOperatorIndicatorCode:
+          type: string
+          description: ODS field POS_TRMN_OPRT_CD, Length 1, Format 9
+        pointOfSaleTransactionRoutingCode:
+          type: string
+          description: ODS field POS_TRAN_RTNG_CD, Length 1, Format X
+        pointOfSaleTransactionSecurity:
+          type: string
+          description: ODS field POS_TRAN_SCRT_CD, Length 1, Format 9
+        pointOfSaleTransactionStatusIndicator:
+          type: string
+          description: ODS field POS_TRAN_STTS_CD, Length 1, Format X
+        posEntryModeCode:
+          type: string
+          description: ODS field POS_ENTR_MODE_CD, Length 2, Format X
+        principalIdentifier:
+          type: string
+          description: ODS field PRIN_ID, Length 4, Format X
+        principalNumber:
+          type: string
+          description: ODS field PRIN_NR, Length 4, Format X
+        serviceCode:
+          type: string
+          description: ODS field SRVC_CD, Length 3, Format X
+        serviceNumberIdentifier:
+          type: string
+          description: ODS field SRVC_NMBR_ID, Length 1, Format X
+        serviceNumberLast4Numbers:
+          type: string
+          description: ODS field SRVC_NMBR_LAST_4_NR, Length 4, Format X
+        spendQualifierIndicator:
+          type: string
+          description: ODS field SPND_QLFR_IN, Length 1, Format X
+        systemIdentifier1:
+          type: string
+          description: ODS field SYS_ID, Length 4, Format X
+        systemIdentifier2:
+          type: string
+          description: ODS field SYS_NR, Length 4, Format X
+        tokenAccountStatusCode:
+          type: string
+          description: ODS field TOKN_ACCT_STTS_CD, Length 2, Format X
+        tokenAssuranceLevelCode:
+          type: string
+          description: ODS field TOKN_ASSR_LEVL_CD, Length 2, Format X
+        tokenRequestorIdentifier:
+          type: string
+          description: ODS field TOKN_RQST_ID, Length 11, Format X
+        transactedPresentationInstrumentIdentifier:
+          type: string
+          description: ODS field TRNS_PI_ID, Length 19, Format X
+        transactionAmountFeeAmount:
+          type: string
+          description: ODS field TRAN_AMNT_FEE_AM, Length 10, Format 99999999.99
+        transactionDebitCreditCode:
+          type: string
+          description: ODS field TRAN_DBT_CRDT_CD, Length 1, Format X
+        processCode:
+          type: string
+          description: ODS field FULL_PRCS_CD, Length 6, Format X
+        authenticationProgram:
+          type: string
+          description: ODS field GTL_ATHN_CD, Length 2, Format X
+        authenticationResponseCode:
+          type: string
+          description: ODS field SECR_3D_ATHN_RSLT_CD, Length 1, Format X
+        bindingIdentifier:
+          type: string
+          description: ODS field BNDG_ID, Length 48, Format X
+        devicePhoneNumber:
+          type: string
+          description: ODS field PHON_NMBR_TX, Length 15, Format X
+        deviceInternetProtocolAddressText:
+          type: string
+          description: ODS field IP_ADDR_TX, Length 39, Format X
+        shippingAddressLine1Text:
+          type: string
+          description: ODS field SHPP_ADDR_TX, Length 30, Format X
+        shippingAddressCountryCode:
+          type: string
+          description: ODS field ISO3_CTRY_CD, Length 3, Format X
+        shippingAddressPostalCode:
+          type: string
+          description: ODS field SHPP_PSTL_CD, Length 14, Format X
+        cardholderVerificationMethodCode:
+          type: string
+          description: ODS field CVM_CD, Length 5, Format X
+        cardholderAuthenticationMethodCode:
+          type: string
+          description: ODS field ATHN_FCTR_CD, Length 5, Format X
+        transactionLifeCycleIdentifier:
+          type: string
+          description: ODS field TRAN_LINK_ID, Length 22, Format X
+        geteCommerceTransactionSecurityLevelCode:
+          type: string
+          description: ODS field ECMM_SCRT_LEVL_CD, Length 3, Format X
+        cloudTokenVerificationCode:
+          type: string
+          description: ODS field CLOD_TOKN_VRFC_CD, Length 3, Format X
+        deviceLocationCode:
+          pattern: ^[a-zA-Z0-9]{1,25}$
+          type: string
+          description: Device Location
+          example: gEFohcl1l97m8jhkHGf
+        mobileLocation:
+          pattern: ^[a-zA-Z0-9]{1,8}$
+          type: string
+          description: Mobile Location Confirmation
+          example: kli55Ub
+        tokenVerificationResultCode:
+          pattern: ^[a-zA-Z0-9]{1}$
+          type: string
+          description: Token Verification Result Code
+          example: k
+        overallAssessment:
+          pattern: ^[a-zA-Z0-9]{1,2}$
+          type: string
+          description: Overall Assessment
+          example: lP
+        tokenServiceProvider1Identifier:
+          type: string
+          description: ODS field DGTL_SRVC_PRVD_1_CD, Length 5, Format X
+        tokenServiceProvider2Identifier:
+          type: string
+          description: ODS field DGTL_SRVC_PRVD_2_CD, Length 5, Format X
+        maximumProcessingJulianDate:
+          pattern: ^[0-9]{4}$
+          type: string
+          description: Maximum Processing Date
+          example: '5479'
+        amountTypeCode:
+          type: string
+          description: Code representing the type of amount. ODS field name AMNT_TYP_CD,
+            Length 2
+        visaTransactionTypeCode:
+          type: string
+          description: Code representing the type of Visa original credit transaction,
+            Visa account funding transaction, or other transaction type initiated.
+            ODS field name BSNS_APPL_ID, Length 2
+        cardholderAccountNumber:
+          type: string
+          description: Number identifying the cardholder account. ODS field name CHD_ACCT_NR,
+            Length 19
+        merchantEmailAddressText:
+          type: string
+          description: Text containing the merchant e-mail address. ODS field name
+            EMAL_ADDR_TX, Length 64
+        emailAddressFormatCode:
+          type: string
+          description: Indicator designating the format of the email address. ODS
+            field name EMAL_FRMT_IN, Length 1
+        transactionPurgeDate:
+          type: string
+          description: Date used to determine if a transaction should be kept past
+            the normal deletion date of 120 days from the date it was loaded to the
+            Ticket Database. ODS field name FDR_PURG_CNTL_DT, Length 10
+        incrementalAuthorizationCode:
+          type: string
+          description: 'Code representing whether the transaction is an incremental
+            authorization Valid codes: I - Transaction is an incremental authorization
+            blank - Transaction is not an incremental authorization. ODS field name
+            INCR_AUTH_CD, Length 1'
+        promotionMessageReasonCode:
+          type: string
+          description: Client-defined code representing the message reason for the
+            Visa promotion. ODS field name MSSG_RESN_CD, Length 4
+        pointOfSaleCustomerPresentCode:
+          type: string
+          description: Point-of-sale (POS) Card Presentation Code. ODS field name
+            POS_CARD_PRSN_CD, Length 1
+        pointOfSaleEnvironmentCode:
+          type: string
+          description: Code representing a recurring payment agreement between Visa
+            International members. ODS field name POS_ENVR_CD, Length 1
+        pointOfSalePinCaptureCode:
+          type: string
+          description: Code representing the type of device used by the merchant at
+            the mobile point of sale (mPOS) terminal. ODS field name POS_PIN_CPTR_IN,
+            Length 1
+        partialAuthorizationCode:
+          type: string
+          description: Code representing a partial authorization. ODS field name PRTL_AUTH_PRCS_CD,
+            Length 1
+        paymentFacilitatorIdentifier:
+          type: string
+          description: Association-assigned identifier of the payment facilitator
+            or marketplace Code representing the secure authentication result for
+            a Cardholder Authentication. ODS field name PYMT_FCLT_ID, Length 11
+        subMerchantIdentifier:
+          type: string
+          description: Identifier of the sub-merchant whenever a payment facilitator
+            is involved in a transaction. ODS field name SUB_MRCH_ID, Length 15
+        tokenAssuranceCode:
+          type: string
+          description: Code representing the confidence in the association between
+            the tokenized cardholder account identifier and the actual account identifier.This
+            code is also called the token assurance method. ODS field name TOKN_ASSR_CD,
+            Length 2
+        digitalAuthenticationTokenTypeCode:
+          type: string
+          description: Code representing the type of token used for transactions that
+            are authenticated as part of the Digital Authentication Framework (DAF).
+            ODS field name TOKN_TYPE_CD, Length 2
+    OutstandingAuthorizations:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: ODS field ACCT_ID, Length 16
+        accountNumber:
+          type: string
+          description: ODS field ACCT_NR, Length 16
+        authorizationAmount:
+          type: string
+          description: ODS field AUTH_AM, Length 15, Format 999999999999.99
+        authorizationDate:
+          type: string
+          description: ODS field AUTH_DT, Length 6, Format YYMMDD
+        authorizationExpirationCount:
+          type: string
+          description: ODS field AUTH_EXPR_CT, Length 3, Format 999
+        authorizationNumber:
+          type: string
+          description: ODS field AUTH_NR, Length 6
+        authorizationTime:
+          type: string
+          description: ODS field AUTH_TM, Length 6, Format HHMMSS
+        cardholderAccountNumber:
+          type: string
+          description: ODS field CHD_ACCT_NR, Length 16
+        convertedEnteredIdentifier:
+          type: string
+          description: ODS field CNVR_ENTR_ID, Length 19
+        enteredIdentifier:
+          type: string
+          description: ODS field ENTR_ID, Length 19
+        firstDataAuthorizationTraceNumber:
+          type: string
+          description: ODS field FDR_AUTH_TRAC_NR, Length 15
+        sequenceNumber:
+          type: string
+          description: ODS field SQNC_NR, Length 3
+        transactionCode:
+          type: string
+          description: ODS field TRAN_CD, Length 2
+    OutstandingAuthorizationsRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        authAmount:
+          pattern: ^(([0-9].{0,9})(\.)([0-9].{1}))?$
+          type: string
+          description: Amount of the authorization.
+          example: ''
+        authEndAmount:
+          pattern: ^(([0-9].{0,9})(\.)([0-9].{1}))?$
+          type: string
+          description: Latter part of between amount of the authorization. Only used
+            when BETWEEN condition is specified in outstanding authorizations criteria.
+            Default value is set to greater than equal
+          example: ''
+        authAmountCriteria:
+          type: string
+          description: 'Date relationship codes: BETWEEN - Between, = - Equal, >=
+            - Greater than or equal, > - Greater than, <= - Less than or equal, <
+            - Less than'
+          enum:
+          - GREATER_THAN_EQUAL
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - LESS_THAN_EQUAL
+          - LESS_THAN
+          example: BETWEEN
+    OutstandingAuthorizationsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        authorizations:
+          type: array
+          xml:
+            wrapped: true
+          items:
+            $ref: '#/components/schemas/OutstandingAuthorizations'
+    OverrideDeclinedAuthorizationRequest:
+      required:
+      - getauthorizationCode
+      - transactionAmount
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/PresentationIdOnlyHeader'
+        transactionAmount:
+          pattern: \d{1,13}
+          type: string
+          description: 'Transaction amount. Expected format is 9999999999999. '
+          example: '513'
+        gettimeOverrideCode:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: Time Override Code. Length 3.
+          example: dpT
+        getauthorizationCode:
+          maxLength: 6
+          minLength: 6
+          type: string
+          description: Authorization Transaction Processing Code. Length 6.
+          example: UCxZuy
+    OverrideDeclinedAuthorizationsRequest:
+      required:
+      - loanOfficerIdentificationNumber
+      - merchantAccountIdentifier
+      - transactionAmount
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/PresentationIdOnlyHeader'
+        merchantAccountIdentifier:
+          pattern: \d{1,16}
+          type: string
+          description: 'Merchant account identifier. '
+          example: '4'
+        transactionAmount:
+          pattern: \d{0,11}\.\d{2}
+          type: string
+          description: 'Amount of the authorization request. Format 99999999999.99. '
+          example: '431.38'
+        loanOfficerIdentificationNumber:
+          pattern: '0[1-9]'
+          type: string
+          description: 'Loan officer identification number. Valid Codes: 01 through
+            09. '
+          example: '06'
+    PresentationIdOnlyHeader:
+      required:
+      - presentationId
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        presentationId:
+          type: string
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    RpcDataResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        status:
+          type: string
+          description: 'ODS field @AR_A_STAT. '
+        messageNumber:
+          type: string
+          description: 'ODS field @AR_B_MSG_NMBR. '
+        severity:
+          type: string
+          description: 'ODS field @AR_C_SEVERITY. '
+        referenceNumber:
+          type: string
+          description: 'ODS field @AR_D_REF_NMBR. '
+        actionCode:
+          type: string
+          description: 'ODS field @AR_E_ACTION_CODE. '
+        authorizationCode:
+          type: string
+          description: 'ODS field @AR_F_AUTH_NMBR. '
+        telephoneNumber:
+          type: string
+          description: 'ODS field @AR_G_PHONE. '
+        authorizationReason:
+          type: string
+          description: 'ODS field @AR_H_ADD_ACTION_IND. '
+        additionalActionCode:
+          type: string
+          description: 'ODS field @AR_I_TRANSFER_OPT. '
+        messageText:
+          type: string
+          description: 'ODS field @AR_J_MSG_TEXT. '
+    StopPaymentMaintenanceRequest:
+      required:
+      - actionCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        actionCode:
+          type: string
+          description: 'Code representing the action to take on the requested stop
+            payment.
+
+            ADD - Add the requested stop payment.
+
+            CHG - Change the information in the requested stop payment.
+
+            DEL - Delete the requested stop payment.'
+        checkNumber:
+          type: string
+          description: Number of the check on which you are entering a stop payment
+            record. Length 15
+        amount:
+          type: string
+          description: Amount of the Check to Stop Payment. Format $$$$$$$$$$$$$$$cc
+        payeeNameOrRange:
+          type: string
+          description: 'Either the name of the payee or a range of check numbers.
+
+            Ex. Add range of checks from ''checkNumber'' field to 2000: ''=2000''
+
+            Ex. Delete range of checks from ''checkNumber'' field to 2000: ''=DEL-2000'''
+        expirationDate:
+          type: string
+          description: 'Date the System deletes the debit stop payment record from
+            the stop payment file.
+
+            If left blank, system defaults to 180 days.
+
+            You must set this field to at least 180 days from the add date. You cannot
+            set this field to more than 730 days from the current date.'
+        firstPresentmentDate:
+          type: string
+          description: Date indicating when 1st stop payment presentment occurred.
+        secondPresentmentDate:
+          type: string
+          description: Date indicating when 2nd stop payment presentment occurred.
+        thirdPresentmentDate:
+          type: string
+          description: Date indicating when 3rd stop payment presentment occurred.
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+x-original-swagger-version: '2.0'

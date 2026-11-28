@@ -1,0 +1,3813 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /rewards/v2/bonusDailyHistory:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - B20
+      summary: BONUS_DAILY_HISTORY ODS View
+      description: "The BONUS_DAILY_HISTORY view allows you to display daily rewards\
+        \ history for bonus rewards programs on an account. You can display up to\
+        \ three months of history with a maximum of 180 transactions per program.\
+        \ Required Fields: common.accountId or common.presentationId , selectFields.\
+        \ \nOptional Fields: programName. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_DAILY_HISTORY View, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusDailyHistory_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusDailyHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusDailyHistoryResponse'
+      deprecated: false
+      x-proxy-name: bonusDailyHistory
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusHistory:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - B03
+      - B04
+      summary: BONUS_HISTORY ODS View
+      description: "The BONUS_HISTORY view allows you to display historical information\
+        \ about bonus programs a cardholder is involved in. You can display up to\
+        \ five years of summary information or twelve months of history that occurred\
+        \ during a specified program year. Required Fields: (accountId or presentationId),\
+        \ selectFields, historyEndDate (when historyStartDate is provided). Optional:\
+        \ programName, historyStartDate. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_HISTORY View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusHistory_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusHistoryResponse'
+      deprecated: false
+      x-proxy-name: bonusHistory
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusProgram:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - BO1
+      - BO2
+      summary: BONUS_PROGRAM ODS View
+      description: "The BONUS_PROGRAM view allows you to display the primary information\
+        \ for bonus programs a cardholder is involved in or base information for a\
+        \ single bonus program. Required Fields: (accountId or presentationId), selectFields.\
+        \ Optional: programName. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_PROGRAM View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusProgram_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusProgramRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusProgramResponse'
+      deprecated: false
+      x-proxy-name: bonusProgram
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusRedemption:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - BO9
+      summary: BONUS_REDEMPTION ODS View
+      description: "The BONUS_REDEMPTION view allows you to display information about\
+        \ an account's bonus redemption status. Required Fields: (accountId or presentationId),\
+        \ selectFields, bonusProgramName. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_REDEMPTION View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusRedemption_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusRedemptionRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusRedemptionResponse'
+      deprecated: false
+      x-proxy-name: bonusRedemption
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusTrade:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: BONUS_TRADE RPC
+      description: "The BONUS_TRADE function allows you to transfer rewards across\
+        \ strategies. This function emulates the BO8 transaction. Required Fields:\
+        \ enteredIdentifier(Either accountId or presentationId), programIdentifier,\
+        \ tradeToProgramIdentifier. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_TRADE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusTrade_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusTradeRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: bonusTrade
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusTradeReceiving:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - B15
+      summary: BONUS_TRADE_RECEIVING ODS View
+      description: "The BONUS_TRADE_RECEIVING view allows you to display information\
+        \ about rewards received by the sending account or a recipient. Required Fields:\
+        \ (accountId or presentationId), selectFields. <br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>BONUS_TRADE_RECEIVING\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: bonusTradeReceiving_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusTradeReceivingRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusTradeReceivingResponse'
+      deprecated: false
+      x-proxy-name: bonusTradeReceiving
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusTradeSending:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - BO8
+      summary: BONUS_TRADE_SENDING ODS View
+      description: "The BONUS_TRADE_SENDING view allows you to display rewards sent\
+        \ from one of the account's programs to another and/or to other accounts and\
+        \ programs. Required Fields: (accountId or presentationId), selectFields.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>BONUS_TRADE_SENDING View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusTradeSending_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusTradeSendingRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BonusTradeSendingResponse'
+      deprecated: false
+      x-proxy-name: bonusTradeSending
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusTransfer:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: BONUS_TRANSFER RPC
+      description: "The BONUS_TRANSFER function enables you to transfer bonus program\
+        \ base records and related history to a new account number or to a different\
+        \ program on the same account number. This function emulates the B18 screen.\
+        \ Required Fields: fromAccountIdentifier, fromProgramName, toAccountIdentifier.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>BONUS_TRANSFER RPC, <a target=\"_blank\" title=\"Click to open in\
+        \ a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusTransfer_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusTransferRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: bonusTransfer
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/bonusUpdate:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: BONUS_UPDATE RPC
+      description: "The BONUS_UPDATE function allows you to update information about\
+        \ a specific bonus program. This function emulates the BO2 and BO7 transaction.\
+        \ Required Fields: common.accountId or common.presentationId, subtransactionCode,\
+        \ actionCode, valueText. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>BONUS_UPDATE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: bonusUpdate_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BonusUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: bonusUpdate
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/offlineLoyalty:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - BOX
+      summary: OFFLINE_LOYALTY ODS View
+      description: "The OFFLINE_LOYALTY view allows you to enter the First Data loyalty\
+        \ identifier and display the associated client-defined loyalty identifier\
+        \ or enter the client-defined loyalty identifier and display the associated\
+        \ First Data loyalty identifier for Customer Linked RewardsSM (CLRSM) accounts.\
+        \ This view will return multiple records if there are multiple accounts associated\
+        \ with the loyalty identifier you enter. Required Fields: clientNumber, loyaltyIdentifier,\
+        \ selectFields. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>OFFLINE_LOYALTY View, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: offlineLoyalty_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfflineLoyaltyRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfflineLoyaltyResponse'
+      deprecated: false
+      x-proxy-name: offlineLoyalty
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/orders:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: REDEEM_BONUS AND BONUS_UPDATE RPCs - VISA RRP specific
+      description: "This endpoint is specific to VISA RRP. The BONUS_UPDATE function\
+        \ allows you to update information about a specific bonus program. This function\
+        \ emulates the BO2 and BO7 transaction. The REDEEM_BONUS function allows you\
+        \ to distribute an account's earned redeemable balance. This function emulates\
+        \ the BO9 transaction.<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>REDEEM_BONUS RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div><div>BONUS_UPDATE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: orders_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePointsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdatePointsResponse'
+      deprecated: false
+      x-proxy-name: orders
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/points:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - BO9
+      summary: BONUS_REDEMPTION ODS View - VISA RRP specific
+      description: "This endpoint is specific to VISA RRP. The BONUS_REDEMPTION view\
+        \ allows you to display information about an account's bonus redemption status.<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>BONUS_REDEMPTION View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: points_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetrievePointsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetrievePointsResponse'
+      deprecated: false
+      x-proxy-name: points
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/redeemBonus:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: REDEEM_BONUS RPC
+      description: "The REDEEM_BONUS function allows you to distribute an account's\
+        \ earned redeemable balance. This function emulates the BO9 transaction. Required\
+        \ Fields: common.accountId or common.presentationId, bonusProgramName, and\
+        \ bonusRedemptionAmount. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>REDEEM_BONUS RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: redeemBonus_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemBonusRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: redeemBonus
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/statementLineItemDiscountDetail:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: STMT_LINE_ITEM_DISCOUNT_DETAIL ODS View
+      description: "The STMT_LINE_ITEM_DISCOUNT_DETAIL View provides access to the\
+        \ Statement Line Item Reward data available via the @ILD screen. A row is\
+        \ returned for each item associated with a transaction tied to a FDR_TRAN_ID\
+        \ identifier and includes the data available for each reward discount tied\
+        \ to that item (up to 8 rewards). This data can be used to identify and select\
+        \ rewards that need adjustments for use with the STMT_LINE_ITEM_DSCN_VALIDATE\
+        \ and STMT_LINE_ITEM_DSCN_UPDATE RPCs. Required Fields: common.accountId or\
+        \ common.presentationId, firstDataTransactionIdentifier, selectFields. <br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>STMT_LINE_ITEM_DISCOUNT_DETAIL View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: statementLineItemDiscountDetail_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatementLineItemDiscountViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementLineItemDiscountDetailResponse'
+      deprecated: false
+      x-proxy-name: statementLineItemDiscountDetail
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/statementLineItemDiscountList:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      - ILT
+      summary: STMT_LINE_ITEM_DISCOUNT_LIST ODS View
+      description: "The STMT_LINE_ITEM_DISCOUNT_LIST View provides access to the Statement\
+        \ Line Item discount data available via the 3270 ILT transaction. A row is\
+        \ returned for each item associated with transactions tied to an account number.\
+        \ This list can be used to identify and select items that need adjustments\
+        \ for use with the STMT_LINE_ITEM_DSCN_VALIDATE and STMT_LINE_ITEM_DSCN_UPDATE\
+        \ RPCs. Required Fields: enteredIdentifier(Either accountId or presentationId),\
+        \ firstDataTransactionIdentifier, selectFields. <br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>STMT_LINE_ITEM_DISCOUNT_LIST\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: statementLineItemDiscountList_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatementLineItemDiscountViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementLineItemDiscountListResponse'
+      deprecated: false
+      x-proxy-name: statementLineItemDiscountList
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/statementLineItemDiscountUpdate:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: STMT_LINE_ITEM_DSCN_UPDATE RPC
+      description: "The STMT_LINE_ITEM_DSCN_UPDATE function enables you to adjust\
+        \ reward discounts at the statement line item level. This RPC must be submitted\
+        \ following the execution of the STMT_LINE_ITEM_DSCN_VALIDATE RPC once the\
+        \ returned data meets the expected results. This function emulates the @ILS,\
+        \ Item Level Discount Update screen. This RPC uses the repeating row functionality.\
+        \ It allows up to 3 items associated with a FDR_TRAN_ID at a time to be adjusted.\
+        \ Each row represents a single item and enables up to 8 discounts to be adjusted\
+        \ per item. Required Fields: accountId, firstDataTransactionIdentifier, itemSequenceNumber.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>STMT_LINE_ITEM_DSCN_UPDATE RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: statementLineItemDiscountUpdate_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatementLineItemDiscountUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: statementLineItemDiscountUpdate
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+  /rewards/v2/statementLineItemDiscountValidate:
+    post:
+      tags:
+      - Rewards
+      - Loyalty & Rewards
+      summary: STMT_LINE_ITEM_DSCN_VALIDATE RPC
+      description: "The STMT_LINE_ITEM_DSCN_VALIDATE function enables you to adjust\
+        \ reward discounts at the statement line item level. The return data shows\
+        \ the results of proposed changes to allow verification of input data prior\
+        \ to the update of the reward discount data and creation of both the resulting\
+        \ adjustment and credit or debit transaction. This RPC must be submitted prior\
+        \ to executing the STMT_LINE_ITEM_DSCN_UPDATE RPC. This function emulates\
+        \ the @ILD, Item Level Discount Update screen. This RPC uses the repeating\
+        \ row functionality. It allows up to 3 items associated with a FDR_TRAN_ID\
+        \ at a time to be adjusted. Each row represents a single item and enables\
+        \ up to 8 discounts to be adjusted per item. The returned data represents\
+        \ the 3270 @ILS screen data that displays the before and after results of\
+        \ the @ILD screen. One row will be returned for each item selected for reward\
+        \ adjustments. Only the reward occurrences that were chosen for update display\
+        \ new values. When the new values for each reward that is adjusted per item\
+        \ does not meet your expected results, adjust the syntax input parameter values\
+        \ for the STMT_LINE_ITEM_DSCN_VALIDATE RPC and resubmit until you achieve\
+        \ the desired results. The STMT_LINE_ITEM_DSCN_UPDATE RPC can then be submitted\
+        \ using the input parameter values used with the last successful submission\
+        \ of the STMT_LINE_ITEM_DSCN_VALIDATE RPC to update the reward adjustments.\
+        \ This action emulates the PF9 (CONFIRM) function of the @ILS 3270 screen.\
+        \ Required Fields: accountId, firstDataTransactionIdentifier, itemSequenceNumber.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>STMT_LINE_ITEM_DSCN_VALIDATE RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: statementLineItemDiscountValidate_v2_rewards
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatementLineItemDiscountUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementLineItemDiscountValidateResponse'
+      deprecated: false
+      x-proxy-name: statementLineItemDiscountValidate
+      x-region:
+      - North America
+      x-display: Rewards
+      x-codegen-request-body-name: body
+      x-group-name: Rewards
+      x-child-product-name: Loyalty & Rewards
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:31:08Z'
+    BonusDailyHistory:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGNT_NR, Length 4. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CHD_ACCT_NR, Length 16. '
+        descriptionText:
+          type: string
+          description: 'ODS field DSCR_TX, Length 40. '
+        historyDailyIndexNumber:
+          type: string
+          description: 'ODS field HSTR_DALY_INDX_NR, Length 3, Format 999. '
+        lastStatementDate:
+          type: string
+          description: 'ODS field LAST_STMT_DT, Length 8, Format YYYYMMDD. '
+        programName:
+          type: string
+          description: 'ODS field PRGR_NM, Length 8. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field PRIN_NR, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYS_NR, Length 4. '
+        transactionAmount:
+          type: string
+          description: 'ODS field TRAN_AM, Length 19, Format 9999999999999999.99. '
+        transactionCode:
+          type: string
+          description: 'ODS field TRAN_CD, Length 3. '
+        transactionDate:
+          type: string
+          description: 'ODS field TRAN_DT, Length 8, Format YYYYMMDD. '
+    BonusDailyHistoryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        programName:
+          type: string
+          description: 'Name of the assigned bonus program. Length 8. '
+    BonusDailyHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusDailyHistoryList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusDailyHistory'
+    BonusHistory:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        adjustedBonusAmount:
+          type: string
+          description: 'ODS field ADJ_AM, Length 19, Format 9999999999999999.99. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGENT, Length 4. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CARDHOLDER, Length 16. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        clientNumber:
+          type: string
+          description: 'ODS field CLNT_NR, Length 4. '
+        convertedEnteredIdentifier:
+          type: string
+          description: 'ODS field CNVR_ENTR_ID, Length 19. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        earnedRedeemedBonusAmount:
+          type: string
+          description: 'ODS field ERND_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        expiredBonusAmount:
+          type: string
+          description: 'ODS field EXPRD_AM, Length 19, Format 9999999999999999.99. '
+        forfeitedBonusAmount:
+          type: string
+          description: 'ODS field FORFTD_AM, Length 19, Format 9999999999999999.99. '
+        historyBaseAmount:
+          type: string
+          description: 'ODS field HSTR_BASE_AM, Length 19, Format 9999999999999999.99. '
+        historyDate:
+          type: string
+          description: 'ODS field HST_DT, Length 6, Format YYYYMM. '
+        historyYearEarnedRedeemedBonusAmount:
+          type: string
+          description: 'ODS field HST_YR_ERND_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        historyYearExpiredBonusAmount:
+          type: string
+          description: 'ODS field HST_YR_EXPRD_AM, Length 19, Format 9999999999999999.99. '
+        historyYearForfeitedBonusAmount:
+          type: string
+          description: 'ODS field HST_YR_FORFTD_AM, Length 19, Format 9999999999999999.99. '
+        historyYearRedeemedBonusAmount:
+          type: string
+          description: 'ODS field HST_YR_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        monthTotalAvailableTerminatedRewardsAmount:
+          type: string
+          description: 'ODS field MNTH_TOTL_AVLB_TRMN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        monthTotalRollInAmount:
+          type: string
+          description: 'ODS field MNTH_TOTL_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        monthTotalRollOutAmount:
+          type: string
+          description: 'ODS field MNTH_TOTL_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        monthTotalTradeInAmount:
+          type: string
+          description: 'ODS field MNTH_TOTL_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        monthTotalTradeOutAmount:
+          type: string
+          description: 'ODS field MNTH_TOTL_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+        overageBonusAmount:
+          type: string
+          description: 'ODS field OVRAGE_AM, Length 19, Format 9999999999999999.99. '
+        programName:
+          type: string
+          description: 'ODS field PRGRM_NM, Length 8. '
+        principal:
+          type: string
+          description: 'ODS field PRIN, Length 4. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        redeemedBonusAmount:
+          type: string
+          description: 'ODS field RDMD_AM, Length 19, Format 9999999999999999.99. '
+        startDate:
+          type: string
+          description: 'ODS field STRT_DT, Length 6, Format YYYYMM. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYSTEM, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        unusedBonusAmount:
+          type: string
+          description: 'ODS field UNUSD_AM, Length 19, Format 9999999999999999.99. '
+        yearTotalAvailableTerminatedRewardsAmount:
+          type: string
+          description: 'ODS field YEAR_TOTL_AVLB_TRMN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        yearTotalRollInAmount:
+          type: string
+          description: 'ODS field YEAR_TOTL_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        yearTotalRollOutAmount:
+          type: string
+          description: 'ODS field YEAR_TOTL_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        yearTotalTradeInAmount:
+          type: string
+          description: 'ODS field YEAR_TOTL_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        yearTotalTradeOutAmount:
+          type: string
+          description: 'ODS field YEAR_TOTL_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+    BonusHistoryRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        programName:
+          type: string
+          description: 'Name of the assigned bonus program. Length 8. '
+        historyDateStart:
+          type: string
+          description: 'The beginning date for which you wish to obtain bonus history
+            information. Format YYYYMM. '
+        historyDateEnd:
+          type: string
+          description: 'The ending date for which you wish to obtain bonus history
+            information. Format YYYYMM. '
+    BonusHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusHistoryList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusHistory'
+    BonusProgram:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        availableTerminatedRewardsAmount:
+          type: string
+          description: 'ODS field AVLB_TRMN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        bonusStrategyName:
+          type: string
+          description: 'ODS field BONS_STRT_NM, Length 8. '
+        calculationEndingDate:
+          type: string
+          description: 'ODS field CALC_END_DT, Length 10, Format YYYY-MM-DD. '
+        calculationStartingDate:
+          type: string
+          description: 'ODS field CALC_STRT_DT, Length 10, Format YYYY-MM-DD. '
+        cashTransactionAmount:
+          type: string
+          description: 'ODS field CASH_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        cashTransactionNumber:
+          type: string
+          description: 'ODS field CASH_TRNS_NR, Length 8, Format 99999999. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        clientNumber:
+          type: string
+          description: 'ODS field CLNT_NR, Length 4. '
+        cycleToDateAdjustedBonusAmount:
+          type: string
+          description: 'ODS field CTD_ADJ_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateAnniversaryRewardAmount:
+          type: string
+          description: 'ODS field CTD_ANNV_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateBaseAdjustedBonusAmount:
+          type: string
+          description: 'ODS field CTD_BASE_ADJ_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateBaseBonusAmount:
+          type: string
+          description: 'ODS field CTD_BASE_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field CTD_ENRL_FEE_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateEnrollmentRewardAmount:
+          type: string
+          description: 'ODS field CTD_ENRL_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateExpiredBonusAmount:
+          type: string
+          description: 'ODS field CTD_EXPRD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateForfeitedBonusAmount:
+          type: string
+          description: 'ODS field CTD_FORFTD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateIncentiveRewardAmount:
+          type: string
+          description: 'ODS field CTD_INCN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateOverageBonusAmount:
+          type: string
+          description: 'ODS field CTD_OVRAGE_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateRedeemableBonusAmount:
+          type: string
+          description: 'ODS field CTD_RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateRedeemedBonusAmount:
+          type: string
+          description: 'ODS field CTD_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateRollInAmount:
+          type: string
+          description: 'ODS field CTD_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateRollOutAmount:
+          type: string
+          description: 'ODS field CTD_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateTradeInAmount:
+          type: string
+          description: 'ODS field CTD_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        cycleToDateTradeOutAmount:
+          type: string
+          description: 'ODS field CTD_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+        cyclesEffectiveCount:
+          type: string
+          description: 'ODS field CYCL_EFFC_CT, Length 2, Format 99. '
+        dailyRollInAmount:
+          type: string
+          description: 'ODS field DALY_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        dailyTradeInAmount:
+          type: string
+          description: 'ODS field DALY_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        dueToExpireBonusAmount:
+          type: string
+          description: 'ODS field DUE_TO_EXP_AM, Length 19, Format 9999999999999999.99. '
+        enrollmentRewardDate:
+          type: string
+          description: 'ODS field ENRL_RWRD_DT, Length 10, Format YYYY-MM-DD. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        expirationDate:
+          type: string
+          description: 'ODS field EXP_DT, Length 7, Format YYYY-MM. '
+        gracePointsAmount:
+          type: string
+          description: 'ODS field GRAC_PNTS_AM, Length 19, Format 9999999999999999.99. '
+        incentiveRetentionAdjustmentDollarAmount:
+          type: string
+          description: 'ODS field INCN_RETN_ADJ_DLLR_AM, Length 19, Format 9999999999999999.99. '
+        incentiveRetentionAdjustmentTransactionNumber:
+          type: string
+          description: 'ODS field INCN_RETN_ADJ_TRAN_NR, Length 18, Format 999999999999999999. '
+        incentiveRewardDollarDate:
+          type: string
+          description: 'ODS field INCN_RWRD_DLLR_DT, Length 10, Format YYYY-MM-DD. '
+        incentiveRewardTransactionDate:
+          type: string
+          description: 'ODS field INCN_RWRD_TRNS_DT, Length 10, Format YYYY-MM-DD. '
+        lastBonusTransactionDate:
+          type: string
+          description: 'ODS field LST_BNS_TRN_DT, Length 10, Format YYYY-MM-DD. '
+        lastCycleAdjustedBonusAmount:
+          type: string
+          description: 'ODS field LS_ADJ_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleBaseAdjustedBonusAmount:
+          type: string
+          description: 'ODS field LS_BASE_ADJ, Length 19, Format 9999999999999999.99. '
+        lastCycleBaseBonusAmount:
+          type: string
+          description: 'ODS field LS_BASE, Length 19, Format 9999999999999999.99. '
+        lastCycleEndingRedeemableBonusAmount:
+          type: string
+          description: 'ODS field LS_END_RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleExpiredBonusAmount:
+          type: string
+          description: 'ODS field LS_EXPRD_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleForfeitedBonusAmount:
+          type: string
+          description: 'ODS field LS_FORFTD_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleOverageBonusAmount:
+          type: string
+          description: 'ODS field LS_OVRAGE_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleRedeemableBonusAmount1:
+          type: string
+          description: 'ODS field LS_RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        lastCycleRedeemableBonusAmount2:
+          type: string
+          description: 'ODS field LS_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementAnniversaryRewardAmount:
+          type: string
+          description: 'ODS field LAST_STMT_ANNV_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementCalculationAndHoldAmount:
+          type: string
+          description: 'ODS field LAST_STMT_CALC_HOLD_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field LAST_STMT_ENRL_FEE_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementEnrollmentRewardAmount:
+          type: string
+          description: 'ODS field LAST_STMT_ENRL_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementIncentiveRewardAmount:
+          type: string
+          description: 'ODS field LAST_STMT_INCN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementRollInAmount:
+          type: string
+          description: 'ODS field LAST_STMT_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementRollOutAmount:
+          type: string
+          description: 'ODS field LAST_STMT_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementTradeInAmount:
+          type: string
+          description: 'ODS field LAST_STMT_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementTradeOutAmount:
+          type: string
+          description: 'ODS field LAST_STMT_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+        lastStatementWithholdDistributionAmount:
+          type: string
+          description: 'ODS field LAST_STMT_WTHH_DSTR_AM, Length 19, Format 9999999999999999.99. '
+        ledgerPointTypeCode:
+          type: string
+          description: 'ODS field LDGR_PONT_TYPE_CD, Length 1. '
+        maximumBonusAmount:
+          type: string
+          description: 'ODS field MAX_AM, Length 19, Format 9999999999999999.99. '
+        mobileBalanceIndicator:
+          type: string
+          description: 'ODS field MOBL_BAL_IN, Length 1. '
+        nextDistributionDate:
+          type: string
+          description: 'ODS field NXT_DSTRBUTN_DT, Length 7, Format YYYY-MM. '
+        pendingDistributionBonusAmount:
+          type: string
+          description: 'ODS field PNDING_DSTRBUTN_AM, Length 19, Format 9999999999999999.99. '
+        previousStatementEndingRedeemableBalanceAmount:
+          type: string
+          description: 'ODS field PREV_STMT_ENDN_RDMB_BAL_AM, Length 19, Format 9999999999999999.99. '
+        priorYearRemainingAmount:
+          type: string
+          description: 'ODS field PRIR_YEAR_RMNN_AM, Length 19, Format 9999999999999999.99. '
+        programLevelAnnualCalculationMaximumAmount:
+          type: string
+          description: 'ODS field PGM_LEVL_ANNL_CALC_MAX_AM, Length 18, Format 999999999999999.99. '
+        programLevelAnnualDistributionMaximumAmount:
+          type: string
+          description: 'ODS field PGM_LEVL_ANNL_DSTR_MAX_AM, Length 18, Format 999999999999999.99. '
+        programLevelCycleDistributionMaximumAmount:
+          type: string
+          description: 'ODS field PGM_LEVL_CYCL_DSTR_MAX_AM, Length 18, Format 999999999999999.99. '
+        programName:
+          type: string
+          description: 'ODS field PRGRM_NM, Length 8. '
+        programToDateAnniversaryRewardAmount:
+          type: string
+          description: 'ODS field PTD_ANNV_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        programToDateEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field PTD_ENRL_FEE_AM, Length 19, Format 9999999999999999.99. '
+        programToDateEnrollmentRewardAmount:
+          type: string
+          description: 'ODS field PTD_ENRL_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        programToDateIncentiveRewardAmount:
+          type: string
+          description: 'ODS field PTD_INCN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        programToDateRollInAmount:
+          type: string
+          description: 'ODS field PTD_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        programToDateRollOutAmount:
+          type: string
+          description: 'ODS field PTD_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        programToDateTradeInAmount:
+          type: string
+          description: 'ODS field PTD_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        programToDateTradeOutAmount:
+          type: string
+          description: 'ODS field PTD_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+        redeemableBonusAmount:
+          type: string
+          description: 'ODS field RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        redemptionEligibilityCode:
+          type: string
+          description: 'ODS field RDMP_ELGB_CD, Length 1. '
+        registrationDate:
+          type: string
+          description: 'ODS field RGSTRATN_DT, Length 10, Format YYYY-MM-DD. '
+        returnTransactionAmount:
+          type: string
+          description: 'ODS field RTRN_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        returnTransactionNumber:
+          type: string
+          description: 'ODS field RTRN_TRNS_NR, Length 8, Format 99999999. '
+        rewardExpirationFirstFutureAmount:
+          type: string
+          description: 'ODS field FRST_FUTR_EXPR_AM, Length 19, Format 9999999999999999.99. '
+        rewardExpirationFirstFutureDate:
+          type: string
+          description: 'ODS field FRST_FUTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        rewardExpirationFourthFutureAmount:
+          type: string
+          description: 'ODS field FRTH_FUTR_EXPR_AM, Length 19, Format 9999999999999999.99. '
+        rewardExpirationFourthFutureDate:
+          type: string
+          description: 'ODS field FRTH_FUTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        rewardExpirationSecondFutureAmount:
+          type: string
+          description: 'ODS field SCND_FUTR_EXPR_AM, Length 19, Format 9999999999999999.99. '
+        rewardExpirationSecondFutureDate:
+          type: string
+          description: 'ODS field SCND_FUTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        rewardExpirationThirdFutureAmount:
+          type: string
+          description: 'ODS field THRD_FUTR_EXPR_AM, Length 19, Format 9999999999999999.99. '
+        rewardExpirationThirdFutureDate:
+          type: string
+          description: 'ODS field THRD_FUTR_EXPR_DT, Length 7, Format YYYY-MM. '
+        rewardLastRedeemedDate:
+          type: string
+          description: 'ODS field LAST_RDMD_DT, Length 10, Format YYYY-MM-DD. '
+        rewardsOfflineExclusionCode:
+          type: string
+          description: 'ODS field OFLN_EXCL_CD, Length 1. '
+        rewardsRemainingAmount:
+          type: string
+          description: 'ODS field RWRD_RMNN_AM, Length 18, Format 999999999999999.99. '
+        rewardsTransferFromAccountDate:
+          type: string
+          description: 'ODS field RWRD_XFER_FROM_ACCT_DT, Length 10, Format YYYY-MM-DD. '
+        rewardsTransferFromAccountTime:
+          type: string
+          description: 'ODS field RWRD_XFER_FROM_ACCT_TM, Length 8, Format HH:MM:SS. '
+        rewardsTransferToAccountDate:
+          type: string
+          description: 'ODS field RWRD_XFER_TO_ACCT_DT, Length 10, Format YYYY-MM-DD. '
+        rewardsUsedAmount:
+          type: string
+          description: 'ODS field RWRD_USED_AM, Length 18, Format 999999999999999.99. '
+        saleTransactionAmount:
+          type: string
+          description: 'ODS field SALE_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        saleTransactionNumber:
+          type: string
+          description: 'ODS field SALE_TRNS_NR, Length 8, Format 99999999. '
+        terminationDate:
+          type: string
+          description: 'ODS field TRMNATN_DT, Length 10, Format YYYY-MM-DD. '
+        tierTransactionCycleToDateCount:
+          type: string
+          description: 'ODS field TIER_TRAN_CTD_CT, Length 17, Format 99999999999999999. '
+        tierTransactionLastStatementCount:
+          type: string
+          description: 'ODS field TIER_TRAN_LAST_STMT_CT, Length 17, Format 99999999999999999. '
+        tierTransactionYearToDateCount:
+          type: string
+          description: 'ODS field TIER_TRAN_YTD_CT, Length 17, Format 99999999999999999. '
+        totalEarnedRedeemableBonusAmount:
+          type: string
+          description: 'ODS field TOT_ERND_RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        totalExpiredBonusAmount:
+          type: string
+          description: 'ODS field TOTL_EXPR_AM, Length 19, Format 9999999999999999.99. '
+        totalForfeitedBonusAmount:
+          type: string
+          description: 'ODS field TOTL_FRFT_AM, Length 19, Format 9999999999999999.99. '
+        totalRedeemedBonusAmount:
+          type: string
+          description: 'ODS field TOT_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        tradeAccountRecipientIdentification:
+          type: string
+          description: 'ODS field TRAD_ACCT_RCPN_ID, Length 16. '
+        tradeLikeProgramsIndicatorCode:
+          type: string
+          description: 'ODS field TRAD_LIKE_PRGR_INDC_CD, Length 8. '
+        tradeProgramRecipientIdentification:
+          type: string
+          description: 'ODS field TRAD_PRGR_RCPN_ID, Length 8. '
+        tradeStartDate:
+          type: string
+          description: 'ODS field TRAD_STRT_DT, Length 10, Format YYYY-MM-DD. '
+        transactionLevelRewardssmTlrCycleToDateCount:
+          type: string
+          description: 'ODS field TRAN_LEVL_RWRD_CTD_CT, Length 17, Format 99999999999999999. '
+        transactionLevelRewardssmTlrLastStatementCount:
+          type: string
+          description: 'ODS field TRAN_LEVL_RWRD_LAST_STMT_CT, Length 17, Format 99999999999999999. '
+        transactionLevelRewardssmTlrYearToDateCount:
+          type: string
+          description: 'ODS field TRAN_LEVL_RWRD_YTD_CT, Length 17, Format 99999999999999999. '
+        transferFromAccountIdentifier:
+          type: string
+          description: 'ODS field TRNS_FROM_ACCT_ID, Length 16. '
+        yearToDateAdjustedBonusAmount:
+          type: string
+          description: 'ODS field YTD_ADJ_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateAnniversaryRewardAmount:
+          type: string
+          description: 'ODS field YTD_ANNV_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateCashTransactionAmount:
+          type: string
+          description: 'ODS field YTD_CASH_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateCashTransactionNumber:
+          type: string
+          description: 'ODS field YTD_CASH_TRNS_NR, Length 8, Format 99999999. '
+        yearToDateClearCode:
+          type: string
+          description: 'ODS field RWRD_YTD_CLER_CD, Length 1. '
+        yearToDateEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field YTD_ENRL_FEE_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateEnrollmentRewardAmount:
+          type: string
+          description: 'ODS field YTD_ENRL_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateExpiredBonusAmount:
+          type: string
+          description: 'ODS field YTD_EXPRD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateForfeitedBonusAmount:
+          type: string
+          description: 'ODS field YTD_FORFTD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateIncentiveRewardAmount:
+          type: string
+          description: 'ODS field YTD_INCN_RWRD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateNetBaseAdjustedBonusAmount:
+          type: string
+          description: 'ODS field YTD_NET_BASE_ADJ, Length 19, Format 9999999999999999.99. '
+        yearToDateOverageBonusAmount:
+          type: string
+          description: 'ODS field YTD_OVRAGE_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateRedeemableBonusAmount:
+          type: string
+          description: 'ODS field YTD_RDMABLE_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateRedeemedBonusAmount:
+          type: string
+          description: 'ODS field YTD_RDMD_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateReturnTransactionAmount:
+          type: string
+          description: 'ODS field YTD_RTRN_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateReturnTransactionNumber:
+          type: string
+          description: 'ODS field YTD_RTRN_TRNS_NR, Length 8, Format 99999999. '
+        yearToDateRollInAmount:
+          type: string
+          description: 'ODS field YTD_ROLL_IN_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateRollOutAmount:
+          type: string
+          description: 'ODS field YTD_ROLL_OUT_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateSaleTransactionAmount:
+          type: string
+          description: 'ODS field YTD_SALE_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateSaleTransactionNumber:
+          type: string
+          description: 'ODS field YTD_SALE_TRNS_NR, Length 8, Format 99999999. '
+        yearToDateTradeInAmount:
+          type: string
+          description: 'ODS field YTD_TRAD_IN_AM, Length 19, Format 9999999999999999.99. '
+        yearToDateTradeOutAmount:
+          type: string
+          description: 'ODS field YTD_TRAD_OUT_AM, Length 19, Format 9999999999999999.99. '
+        bonusTransferDateTimeCode:
+          type: string
+          description: 'ODS field BON_XFER_DT_TM_CD, Length 14. '
+        bonusTransferProcessCode:
+          type: string
+          description: 'ODS field BON_XFER_PRCS_CD, Length 1. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CARDHOLDER, Length 16. '
+        cycleToDateTellerReturnAmount:
+          type: string
+          description: 'ODS field CTD_TLR_RTRN_AM, Length 19, Format 9999999999999999.99. '
+        dailyAdjustedBonusAmount:
+          type: string
+          description: 'ODS field DALY_ADJS_BONS_AM, Length 19, Format 9999999999999999.99. '
+        inactivityRewardCycleCount:
+          type: string
+          description: 'ODS field INCT_RWRD_CYCL_CT, Length 17, Format 99999999999999999. '
+        lastStatementTellerReturnAmount:
+          type: string
+          description: 'ODS field LAST_STMT_TLR_RTRN_AM, Length 19, Format 9999999999999999.99. '
+    BonusProgramRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        programName:
+          pattern: ^[a-zA-Z0-9\s\-]{0,50}?$
+          type: string
+          description: 'Name of the assigned bonus program. '
+          example: 'YkfC
+
+            dTHhXaAIHqWHefU6Neyf-Sd9LwHjFt'
+    BonusProgramResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusProgramList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusProgram'
+    BonusRedemption:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        addressLineOneText:
+          type: string
+          description: 'ODS field ADDR_LINE_ONE_TX, Length 26. '
+        addressLineTwoText:
+          type: string
+          description: 'ODS field ADDR_LINE_TWO_TX, Length 26. '
+        addressSubdivisionOneText:
+          type: string
+          description: 'ODS field ADDR_SBDV_ONE_TX, Length 2. '
+        bonusProgramName:
+          type: string
+          description: 'ODS field BONS_PRGR_NM, Length 8. '
+        bonusRedeemAmount:
+          type: string
+          description: 'ODS field BONS_REDM_AM, Length 19, Format 9999999999999999.99. '
+        primaryCustomerSecondPhoneNumber:
+          type: string
+          description: 'ODS field BSNS_PHON_ID, Length 10. '
+        cityName:
+          type: string
+          description: 'ODS field CITY_NM, Length 18. '
+        convertedEnteredIdentifier:
+          type: string
+          description: 'ODS field CNVR_ENTR_ID, Length 19. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        homePhoneIdentifier:
+          type: string
+          description: 'ODS field HOME_PHON_ID, Length 10. '
+        primaryCustomerName:
+          type: string
+          description: 'ODS field PRMR_CUST_NM, Length 26. '
+        primarySocialSecurityNumberIdentifier:
+          type: string
+          description: 'ODS field PRMR_SSN_ID, Length 9. '
+        postalCode:
+          type: string
+          description: 'ODS field PSTL_CD, Length 10. '
+        redeemableBonusAmount:
+          type: string
+          description: 'ODS field RDMB_BAL_AM, Length 19, Format 9999999999999999.99. '
+        bo9MessageText:
+          type: string
+          description: 'ODS field RDMB_QLFC_TX, Length 50. '
+        secondaryCustomerName:
+          type: string
+          description: 'ODS field SCND_CUST_NM, Length 26. '
+        secondarySocialSecurityNumberIdentifier:
+          type: string
+          description: 'ODS field SCND_SSN_ID, Length 9. '
+        lastStatementRewardsDate:
+          type: string
+          description: 'ODS field STMT_LAST_DT, Length 8, Format YYYYMMDD. '
+    BonusRedemptionRequest:
+      required:
+      - bonusProgramName
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        bonusProgramName:
+          type: string
+          description: 'Name of the assigned bonus program. Length 8. '
+    BonusRedemptionResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusRedemptionList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusRedemption'
+    BonusTradeReceiving:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        strategyIdentifier:
+          type: string
+          description: 'ODS field STGY_ID, Length 8. '
+        rewardTradeCode:
+          type: string
+          description: 'ODS field TRAD_CD, Length 1. '
+        tradeFromAccountIdentifier:
+          type: string
+          description: 'ODS field TRAD_FROM_ACCT_ID, Length 16. '
+        tradeFromProgramIdentifier:
+          type: string
+          description: 'ODS field TRAD_FROM_PGM_ID, Length 8. '
+        tradeToAccountIdentifier:
+          type: string
+          description: 'ODS field TRAD_TO_ACCT_ID, Length 16. '
+        tradeToProgramIdentifier:
+          type: string
+          description: 'ODS field TRAD_TO_PGM_ID, Length 8. '
+        tradeFromExternalStatusCode:
+          type: string
+          description: 'ODS field STTS_CD, Length 1. '
+        tradeFromTerminationDate:
+          type: string
+          description: 'ODS field TRAD_FROM_TRMN_DT, Length 8, Format YYYYMMDD. '
+    BonusTradeReceivingRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+    BonusTradeReceivingResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusTradeReceivingList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusTradeReceiving'
+    BonusTradeRequest:
+      required:
+      - programIdentifier
+      - tradeToProgramIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        programIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Name of the rewards program from which you are trading rewards,
+            Length 8. '
+          example: atdncyxu
+        availableTradeAmount:
+          type: string
+          description: 'Amount or points in either the program''s earned redeemable
+            balance for this account or the account''s available terminated rewards;
+            no modification allowed, Length 17, Format 999999999999999.99. '
+        tradeCode:
+          pattern: '[AX]'
+          type: string
+          description: 'Code determining whether the entire earned redeemable balance
+            or partial balance is to be traded. Valid Codes: A - Trade the entire
+            earned redeemable balance, X - Trade part of the earned redeemable balance. '
+          example: X
+        tradeToEnteredIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Cardholder account identifier to which you are trading rewards,
+            Length 16. '
+          example: mdZv1WfazJuIKLrG
+        tradeToProgramIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Name of the rewards program to which you are trading rewards,
+            Length 8. '
+          example: KLnAoN8J
+        permanentTradeCode:
+          pattern: '[AP]?'
+          type: string
+          description: 'Code for changing the trading of rewards; optional parameter.
+            Valid Codes: A - Change the control account number for only this subaccount
+            to the new control account number or from this control account number
+            to the new control account number. The System responds to this action
+            by generating the NM*606, Rewards Control transaction, subtransaction
+            410, Trade To Account/Program. P - Change the control account number for
+            all subaccounts to the new control account number. The System responds
+            to this action by generating the NM*606, Rewards Control transaction,
+            subtransaction 410, Trade To Account/Program. blank - Make a one-time
+            rewards trade from the account''s sending program to a different receiving
+            account and/or program. The System responds to this action by generating
+            the NM*606, Rewards Control transaction, subtransaction 275, Cycle-to-Date
+            Traded Out Amount. '
+          example: ''
+        partialTradeAmount:
+          type: string
+          description: Amount or points to trade from the program's earned redeemable
+            balance for this account, Length 17, Format 999999999999999.99
+    BonusTradeSending:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        strategyIdentifier:
+          type: string
+          description: 'ODS field STGY_ID, Length 8. '
+        rewardTradeCode:
+          type: string
+          description: 'ODS field TRAD_CD, Length 1. '
+        tradeFromAccountIdentifier:
+          type: string
+          description: 'ODS field TRAD_FROM_ACCT_ID, Length 16. '
+        tradeFromProgramIdentifier:
+          type: string
+          description: 'ODS field TRAD_FROM_PGM_ID, Length 8. '
+        tradeToAccountIdentifier:
+          type: string
+          description: 'ODS field TRAD_TO_ACCT_ID, Length 16. '
+        tradeToProgramIdentifier:
+          type: string
+          description: 'ODS field TRAD_TO_PGM_ID, Length 8. '
+        tradeToExternalStatusCode:
+          type: string
+          description: 'ODS field STTS_CD, Length 1. '
+        tradeToTerminationDate:
+          type: string
+          description: 'ODS field TRMN_DT, Length 8, Format YYYYMMDD. '
+    BonusTradeSendingRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+    BonusTradeSendingResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        bonusTradeSendingList:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonusTradeSending'
+    BonusTransferRequest:
+      required:
+      - fromAccountIdentifier
+      - toAccountIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        fromAccountIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Identifier of the transfer from account, Length 16. '
+          example: pRHBmXB0LsUlub6Q
+        fromProgramName:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Rewards program name to be transferred, Length 8. '
+          example: sCotkG4n
+        toAccountIdentifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Identifier of the account that is to receive the transferred
+            records. If transferring to a program within the same account, type the
+            fromAccountIdentifier account number in this field. Length 16. '
+          example: 6l4a2dC4E2PxzntW
+        toProgramName:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Rewards program name to receive transferred records, Length
+            8. '
+          example: n7EREV33
+        toStrategyName:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Rewards program strategy to be set on the receiving account,
+            Length 8. '
+          example: aAQhadTg
+        programTransferCode:
+          pattern: '[X]?'
+          type: string
+          description: 'Code determining whether the rewards program you entered in
+            the fromProgramName field remains open after the transfer is complete.
+            Valid Codes: blank - Terminate the From program after the transfer is
+            complete, X - Keep the From program open after the transfer is complete. '
+          example: X
+    BonusUpdateRequest:
+      required:
+      - actionCode
+      - subtransactionCode
+      - valueText
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        programIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Name of the assigned bonus program. Length 8. '
+          example: jt61QJWo
+        subtransactionCode:
+          pattern: '0|1|1[1289]|2[0-3]|3[235-8]|7[78]|23[0-2]|27[015]|280|358|41[67]|422|443'
+          type: string
+          description: 'Code representing the field on which the action is to be taken.
+            Valid Codes: 0 - Delete, 1 - Bonus strategy name, 11 - Registration date,
+            12 - Termination date, 18 - Calculation starting date, 19 - Calculation
+            ending date, 20 - Cycles effective, 21 - Maximum bonus amount, 22 - Total
+            earned redeemable bonus amount, 23 - Total redeemed bonus amount, 32 -
+            Cycle-to-date base adjusted bonus amount, 33 - Cycle-to-date earned redeemable
+            bonus amount, 35 - Cycle-to-date adjusted bonus amount, 36 - Cycle-to-date
+            redeemed bonus amount, 37 - Cycle-to-date forfeited bonus amount, 38 -
+            Cycle-to-date expired bonus amount, 77 - Bonus Incentive Reward Transaction
+            Count Date, 78 - Bonus Incentive Reward Transaction Amount Date, 230 -
+            Cycle-to-date anniversary bonus amount, 231 - Cycle-to-date enrollment
+            bonus amount, 232 - Cycle-to-date incentive bonus amount, 270 - Daily
+            adjust bonus, 271 - Daily base adjustment, 275 - Cycle-to-date traded
+            out amount, 280 - Cycle-to-date traded in amount, 358 - Rewards Offline
+            Exclusion Code - reserved for Customer Linked RewardsSM (CLRSM) processors,
+            416 - Incentive retention/adjustment transaction number, 417 - Incentive
+            retention/adjustment monetary amount, 422 - Cycle-to-date tier transaction
+            count, 443 - Prior year remaining Reward program amount. '
+          example: '358'
+        actionCode:
+          pattern: '[ARS]'
+          type: string
+          description: 'Code representing the action to be taken on a field. Valid
+            Codes: A - Add, R - Replace, S - Subtract. '
+          example: A
+        valueText:
+          maxLength: 17
+          minLength: 0
+          type: string
+          description: Text describing the value to add to, subtract from, or replace
+            the value in the specified field. Length 17.
+          example: xIyK6z0gfWfJZSKIZ
+        customerLinkedRewardsSystemIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Customer Linked RewardsSM (CLRSM) system identifier if the
+            strategy consists of CLR programs. Length 4.
+          example: Q95n
+        customerLinkedRewardsPrincipalIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Customer Linked RewardsSM (CLRSM) principal identifier if the
+            strategy consists of CLR programs. Length 4.
+          example: NN9J
+    OfflineLoyalty:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        alternateLoyaltyIdentifier:
+          type: string
+          description: 'ODS field ALTR_LYLT_ID, Length 23. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        cycleIdentifier:
+          type: string
+          description: 'ODS field CYCL_ID, Length 1. '
+        loyaltyIdentifier:
+          type: string
+          description: 'ODS field LYLT_ID, Length 23. '
+        loyaltyTypeCode:
+          type: string
+          description: 'ODS field LYLT_TYPE_CD, Length 2. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+    OfflineLoyaltyRequest:
+      required:
+      - endSequence
+      - loyaltyIdentifier
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        loyaltyIdentifier:
+          maxLength: 23
+          minLength: 0
+          type: string
+          description: 'The First Data loyalty identifier or the associated client-defined
+            loyalty identifier, Length 23. '
+          example: Xpm8NCdWz0PSvDOT9BXY6Gp
+    OfflineLoyaltyResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        offlineLoyaltyList:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfflineLoyalty'
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    RedeemBonusRequest:
+      required:
+      - bonusProgramName
+      - bonusRedemptionAmount
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        bonusProgramName:
+          maxLength: 8
+          minLength: 1
+          type: string
+          description: 'Name of rewards program from which you want to redeem earned
+            rewards, Length 8. '
+          example: DxV3uuei
+        bonusRedemptionAmount:
+          maxLength: 17
+          minLength: 1
+          type: string
+          description: 'Amount of earned rewards redeemed for this transaction, Length
+            17. Format 99999999999999999. '
+          example: WHOJolknm46tLLvRq
+        redemptionTypeCode:
+          pattern: D[ACFS]
+          type: string
+          description: 'Code determining whether the System posts a monetary transaction
+            280, Special Credit Amount Adjustment, create a standard distribution
+            file, or redeem to a checking, savings or mortgage account. Valid Codes:
+            DA - Redeem to a checking account, DC - Post a monetary transaction 280,
+            Special Credit Amount Adjustment, DF - Create a new standard distribution
+            file. DM - Redeem to a mortgage account, DS - Redeem to a savings account. '
+          example: DC
+        receivingAccountIdentifier:
+          maxLength: 17
+          minLength: 0
+          type: string
+          description: 'Receiving account identifier for the rewards redemption amount.
+            This field is required if you entered a DA, DM, or DS in the redemptionTypeCode
+            field. Length 17. '
+          example: NbtbyfAZeXcNfADHC
+        transitRoutingIdentifier:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: 'Transit routing number for the financial institution. This
+            field is required if you entered a DA, DM, or DS in the redemptionTypeCode
+            field. Length 9. '
+          example: tCpH1B1DK
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    RetrievePointsRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        requestData:
+          $ref: '#/components/schemas/RetrievePointsRequestData'
+    RetrievePointsRequestData:
+      required:
+      - cardAccountNumber
+      - merchantID
+      - pointsBankId
+      - requestTransactionId
+      type: object
+      properties:
+        merchantID:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Merchant Identifier. Assigned by RRP as part of configuration
+            settings for a merchant. For Post Transaction Statement Credit. Maximum
+            length is 20.
+          example: QAdsMcQB4T9VTsbGB1TJ
+        merchantSubIdentifier:
+          type: string
+          description: Merchant Sub-identifier. Assigned by RRP as part of configuration
+            settings for a merchant. For Post Transaction Statement Credit. Maximum
+            length is 20.
+        pointsBankId:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Points Bank Identifier. Unique identifier for a Reward Point
+            Provider assigned by/configured in RRP. Maximum length is 20.
+          example: gOrJUgHlg8tJuzamC2DA
+        cardAccountNumber:
+          pattern: \d{16}.{0,84}
+          type: string
+          description: 'Card Account Number. Depending on the Reward Point Provider
+            settings, this is the: loyalty id/external user id, or 16 digit card number.
+            Maximum length is 100. Supported special characters: _ (underscore), space,
+            @ (at symbol), & (ampersand), '' (single quote), - (dash), $ (dollar symbol),
+            . (period), * (asterisk), ? (question mark), ! (exclamation mark), , (comma),
+            [ (open bracket), ] (close bracket), / (forward slash), ` (backtick).'
+          example: "0161399996959365S5y~f&jtb*IiT_U\v&xBkl9a+Gn|?KLV>6I%RE3q#1Ekd)j*B;b\f\
+            0\v\vn}rM],*Z[*u$.L'"
+        requestTransactionId:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Request Transaction Identifier. Unique identifier assigned
+            by the sender to track the request. Maximum length is 40.
+          example: WLEBe8pdAadcvvZnFil5u6eDMF9tXmAAp45lTO4e
+        customerProgramCode:
+          maxLength: 10
+          minLength: 1
+          pattern: ^.{0,10}?$
+          type: string
+          description: For Post Transaction Statement Credit. This is the participant's
+            tier level in the reward program. RRP will populate if used by Reward
+            Point Provider and must be configured in RRP settings to define different
+            loyalty exchange rates for each of the program codes. Maximum length is
+            10.
+          example: "lh\r"
+    RetrievePointsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        responseData:
+          $ref: '#/components/schemas/RetrievePointsResponseData'
+    RetrievePointsResponseData:
+      type: object
+      properties:
+        requestTransactionId:
+          type: string
+          description: Request Transaction Identifier. Unique identifier assigned
+            by the sender to track the request. Maximum length is 40.
+        responseTransactionId:
+          type: string
+          description: Response Transaction Identifier. Unique identifier assigned
+            by the Reward Point Provider (RPP) to track the response. Tag can be null
+            if not used. Maximum length is 40.
+        status:
+          type: string
+          description: 'Status. Valid values: S (successful) or E (error). Maximum
+            length is 1.'
+        errorCode:
+          type: string
+          description: Error Code. Populated if Status is E. Error code will be provided
+            to Reward Point Provider clients. Will be null if Status is S. Format
+            is 9999. Maximum length is 4.
+        errorDescription:
+          type: string
+          description: Error Description. Populated if Status is E. Error descriptions
+            will be provided to Reward Point Provider clients. Will be null if Status
+            is S. Maximum length is 150.
+        merchantID:
+          type: string
+          description: Merchant Identifier. Assigned by Reward Point Provider as part
+            of configuration settings for a merchant. For Post Transaction Statement
+            Credit. Maximum length is 20.
+        merchantSubIdentifier:
+          type: string
+          description: Merchant Subidentifier. For Post Transaction Statement Credit.
+            Maximum length is 20.
+        pointsBankId:
+          type: string
+          description: Points Bank Identifier. Unique identifier for a Reward Point
+            Provider (RPP) assigned by/configured in RRP. Maximum length is 20.
+        cardAccountNumber:
+          type: string
+          description: 'Card Account Number. Depending on the Reward Point Provider
+            settings, this is the: loyalty id/external user id, or 16 digit card number.
+            Maximum length is 100. Supported special characters: _ (underscore), space,
+            @ (at symbol), & (ampersand), '' (single quote), - (dash), $ (dollar symbol),
+            . (period), * (asterisk), ? (question mark), ! (exclamation mark), , (comma),
+            [ (open bracket), ] (close bracket), / (forward slash), ` (backtick).'
+        customerProgramCode:
+          type: string
+          description: Customer Program Code. This is the participant's tier level
+            in the reward program (i.e. Gold, Elite). Populated if used by Reward
+            Point Provider (RRP) and must be configured in RRP settings to define
+            different loyalty exchange rates for each of the program codes. Maximum
+            length is 10.
+        customerLoyaltyBalance:
+          type: string
+          description: Customer Loyalty Balance. The customer's current points balance.
+            Populated if Status is S. Format is 9999999999999999. Maximum length is
+            16.
+    StatementLineItemDiscountDetail:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        batchAlphaCode:
+          type: string
+          description: 'ODS field BTCH_ALPH_CD, Length 2. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        firstDataTransactionIdentifier:
+          type: string
+          description: 'ODS field FDR_TRAN_ID, Length 15. '
+        itemClassCode:
+          type: string
+          description: 'ODS field ITEM_CLSS_CD, Length 4. '
+        itemDepartmentCode:
+          type: string
+          description: 'ODS field ITEM_DEPT_CD, Length 4. '
+        itemTransactionAmount:
+          type: string
+          description: 'ODS field ITEM_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        itemSkuNumberText:
+          type: string
+          description: 'ODS field ITEM_SKU_NMBR_TX, Length 25. '
+        itemQuantityAmount:
+          type: string
+          description: 'ODS field ITEM_QNTT_AM, Length 17, Format 9999999999999.999. '
+        itemPointsIndicator:
+          type: string
+          description: 'ODS field ITEM_PNTS_IN, Length 1. '
+        postDate:
+          type: string
+          description: 'ODS field POST_DT, Length 8, Format YYYYMMDD. '
+        referenceRegistrationNumber:
+          type: string
+          description: 'ODS field REF_RGST_NR, Length 4. '
+        referenceRegistrationTransactionNumber:
+          type: string
+          description: 'ODS field REF_RGST_TRAN_NR, Length 5. '
+        referenceStoreLocationNumber:
+          type: string
+          description: 'ODS field REF_STOR_LCTN_NR, Length 4. '
+        referenceTransactionOriginalCode:
+          type: string
+          description: 'ODS field REF_TRAN_ORGN_CD, Length 1. '
+        registrationCode:
+          type: string
+          description: 'ODS field RGST_CD, Length 2. '
+        totalTransactionAmount:
+          type: string
+          description: 'ODS field TOTL_TRAN_AM, Length 19, Format 9999999999999999.99. '
+        transactionCode:
+          type: string
+          description: 'ODS field TRAN_CD, Length 3. '
+        transactionDate:
+          type: string
+          description: 'ODS field TRAN_DT, Length 8, Format YYYYMMDD. '
+        itemDescriptionText:
+          type: string
+          description: 'ODS field ITEM_DSCR_TX, Length 30. '
+        itemInvoiceTypeCode:
+          type: string
+          description: 'ODS field ITEM_INVC_TYPE_CD, Length 2. '
+        itemOriginalSalesDate:
+          type: string
+          description: 'ODS field ITEM_ORGN_SALE_DT, Length 8, Format YYYYMMDD. '
+        itemOriginalTaxAmount:
+          type: string
+          description: 'ODS field ITEM_ORGN_TAX_AM, Length 15, Format 999999999999.99. '
+        itemRewardAmount1:
+          type: string
+          description: 'ODS field ITEM_RWRD_01_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate1:
+          type: string
+          description: 'ODS field ITEM_RWRD_01_RT, Length 8, Format 9999.999. '
+        itemRewardAmount2:
+          type: string
+          description: 'ODS field ITEM_RWRD_02_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate2:
+          type: string
+          description: 'ODS field ITEM_RWRD_02_RT, Length 8, Format 9999.999. '
+        itemRewardAmount3:
+          type: string
+          description: 'ODS field ITEM_RWRD_03_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate3:
+          type: string
+          description: 'ODS field ITEM_RWRD_03_RT, Length 8, Format 9999.999. '
+        itemRewardAmount4:
+          type: string
+          description: 'ODS field ITEM_RWRD_04_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate4:
+          type: string
+          description: 'ODS field ITEM_RWRD_04_RT, Length 8, Format 9999.999. '
+        itemRewardAmount5:
+          type: string
+          description: 'ODS field ITEM_RWRD_05_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate5:
+          type: string
+          description: 'ODS field ITEM_RWRD_05_RT, Length 8, Format 9999.999. '
+        itemRewardAmount6:
+          type: string
+          description: 'ODS field ITEM_RWRD_06_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate6:
+          type: string
+          description: 'ODS field ITEM_RWRD_06_RT, Length 8, Format 9999.999. '
+        itemRewardAmount7:
+          type: string
+          description: 'ODS field ITEM_RWRD_07_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate7:
+          type: string
+          description: 'ODS field ITEM_RWRD_07_RT, Length 8, Format 9999.999. '
+        itemRewardAmount8:
+          type: string
+          description: 'ODS field ITEM_RWRD_08_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardRate8:
+          type: string
+          description: 'ODS field ITEM_RWRD_08_RT, Length 8, Format 9999.999. '
+        itemRewardBatchAlphaCode1:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_01_CD, Length 2. '
+        itemRewardBatchAlphaCode2:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_02_CD, Length 2. '
+        itemRewardBatchAlphaCode3:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_03_CD, Length 2. '
+        itemRewardBatchAlphaCode4:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_04_CD, Length 2. '
+        itemRewardBatchAlphaCode5:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_05_CD, Length 2. '
+        itemRewardBatchAlphaCode6:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_06_CD, Length 2. '
+        itemRewardBatchAlphaCode7:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_07_CD, Length 2. '
+        itemRewardBatchAlphaCode8:
+          type: string
+          description: 'ODS field ITEM_RWRD_BTCH_ALPH_08_CD, Length 2. '
+        itemRewardMerchantIdentifier1:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_01_ID, Length 16. '
+        itemRewardMerchantIdentifier2:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_02_ID, Length 16. '
+        itemRewardMerchantIdentifier3:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_03_ID, Length 16. '
+        itemRewardMerchantIdentifier4:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_04_ID, Length 16. '
+        itemRewardMerchantIdentifier5:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_05_ID, Length 16. '
+        itemRewardMerchantIdentifier6:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_06_ID, Length 16. '
+        itemRewardMerchantIdentifier7:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_07_ID, Length 16. '
+        itemRewardMerchantIdentifier8:
+          type: string
+          description: 'ODS field ITEM_RWRD_MRCH_08_ID, Length 16. '
+        itemRewardNoPostReasonCode1:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_01_CD, Length 3. '
+        itemRewardNoPostReasonCode2:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_02_CD, Length 3. '
+        itemRewardNoPostReasonCode3:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_03_CD, Length 3. '
+        itemRewardNoPostReasonCode4:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_04_CD, Length 3. '
+        itemRewardNoPostReasonCode5:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_05_CD, Length 3. '
+        itemRewardNoPostReasonCode6:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_06_CD, Length 3. '
+        itemRewardNoPostReasonCode7:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_07_CD, Length 3. '
+        itemRewardNoPostReasonCode8:
+          type: string
+          description: 'ODS field ITEM_RWRD_NO_POST_RESN_08_CD, Length 3. '
+        itemRewardProgramIdentifier1:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_01_ID, Length 8. '
+        itemRewardProgramIdentifier2:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_02_ID, Length 8. '
+        itemRewardProgramIdentifier3:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_03_ID, Length 8. '
+        itemRewardProgramIdentifier4:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_04_ID, Length 8. '
+        itemRewardProgramIdentifier5:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_05_ID, Length 8. '
+        itemRewardProgramIdentifier6:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_06_ID, Length 8. '
+        itemRewardProgramIdentifier7:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_07_ID, Length 8. '
+        itemRewardProgramIdentifier8:
+          type: string
+          description: 'ODS field ITEM_RWRD_PGM_08_ID, Length 8. '
+        itemRewardTaxAmount1:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_01_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount2:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_02_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount3:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_03_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount4:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_04_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount5:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_05_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount6:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_06_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount7:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_07_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTaxAmount8:
+          type: string
+          description: 'ODS field ITEM_RWRD_TAX_08_AM, Length 19, Format 9999999999999999.99. '
+        itemRewardTransactionCode1:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_01_CD, Length 3. '
+        itemRewardTransactionCode2:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_02_CD, Length 3. '
+        itemRewardTransactionCode3:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_03_CD, Length 3. '
+        itemRewardTransactionCode4:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_04_CD, Length 3. '
+        itemRewardTransactionCode5:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_05_CD, Length 3. '
+        itemRewardTransactionCode6:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_06_CD, Length 3. '
+        itemRewardTransactionCode7:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_07_CD, Length 3. '
+        itemRewardTransactionCode8:
+          type: string
+          description: 'ODS field ITEM_RWRD_TRAN_08_CD, Length 3. '
+        itemSequenceNumber:
+          type: string
+          description: 'ODS field ITEM_SQNC_NR, Length 4. '
+        itemTransactionCode:
+          type: string
+          description: 'ODS field ITEM_TRNS_CD, Length 1. '
+        itemUnitMeasurementText:
+          type: string
+          description: 'ODS field ITEM_UNIT_MSRM_TX, Length 2. '
+        itemUnitPriceAmount:
+          type: string
+          description: 'ODS field ITEM_UNIT_PRCE_AM, Length 17, Format 999999999999.9999. '
+        itemUpcCode:
+          type: string
+          description: 'ODS field ITEM_UPC_CD, Length 20. '
+        itemVendorPartNumber:
+          type: string
+          description: 'ODS field ITEM_VNDR_PART_NR, Length 20. '
+    StatementLineItemDiscountDetailResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        statementLineItemDiscountDetailList:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatementLineItemDiscountDetail'
+    StatementLineItemDiscountList:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        batchAlphaCode:
+          type: string
+          description: 'ODS field BTCH_ALPH_CD, Length 2. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        firstDataTransactionIdentifier:
+          type: string
+          description: 'ODS field FDR_TRAN_ID, Length 15. '
+        itemClassCode:
+          type: string
+          description: 'ODS field ITEM_CLSS_CD, Length 4. '
+        itemDepartmentCode:
+          type: string
+          description: 'ODS field ITEM_DEPT_CD, Length 4. '
+        itemTransactionAmount:
+          type: string
+          description: 'ODS field ITEM_TRNS_AM, Length 19, Format 9999999999999999.99. '
+        itemSkuNumberText:
+          type: string
+          description: 'ODS field ITEM_SKU_NMBR_TX, Length 25. '
+        itemQuantityAmount:
+          type: string
+          description: 'ODS field ITEM_QNTT_AM, Length 17, Format 9999999999999.999. '
+        itemPointsIndicator:
+          type: string
+          description: 'ODS field ITEM_PNTS_IN, Length 1. '
+        postDate:
+          type: string
+          description: 'ODS field POST_DT, Length 8, Format YYYYMMDD. '
+        referenceRegistrationNumber:
+          type: string
+          description: 'ODS field REF_RGST_NR, Length 4. '
+        referenceRegistrationTransactionNumber:
+          type: string
+          description: 'ODS field REF_RGST_TRAN_NR, Length 5. '
+        referenceStoreLocationNumber:
+          type: string
+          description: 'ODS field REF_STOR_LCTN_NR, Length 4. '
+        referenceTransactionOriginalCode:
+          type: string
+          description: 'ODS field REF_TRAN_ORGN_CD, Length 1. '
+        registrationCode:
+          type: string
+          description: 'ODS field RGST_CD, Length 2. '
+        totalTransactionAmount:
+          type: string
+          description: 'ODS field TOTL_TRAN_AM, Length 19, Format 9999999999999999.99. '
+        transactionCode:
+          type: string
+          description: 'ODS field TRAN_CD, Length 3. '
+        transactionDate:
+          type: string
+          description: 'ODS field TRAN_DT, Length 8, Format YYYYMMDD. '
+        clientReferenceText:
+          type: string
+          description: 'ODS field CLNT_REF_TX, Length 23. '
+        invoiceText:
+          type: string
+          description: 'ODS field INVC_TX, Length 17. '
+        merchantTransactionIdentificationText:
+          type: string
+          description: 'ODS field MRCH_TRAN_IDNT_TX, Length 8. '
+        noPostReasonCode:
+          type: string
+          description: 'ODS field NO_POST_RESN_CD, Length 3. '
+        processDate:
+          type: string
+          description: 'ODS field PRCS_DT, Length 8, Format YYYYMMDD. '
+        purchaseOrderText:
+          type: string
+          description: 'ODS field PRCH_ORDR_TX, Length 20. '
+        referenceBusinessDate:
+          type: string
+          description: 'ODS field REF_BSNS_DT, Length 8, Format YYYYMMDD. '
+        referenceTransactionTypeCode:
+          type: string
+          description: 'ODS field REF_TRAN_TYPE_CD, Length 1. '
+    StatementLineItemDiscountListResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        statementLineItemDiscountList:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatementLineItemDiscountList'
+    StatementLineItemDiscountUpdateRequest:
+      required:
+      - firstDataTransactionIdentifier
+      - updateRequestItems
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        firstDataTransactionIdentifier:
+          pattern: \d{15}
+          type: string
+          description: 'First Data Transaction Identifier, Length 15. '
+          example: '616705548555999'
+        updateRequestItems:
+          maxItems: 3
+          minItems: 1
+          type: array
+          description: 'Adjustments to make to reward discounts or reward points data
+            at the statement line item level. '
+          items:
+            $ref: '#/components/schemas/StatementLineItemDiscountUpdateRequestItem'
+    StatementLineItemDiscountUpdateRequestItem:
+      required:
+      - itemSequenceNumber
+      type: object
+      properties:
+        itemSequenceNumber:
+          pattern: \d{1,4}
+          type: string
+          description: 'Item Sequence Number, Length 4. '
+          example: '9465'
+        itemRewardBatchAlpha01Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 01 Code, Length 2. '
+          example: C7
+        itemRewardMerchant01Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 01 Identifier, Length 16. '
+          example: kIP8MP5K1QNomyew
+        itemRewardTransactionCode01Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 01 Code, Length 1. '
+          example: X
+        itemRewardProgram01Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 01 Identifier, Length 8. '
+          example: YV5VuVzt
+        itemReward01Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 01 Rate, Length 6, Format 999999. '
+          example: '9'
+        itemReward01Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 01 Amount, Length 17, Format 999999999999999.99. '
+          example: '114190619387482.40'
+        itemRewardTaxOnly01Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 01 Indicator, Length 1. '
+          example: D
+        itemRewardTax01Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 01 Amount, Length 17, Format 999999999999999.99. '
+          example: '378914633520671.26'
+        itemBatchType01Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 01 Code, Length 2. '
+          example: GG
+        itemRewardBatchAlpha02Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 02 Code, Length 2. '
+          example: 8o
+        itemRewardMerchant02Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 02 Identifier, Length 16. '
+          example: vBBcIv6Txt2xu663
+        itemRewardTransactionCode02Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 02 Code, Length 1. '
+          example: C
+        itemRewardProgram02Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 02 Identifier, Length 8. '
+          example: GmWtkpiB
+        itemReward02Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 02 Rate, Length 6, Format 999999. '
+          example: '742'
+        itemReward02Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 02 Amount, Length 17, Format 999999999999999.99. '
+          example: '421677767792158.20'
+        itemRewardTaxOnly02Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 02 Indicator, Length 1. '
+          example: f
+        itemRewardTax02Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 02 Amount, Length 17, Format 999999999999999.99. '
+          example: '1086196.92'
+        itemBatchType02Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 02 Code, Length 2. '
+          example: CE
+        itemRewardBatchAlpha03Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 03 Code, Length 2. '
+          example: Qi
+        itemRewardMerchant03Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 03 Identifier, Length 16. '
+          example: sLK3ZommHPgLt67t
+        itemRewardTransactionCode03Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 03 Code, Length 1. '
+          example: g
+        itemRewardProgram03Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 03 Identifier, Length 8. '
+          example: a1huJhyH
+        itemReward03Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 03 Rate, Length 6, Format 999999. '
+          example: '8'
+        itemReward03Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 03 Amount, Length 17, Format 999999999999999.99. '
+          example: '7680958261704.47'
+        itemRewardTaxOnly03Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 03 Indicator, Length 1. '
+          example: w
+        itemRewardTax03Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 03 Amount, Length 17, Format 999999999999999.99. '
+          example: '6674642.22'
+        itemBatchType03Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 03 Code, Length 2. '
+          example: Jq
+        itemRewardBatchAlpha04Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 04 Code, Length 2. '
+          example: 7q
+        itemRewardMerchant04Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 04 Identifier, Length 16. '
+          example: POv9q7MjcSdA5jeu
+        itemRewardTransactionCode04Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 04 Code, Length 1. '
+          example: H
+        itemRewardProgram04Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 04 Identifier, Length 8. '
+          example: '0Dl4ITX6'
+        itemReward04Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 04 Rate, Length 6, Format 999999. '
+          example: '4'
+        itemReward04Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 04 Amount, Length 17, Format 999999999999999.99. '
+          example: '788451.97'
+        itemRewardTaxOnly04Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 04 Indicator, Length 1. '
+          example: E
+        itemRewardTax04Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 04 Amount, Length 17, Format 999999999999999.99. '
+          example: '92772.18'
+        itemBatchType04Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 04 Code, Length 2. '
+          example: 8g
+        itemRewardBatchAlpha05Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 05 Code, Length 2. '
+          example: J3
+        itemRewardMerchant05Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 05 Identifier, Length 16. '
+          example: b0CxYSWBo7F2mRje
+        itemRewardTransactionCode05Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 05 Code, Length 1. '
+          example: '6'
+        itemRewardProgram05Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 05 Identifier, Length 8. '
+          example: w3lUch5U
+        itemReward05Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 05 Rate, Length 6, Format 999999. '
+          example: '641'
+        itemReward05Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 05 Amount, Length 17, Format 999999999999999.99. '
+          example: '31336.45'
+        itemRewardTaxOnly05Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 05 Indicator, Length 1. '
+          example: K
+        itemRewardTax05Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 05 Amount, Length 17, Format 999999999999999.99. '
+          example: '16765773887.10'
+        itemBatchType05Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 05 Code, Length 2. '
+          example: S8
+        itemRewardBatchAlpha06Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 06 Code, Length 2. '
+          example: 7m
+        itemRewardMerchant06Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 06 Identifier, Length 16. '
+          example: ZiqB5HMBYSWyWBx5
+        itemRewardTransactionCode06Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 06 Code, Length 1. '
+          example: d
+        itemRewardProgram06Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 06 Identifier, Length 8. '
+          example: 2IkO7Rtp
+        itemReward06Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 06 Rate, Length 6, Format 999999. '
+          example: '239'
+        itemReward06Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 06 Amount, Length 17, Format 999999999999999.99. '
+          example: '7576659.71'
+        itemRewardTaxOnly06Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 06 Indicator, Length 1. '
+          example: B
+        itemRewardTax06Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 06 Amount, Length 17, Format 999999999999999.99. '
+          example: '5291.93'
+        itemBatchType06Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 06 Code, Length 2. '
+          example: 6c
+        itemRewardBatchAlpha07Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 07 Code, Length 2. '
+          example: hD
+        itemRewardMerchant07Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 07 Identifier, Length 16. '
+          example: L82ch3gzan2RnlLj
+        itemRewardTransactionCode07Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 07,Code, Length 1. '
+          example: s
+        itemRewardProgram07Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 07 Identifier, Length 8. '
+          example: ui6dRewa
+        itemReward07Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 07 Rate, Length 6, Format 999999. '
+          example: '81072'
+        itemReward07Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 07 Amount, Length 17, Format 999999999999999.99. '
+          example: '560226395.95'
+        itemRewardTaxOnly07Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 07 Indicator, Length 1. '
+          example: E
+        itemRewardTax07Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 07 Amount, Length 17, Format 999999999999999.99. '
+          example: '52517544220.57'
+        itemBatchType07Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 07 Code, Length 2. '
+          example: AL
+        itemRewardBatchAlpha08Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Reward Batch Alpha 08 Code, Length 2. '
+          example: e7
+        itemRewardMerchant08Identifier:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Item Reward Merchant 08 Identifier, Length 16. '
+          example: 2Aty9HcfRLTXvIQu
+        itemRewardTransactionCode08Code:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Transaction Code 08 Code, Length 1. '
+          example: A
+        itemRewardProgram08Identifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Item Reward Program 08 Identifier, Length 8. '
+          example: NsDlytoO
+        itemReward08Rate:
+          pattern: \d{1,6}
+          type: string
+          description: 'Item Reward 08 Rate, Length 6, Format 999999. '
+          example: '24'
+        itemReward08Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward 08 Amount, Length 17, Format 999999999999999.99. '
+          example: '444872264.60'
+        itemRewardTaxOnly08Indicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Item Reward Tax Only 08 Indicator, Length 1. '
+          example: n
+        itemRewardTax08Amount:
+          pattern: \d{1,15}\.\d{2}
+          type: string
+          description: 'Item Reward Tax 08 Amount, Length 17, Format 999999999999999.99. '
+          example: '56018508771341.23'
+        itemBatchType08Code:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: 'Item Batch Type 08 Code, Length 2. '
+          example: 1T
+    StatementLineItemDiscountValidateResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        validationResults:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatementLineItemDiscountValidateResult'
+    StatementLineItemDiscountValidateResult:
+      type: object
+      properties:
+        itemSequenceNumber:
+          type: string
+          description: 'Item Sequence Number, Length 4. '
+        itemRewardBatchAlphaOld01Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 01 Code, Length 2. '
+        itemRewardBatchAlphaNew01Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 01 Code, Length 2. '
+        itemRewardMerchantOld01Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 01 Identifier, Length 16. '
+        itemRewardMerchantNew01Identifier:
+          type: string
+          description: 'Item Reward Merchant New 01 Identifier, Length 16. '
+        itemRewardTransactionCode01Code:
+          type: string
+          description: 'Item Reward Transaction Code 01 Code, Length 1. '
+        itemRewardProgramOld01Identifier:
+          type: string
+          description: 'Item Reward Program Old 01 Identifier, Length 8. '
+        itemRewardProgramNew01Identifier:
+          type: string
+          description: 'Item Reward Program New 01 Identifier, Length 8. '
+        itemRewardOld01Rate:
+          type: string
+          description: 'Item Reward Old 01 Rate, Length 6, Format 999999. '
+        itemRewardNew01Rate:
+          type: string
+          description: 'Item Reward New 01 Rate, Length 6, Format 999999. '
+        itemRewardOld01Amount:
+          type: string
+          description: 'Item Reward Old 01 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew01Amount:
+          type: string
+          description: 'Item Reward New 01 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly01Indicator:
+          type: string
+          description: 'Item Reward Tax Only 01 Indicator, Length 1. '
+        itemRewardTaxOld01Amount:
+          type: string
+          description: 'Item Reward Tax Old 01 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew01Amount:
+          type: string
+          description: 'Item Reward Tax New 01 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType01Code:
+          type: string
+          description: 'Item Batch Type 01 Code, Length 2. '
+        itemRewardBatchAlphaOld02Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 02 Code, Length 2. '
+        itemRewardBatchAlphaNew02Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 02 Code, Length 2. '
+        itemRewardMerchantOld02Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 02 Identifier, Length 16. '
+        itemRewardMerchantNew02Identifier:
+          type: string
+          description: 'Item Reward Merchant New 02 Identifier, Length 16. '
+        itemRewardTransactionCode02Code:
+          type: string
+          description: 'Item Reward Transaction Code 02 Code, Length 1. '
+        itemRewardProgramOld02Identifier:
+          type: string
+          description: 'Item Reward Program Old 02 Identifier, Length 8. '
+        itemRewardProgramNew02Identifier:
+          type: string
+          description: 'Item Reward Program New 02 Identifier, Length 8. '
+        itemRewardOld02Rate:
+          type: string
+          description: 'Item Reward Old 02 Rate, Length 6, Format 999999. '
+        itemRewardNew02Rate:
+          type: string
+          description: 'Item Reward New 02 Rate, Length 6, Format 999999. '
+        itemRewardOld02Amount:
+          type: string
+          description: 'Item Reward Old 02 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew02Amount:
+          type: string
+          description: 'Item Reward New 02 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly02Indicator:
+          type: string
+          description: 'Item Reward Tax Only 02 Indicator, Length 1. '
+        itemRewardTaxOld02Amount:
+          type: string
+          description: 'Item Reward Tax Old 02 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew02Amount:
+          type: string
+          description: 'Item Reward Tax New 02 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType02Code:
+          type: string
+          description: 'Item Batch Type 02 Code, Length 2. '
+        itemRewardBatchAlphaOld03Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 03 Code, Length 2. '
+        itemRewardBatchAlphaNew03Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 03 Code, Length 2. '
+        itemRewardMerchantOld03Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 03 Identifier, Length 16. '
+        itemRewardMerchantNew03Identifier:
+          type: string
+          description: 'Item Reward Merchant New 03 Identifier, Length 16. '
+        itemRewardTransactionCode03Code:
+          type: string
+          description: 'Item Reward Transaction Code 03 Code, Length 1. '
+        itemRewardProgramOld03Identifier:
+          type: string
+          description: 'Item Reward Program Old 03 Identifier, Length 8. '
+        itemRewardProgramNew03Identifier:
+          type: string
+          description: 'Item Reward Program New 03 Identifier, Length 8. '
+        itemRewardOld03Rate:
+          type: string
+          description: 'Item Reward Old 03 Rate, Length 6, Format 999999. '
+        itemRewardNew03Rate:
+          type: string
+          description: 'Item Reward New 03 Rate, Length 6, Format 999999. '
+        itemRewardOld03Amount:
+          type: string
+          description: 'Item Reward Old 03 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew03Amount:
+          type: string
+          description: 'Item Reward New 03 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly03Indicator:
+          type: string
+          description: 'Item Reward Tax Only 03 Indicator, Length 1. '
+        itemRewardTaxOld03Amount:
+          type: string
+          description: 'Item Reward Tax Old 03 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew03Amount:
+          type: string
+          description: 'Item Reward Tax New 03 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType03Code:
+          type: string
+          description: 'Item Batch Type 03 Code, Length 2. '
+        itemRewardBatchAlphaOld04Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 04 Code, Length 2. '
+        itemRewardBatchAlphaNew04Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 04 Code, Length 2. '
+        itemRewardMerchantOld04Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 04 Identifier, Length 16. '
+        itemRewardMerchantNew04Identifier:
+          type: string
+          description: 'Item Reward Merchant New 04 Identifier, Length 16. '
+        itemRewardTransactionCode04Code:
+          type: string
+          description: 'Item Reward Transaction Code 04 Code, Length 1. '
+        itemRewardProgramOld04Identifier:
+          type: string
+          description: 'Item Reward Program Old 04 Identifier, Length 8. '
+        itemRewardProgramNew04Identifier:
+          type: string
+          description: 'Item Reward Program New 04 Identifier, Length 8. '
+        itemRewardOld04Rate:
+          type: string
+          description: 'Item Reward Old 04 Rate, Length 6, Format 999999. '
+        itemRewardNew04Rate:
+          type: string
+          description: 'Item Reward New 04 Rate, Length 6, Format 999999. '
+        itemRewardOld04Amount:
+          type: string
+          description: 'Item Reward Old 04 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew04Amount:
+          type: string
+          description: 'Item Reward New 04 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly04Indicator:
+          type: string
+          description: 'Item Reward Tax Only 04 Indicator, Length 1. '
+        itemRewardTaxOld04Amount:
+          type: string
+          description: 'Item Reward Tax Old 04 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew04Amount:
+          type: string
+          description: 'Item Reward Tax New 04 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType04Code:
+          type: string
+          description: 'Item Batch Type 04 Code, Length 2. '
+        itemRewardBatchAlphaOld05Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 05 Code, Length 2. '
+        itemRewardBatchAlphaNew05Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 05 Code, Length 2. '
+        itemRewardMerchantOld05Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 05 Identifier, Length 16. '
+        itemRewardMerchantNew05Identifier:
+          type: string
+          description: 'Item Reward Merchant New 05 Identifier, Length 16. '
+        itemRewardTransactionCode05Code:
+          type: string
+          description: 'Item Reward Transaction Code 05 Code, Length 1. '
+        itemRewardProgramOld05Identifier:
+          type: string
+          description: 'Item Reward Program Old 05 Identifier, Length 8. '
+        itemRewardProgramNew05Identifier:
+          type: string
+          description: 'Item Reward Program New 05 Identifier, Length 8. '
+        itemRewardOld05Rate:
+          type: string
+          description: 'Item Reward Old 05 Rate, Length 6, Format 999999. '
+        itemRewardNew05Rate:
+          type: string
+          description: 'Item Reward New 05 Rate, Length 6, Format 999999. '
+        itemRewardOld05Amount:
+          type: string
+          description: 'Item Reward Old 05 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew05Amount:
+          type: string
+          description: 'Item Reward New 05 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly05Indicator:
+          type: string
+          description: 'Item Reward Tax Only 05 Indicator, Length 1. '
+        itemRewardTaxOld05Amount:
+          type: string
+          description: 'Item Reward Tax Old 05 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew05Amount:
+          type: string
+          description: 'Item Reward Tax New 05 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType05Code:
+          type: string
+          description: 'Item Batch Type 05 Code, Length 2. '
+        itemRewardBatchAlphaOld06Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 06 Code, Length 2. '
+        itemRewardBatchAlphaNew06Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 06 Code, Length 2. '
+        itemRewardMerchantOld06Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 06 Identifier, Length 16. '
+        itemRewardMerchantNew06Identifier:
+          type: string
+          description: 'Item Reward Merchant New 06 Identifier, Length 16. '
+        itemRewardTransactionCode06Code:
+          type: string
+          description: 'Item Reward Transaction Code 06 Code, Length 1. '
+        itemRewardProgramOld06Identifier:
+          type: string
+          description: 'Item Reward Program Old 06 Identifier, Length 8. '
+        itemRewardProgramNew06Identifier:
+          type: string
+          description: 'Item Reward Program New 06 Identifier, Length 8. '
+        itemRewardOld06Rate:
+          type: string
+          description: 'Item Reward Old 06 Rate, Length 6, Format 999999. '
+        itemRewardNew06Rate:
+          type: string
+          description: 'Item Reward New 06 Rate, Length 6, Format 999999. '
+        itemRewardOld06Amount:
+          type: string
+          description: 'Item Reward Old 06 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew06Amount:
+          type: string
+          description: 'Item Reward New 06 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly06Indicator:
+          type: string
+          description: 'Item Reward Tax Only 06 Indicator, Length 1. '
+        itemRewardTaxOld06Amount:
+          type: string
+          description: 'Item Reward Tax Old 06 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew06Amount:
+          type: string
+          description: 'Item Reward Tax New 06 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType06Code:
+          type: string
+          description: 'Item Batch Type 06 Code, Length 2. '
+        itemRewardBatchAlphaOld07Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 07 Code, Length 2. '
+        itemRewardBatchAlphaNew07Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 07 Code, Length 2. '
+        itemRewardMerchantOld07Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 07 Identifier, Length 16. '
+        itemRewardMerchantNew07Identifier:
+          type: string
+          description: 'Item Reward Merchant New 07 Identifier, Length 16. '
+        itemRewardTransactionCode07Code:
+          type: string
+          description: 'Item Reward Transaction Code 07 Code, Length 1. '
+        itemRewardProgramOld07Identifier:
+          type: string
+          description: 'Item Reward Program Old 07 Identifier, Length 8. '
+        itemRewardProgramNew07Identifier:
+          type: string
+          description: 'Item Reward Program New 07 Identifier, Length 8. '
+        itemRewardOld07Rate:
+          type: string
+          description: 'Item Reward Old 07 Rate, Length 6, Format 999999. '
+        itemRewardNew07Rate:
+          type: string
+          description: 'Item Reward New 07 Rate, Length 6, Format 999999. '
+        itemRewardOld07Amount:
+          type: string
+          description: 'Item Reward Old 07 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew07Amount:
+          type: string
+          description: 'Item Reward New 07 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly07Indicator:
+          type: string
+          description: 'Item Reward Tax Only 07 Indicator, Length 1. '
+        itemRewardTaxOld07Amount:
+          type: string
+          description: 'Item Reward Tax Old 07 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew07Amount:
+          type: string
+          description: 'Item Reward Tax New 07 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType07Code:
+          type: string
+          description: 'Item Batch Type 07 Code, Length 2. '
+        itemRewardBatchAlphaOld08Code:
+          type: string
+          description: 'Item Reward Batch Alpha Old 08 Code, Length 2. '
+        itemRewardBatchAlphaNew08Code:
+          type: string
+          description: 'Item Reward Batch Alpha New 08 Code, Length 2. '
+        itemRewardMerchantOld08Identifier:
+          type: string
+          description: 'Item Reward Merchant Old 08 Identifier, Length 16. '
+        itemRewardMerchantNew08Identifier:
+          type: string
+          description: 'Item Reward Merchant New 08 Identifier, Length 16. '
+        itemRewardTransactionCode08Code:
+          type: string
+          description: 'Item Reward Transaction Code 08 Code, Length 1. '
+        itemRewardProgramOld08Identifier:
+          type: string
+          description: 'Item Reward Program Old 08 Identifier, Length 8. '
+        itemRewardProgramNew08Identifier:
+          type: string
+          description: 'Item Reward Program New 08 Identifier, Length 8. '
+        itemRewardOld08Rate:
+          type: string
+          description: 'Item Reward Old 08 Rate, Length 6, Format 999999. '
+        itemRewardNew08Rate:
+          type: string
+          description: 'Item Reward New 08 Rate, Length 6, Format 999999. '
+        itemRewardOld08Amount:
+          type: string
+          description: 'Item Reward Old 08 Amount, Length 17, Format 99999999999999999. '
+        itemRewardNew08Amount:
+          type: string
+          description: 'Item Reward New 08 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxOnly08Indicator:
+          type: string
+          description: 'Item Reward Tax Only 08 Indicator, Length 1. '
+        itemRewardTaxOld08Amount:
+          type: string
+          description: 'Item Reward Tax Old 08 Amount, Length 17, Format 99999999999999999. '
+        itemRewardTaxNew08Amount:
+          type: string
+          description: 'Item Reward Tax New 08 Amount, Length 17, Format 99999999999999999. '
+        itemBatchType08Code:
+          type: string
+          description: 'Item Batch Type 08 Code, Length 2. '
+    StatementLineItemDiscountViewRequest:
+      required:
+      - endSequence
+      - firstDataTransactionIdentifier
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        firstDataTransactionIdentifier:
+          pattern: \d{15}
+          type: string
+          description: 'First Data Transaction Identifier, Length 15. '
+          example: '254239609383356'
+    UpdatePointsRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        requestData:
+          $ref: '#/components/schemas/UpdatePointsRequestData'
+    UpdatePointsRequestData:
+      required:
+      - cardAccountNumber
+      - loyaltyExchangeRate
+      - merchantID
+      - merchantOrderID
+      - monetaryCurrencyType
+      - orderDescription
+      - orderID
+      - orderLoyaltyAmounttoReturn
+      - orderMonetaryAmounttoReturn
+      - orderRedemptionType
+      - pointsBankId
+      - requestTransactionId
+      - splitTender
+      - totalOrderLoyaltyPrice
+      - totalOrderPrice
+      - transactionChannel
+      type: object
+      properties:
+        merchantID:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Merchant Identifier. Assigned by RRP as part of configuration
+            settings for a merchant. For Post Transaction Statement Credit. Maximum
+            length is 20.
+          example: 4vh9uZwHHe7Eemt9v7jP
+        merchantSubIdentifier:
+          type: string
+          description: Merchant Sub-identifier. Assigned by RRP as part of configuration
+            settings for a merchant. For Post Transaction Statement Credit. Maximum
+            length is 20.
+        pointsBankId:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Points Bank Identifier. Unique identifier for a Reward Point
+            Provider assigned by/configured in RRP. Maximum length is 20.
+          example: tuftEo4ksEop9pC1WJDJ
+        cardAccountNumber:
+          pattern: \d{16}.{0,84}
+          type: string
+          description: 'Card Account Number. Depending on the Reward Point Provider
+            settings, this is the: loyalty id/external user id, or 16 digit card number.
+            Maximum length is 100. Supported special characters: _ (underscore), space,
+            @ (at symbol), & (ampersand), '' (single quote), - (dash), $ (dollar symbol),
+            . (period), * (asterisk), ? (question mark), ! (exclamation mark), , (comma),
+            [ (open bracket), ] (close bracket), / (forward slash), ` (backtick).'
+          example: "9457431199713299vtL ;?cG=\rC\"(O(hw`:CF-mFz`]bs.LU\r&~.E3|&4IOBxitkKU:>WEyHR'TvWlK%Lh>"
+        requestTransactionId:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Request Transaction Identifier. Unique identifier assigned
+            by the sender to track the request. Maximum length is 40.
+          example: Ev3nIJkuykqhQl1dEU5IwJImsSPbsFie1kag1StE
+        orderID:
+          maxLength: 40
+          minLength: 0
+          pattern: ^[a-zA-Z0-9.\s]{0,40}?$
+          type: string
+          description: For Post Transaction Statement Credit. Unique order identifier
+            assigned by RRP submitted in the POST order request. Maximum length is
+            40.
+          example: L11JbbhJT.ZC
+        orderLoyaltyAmounttoReturn:
+          pattern: '[-+]?\d+'
+          type: string
+          description: For Post Transaction Statement Credit. This is the loyalty
+            amount to be refunded/returned to the customer's account (if statement
+            credit redemption request fails). RRP will populate the value and will
+            match the totalOrderLoyaltyPrice for the corresponding order id submitted
+            in the POST order request, e.g. 17140.
+          example: '-1306'
+        orderMonetaryAmounttoReturn:
+          pattern: '[-+]?[0-9]*\.?[0-9]+'
+          type: string
+          description: This is the monetary amount equivalent to the orderLoyaltyAmounttoReturn,
+            e.g. 25.71 or 13.04.
+          example: '536725574046476371838428061971261978323406850073011593'
+        merchantOrderID:
+          maxLength: 40
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s\-]{0,40}?$
+          type: string
+          description: For Post Transaction Statement Credit. Unique order identifier
+            assigned by RRP. Maximum length is 40.
+          example: "NIEcIu\rBorKf\vWiU-XUwgX3TF"
+        orderDescription:
+          maxLength: 255
+          minLength: 0
+          pattern: ^[a-zA-Z0-9.\s]{0,255}?$
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            the value in purchase preference/category field in the eligible transaction
+            request. Maximum length is 255.
+          example: "mWfZY5Kdq2lJZoq m2\fQq rUWXaFTTfjhLvN8HZLwNQNR"
+        customerProgramCode:
+          maxLength: 10
+          minLength: 1
+          pattern: ^.{0,10}?$
+          type: string
+          description: For Post Transaction Statement Credit. This is the participant's
+            tier level in the reward program. RRP will populate if used by Reward
+            Point Provider and must be configured in RRP settings to define different
+            loyalty exchange rates for each of the program codes. Maximum length is
+            10.
+          example: $s
+        totalOrderPrice:
+          pattern: '[-+]?[0-9]*\.?[0-9]+'
+          type: string
+          description: For Post Transaction Statement Credit. This is the monetary
+            amount redeemed for statement credit, e.g. 25.71 (eligible transaction
+            amount for statement credit).
+          example: '+5016290173854763020692237600618497647285095064306276234819791939347769498494162.7602660924570614466868248059503398537909703045471376317579321476578405698731079648277939'
+        monetaryCurrencyType:
+          maxLength: 3
+          minLength: 0
+          pattern: ^[a-zA-Z0-9]{0,3}?$
+          type: string
+          description: This is the currency type for the totalOrderPrice, e.g. USD.
+            Maximum length is 3.
+          example: r
+        totalOrderLoyaltyPrice:
+          pattern: '[-+]?\d+'
+          type: string
+          description: For Post Transaction Statement Credit. This is the loyalty
+            amount equivalent to the totalOrderPrice redeemed for statement credit,
+            e.g. 17140 (RPP must deduct/burn this rewards/points amount from the customer's
+            account).
+          example: '9767400810527507006679908210342551045363708'
+        loyaltyExchangeRate:
+          pattern: '[-+]?[0-9]*\.?[0-9]+'
+          type: string
+          description: This is the conversion rate defined for the Reward Point Provider
+            configuration settings in RRP, e.g. .0015.
+          example: '690872747721317048518546370064012285786821873778637967171057679910.018726799853089166828'
+        orderRedemptionType:
+          maxLength: 1
+          minLength: 0
+          pattern: ^.{0,1}?$
+          type: string
+          description: Populated with M.
+          example: ''
+        transactionChannel:
+          pattern: '[PO]'
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            value of P (POS) or O (Online) based on the eligible transaction information
+            associated with the statement credit redemption.
+          example: P
+        splitTender:
+          pattern: '[YN]'
+          type: string
+          description: "For Post Transaction Statement Credit. RRP will populate with\
+            \ value of Y (Yes \u2013 for partial statement credit redemption, i.e.\
+            \ amount is lower than the eligible transaction amount) or N (No \u2013\
+            \ for full statement credit redemption, i.e. amount is equal to the eligible\
+            \ transaction amount). Partial statement credit redemption is allowed\
+            \ if defined in RPP settings in RRP."
+          example: N
+        cardTransactionID:
+          maxLength: 60
+          minLength: 1
+          pattern: ^[a-zA-Z0-9.\s]{0,60}?$
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            the eligible transaction's Visa card transaction ID that the participant
+            redeemed rewards for a statement credit. This is the vip transaction id
+            in post transaction request. Maximum length is 60.
+          example: "3JjRgxRK.SHBexb4gE\fBEA3AcNpo0pB8AWOUOAGH\tmX5NQy"
+    UpdatePointsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        responseData:
+          $ref: '#/components/schemas/UpdatePointsResponseData'
+    UpdatePointsResponseData:
+      required:
+      - loyaltyExchangeRate
+      - splitTender
+      type: object
+      properties:
+        requestTransactionId:
+          type: string
+          description: Request Transaction Identifier. Unique identifier assigned
+            by the sender to track the request. Maximum length is 40.
+        responseTransactionId:
+          type: string
+          description: Response Transaction Identifier. Unique identifier assigned
+            by the Reward Point Provider (RPP) to track the response. Tag can be null
+            if not used. Maximum length is 40.
+        status:
+          type: string
+          description: 'Status. Valid values: S (successful) or E (error). Maximum
+            length is 1.'
+        errorCode:
+          type: string
+          description: Error Code. Populated if Status is E. Error code will be provided
+            to Reward Point Provider clients. Will be null if Status is S. Format
+            is 9999. Maximum length is 4.
+        errorDescription:
+          type: string
+          description: Error Description. Populated if Status is E. Error descriptions
+            will be provided to Reward Point Provider clients. Will be null if Status
+            is S. Maximum length is 150.
+        merchantID:
+          type: string
+          description: Merchant Identifier. Assigned by Reward Point Provider as part
+            of configuration settings for a merchant. For Post Transaction Statement
+            Credit. Maximum length is 20.
+        merchantSubIdentifier:
+          type: string
+          description: Merchant Subidentifier. For Post Transaction Statement Credit.
+            Maximum length is 20.
+        pointsBankId:
+          type: string
+          description: Points Bank Identifier. Unique identifier for a Reward Point
+            Provider (RPP) assigned by/configured in RRP. Maximum length is 20.
+        cardAccountNumber:
+          type: string
+          description: 'Card Account Number. Depending on the Reward Point Provider
+            settings, this is the: loyalty id/external user id, or 16 digit card number.
+            Maximum length is 100. Supported special characters: _ (underscore), space,
+            @ (at symbol), & (ampersand), '' (single quote), - (dash), $ (dollar symbol),
+            . (period), * (asterisk), ? (question mark), ! (exclamation mark), , (comma),
+            [ (open bracket), ] (close bracket), / (forward slash), ` (backtick).'
+        merchantOrderID:
+          type: string
+          description: For Post Transaction Statement Credit. Unique order identifier
+            assigned by RRP. Maximum length is 40.
+        orderDescription:
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            the value in purchase preference/category field in the eligible transaction
+            request. Maximum length is 255.
+        customerProgramCode:
+          type: string
+          description: For Post Transaction Statement Credit. This is the participant's
+            tier level in the reward program. RRP will populate if used by Reward
+            Point Provider and must be configured in RRP settings to define different
+            loyalty exchange rates for each of the program codes. Maximum length is
+            10.
+        totalOrderPrice:
+          type: string
+          description: For Post Transaction Statement Credit. This is the monetary
+            amount redeemed for statement credit, e.g. 25.71 (eligible transaction
+            amount for statement credit).
+        monetaryCurrencyType:
+          type: string
+          description: This is the currency type for the totalOrderPrice, e.g. USD.
+            Maximum length is 3.
+        totalOrderLoyaltyPrice:
+          type: string
+          description: For Post Transaction Statement Credit. This is the loyalty
+            amount equivalent to the totalOrderPrice redeemed for statement credit,
+            e.g. 17140 (RPP must deduct/burn this rewards/points amount from the customer's
+            account).
+        loyaltyExchangeRate:
+          type: string
+          description: This is the conversion rate defined for the Reward Point Provider
+            configuration settings in RRP, e.g. .0015.
+        orderRedemptionType:
+          type: string
+          description: Populated with M.
+        transactionChannel:
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            value of P (POS) or O (Online) based on the eligible transaction information
+            associated with the statement credit redemption.
+        splitTender:
+          type: string
+          description: "For Post Transaction Statement Credit. RRP will populate with\
+            \ value of Y (Yes \u2013 for partial statement credit redemption, i.e.\
+            \ amount is lower than the eligible transaction amount) or N (No \u2013\
+            \ for full statement credit redemption, i.e. amount is equal to the eligible\
+            \ transaction amount). Partial statement credit redemption is allowed\
+            \ if defined in RPP settings in RRP."
+        cardTransactionID:
+          type: string
+          description: For Post Transaction Statement Credit. RRP will populate with
+            the eligible transaction's Visa card transaction ID that the participant
+            redeemed rewards for a statement credit. This is the vip transaction id
+            in post transaction request. Maximum length is 60.
+        orderID:
+          type: string
+          description: For Post Transaction Statement Credit. Unique order identifier
+            assigned by RRP submitted in the POST order request. Maximum length is
+            40.
+        orderLoyaltyAmounttoReturn:
+          type: string
+          description: For Post Transaction Statement Credit. This is the loyalty
+            amount to be refunded/returned to the customer's account (if statement
+            credit redemption request fails). RRP will populate the value and will
+            match the totalOrderLoyaltyPrice for the corresponding order id submitted
+            in the POST order request, e.g. 17140.
+        orderMonetaryAmounttoReturn:
+          type: string
+          description: This is the monetary amount equivalent to the orderLoyaltyAmounttoReturn,
+            e.g. 25.71 or 13.04.
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+x-original-swagger-version: '2.0'

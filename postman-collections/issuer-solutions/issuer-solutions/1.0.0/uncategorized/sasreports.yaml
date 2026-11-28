@@ -1,0 +1,409 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /sasreports/v1/generateReports:
+    post:
+      tags:
+      - sasreports
+      summary: Generate report
+      operationId: generateReports_v1_sasreports
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+      deprecated: false
+      x-proxy-name: generateReports
+      x-region:
+      - North America
+      x-display: sasreports
+  /sasreports/v1/getReport:
+    post:
+      tags:
+      - sasreports
+      summary: Generate report
+      operationId: getReport_v1_sasreports
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+      deprecated: false
+      x-proxy-name: getReport
+      x-region:
+      - North America
+      x-display: sasreports
+  /sasreports/v1/reportConfig:
+    post:
+      tags:
+      - sasreports
+      summary: Report Configuration
+      description: List all report configurations.
+      operationId: reportConfig_v1_sasreports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportConfigurationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+      deprecated: false
+      x-proxy-name: reportConfig
+      x-region:
+      - North America
+      x-display: sasreports
+      x-codegen-request-body-name: body
+  /sasreports/v1/reportExecute:
+    post:
+      tags:
+      - sasreports
+      summary: Generate report
+      operationId: reportExecute_v1_sasreports
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+      deprecated: false
+      x-proxy-name: reportExecute
+      x-region:
+      - North America
+      x-display: sasreports
+  /sasreports/v1/sendReport:
+    post:
+      tags:
+      - sasreports
+      summary: Sends an existing report.
+      operationId: sendReport_v1_sasreports
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReportConfigurationResponse'
+      deprecated: false
+      x-proxy-name: sendReport
+      x-region:
+      - North America
+      x-display: sasreports
+components:
+  schemas:
+    Destination:
+      required:
+      - host
+      - identity
+      - password
+      - port
+      - username
+      type: object
+      properties:
+        identity:
+          type: string
+          description: Filename of the private key, used for authentication.
+        password:
+          type: string
+          description: Password.
+        username:
+          type: string
+          description: Username.
+        host:
+          type: string
+          description: Host.
+        port:
+          minimum: 1
+          type: integer
+          description: Port. Minimum value = 1.
+          format: int32
+          example: 1
+        path:
+          type: string
+          description: Destination file. Default value is /.
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:41Z'
+    Report:
+      required:
+      - reportName
+      - reportType
+      - reportVersions
+      - titles
+      type: object
+      properties:
+        reportName:
+          type: string
+          description: Report name.
+        reportType:
+          type: string
+          description: Report type.  CD_2361 = SAS RULES-LUL ACKNOWLEDGEMENT RPT,
+            CD_2362 = SAS DAILY ACTIVITY SUMMARY REPORT
+          enum:
+          - CD_2361
+          - CD_2362
+          - AD_438
+          example: CD_2361
+        reportVersions:
+          type: array
+          description: ' '
+          items:
+            $ref: '#/components/schemas/ReportVersions'
+        titles:
+          type: object
+          additionalProperties:
+            type: string
+          description: Name and description of the report fields.
+          example: {}
+    ReportConfiguration:
+      required:
+      - destination
+      - hostname
+      - overrideErrors
+      - reportDir
+      - reports
+      - sentDir
+      - splunk
+      type: object
+      properties:
+        hostname:
+          type: string
+          description: The hostname on which the report should run. Default value
+            is *, when is set to * the report will run without checking the hostname.
+        reportDir:
+          type: string
+          description: Reports directory.
+        sentDir:
+          type: string
+          description: Sent reports directory.
+        overrideErrors:
+          type: boolean
+          description: Override errors.
+        splunk:
+          $ref: '#/components/schemas/SplunkConfiguration'
+        destination:
+          $ref: '#/components/schemas/Destination'
+        reports:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Report'
+          description: List of reports.
+          example: {}
+    ReportConfigurationRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        reportConfiguration:
+          $ref: '#/components/schemas/ReportConfiguration'
+        reportDirectory:
+          type: string
+          description: Report directory.
+          enum:
+          - REPORT
+          - SENT
+          example: SENT
+        reportFile:
+          type: string
+          description: Report file name.
+        startDate:
+          type: string
+          description: Date from which to start creating the reports.
+          example: 2021-08-10
+        endDate:
+          type: string
+          description: Date of the last required report
+          example: 2021-08-10
+    ReportConfigurationResponse:
+      type: object
+      properties:
+        reportConfiguration:
+          $ref: '#/components/schemas/ReportConfiguration'
+        fileList:
+          type: array
+          description: List of file names on sent folder.
+          items:
+            type: string
+        reportContent:
+          type: string
+          description: Report content.
+        message:
+          type: string
+          description: Service information.
+    ReportVersions:
+      required:
+      - query
+      - run
+      - version
+      type: object
+      properties:
+        version:
+          type: string
+          description: Defines the version of the service.
+        run:
+          type: boolean
+          description: Defines if the report should be generated.
+        query:
+          type: string
+          description: Splunk query.
+    SplunkConfiguration:
+      required:
+      - connection
+      - queryConfiguration
+      type: object
+      properties:
+        connection:
+          type: object
+          additionalProperties:
+            type: object
+            properties: {}
+          description: Connection map, contains host, port, username and password.
+          example: {}
+        queryConfiguration:
+          $ref: '#/components/schemas/SplunkQueryConfiguration'
+    SplunkQueryConfiguration:
+      required:
+      - end
+      - start
+      type: object
+      properties:
+        start:
+          type: string
+          description: Time range start.
+          example: '"Daily: -d@d, Monthly: -d@mon"'
+        end:
+          type: string
+          description: Time range end.
+          example: '"Daily: @d, Monthly: @d"'
+x-original-swagger-version: '2.0'

@@ -1,0 +1,3001 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /healthTransaction/v1/companyView:
+    post:
+      tags:
+      - Health Services
+      summary: CompanyView Service
+      description: "The Company View service provides access to commercial card account\
+        \ information and bulk shipping address information. \nRequired Fields: common.system,\
+        \ common.prin, common.agent"
+      operationId: companyView_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyViewResponse'
+      deprecated: false
+      x-proxy-name: companyView
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+  /healthTransaction/v1/currentStatementDetails:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Statement
+      - Statements
+      - Postings
+      - Cycle to Date
+      - Unstatemented
+      - Transaction
+      - Transactions
+      - Detail
+      - Details
+      summary: CURRDTL VIEW
+      description: "The CURRDTL view provides access to information appearing on the\
+        \ most recent customer statement. Required Fields: common.accountId Optional\
+        \ Field: Add additional search criteria with selectCriteria field.Examples:\
+        \ \"selectCriteria\":{ \"transactionAmount\":[\"&gt;\", \"100\"] }, \"selectCriteria\"\
+        :{ \"DTL_FOR_CURR_AMT\":[\"&lt;=\", \"100\"] }, \"selectCriteria\":{ \"DTL_POST_DATE\"\
+        :[\"BETWEEN\", \"170101\", \"170131\"] }, \"selectCriteria\":{ \"transactionAmount\"\
+        :[\"100\"] } (implied equals). <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CURRDTL View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: currentStatementDetails_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DtlViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementTransactionsResponse'
+      deprecated: false
+      x-proxy-name: currentStatementDetails
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/cycleStatementDetails:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Statement
+      - Statements
+      - Postings
+      - Cycle to Date
+      - Unstatemented
+      - Transaction
+      - Transactions
+      - Detail
+      - Details
+      summary: CYCLDTL VIEW
+      description: "The CYCLDTL view provides access to customer statement information\
+        \ that has been through nightly processing but has not been printed on a statement.\
+        \ Required Fields: common.accountId or common.presentationId. Optional Field:\
+        \ Add additional search criteria with selectCriteria field. Examples: \n\"\
+        selectCriteria\":{ \"transactionAmount\":[\"&gt;\", \"100\"] }, \"selectCriteria\"\
+        :{ \"DTL_FOR_CURR_AMT\":[\"&lt;=\", \"100\"] }, \"selectCriteria\":{ \"DTL_POST_DATE\"\
+        :[\"BETWEEN\", \"170101\", \"170131\"] }, \"selectCriteria\":{ \"transactionAmount\"\
+        :[\"100\"] } (implied equals). <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CYCLDTL View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: cycleStatementDetails_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DtlViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementTransactionsResponse'
+      deprecated: false
+      x-proxy-name: cycleStatementDetails
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/getAddressDetails:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      summary: ADDRESSES VIEW
+      description: "This service is used to retrieve address information. Required\
+        \ Fields: Either common.presentationId, common.accountId, or common.customerExternalIdentifier.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>ADDRESSES View, <a target=\"_blank\" title=\"Click to open in a new\
+        \ tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: getAddressDetails_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UniversalAddressInquiryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UniversalAddressInquiryResponse'
+      deprecated: false
+      x-proxy-name: getAddressDetails
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/getByDateIVRDetails:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Statement
+      - Statements
+      - Postings
+      - Cycle to Date
+      - Unstatemented
+      - Transaction
+      - Transactions
+      - Detail
+      - Details
+      summary: DTL ODS View
+      description: "The DTL view provides access to information appearing on a customer\
+        \ statement for a specific billing cycle. Required Fields: common.accountId\
+        \ or common.presentationId. Optional Field: Add additional search criteria\
+        \ with selectCriteria field. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>DTL View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: getByDateIVRDetails_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DtlViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementTransactionsResponse'
+      deprecated: false
+      x-proxy-name: getByDateIVRDetails
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/getCvvCvc:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Security
+      - Security Code
+      - CVV
+      - CVC
+      summary: EMBOSS_TEMP ODS view
+      description: "The EMBOSS_TEMP view provides access to CVV/CVC encoding values\
+        \ and CVC indent values\n\n Required Fields: enteredIdentifier(Either common.accountId\
+        \ or common.presentationId) , creditExpirationDate and creditServiceCode .<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>EMBOSS_TEMP View, <a target=\"_blank\" title=\"Click to open in a\
+        \ new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: getCvvCvc_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbossTempRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetCvvCvcResponse'
+      deprecated: false
+      x-proxy-name: getCvvCvc
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/getExternalAccountInfo:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      summary: EXTERNAL_MEMBER_ACCOUNT VIEW
+      description: "Use this Web service to view external information associated with\
+        \ a customer\u2019s account.\nRequired Fields: common.accountId, selectFields<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>EXTERNAL_MEMBER_ACCOUNT View, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: getExternalAccountInfo_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExternalMemberAccountRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalMemberAccountResponse'
+      deprecated: false
+      x-proxy-name: getExternalAccountInfo
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/getLostStolenReport:
+    post:
+      tags:
+      - Health Services
+      - Fraud
+      - Risk & Compliance
+      - Security
+      summary: SECURITY
+      description: "The SECURITY view provides access to information about lost or\
+        \ stolen accounts on the Security Master File. Required Fields: enteredPresentationIdentifier\
+        \ or alternateAccountIdentifier with memberSequenceIdentifier. <br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>SECURITY View, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: getLostStolenReport_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SecurityViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityViewResponse'
+      deprecated: false
+      x-proxy-name: getLostStolenReport
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Fraud
+      x-child-product-name: Risk & Compliance
+  /healthTransaction/v1/getMemos:
+    post:
+      tags:
+      - Health Services
+      summary: GetMemos Service
+      description: 'The CHDMEMO view provides access to cardholder memo information.
+        These fields will always be returned: memoSequenceNumber (MEM_SEQ), memoCisClerkNumberCollectorIdentifier
+        (MEM_CLK_ID), memoCisCollectionFlag (MEM_TYPE), memoDate (MEM_DATE) and memoText
+        (MEM_DATA).'
+      operationId: getMemos_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CisMemoLookupRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CisMemoLookupResponse'
+      deprecated: false
+      x-proxy-name: getMemos
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+  /healthTransaction/v1/lostStolenSeparateEntity:
+    post:
+      tags:
+      - Health Services
+      - Fraud
+      - Risk & Compliance
+      - Security
+      summary: LOST_STOLEN RPC
+      description: "The LOST_STOLEN function captures lost/stolen information on presentation\
+        \ instruments.\nThis RPC is for separate-entity processors only. This function\
+        \ emulates the SLP transaction.\nRequired fields: common.presentationId or\
+        \ alternateAccountIdentifier. <br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>LOST_STOLEN RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: lostStolenSeparateEntity_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LostStolenSeparateEntityRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LostStolenSeparateEntityResponse'
+      deprecated: false
+      x-proxy-name: lostStolenSeparateEntity
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Fraud
+      x-child-product-name: Risk & Compliance
+  /healthTransaction/v1/securityQueue:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Fraud
+      - Security
+      summary: SECURITY_QUEUE
+      description: "The SECURITY_QUEUE view displays a list of lost and stolen reports\
+        \ placed on\nthe Security Master File on or after a particular date. This\
+        \ view also provides a\nlist of account transfers that failed. You can access\
+        \ information by system/\nprincipal/agent combination and date.\nRequired\
+        \ Fields: systemIdentifier or reportDate<br><br> <b>Relates to:</b>\n  \n\
+        \  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>SECURITY_QUEUE View,\
+        \ <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: securityQueue_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SecurityQueueRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityQueueResponse'
+      deprecated: false
+      x-proxy-name: securityQueue
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/substantiationUpdate:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - NM
+      - Non-Mon
+      - Non-Monetary
+      - Non-Monetaries
+      - Nonmon
+      - Nonmons
+      - Maintenance
+      summary: CNONMONs 794*01, 794*02, 105, 148*11, 149*11 and 176*11
+      description: "Use this REST service to add/update/delete a carrier code and\
+        \ carrier-assigned member identifier for a health care plan type and/or update\
+        \ copay plans information\nRequired Fields: common.accountId, relevant bean(s)/variable(s)\
+        \ for which the information needs to be added/updated/deleted<br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>CNONMON 794*01, CNONMON\
+        \ 794*02, CNONMON 148*11, CNONMON 149*11, CNONMON 176*11 RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: substantiationUpdate_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSubstantiationPlansRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateSubstantiationPlansResponse'
+      deprecated: false
+      x-proxy-name: substantiationUpdate
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+  /healthTransaction/v1/updateBalanceSummary:
+    post:
+      tags:
+      - Health Services
+      - Card Type
+      - Sales & Product Management
+      - Healthcare
+      - HSA
+      - Promotion
+      - Promotions
+      - Pricing
+      summary: MULTI_PURSE_BALANCE_SUMMARY VIEW + TLP_UPDATE RPC
+      description: "Use this Web service to update promotional purchase information\
+        \ that has been posted to a customer\u2019s account.\nRequired Fields: common.accountId,\
+        \ balanceIdentificationCode<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>MULTI_PURSE_BALANCE_SUMMARY Both, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div><div>TLP_UPDATE Both, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: updateBalanceSummary_v1_healthTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBalanceSummaryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountMaintUpdateResult'
+      deprecated: false
+      x-proxy-name: updateBalanceSummary
+      x-region:
+      - North America
+      x-display: Health Services
+      x-codegen-request-body-name: body
+      x-group-name: Card Type
+      x-child-product-name: Sales & Product Management
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:49Z'
+    AccountMaintUpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: List of response messages from server.
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+        messageMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: Map of messages to ods responses from server.
+          example: {}
+    BulkShipmentAddressDetailFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        addressAttentionLineText:
+          type: string
+          description: 'ODS field ADDR_ATTN_LINE_TX, Length 26. '
+        addressFormatCode:
+          type: string
+          description: 'ODS field ADDR_FRMT_CD, Length 1. '
+        addressLineOneText:
+          type: string
+          description: 'ODS field ADDR_LINE_ONE_TX, Length 30. '
+        addressLineThreeText:
+          type: string
+          description: 'ODS field ADDR_LINE_THRE_TX, Length 30. '
+        addressLineTwoText:
+          type: string
+          description: 'ODS field ADDR_LINE_TWO_TX, Length 30. '
+        addressSubdivisionText:
+          type: string
+          description: 'ODS field ADDR_SBDV_TX, Length 25. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        bulkIdentifier:
+          type: string
+          description: 'ODS field BULK_ID, Length 12. '
+        cityName:
+          type: string
+          description: 'ODS field CITY_NM, Length 25. '
+        companyIdentifier:
+          type: string
+          description: 'ODS field CMPN_ID, Length 8. '
+        companyName:
+          type: string
+          description: 'ODS field CMPN_NM, Length 26. '
+        contactPhoneText:
+          type: string
+          description: 'ODS field CNTC_PHON_TX, Length 19. '
+        countryCode:
+          type: string
+          description: 'ODS field CTRY_CD, Length 3. '
+        postalCode:
+          type: string
+          description: 'ODS field PSTL_CD, Length 10. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+    CarrierDetails:
+      required:
+      - carrierId
+      - memberId
+      type: object
+      properties:
+        carrierId:
+          type: string
+          description: Code representing the carrier for the health plan.
+        memberId:
+          type: string
+          description: Code representing the carrier-assigned identifier of the member
+            account.
+    CisMemo:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID, Length 19. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field MEM_CARDHDLR, Length 16. '
+        memoCisClerkNumberCollectorIdentifier:
+          type: string
+          description: 'ODS field MEM_CLK_ID, Length 3. '
+        memoText:
+          type: string
+          description: 'ODS field MEM_DATA, Length 63. '
+        memoDate:
+          type: string
+          description: 'ODS field MEM_DATE, Length 6, Format YYMMDD. '
+        memoSequenceNumber:
+          type: string
+          description: 'ODS field MEM_SEQ, Length 3. '
+        memoCisCollectionFlag:
+          type: string
+          description: 'ODS field MEM_TYPE, Length 1. '
+    CisMemoLookupRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - 7YPEIsfhW5
+          - '0JTyQjmJpu'
+          - WB9ntTB1kj
+          - 8Fgfz0Rdmf
+          - sygrkYlZ8W
+          - iK0dsmAmrw
+          - PUMrJ1JD38
+          - 28mMIOLRgw
+          - vkwsGOqvKg
+          - TEe5DU5C4W
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '54453386203484402647289327749344237355998419531933387763492552084649358647138'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '53213940473258793153'
+        memoDate:
+          type: string
+          description: 'Memo date, Length 6, Format YYMMDD. '
+        memoDateEnd:
+          type: string
+          description: 'Memo end date, when memoDateRelationalOperator is BETWEEN.
+            Length 6, Format YYMMDD. '
+        memoDateRelationalOperator:
+          type: string
+          description: 'Relational operator to use for memo date. Valid Operators:
+            BETWEEN, EQUAL, NOT_EQUAL, LESS_THAN, LESS_THAN_OR_EQUAL, GREATER_THAN,
+            GREATER_THAN_OR_EQUAL. Default is EQUAL.'
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: GREATER_THAN
+    CisMemoLookupResponse:
+      required:
+      - cisMemos
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        cisMemos:
+          type: array
+          description: List of cisMemos
+          items:
+            $ref: '#/components/schemas/CisMemo'
+    CompanyViewFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGNT_NR, Length 4. '
+        airReconciliationCode:
+          type: string
+          description: 'ODS field AIR_RCNC_CD, Length 10. '
+        annualFeeAmount:
+          type: string
+          description: 'ODS field ANNL_FEE_AM, Length 15, Format 999999999999.99. '
+        annualFeeOptionCode:
+          type: string
+          description: 'ODS field ANNL_FEE_OPTN_CD, Length 1. '
+        atmAccess:
+          type: string
+          description: 'ODS field ATM_ACCS_CD, Length 10. '
+        averageCardholderBalanceAmount:
+          type: string
+          description: 'ODS field AVRG_CHD_BAL_AM, Length 18, Format 999999999999999999. '
+        billingAccountNumber:
+          type: string
+          description: 'ODS field BLLN_ACCT_NR, Length 16. '
+        billingCycleCode:
+          type: string
+          description: 'ODS field BLLN_CYCL_CD, Length 2. '
+        billingOptionCode:
+          type: string
+          description: 'ODS field BLLN_OPTN_CD, Length 1. '
+        bannerName:
+          type: string
+          description: 'ODS field BNNR_NM, Length 26. '
+        businessType:
+          type: string
+          description: 'ODS field BSNS_TYPE_CD, Length 5. '
+        ca012Default:
+          type: string
+          description: 'ODS field CA012_DFLT_CD, Length 1. '
+        ca012Frequency:
+          type: string
+          description: 'ODS field CA012_FRQN_CD, Length 1. '
+        ca012ReportCode:
+          type: string
+          description: 'ODS field CA012_RPRT_CD, Length 1. '
+        ca143QuarterlyDetailIncludeCode:
+          type: string
+          description: 'ODS field CA143_QRTR_DETL_INCL_CD, Length 1. '
+        ca145AnnualLogoCode:
+          type: string
+          description: 'ODS field CA145_LOGO_CD, Length 1. '
+        ca145AnnualPeriodCode:
+          type: string
+          description: 'ODS field CA145_PERD_CD, Length 1. '
+        ca145AnnualReportCode:
+          type: string
+          description: 'ODS field CA145_RPRT_CD, Length 1. '
+        ca200Default:
+          type: string
+          description: 'ODS field CA200_DFLT_CD, Length 1. '
+        ca200FrequencyCode:
+          type: string
+          description: 'ODS field CA200_FRQN_CD, Length 1. '
+        ca200ReportCode:
+          type: string
+          description: 'ODS field CA200_RPRT_CD, Length 1. '
+        cashAccessCode:
+          type: string
+          description: 'ODS field CASH_ACCS_CD, Length 10. '
+        cashItemFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field CASH_ITEM_FEE_DVRS_ACCT_NR, Length 16. '
+        cc008Cm008DefaultCode:
+          type: string
+          description: 'ODS field CC/CM008_DFLT_CD, Length 1. '
+        cc008Cm008PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM008_PAGE_BREK_CD, Length 1. '
+        cc008Cm008ReportCode:
+          type: string
+          description: 'ODS field CC/CM008_RPRT_CD, Length 1. '
+        cc088Cm088DefaultCode:
+          type: string
+          description: 'ODS field CC/CM088_DFLT_CD, Length 1. '
+        cc088Cm088ReportCode:
+          type: string
+          description: 'ODS field CC/CM088_RPRT_CD, Length 1. '
+        cc089Cm089DefaultCode:
+          type: string
+          description: 'ODS field CC/CM089_DFLT_CD, Length 1. '
+        cc089Cm089ReportCode:
+          type: string
+          description: 'ODS field CC/CM089_RPRT_CD, Length 1. '
+        cc090Cm090DefaultCode:
+          type: string
+          description: 'ODS field CC/CM090_DFLT_CD, Length 1. '
+        cc090Cm090ReportCode:
+          type: string
+          description: 'ODS field CC/CM090_RPRT_CD, Length 1. '
+        cc163Cm163DefaultCode:
+          type: string
+          description: 'ODS field CC/CM163_DFLT_CD, Length 1. '
+        cc163Cm163FrequencyCode:
+          type: string
+          description: 'ODS field CC/CM163_FRQN_CD, Length 1. '
+        cc163Cm163PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM163_PAGE_BREK_CD, Length 1. '
+        cc163Cm163ReportCode:
+          type: string
+          description: 'ODS field CC/CM163_RPRT_CD, Length 1. '
+        cc164Cm164DefaultCode:
+          type: string
+          description: 'ODS field CC/CM164_DFLT_CD, Length 1. '
+        cc164Cm164ReportCode:
+          type: string
+          description: 'ODS field CC/CM164_RPRT_CD, Length 1. '
+        cc165Cm165DefaultCode:
+          type: string
+          description: 'ODS field CC/CM165_DFLT_CD, Length 1. '
+        cc165Cm165ReportCode:
+          type: string
+          description: 'ODS field CC/CM165_RPRT_CD, Length 1. '
+        cc166Cm166DefaultCode:
+          type: string
+          description: 'ODS field CC/CM166_DFLT_CD, Length 1. '
+        cc166Cm166FrequencyCode:
+          type: string
+          description: 'ODS field CC/CM166_FRQN_CD, Length 1. '
+        cc166Cm166PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM166_PAGE_BREK_CD, Length 1. '
+        cc166Cm166ReportCode:
+          type: string
+          description: 'ODS field CC/CM166_RPRT_CD, Length 1. '
+        cc180Cm180DefaultCode:
+          type: string
+          description: 'ODS field CC/CM180_DFLT_CD, Length 1. '
+        cc180Cm180FrequencyCode:
+          type: string
+          description: 'ODS field CC/CM180_FRQN_CD, Length 1. '
+        cc180Cm180PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM180_PAGE_BREK_CD, Length 1. '
+        cc180Cm180ReportCode:
+          type: string
+          description: 'ODS field CC/CM180_RPRT_CD, Length 1. '
+        cc295Cm295DefaultCode:
+          type: string
+          description: 'ODS field CC/CM295_DFLT_CD, Length 1. '
+        cc295Cm295PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM295_PAGE_BREK_CD, Length 1. '
+        cc295Cm295ReportCode:
+          type: string
+          description: 'ODS field CC/CM295_RPRT_CD, Length 1. '
+        cc355Cm355DefaultCode:
+          type: string
+          description: 'ODS field CC/CM355_DFLT_CD, Length 1. '
+        cc355Cm355ReportCode:
+          type: string
+          description: 'ODS field CC/CM355_RPRT_CD, Length 1. '
+        cc760Cm760DefaultCode:
+          type: string
+          description: 'ODS field CC/CM760_DFLT_CD, Length 1. '
+        cc760Cm760PageBreakCode:
+          type: string
+          description: 'ODS field CC/CM760_PAGE_BREK_CD, Length 1. '
+        cc760Cm760ReportCode:
+          type: string
+          description: 'ODS field CC/CM760_RPRT_CD, Length 1. '
+        cc807Cm807DefaultCode:
+          type: string
+          description: 'ODS field CC/CM807_DFLT_CD, Length 1. '
+        cc807Cm807FrequencyCode:
+          type: string
+          description: 'ODS field CC/CM807_FRQN_CD, Length 1. '
+        cc807Cm807ReportCode:
+          type: string
+          description: 'ODS field CC/CM807_RPRT_CD, Length 1. '
+        cd1550ReportDefaultNumberOfCopies:
+          type: string
+          description: 'ODS field CD1550_RPRT_DFLT_COPY_NR, Length 1. '
+        cd1550ReportSelectionFlag:
+          type: string
+          description: 'ODS field CD1550_RPRT_SLCT_CD, Length 1. '
+        cd292Default:
+          type: string
+          description: 'ODS field CD292_DFLT_CD, Length 1. '
+        cd292PageBreak:
+          type: string
+          description: 'ODS field CD292_PAGE_BREK_CD, Length 1. '
+        cd292ReportCode:
+          type: string
+          description: 'ODS field CD292_RPRT_CD, Length 1. '
+        cd293Default:
+          type: string
+          description: 'ODS field CD293_DFLT_CD, Length 1. '
+        cd293PageBreak:
+          type: string
+          description: 'ODS field CD293_PAGE_BREK_CD, Length 1. '
+        cd293ReportCode:
+          type: string
+          description: 'ODS field CD293_RPRT_CD, Length 1. '
+        cd348Default:
+          type: string
+          description: 'ODS field CD348_DFLT_CD, Length 1. '
+        cd348PageBreak:
+          type: string
+          description: 'ODS field CD348_PAGE_BREK_CD, Length 1. '
+        cd348ReportCode:
+          type: string
+          description: 'ODS field CD348_RPRT_CD, Length 1. '
+        cd349Default:
+          type: string
+          description: 'ODS field CD349_DFLT_CD, Length 1. '
+        cd349ReportCode:
+          type: string
+          description: 'ODS field CD349_RPRT_CD, Length 1. '
+        cd351Default:
+          type: string
+          description: 'ODS field CD351_DFLT_CD, Length 1. '
+        cd351PageBreak:
+          type: string
+          description: 'ODS field CD351_PAGE_BREK_CD, Length 1. '
+        cd351ReportCode:
+          type: string
+          description: 'ODS field CD351_RPRT_CD, Length 1. '
+        cd352Default:
+          type: string
+          description: 'ODS field CD352_DFLT_CD, Length 1. '
+        cd352PageBreak:
+          type: string
+          description: 'ODS field CD352_PAGE_BREK_CD, Length 1. '
+        cd352ReportCode:
+          type: string
+          description: 'ODS field CD352_RPRT_CD, Length 1. '
+        cd357Default:
+          type: string
+          description: 'ODS field CD357_DFLT_CD, Length 1. '
+        cd357PageBreak:
+          type: string
+          description: 'ODS field CD357_PAGE_BREK_CD, Length 1. '
+        cd357ReportCode:
+          type: string
+          description: 'ODS field CD357_RPRT_CD, Length 1. '
+        cd358Default:
+          type: string
+          description: 'ODS field CD358_DFLT_CD, Length 1. '
+        cd358PageBreak:
+          type: string
+          description: 'ODS field CD358_PAGE_BREK_CD, Length 1. '
+        cd358ReportCode:
+          type: string
+          description: 'ODS field CD358_RPRT_CD, Length 1. '
+        cd4816ReportCode:
+          type: string
+          description: 'ODS field CD4816_RPRT_CD, Length 1, Format 9. '
+        cd4817ReportCode:
+          type: string
+          description: 'ODS field CD4817_RPRT_CD, Length 1, Format 9. '
+        cd4818ReportCode:
+          type: string
+          description: 'ODS field CD4818_RPRT_CD, Length 1, Format 9. '
+        cd4819ReportCode:
+          type: string
+          description: 'ODS field CD4819_RPRT_CD, Length 1, Format 9. '
+        cd4820ReportCode:
+          type: string
+          description: 'ODS field CD4820_RPRT_CD, Length 1, Format 9. '
+        cd4821ReportCode:
+          type: string
+          description: 'ODS field CD4821_RPRT_CD, Length 1, Format 9. '
+        cd4822ReportCode:
+          type: string
+          description: 'ODS field CD4822_RPRT_CD, Length 1, Format 9. '
+        cardholderCreditLineExceptionPercentageRate:
+          type: string
+          description: 'ODS field CHD_CRDT_LINE_EXCP_RT, Length 3, Format 999. '
+        cityName:
+          type: string
+          description: 'ODS field CITY_NM, Length 25. '
+        clientDefinedOneText:
+          type: string
+          description: 'ODS field CLNT_DFND_ONE_TX, Length 1. '
+        clientDefinedTwoText:
+          type: string
+          description: 'ODS field CLNT_DFND_TWO_TX, Length 2. '
+        clientDefinedThreeText:
+          type: string
+          description: 'ODS field CLNT_DFND_THRE_TX, Length 3. '
+        clientDefinedFourText:
+          type: string
+          description: 'ODS field CLNT_DFND_FOUR_TX, Length 40. '
+        clientDefinedFiveText:
+          type: string
+          description: 'ODS field CLNT_DFND_FIVE_TX, Length 40. '
+        clientDefinedSixText:
+          type: string
+          description: 'ODS field CLNT_DFND_SIX_TX, Length 40. '
+        clientDefinedSevenText:
+          type: string
+          description: 'ODS field CLNT_DFND_SEVN_TX, Length 1. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        cm641DefaultCode:
+          type: string
+          description: 'ODS field CM641_DFLT_CD, Length 1. '
+        cm641ReportCode:
+          type: string
+          description: 'ODS field CM641_RPRT_CD, Length 1. '
+        firstCommercialCardFileDestinationText:
+          type: string
+          description: 'ODS field CMMR_CARD_FILE_DSTN_ONE_TX, Length 8. '
+        secondCommercialCardFileDestinationText:
+          type: string
+          description: 'ODS field CMMR_CARD_FILE_DSTN_TWO_TX, Length 8. '
+        commercialCardFileIndicator:
+          type: string
+          description: 'ODS field CMMR_CARD_FILE_IN, Length 1. '
+        companyAvailableCreditAmount:
+          type: string
+          description: 'ODS field CMPN_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        companyContactName:
+          type: string
+          description: 'ODS field CMPN_CNTC_NM, Length 26. '
+        companyContactTelephoneNumber:
+          type: string
+          description: 'ODS field CMPN_CNTC_TLPH_NR, Length 19. '
+        companyCreditAuthorizationOverrideCode:
+          type: string
+          description: 'ODS field CMPN_CRDT_AUTH_OVRR_CD, Length 1. '
+        companyCreditLine:
+          type: string
+          description: 'ODS field CMPN_CRDT_LINE_AM, Length 18, Format 999999999999999999. '
+        companyCreditLineExceptionPercentage:
+          type: string
+          description: 'ODS field CMPN_CRDT_LINE_EXCP_RT, Length 4, Format 9999. '
+        companyFlexibleBillingCode:
+          type: string
+          description: 'ODS field CMPN_FLEX_BILL_CD, Length 1. '
+        companyIdentifier:
+          type: string
+          description: 'ODS field CMPN_ID, Length 8. '
+        companyLastBillingDate:
+          type: string
+          description: 'ODS field CMPN_LAST_BILL_DT, Length 8, Format YYYYMMDD. '
+        companyMultipleLevelAuthorizationOverrideCode:
+          type: string
+          description: 'ODS field CMPN_MLTP_LEVL_AUTH_OVRR_CD, Length 1. '
+        companyNextBillingDate:
+          type: string
+          description: 'ODS field CMPN_NEXT_BILL_DT, Length 8, Format YYYYMMDD. '
+        companyName:
+          type: string
+          description: 'ODS field CMPN_NM, Length 26. '
+        companyOverrideStrategyIdentifier:
+          type: string
+          description: 'ODS field CMPN_OVRR_STGY_ID, Length 4. '
+        companyOverrideStrategyLevelCode:
+          type: string
+          description: 'ODS field CMPN_OVRR_STGY_LEVL_CD, Length 1. '
+        companyPaperStatementSuppressCode:
+          type: string
+          description: 'ODS field CMPN_PAPR_STMT_SPPR_CD, Length 1. '
+        companyRewardAnnualEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field CMPN_RWRD_ANNL_ENRL_FEE_AM, Length 11, Format 99999999.99. '
+        companyRewardInitialEnrollmentFeeAmount:
+          type: string
+          description: 'ODS field CMPN_RWRD_INIT_ENRL_FEE_AM, Length 11, Format 99999999.99. '
+        contractExpirationDate:
+          type: string
+          description: 'ODS field CNTC_EXPR_DT, Length 6, Format MMYYYY. '
+        countyName:
+          type: string
+          description: 'ODS field CNTY_NM, Length 18. '
+        covStrategyIdentifier:
+          type: string
+          description: 'ODS field COV_STRG_ID, Length 4. '
+        cqCa142CompanySummaryFrequencyCode:
+          type: string
+          description: 'ODS field CQ/CA142_FRQN_CD, Length 1. '
+        cqCa142CompanySummaryLogoCode:
+          type: string
+          description: 'ODS field CQ/CA142_LOGO_CD, Length 1. '
+        cqCa142CompanySummaryPeriodCode:
+          type: string
+          description: 'ODS field CQ/CA142_PERD_CD, Length 1. '
+        cqCa142CompanySummaryReportCode:
+          type: string
+          description: 'ODS field CQ/CA142_RPRT_CD, Length 1. '
+        cqCa143CardholderDetailFrequencyCode:
+          type: string
+          description: 'ODS field CQ/CA143_FRQN_CD, Length 1. '
+        cqCa143CardholderDetailLogoCode:
+          type: string
+          description: 'ODS field CQ/CA143_LOGO_CD, Length 1. '
+        cqCa143CardholderDetailPeriodCode:
+          type: string
+          description: 'ODS field CQ/CA143_PERD_CD, Length 1. '
+        cqCa143CardholderDetailReportCode:
+          type: string
+          description: 'ODS field CQ/CA143_RPRT_CD, Length 1. '
+        cqCa144CardholderSummaryFrequencyCode:
+          type: string
+          description: 'ODS field CQ/CA144_FRQN_CD, Length 1. '
+        cqCa144CardholderSummaryLogoCode:
+          type: string
+          description: 'ODS field CQ/CA144_LOGO_CD, Length 1. '
+        cqCa144CardholderSummaryPeriodCode:
+          type: string
+          description: 'ODS field CQ/CA144_PERD_CD, Length 1. '
+        cqCa144CardholderSummaryReportCode:
+          type: string
+          description: 'ODS field CQ/CA144_RPRT_CD, Length 1. '
+        creditBureauInformationIndicator:
+          type: string
+          description: 'ODS field CRBR_INFO_IN, Length 1. '
+        creditInsuranceFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field CRDT_LIFE_FEE_DVRS_ACCT_NR, Length 16. '
+        creditScoreCode:
+          type: string
+          description: 'ODS field CRDT_SCOR_CD, Length 3. '
+        countryCode:
+          type: string
+          description: 'ODS field CTRY_CD, Length 3. '
+        dailyBulkMailIdentifier:
+          type: string
+          description: 'ODS field DALY_BULK_ID, Length 12. '
+        dailyBulkMailCode:
+          type: string
+          description: 'ODS field DALY_MAIL_CD, Length 3. '
+        dailyAndWeeklyMicroficheCode:
+          type: string
+          description: 'ODS field DALY_WKLY_MCRF_CD, Length 1. '
+        defaultBonusStrategyIdentifier:
+          type: string
+          description: 'ODS field DFLT_BONS_STGY_ID, Length 8. '
+        defaultTradeCardIdentifier:
+          type: string
+          description: 'ODS field DFLT_TRAD_CARD_ID, Length 16. '
+        numberOfEmployees:
+          type: string
+          description: 'ODS field EMPL_NR, Length 6, Format 999999. '
+        externallyStatusedAccountAvailableCredit:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        externallyStatusedAccountsCount:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_CT, Length 14, Format 99999999999999. '
+        externallyStatusedAccountsDelinquentAmount:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_DLNQ_AM, Length 18, Format 999999999999999999. '
+        externalStatusAccountDeliquentAmount2:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_DLQN_AM, Length 18, Format 999999999999999999. '
+        externallyStatusedAccountsMaximumCredit:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_MAX_CRDT_AM, Length 18, Format 999999999999999999. '
+        externallyStatusedAccountsOutstandingBalance:
+          type: string
+          description: 'ODS field EXTR_STTS_ACCT_OTST_BAL_AM, Length 18, Format 999999999999999999. '
+        externalStatusAReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_A_RPRT_CD, Length 1. '
+        externalStatusBReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_B_RPRT_CD, Length 1. '
+        externalStatusCReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_C_RPRT_CD, Length 1. '
+        externalStatusEReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_E_RPRT_CD, Length 1. '
+        externalStatusFReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_F_RPRT_CD, Length 1. '
+        externalStatusIReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_I_RPRT_CD, Length 1. '
+        externalStatusLReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_L_RPRT_CD, Length 1. '
+        externalStatusUReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_U_RPRT_CD, Length 1. '
+        externalStatusZReportCode:
+          type: string
+          description: 'ODS field EXTR_STTS_Z_RPRT_CD, Length 1. '
+        fleetDataFileIdentifier:
+          type: string
+          description: 'ODS field FLET_DATA_FILE_ID, Length 3. '
+        fleetExceptionReportingStrategyLevelCode:
+          type: string
+          description: 'ODS field FLET_EXCP_RPRT_STGY_LEVL_CD, Length 1. '
+        fleetMailCode:
+          type: string
+          description: 'ODS field FLET_MAIL_CD, Length 1. '
+        addressLine1:
+          type: string
+          description: 'ODS field FRST_ADDR_LINE_TX, Length 40. '
+        addressLine2:
+          type: string
+          description: 'ODS field SCND_ADDR_LINE_TX, Length 40. '
+        addressLine3:
+          type: string
+          description: 'ODS field THRD_ADDR_LINE_TX, Length 40. '
+        addressLine4:
+          type: string
+          description: 'ODS field FRTH_ADDR_LINE_TX, Length 40. '
+        addressLine5:
+          type: string
+          description: 'ODS field FFTH_ADDR_LINE_TX, Length 40. '
+        miscellaneousField1Text:
+          type: string
+          description: 'ODS field FRST_MSCL_FILD_TX, Length 8. '
+        miscellaneousField4Text:
+          type: string
+          description: 'ODS field FRTH_MSCL_FILD_TX, Length 8. '
+        fiscalYearEndCode:
+          type: string
+          description: 'ODS field FSCL_YEAR_END_CD, Length 2. '
+        generalLedgerCostCenterIdentifier:
+          type: string
+          description: 'ODS field GL_COST_CNTR_ID, Length 24. '
+        generationDate:
+          type: string
+          description: 'ODS field GNRT_DT, Length 8, Format MMDDYYYY. '
+        goodAccountAvailableCreditAmount:
+          type: string
+          description: 'ODS field GOOD_ACCT_AVLB_CRDT_AM, Length 18, Format 999999999999999999. '
+        goodAccountsCount:
+          type: string
+          description: 'ODS field GOOD_ACCT_CT, Length 14, Format 99999999999999. '
+        goodAccountDelinquentAmount:
+          type: string
+          description: 'ODS field GOOD_ACCT_DLNQ_AM, Length 18, Format 999999999999999999. '
+        goodAccountMaximumCreditLineAmount:
+          type: string
+          description: 'ODS field GOOD_ACCT_MAX_CRDT_LINE_AM, Length 18, Format 999999999999999999. '
+        goodAccountOutstandingBalanceAmount:
+          type: string
+          description: 'ODS field GOOD_ACCT_OTST_BAL_AM, Length 18, Format 999999999999999999. '
+        inactivityNumberOfMonths:
+          type: string
+          description: 'ODS field INCT_MNTH_NR, Length 2, Format 99. '
+        infospanAddressText:
+          type: string
+          description: 'ODS field INFS_ADDR_TX, Length 8. '
+        infospanIndicator:
+          type: string
+          description: 'ODS field INFS_CD, Length 1. '
+        interestMethodFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field INTR_MTHD_FEE_DVRS_ACCT_NR, Length 16. '
+        issuerDescriptionText:
+          type: string
+          description: 'ODS field ISSR_DSCR_TX, Length 30. '
+        issuerLogoIdentifier:
+          type: string
+          description: 'ODS field ISSR_LOGO_ID, Length 8. '
+        lastChangeDate:
+          type: string
+          description: 'ODS field LAST_CHNG_DT, Length 8, Format MMDDYYYY. '
+        lateFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field LATE_FEE_DVRS_ACCT_NR, Length 16. '
+        mailIndicator:
+          type: string
+          description: 'ODS field MAIL_CD, Length 1. '
+        merchandiseItemFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field MDSE_ITEM_FEE_DVRS_ACCT_NR, Length 16. '
+        monthlyReportGenerationCode:
+          type: string
+          description: 'ODS field MNTH_RPRT_GNRT_CD, Length 1. '
+        monthlyReportMicroficheCode:
+          type: string
+          description: 'ODS field MNTH_RPRT_MCRF_CD, Length 1. '
+        masterCoverageCode:
+          type: string
+          description: 'ODS field MSTR_CVRG_CD, Length 10. '
+        natureOfBusinessCode:
+          type: string
+          description: 'ODS field NATR_OF_BSNS_CD, Length 26. '
+        nextReviewMonthCode:
+          type: string
+          description: 'ODS field NEXT_REVW_MNTH_CD, Length 2. '
+        openDate:
+          type: string
+          description: 'ODS field OPEN_DT, Length 8, Format MMDDYYYY. '
+        otherRelationshipsCode:
+          type: string
+          description: 'ODS field OTHR_RLTN_CD, Length 26. '
+        overlimitFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field OVER_LIMT_FEE_DVRS_ACCT_NR, Length 16. '
+        parentCompanyAgentIdentifier:
+          type: string
+          description: 'ODS field PARN_CMPN_AGNT_ID, Length 4. '
+        parentCompanyIdentifier:
+          type: string
+          description: 'ODS field PARN_CMPN_ID, Length 8. '
+        parentCompanyPrincipalIdentifier:
+          type: string
+          description: 'ODS field PARN_CMPN_PRIN_ID, Length 4. '
+        parentCompanySystemIdentifier:
+          type: string
+          description: 'ODS field PARN_CMPN_SYS_ID, Length 4. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field PRIN_NR, Length 4. '
+        principalOfficerName:
+          type: string
+          description: 'ODS field PRNC_OFFC_NM, Length 26. '
+        paymentResponsibilityCode:
+          type: string
+          description: 'ODS field PYMN_RSPN_CD, Length 3. '
+        reissueBulkMailIdentifier:
+          type: string
+          description: 'ODS field RESS_BULK_ID, Length 12. '
+        reissueBulkMailCode:
+          type: string
+          description: 'ODS field RESS_MAIL_CD, Length 3. '
+        reviewOfficerCode:
+          type: string
+          description: 'ODS field REVW_OFFC_CD, Length 10. '
+        reportFeeAmount:
+          type: string
+          description: 'ODS field RPRT_FEE_AM, Length 13, Format 9999999999999. '
+        reportLanguageCode:
+          type: string
+          description: 'ODS field RPRT_LNGG_CD, Length 1. '
+        miscellaneousField2Text:
+          type: string
+          description: 'ODS field SCND_MSCL_FILD_TX, Length 8. '
+        smallBusinessReportControlAccountCode:
+          type: string
+          description: 'ODS field SMLL_BSNS_RPRT_CNTL_ACCT_CD, Length 1. '
+        smartDataIndicator:
+          type: string
+          description: 'ODS field SMRT_DATA_CD, Length 1. '
+        specialFlagsText:
+          type: string
+          description: 'ODS field SPCL_FLGS_TX, Length 10. '
+        statementBillingFileOption:
+          type: string
+          description: 'ODS field STMT_BLLN_FILE_CD, Length 1. '
+        statementFeeDiversionAccountNumber:
+          type: string
+          description: 'ODS field STMT_FEE_DVRS_ACCT_NR, Length 16. '
+        statementOptionCode:
+          type: string
+          description: 'ODS field STMT_OPTN_CD, Length 1. '
+        stateCode:
+          type: string
+          description: 'ODS field ST_CD, Length 3. '
+        superCompanyIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_ID, Length 8. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYS_NR, Length 4. '
+        miscellaneousField3Text:
+          type: string
+          description: 'ODS field THRD_MSCL_FILD_TX, Length 8. '
+        unitBalanceAverageRate:
+          type: string
+          description: 'ODS field UNIT_BAL_AVRG_RT, Length 4, Format 9999. '
+        yearEstablishedDate:
+          type: string
+          description: 'ODS field YEAR_ESTB_DT, Length 4, Format YYYY. '
+        zipPostalCode:
+          type: string
+          description: 'ODS field ZIP_POST_CD, Length 10. '
+        addressFormatCode:
+          type: string
+          description: 'ODS field ADDR_FRMT_CD, Length 1. '
+        superCompanySystemIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_SYS_ID, Length 4. '
+        superCompanyPrincipalIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_PRIN_ID, Length 4. '
+        superCompanyAgentIdentifier:
+          type: string
+          description: 'ODS field SUPR_CMPN_AGNT_ID, Length 4. '
+        creditLineOverLimitExpansionInd:
+          type: string
+          description: 'ODS field CRDT_LINE_OVRL_EXPN_IN, Length 1. '
+        creditLineOverLimitExpansionPrcntNum:
+          type: string
+          description: 'ODS field CRDT_LINE_OVRL_EXPN_PCT_NR, Variable length 1-3. '
+        addresses:
+          type: array
+          description: List of Bulk Shipment Address
+          items:
+            $ref: '#/components/schemas/BulkShipmentAddressDetailFields'
+        currentBalanceAmount:
+          type: string
+          description: Total Current Balance Amount
+    CompanyViewRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        companyId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Identifier of the company. Length 8. '
+          example: K6SDd8DK
+    CompanyViewResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        companyViewList:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanyViewFields'
+    DtlViewRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - 6kySgpF5UA
+          - H3WfVl5YHl
+          - tzJUApPxaB
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '8364632445226231339966711620383600465687961210686928191984'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '04158532094665986044148551882462020316863049906179536400245084663960'
+        selectCriteria:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example: {}
+    EmbossTempRequest:
+      required:
+      - creditExpirationDate
+      - creditServiceCode
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        creditExpirationDate:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'Year and month the cardholder plastic expires. '
+          example: bjeW
+        creditServiceCode:
+          maxLength: 3
+          minLength: 3
+          type: string
+          description: Client-defined code representing whether the plastic is valid
+            for both ATMs and international interchange.
+          example: HFN
+    ExternalMemberAccountFields:
+      type: object
+      properties:
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID, Length 19. '
+        enrlEffectiveDate:
+          type: string
+          description: 'ODS field ENRL_EFFC_DT, Length 10. '
+        enrlStatusCode:
+          type: string
+          description: 'ODS field ENRL_STTS_CD, Length 1. '
+        enrlStatusDate:
+          type: string
+          description: 'ODS field ENRL_STTS_DT, Length 10. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        externalAccountInrlIdentifier:
+          type: string
+          description: 'ODS field EXTR_ACCT_INRL_ID, Length 24. '
+        externalAccountOpenDate:
+          type: string
+          description: 'ODS field EXTR_ACCT_OPEN_DT, Length 10. '
+        externalIdentifier:
+          type: string
+          description: 'ODS field EXTR_ID, Length 40. '
+        mbrAccountTypeCode:
+          type: string
+          description: 'ODS field MBR_ACCT_TYPE_CD, Length 3. '
+        pndnAuthAmount:
+          type: string
+          description: 'ODS field PNDN_AUTH_AM, Length 19. '
+        prcsPrtnIdentifier:
+          type: string
+          description: 'ODS field PRCS_PRTN_ID, Length 4. '
+        prcsPrtnNm:
+          type: string
+          description: 'ODS field PRCS_PRTN_NM, Length 50. '
+        prcsPrtnPrtyIdentifier:
+          type: string
+          description: 'ODS field PRCS_PRTN_PRTY_ID, Length 21. '
+        prevBalAmount:
+          type: string
+          description: 'ODS field PREV_BAL_AM, Length 17. '
+        prevBalTs:
+          type: string
+          description: 'ODS field PREV_BAL_TS, Length 26. '
+        rejectReasonCode:
+          type: string
+          description: 'ODS field RJCT_RESN_CD, Length 10. '
+        rejectReasonDescText:
+          type: string
+          description: 'ODS field RJCT_RESN_DESC_TX, Length 75. '
+        tranActyAmount:
+          type: string
+          description: 'ODS field TRAN_ACTY_AM, Length 19. '
+    ExternalMemberAccountRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - kSJwRS10Be
+          - nm5PTdXhRx
+          - eEbADeSfnC
+          - MWy8ybrkMq
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '8695482144739558678933081568033107239143401310005'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '068124069283150051906613718189630'
+        externalIdentifier:
+          type: string
+          description: ODS field EXTR_ID, Length 40.
+        mbrAccountTypeCode:
+          type: string
+          description: 'ODS field MBR_ACCT_TYPE_CD, Length 3. '
+    ExternalMemberAccountResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        externalMemberAccountFieldsList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalMemberAccountFields'
+    GetCvvCvcFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountNumber:
+          type: string
+          description: 'ODS field CARDHOLDER, Length 16. '
+        alternateAccountNumber:
+          type: string
+          description: ODS field ALTR_ACCT_ID, Length 19.
+        convertedEnteredIdentifier:
+          type: string
+          description: ODS Field CNVR_ENTR_ID, Length 19.
+        cvvIndent2:
+          type: string
+          description: ODS Field CVC_INDNT_2_CD, Length 3.
+        cvvEncoding:
+          type: string
+          description: ODS Field CVV_CVC_ENCD_CD, Length 3.
+    GetCvvCvcResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        embossTempDetailFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetCvvCvcFields'
+    LostStolenSeparateEntity:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        originalPostingAccountIdentifier:
+          type: string
+          description: 'ODS field ORGN_POST_ACCT_ID. '
+        tokenOriginalPostingAccountIdentifier:
+          type: string
+          description: 'Tokenized original posting account identifier. '
+        existingPresentationIdentifier:
+          type: string
+          description: 'ODS field EXST_PI_ID. '
+        tokenExistingPresentationIdentifier:
+          type: string
+          description: 'Tokenized existing presentation identifier. '
+        securitySuspenseRecordIdentifier:
+          type: string
+          description: 'ODS field SSR_ID. '
+        newPresentationIdentifier:
+          type: string
+          description: 'ODS field NEW_PI_ID. '
+        tokenNewPresentationIdentifier:
+          type: string
+          description: 'Tokenized new presentation identifier. '
+    LostStolenSeparateEntityRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        presentationInstrumentTypeCode:
+          type: string
+          description: ODS field PI_TYPE_CD.
+        lostStolenDate:
+          type: string
+          description: 'ODS field LOST_STLN_DT, Ods Format: MMDDYY.'
+        lastUsedDate:
+          type: string
+          description: 'ODS field LAST_USED_DT, Ods Format: MMDDYY.'
+        pinLostIndicator:
+          type: string
+          description: ODS field PIN_LOST_IN.
+        fraudLossOperatorIdentifier:
+          type: string
+          description: ODS field FRAD_LOSS_OPRT_ID.
+        homePhoneIdentifier:
+          type: string
+          description: 'ODS field LOST_STLN_HOME_PHON_ID. '
+        businessPhoneIdentifier:
+          type: string
+          description: 'ODS field LOST_STLN_BSNS_PHON_ID. '
+        birthDate:
+          type: string
+          description: 'ODS field LOST_STLN_BRTH_DT. '
+        socialSecurityIdentifier:
+          type: string
+          description: 'ODS field LOST_STLN_SOCL_SCRT_ID. '
+        cardsLostCount:
+          type: string
+          description: 'ODS field CRDS_LOST_CT. '
+        cardsIssuedCount:
+          type: string
+          description: 'ODS field CRDS_ISSD_CT. '
+        presentationInstrumentStatusCode:
+          type: string
+          description: 'ODS field LOST_STLN_PI_STTS_CD. '
+        motherMaidenName:
+          type: string
+          description: 'ODS field LOST_STLN_MTHR_MADN_NM. '
+        expirationDate:
+          type: string
+          description: 'ODS field EXPN_DT. '
+        policeDepartmentNotificationCode:
+          type: string
+          description: 'ODS field POLC_DPMT_NTFD_CD. '
+        possibleFraudActivityCode:
+          type: string
+          description: 'ODS field PSSD_FRAD_ACTV_CD. '
+        typeLossCode:
+          type: string
+          description: 'ODS field TYPE_LOSS_CD. '
+        areaLostCode:
+          type: string
+          description: 'ODS field AREA_LOST_CD. '
+        fraudInvestigationIdentifier:
+          type: string
+          description: 'ODS field FRAD_INVS_ID. '
+        fraudAreaCode:
+          type: string
+          description: 'ODS field FRAD_AREA_CD. '
+        addressIndicator:
+          type: string
+          description: 'ODS field LOST_STLN_ADDR_IN. '
+        expediteCardCashReplacementCode:
+          type: string
+          description: 'ODS field EXPD_CARD_CASH_RPLC_CD. '
+        memoLineOneText:
+          type: string
+          description: 'ODS field LOST_STLN_MEMO_LINE_ONE_TX. '
+        memoLineTwoText:
+          type: string
+          description: 'ODS field LOST_STLN_MEMO_LINE_TWO_TX. '
+        memoLineThreeText:
+          type: string
+          description: 'ODS field LOST_STLN_MEMO_LINE_THRE_TX. '
+        producePlasticIndicator:
+          type: string
+          description: 'ODS field PRDC_PLST_IN. '
+        sameDayPlasticIndicator:
+          type: string
+          description: 'ODS field LOST_STLN_SAME_DAY_PLST_IN. '
+        newPresentationInstrumentIdentifier:
+          type: string
+          description: 'ODS field NEW_PI_ID. '
+        detailItemIndicator:
+          type: string
+          description: 'ODS field DETL_ITMS_IN. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID. '
+        memberSequenceIdentifier:
+          type: string
+          description: 'ODS field MBR_SQNC_ID. '
+        accountTokenRequired:
+          type: boolean
+          description: 'Boolean flag to include tokenized account identifier in the
+            response. '
+        presentationTokenRequired:
+          type: boolean
+          description: 'Boolean flag to include tokenized presentation instrument
+            identifier in the response. '
+    LostStolenSeparateEntityResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        lostStolenSeparateEntities:
+          type: array
+          items:
+            $ref: '#/components/schemas/LostStolenSeparateEntity'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+        tokenMessages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    SecurityFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        agentIdentifier:
+          type: string
+          description: ODS field for AGNT_ID
+        alternateAccountIdentifier:
+          type: string
+          description: ODS field for ALTR_ACCT_ID
+        tokenAlternateAccountIdentifier:
+          type: string
+          description: Tokenized alternate account identifier
+        badAddressFlag:
+          type: string
+          description: ODS field for BAD_ADDRESS_FLAG
+        convertedEnteredIdentifier:
+          type: string
+          description: ODS field for CNVR_ENTR_ID
+        enteredPresentationInstrumentIdentifier:
+          type: string
+          description: ODS field for ENTR_PI_ID
+        tokenEnteredPresentationInstrumentIdentifier:
+          type: string
+          description: Tokenized entered presentation instrument identifier
+        expeditedAccountTransfersCode:
+          type: string
+          description: ODS field for EXPD_ACCT_TRNS_CD
+        fraudReportTime:
+          type: string
+          description: ODS field for FRAD_RPRT_TM
+        goodChargeAmount:
+          type: string
+          description: ODS field for GOOD_CHRG_AM
+        grossFraudAmount:
+          type: string
+          description: ODS field for GROS_FRAD_AM
+        lostStolenBirthDate:
+          type: string
+          description: ODS field for LOST_STLN_BRTH_DT
+        lostStolenBusinessPhoneIdentifier:
+          type: string
+          description: ODS field for LOST_STLN_BSNS_PHON_ID
+        lostStolenHomePhoneIdentifier:
+          type: string
+          description: ODS field for LOST_STLN_HOME_PHON_ID
+        lostStolenMothersMaidenName:
+          type: string
+          description: ODS field for LOST_STLN_MTHR_MADN_NM
+        lostStolenSameDayPlasticIndicator:
+          type: string
+          description: ODS field for LOST_STLN_SAME_DAY_PLST_IN
+        lostStolenSocialSecurityIdentifier:
+          type: string
+          description: ODS field for LOST_STLN_SOCL_SCRT_ID
+        memberSequenceIdentifier:
+          type: string
+          description: ODS field for MBR_SQNC_ID
+        newPresentationInstrumentIdentifier:
+          type: string
+          description: ODS field for NEW_PI_ID
+        tokenNewPresentationInstrumentIdentifier:
+          type: string
+          description: Tokenized new presentation instrument identifier
+        originalPostingAccountIdentifier:
+          type: string
+          description: ODS field for ORGN_POST_ACCT_ID
+        tokenOriginalPostingAccountIdentifier:
+          type: string
+          description: Tokenized original posting account identifier
+        presentationInstrumentIdentifier:
+          type: string
+          description: ODS field for PI_ID
+        tokenPresentationInstrumentIdentifier:
+          type: string
+          description: Tokenized presentation instrument identifier
+        presentationInstrumentTypeCode:
+          type: string
+          description: ODS field for PI_TYPE_CD
+        principleIdentifier:
+          type: string
+          description: ODS field for PRIN_ID
+        productPlasticIdentifier:
+          type: string
+          description: ODS field for PRDC_PLST_IN
+        securityAccount:
+          type: string
+          description: ODS field for SEC_ACCOUNT
+        securityAccountBalance:
+          type: string
+          description: ODS field for SEC_ACCT_BAL
+        securityAreaLoss:
+          type: string
+          description: ODS field for SEC_AREA_LOSS
+        securityCardsIssued:
+          type: string
+          description: ODS field for SEC_CARDS_ISSUED
+        securityCardsLost:
+          type: string
+          description: ODS field for SEC_CARDS_LOST
+        securityDateLost:
+          type: string
+          description: ODS field for SEC_DATE_LOST
+        securityDateReported:
+          type: string
+          description: ODS field for SEC_DATE_REPORTED
+        securityEnteredAccount:
+          type: string
+          description: ODS field for SEC_EACCT
+        securityExpirationDate:
+          type: string
+          description: ODS field for SEC_EXP_DATE
+        securityFraudArea:
+          type: string
+          description: ODS field for SEC_FRAUD_AREA
+        securityFraudDate:
+          type: string
+          description: ODS field for SEC_FRAUD_DATE
+        securityFraudInvestigator:
+          type: string
+          description: ODS field for SEC_FRAUD_INV
+        securityHomePhoneNumber:
+          type: string
+          description: ODS field for SEC_HOME_PHONE
+        securityHusbandsMothersMaidenName:
+          type: string
+          description: ODS field for SEC_HM_NAME
+        securityLastDatePlasticUsed:
+          type: string
+          description: ODS field for SEC_LAST_DATE
+        securityLossLocation:
+          type: string
+          description: ODS field for SEC_LOSS_LOC
+        securityMemoLine1:
+          type: string
+          description: ODS field for SEC_MEMO1
+        securityMemoLine2:
+          type: string
+          description: ODS field for SEC_MEMO2
+        securityMemoLine3:
+          type: string
+          description: ODS field for SEC_MEMO3
+        securityOperatorCode:
+          type: string
+          description: ODS field for SEC_OPER_CODE
+        securityPinNumber:
+          type: string
+          description: ODS field for SEC_PIN_NUM
+        securityPoliceDepartment:
+          type: string
+          description: ODS field for SEC_POLICE_DEPT
+        securityPossibleFraud:
+          type: string
+          description: ODS field for SEC_POSS_FRAUD
+        securityPreviousStatus:
+          type: string
+          description: ODS field for SEC_PREV_STATUS
+        securityPrimaryDateOfBirth:
+          type: string
+          description: ODS field for SEC_PRI_DOB
+        securityPrincipleIdentifier:
+          type: string
+          description: ODS field for SEC_PRIN
+        securityRushIndicator:
+          type: string
+          description: ODS field for SEC_RUSH_IND
+        securitySecondaryDateOfBirth:
+          type: string
+          description: ODS field for SEC_SEC_DOB
+        securityStatus:
+          type: string
+          description: ODS field for SEC_STATUS
+        securitySystemNumber:
+          type: string
+          description: ODS field for SEC_SYSTEM
+        securityTakenBy:
+          type: string
+          description: ODS field for SEC_TAKEN_BY
+        securityTimeReportEnded:
+          type: string
+          description: ODS field for SEC_TIME_STMP
+        securityTypeCode:
+          type: string
+          description: ODS field for SEC_TYPE_CODE
+        securityWifeMaidenName:
+          type: string
+          description: ODS field for SEC_WM_NAME
+        securityWorkPhone:
+          type: string
+          description: ODS field for SEC_WM_PHONE
+        securitySuspenseRecordIdentifier:
+          type: string
+          description: ODS field for SSR_ID
+        securitySuspenseRecordRejectCode:
+          type: string
+          description: ODS field for SSR_RJCT_CD
+        stateCountryLossIdentifier:
+          type: string
+          description: ODS field for STAT_CTRY_LOSS_ID
+        statusReasonCode:
+          type: string
+          description: ODS field for STATUS_REASON_CODE
+        systemIdentifier:
+          type: string
+          description: ODS field for SYS_ID
+        totalChargebackAmount:
+          type: string
+          description: ODS field for TOTL_CHGB_AM
+        totalFraudAmount:
+          type: string
+          description: ODS field for TOTL_FRAD_AM
+        agentNumber:
+          type: string
+          description: ODS field for SEC_AGENT
+    SecurityQueueFields:
+      type: object
+      properties:
+        accountTransferDate:
+          type: string
+          description: 'ODS field AUTO_TRNS_NEW_ACCT_DT, Format : YYMMDD '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGNT_NR, Length 4. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'ODS field ALTR_ACCT_ID, Length 19. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field CHD_ACCT_NR, Length 19. '
+        expeditedAcceptCode:
+          type: string
+          description: 'ODS field EXPD_ACCP_CD, Length 1. '
+        expirationDate:
+          type: string
+          description: 'ODS field EXPR_DT, Format : MMYY '
+        externalStatusCode:
+          type: string
+          description: 'ODS field CHD_ACCT_STTS_CD, Length 1. '
+        indicatorCode:
+          type: string
+          description: 'ODS field INDC_CD, Length 1. '
+        lossAreaCode:
+          type: string
+          description: 'ODS field AREA_LOSS_CD, Length 2. '
+        lossTypeCode:
+          type: string
+          description: 'ODS field TYPE_LOSS_CD, Length 2. '
+        newAccountNumber:
+          type: string
+          description: 'ODS field AUTO_TRNS_NEW_ACCT, Length 19. '
+        originatingTerminalCode:
+          type: string
+          description: 'ODS field ORGN_TRMN_CD, Length 4. '
+        originalPostingAccountIdentifier:
+          type: string
+          description: 'ODS field ORGN_POST_ACCT_ID, Length 16. '
+        plasticLostDate:
+          type: string
+          description: 'ODS field PLST_LOST_DT, Format : YYMMDD '
+        possibleFraudIndicator:
+          type: string
+          description: 'ODS field PSSB_FRAD_CD, Length 1. '
+        presentationInstrumentTypeCode:
+          type: string
+          description: 'ODS field PI_TYPE_CD, Length 2. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field PRIN_NR, Length 4. '
+        rejectCode:
+          type: string
+          description: 'ODS field AUTO_TRNS_RJCT_RESN_CD, Length 2. '
+        rejectReasonMessage:
+          type: string
+          description: 'ODS field ERRR_RESN_MESG_TX, Length 30. '
+        reportDate:
+          type: string
+          description: 'ODS field RPRT_DT, Length 8. '
+        rushPlasticsIndicator:
+          type: string
+          description: 'ODS field RUSH_INDC_CD, Length 2. '
+        securitySuspenseRecordIdentifier:
+          type: string
+          description: 'ODS field SSR_ID, Length 16. '
+        securitySuspenseRecordRejectCode:
+          type: string
+          description: 'ODS field SSR_RJCT_CD, Length 1. '
+        sequenceStartIdentifier:
+          type: string
+          description: 'ODS field SQNC_STRT_ID, Length 100. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYS_NR, Length 4. '
+    SecurityQueueRequest:
+      required:
+      - endSequence
+      - reportDate
+      - selectFields
+      - startSequence
+      - systemIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - DB0MGwxWqy
+          - Oth7uIEo9z
+          - 6WHBlhvojG
+          - 3jT4HoA2wx
+          - Pz38JyFCzN
+          - UR62h4JZQA
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1886860713003897'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '0658651923190691309597350469711813930611906655184845035895'
+        systemIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: FDR-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting. ODS field SYS_ID, Length
+            4
+          example: ES2h
+        reportDate:
+          maxLength: 8
+          minLength: 8
+          type: string
+          description: 'Date for which you wish to obtain lost or stolen report information.
+            ODS field RPRT_DT, FORMAT : YYYYMMDD'
+          example: RNHyIOMb
+        reportEndDate:
+          maxLength: 8
+          minLength: 8
+          type: string
+          description: 'End date for which you wish to obtain lost or stolen report
+            information. Use this to fetch results between(reportDateRelationalOperator
+            is BETWEEN) reportDate and this. FORMAT : YYYYMMDD'
+          example: 6yXtE8uZ
+        principalIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting.
+            ODS field PRIN_ID, Length 4
+          example: X65P
+        agentIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Client-defined identifier of the level within a Principal Identifier
+            that is used to group accounts together for processing and reporting.
+            To use this parameter, you must provide both the SYS_ID and PRIN_ID parameters.
+            ODS field AGNT_ID, Length 4
+          example: WyI2
+        sequenceStartIdentifier:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Identifier made up of the key value that will be used to restart
+            the search process. The value of this data element returned in the last
+            row returned from the view syntax previously submitted must be used with
+            this keyword to efficiently continue a SEQ BETWEEN syntax series. ODS
+            field SQNC_STRT_ID, Length 100
+          example: ''
+        sequenceStartIdentifierOperator:
+          pattern: <|>|=
+          type: string
+          description: 'sequenceStartIdentifier is used with operators >,<,=. Ex:
+            SQNC_STRT_ID > value'
+          example: '>'
+    SecurityQueueResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        securityQueueFieldsList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SecurityQueueFields'
+    SecurityViewRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        alternateAccountIdentifier:
+          type: string
+          description: 'Client-assigned alternate account identifier. '
+        enteredPresentationInstrumentIdentifier:
+          type: string
+          description: 'Identifier of the customer''s presentation instrument. '
+        memberSequenceIdentifier:
+          type: string
+          description: 'System-assigned code representing a specific customer on the
+            account. '
+        accountTokenRequired:
+          type: boolean
+          description: 'Boolean flag to include tokenized account identifier in the
+            response. '
+        presentationTokenRequired:
+          type: boolean
+          description: 'Boolean flag to include tokenized presentation instrument
+            identifier in the response. '
+    SecurityViewResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        securityFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/SecurityFields'
+        tokenMessages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    StatementTransaction:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: ODS field ACCT_ID, Length 16
+        agentIdentifier:
+          type: string
+          description: ODS field AGNT_ID, Length 4
+        agentNumber:
+          type: string
+          description: ODS field DTL_AGENT, Length 4
+        aggregateTransactionAmount:
+          type: string
+          description: ODS field AGGR_TRAN_AM, Length 17, Format 99999999999999.99
+        alternateAccountIdentifier:
+          type: string
+          description: ODS field ALTR_ACCT_ID, Length 19
+        authorizationCharacteristicsIndicator:
+          type: string
+          description: ODS field AUTH_CHRC_INDC_CD, Length 1
+        authorizationNumber:
+          type: string
+          description: ODS field DTL_AUTH_NUM, Length 6
+        authorizationSourceCode:
+          type: string
+          description: ODS field DTL_AUTH_SCR_CODE, Length 1
+        automatedTellerMachineAtmFlag:
+          type: string
+          description: ODS field DTL_ATM_FLAG, Length 1
+        backdatedPostDate:
+          type: string
+          description: ODS field BD_POST_DATE, Length 6, Format YYMMDD
+        backdatedTransactionIndicator:
+          type: string
+          description: ODS field BD_TRAN_IND, Length 1
+        businessIdentification:
+          type: string
+          description: ODS field DTL_BUSINESS_IND, Length 8
+        cardAcceptorIdentifier:
+          type: string
+          description: ODS field DTL_CARD_ACCEPT_ID, Length 15
+        cardIdentifier:
+          type: string
+          description: ODS field CARD_ID, Length 5
+        cardholderAccountNumber:
+          type: string
+          description: ODS field DTL_ACCOUNT, Length 16
+        cardholderActivatedTerminalIndicator:
+          type: string
+          description: ODS field DTL_CARD_ACT_TERM, Length 1
+        cardholderLength:
+          type: string
+          description: ODS field DTL_CHDHDLR_LNGTH, Length 2, Format 99
+        chargebackRightsIndicator:
+          type: string
+          description: ODS field CB_RGHT_INDC_CD, Length 2
+        clientDefinedReferenceIdentifier:
+          type: string
+          description: ODS field CLNT_DFND_RFRN_ID, Length 23
+        currencyCode:
+          type: string
+          description: ODS field DTL_CURR_CODE, Length 3
+        dailyStatementSequenceNumber:
+          type: string
+          description: ODS field DTL_SEQ_NUM, Length 1
+        debitProductCode:
+          type: string
+          description: ODS field DTL_DEBT_PROD_CODE, Length 1
+        descriptionOfTransaction:
+          type: string
+          description: ODS field DTL_DESC, Length 70
+        detailFeeInterestCode:
+          type: string
+          description: ODS field DETL_FEE_INTR_CD, Length 1
+        detailIndustryTransactionIdentifier:
+          type: string
+          description: ODS field DTL_INDUST_TRAN_ID, Length 15
+        dualityFlag:
+          type: string
+          description: ODS field DUALITY_FLG, Length 1
+        dynamicFeesReversalCode:
+          type: string
+          description: ODS field DYNM_FEE_RVRS_CD, Length 1
+        embeddedFeeTransactionAmount:
+          type: string
+          description: ODS field EMBD_FEE_TRAN_AM, Length 13, Format 9999999999.99
+        expandedReferenceNumber:
+          type: string
+          description: ODS field EXPN_RFRN_NR, Length 23
+        feeAttribute:
+          type: string
+          description: ODS field DTL_FEE_ATTR, Length 3
+        firstDataWalletIdentifier:
+          type: string
+          description: ODS field FD_WLLT_ID, Length 3
+        firstDataAuthorizationTraceNumber:
+          type: string
+          description: ODS field FDR_AUTH_TRAC_NR, Length 15
+        flapBalanceTypeCode:
+          type: string
+          description: ODS field PLAN_PRMT_CD, Length 1
+        flapIdentifier:
+          type: string
+          description: ODS field FLAP_ID, Length 7, Format YYJJJ99
+        hybridTransactionProcessingCode:
+          type: string
+          description: ODS field HYBR_TRAN_PRCS_CD, Length 1
+        industryTransactionIdentifier:
+          type: string
+          description: ODS field INDS_TRAN_ID, Length 15
+        issuerAmount:
+          type: string
+          description: ODS field TRAN_AMT, Length 15, Format 999999999999.99
+        itemFeeMethod:
+          type: string
+          description: ODS field ITEM_FEE_MTHD_NM, Length 8
+        mailPhoneIndicator:
+          type: string
+          description: ODS field DTL_MAIL_P_IND, Length 1
+        masterCardCountryCode:
+          type: string
+          description: ODS field MC_CNTY_CD
+        masterCardStateCode:
+          type: string
+          description: ODS field MC_ST_CD, Length 3
+        merchandiseDescription:
+          type: string
+          description: ODS field MERCH_DESC, Length 41
+        merchantAccount:
+          type: string
+          description: ODS field DTL_MERCH_ACCT, Length 16
+        merchantCategoryCode:
+          type: string
+          description: ODS field DTL_MERCH_CAT_CODE, Length 5
+        merchantCity:
+          type: string
+          description: ODS field DTL_MERCH_CITY, Length 13
+        merchantDescription:
+          type: string
+          description: ODS field DTL_MERCH_DESC, Length 25
+        merchantState:
+          type: string
+          description: ODS field DTL_MERCH_STATE, Length 2
+        microfilmReferenceNumber:
+          type: string
+          description: ODS field FILM_REF_NUM, Length 17
+        optionalIssuerFeeAmount:
+          type: string
+          description: ODS field OPTN_ISSR_FEE_AM, Length 15, Format 999999999999.99
+        optionalIssuerFeeStatementDisplayInd:
+          type: string
+          description: ODS field OPTN_ISSR_FEE_STMT_DSPL_IN
+        originalPostDate:
+          type: string
+          description: ODS field DTL_ORIG_POST_DATE, Length 6, Format YYMMDD
+        originalReferenceNumber:
+          type: string
+          description: ODS field DTL_ORIG_REF_NUM, Length 23
+        plusAdjustmentIndicator:
+          type: string
+          description: ODS field DTL_PLUS_ADJ_IND, Length 1
+        pointOfSaleDataText:
+          type: string
+          description: ODS field POS_DATA_TX, Length 12
+        pointOfSaleEntryMode:
+          type: string
+          description: ODS field POS_ENTR_CD, Length 2
+        postDate:
+          type: string
+          description: ODS field DTL_POST_DATE, Length 6, Format YYMMDD
+        postingBucketIdentifier:
+          type: string
+          description: ODS field PSTN_BCKT_ID, Length 8
+        prepaidCardIndicator:
+          type: string
+          description: ODS field DTL_PREPAID_CRD_IN, Length 1
+        presentationInstrumentTypeCode:
+          type: string
+          description: ODS field PI_TYPE_CD, Length 2
+        principalNumber:
+          type: string
+          description: ODS field DTL_PRIN, Length 4
+        principalIdentifier:
+          type: string
+          description: ODS field PRIN_ID, Length 4
+        promotionIdentifier:
+          type: string
+          description: ODS field PRMT_ID, Length 8
+        recordStatementDate:
+          type: string
+          description: ODS field DTL_STMT_DATE, Length 8, Format YYYYMMDD
+        referenceDailyStatementSequenceNumber:
+          type: string
+          description: ODS field RERN_CT, Length 1
+        requestorIdentifier:
+          type: string
+          description: ODS field RQST_ID, Length 11
+        rewardsIdentificationCode:
+          type: string
+          description: ODS field RWRD_ID, Length 8
+        riskIdentificationServiceIndicator:
+          type: string
+          description: ODS field DTL_RIS_IND, Length 1
+        riskIdentificationServiceMerchantIndicator:
+          type: string
+          description: ODS field DTL_RIS_MERCH_IND, Length 1
+        securitySuspenseRecordIdentifier:
+          type: string
+          description: ODS field SSR_ID, Length 16
+        sequenceStartIdentifier:
+          type: string
+          description: ODS field SQNC_STRT_ID, Length 100
+        sourceTransactionIdentifier:
+          type: string
+          description: ODS field DTL_TRAN_ID, Length 3
+        statementDetailSequenceNumberTwo:
+          type: string
+          description: ODS field DTL_SEQ_NUM2, Length 9
+        statementDetailWorkCode:
+          type: string
+          description: ODS field STMT_DETL_WORK_CD, Length 1
+        substantiationResultCode:
+          type: string
+          description: ODS field SBST_RSLT_CD, Length 1
+        systemIdentifier:
+          type: string
+          description: ODS field SYS_ID, Length 4
+        systemNumber:
+          type: string
+          description: ODS field DTL_SYSTEM, Length 4
+        terminalIdentification:
+          type: string
+          description: ODS field TRMN_ID, Length 4
+        terminalOwnerCode:
+          type: string
+          description: ODS field TRMN_OWNR_ID, Length 1
+        transactedPresentationInstrumentIdentifier:
+          type: string
+          description: ODS field TRNS_PI_ID, Length 19
+        transactedPresentationInstrumentIdentifierLengthNumber:
+          type: string
+          description: ODS field TRNS_PI_ID_LNGT_NR, Length 2, Format 99
+        transactionAccountNumber:
+          type: string
+          description: ODS field DTL_CHDHDLR_ACCT, Length 16
+        transactionAmount:
+          type: string
+          description: ODS field DTL_FOR_CURR_AMT, Length 19, Format 9999999999999999.99
+        transactionCaptureCode:
+          type: string
+          description: ODS field CPTR_CD, Length 1
+        transactionCode:
+          type: string
+          description: ODS field TRAN_CODE, Length 3
+        transactionDate:
+          type: string
+          description: ODS field TRAN_DATE, Length 6, Format YYMMDD
+        transactionGroupIdentifier:
+          type: string
+          description: ODS field TRAN_GROP_ID, Length 8
+        transactionIdentification:
+          type: string
+          description: ODS field TRAN_ID, Length 1
+        transactionPndrIdentification:
+          type: string
+          description: ODS field TRNS_PNDR_ID, Length 35
+        visaCountryCode:
+          type: string
+          description: ODS field VISA_CNTY_CD, Length 2
+        visaStateCode:
+          type: string
+          description: ODS field VISA_ST_CD, Length 2
+        visaNetInterchangeCenterProcessingDate:
+          type: string
+          description: ODS field DTL_VIC_DATE, Length 4, Format YJJJ
+        walletBusinessName:
+          type: string
+          description: ODS field WLLT_BSNS_NM, Length 30
+        walletIdentifier:
+          type: string
+          description: ODS field WLLT_ID, Length 3
+    StatementTransactionsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        transaction:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatementTransaction'
+    UniversalAddress:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: ODS field ACCT_ID, Length 16
+        accountNumber:
+          type: string
+          description: ODS field ACCT_NR, Length 16
+        addressAttentionLineText:
+          type: string
+          description: ODS field ADDR_ATTN_LINE_TX, Length 50
+        addressContinuationLine4Text:
+          type: string
+          description: ODS field ADDR_CNTN_LINE_FOUR_TX, Length 50
+        addressContinuationLine1Text:
+          type: string
+          description: ODS field ADDR_CNTN_LINE_ONE_TX, Length 50
+        addressContinuationLine3Text:
+          type: string
+          description: ODS field ADDR_CNTN_LINE_THRE_TX, Length 50
+        addressContinuationLine2Text:
+          type: string
+          description: ODS field ADDR_CNTN_LINE_TWO_TX, Length 50
+        addressCategoryCode:
+          type: string
+          description: ODS field ADDR_CTGR_CD, Length 1
+        addressFormatCode:
+          type: string
+          description: ODS field ADDR_FRMT_CD, Length 1
+        addressRelationshipTypeCode:
+          type: string
+          description: ODS field ADDR_RLTN_CD, Length 1
+        addressSubdivisionOneText:
+          type: string
+          description: ODS field ADDR_SBDV_ONE_TX, Length 25
+        addressSubdivisionTwoText:
+          type: string
+          description: ODS field ADDR_SBDV_TWO_TX, Length 25
+        addressTypeCode:
+          type: string
+          description: ODS field ADDR_TYPE_CD, Length 4
+        addressValidationCode:
+          type: string
+          description: ODS field ADDR_VLDT_CD, Length 1
+        alternateAccountIdentifier:
+          type: string
+          description: ODS field ALTR_ACCT_ID, Length 19
+        cardholderAccountNumber:
+          type: string
+          description: ODS field CHD_ACCT_NR, Length 16
+        changeTypeCode:
+          type: string
+          description: ODS field CHNG_TYPE_CD, Length 1
+        cityName:
+          type: string
+          description: ODS field CITY_NM, Length 25
+        companyName:
+          type: string
+          description: ODS field CMPN_NM, Length 50
+        convertedEnteredIdentifier:
+          type: string
+          description: ODS field CNVR_ENTR_ID, Length 19
+        countryCode:
+          type: string
+          description: ODS field CTRY_CD, Length 3
+        customerExternalIdentifier:
+          type: string
+          description: ODS field CUST_EXTR_ID, Length 24
+        customerRoleTypeCode:
+          type: string
+          description: ODS field CUST_ROLE_CD, Length 2
+        customerTypeCode:
+          type: string
+          description: ODS field CUST_TYPE_CD, Length 2
+        deliveryPointCode:
+          type: string
+          description: ODS field DLVR_PONT_CD, Length 2
+        effectiveFromDate:
+          type: string
+          description: ODS field EFFC_FROM_DT, Length 10, Format YYYY-MM-DD
+        effectiveToDate:
+          type: string
+          description: ODS field EFFC_TO_DT, Length 10, Format YYYY-MM-DD
+        enteredIdentifier:
+          type: string
+          description: ODS field ENTR_ID, Length 19
+        housebuildingName:
+          type: string
+          description: ODS field HOUS_BLDN_NM, Length 50
+        houseIdentifier:
+          type: string
+          description: ODS field HOUS_ID, Length 10
+        mailCode:
+          type: string
+          description: ODS field MAIL_CD, Length 3
+        mailUpdateCode:
+          type: string
+          description: ODS field MAIL_UPDT_CD, Length 1
+        memberSequenceIdentifier:
+          type: string
+          description: ODS field MBR_SQNC_ID, Length 5
+        postOfficeBoxIdentifier:
+          type: string
+          description: ODS field POST_OFFC_BOX_ID, Length 10
+        postalCode:
+          type: string
+          description: ODS field PSTL_CD, Length 10
+        streetName:
+          type: string
+          description: ODS field STRT_NM, Length 39
+        validAddressIndicator:
+          type: string
+          description: ODS field VALD_ADDR_IN, Length 1
+        addressChangedTimestamp:
+          type: string
+          description: ODS field ADDR_CHNG_TS, Length 26
+        concatenatedCityStateZip:
+          type: string
+          description: 'String containing the city, state and zipcode of the address. '
+    UniversalAddressInquiryRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        customerExternalIdentifier:
+          type: string
+          description: 'First Data-defined identifier of the customer. '
+        addressTypeCode:
+          pattern: BLL1|BULK|LTTR|MALR|PLST|RFRN|STMT
+          type: string
+          description: 'Code representing the type of address for the customer. Valid
+            Codes: BLL1 - Billing, BULK - Bulk plastics, LTTR - Letter, MALR - Plastic
+            mailer, PLST - Plastic, RFRN - Reference, STMT - Statement. '
+          example: BLL1
+    UniversalAddressInquiryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        primary:
+          type: array
+          description: List of universal address details for primary users
+          items:
+            $ref: '#/components/schemas/UniversalAddress'
+        secondary:
+          type: array
+          description: List of universal address details for secondary users
+          items:
+            $ref: '#/components/schemas/UniversalAddress'
+        additionalUsers:
+          type: array
+          description: List of universal address details for additional users
+          items:
+            $ref: '#/components/schemas/UniversalAddress'
+    UpdateBalanceSummaryRequest:
+      required:
+      - balanceIdentificationCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        balanceIdentificationCode:
+          type: string
+          description: ODS field BAL_ID_CD, Length 8
+        fundBalanceAccessIndicator:
+          pattern: Y|N
+          type: string
+          description: ODS field FUND_BAL_ACCS_IN, Length 1
+          example: Y
+        beginDate:
+          type: string
+          description: ODS field FUND_BAL_EFFC_DT, Length 6, Format MMDDYY
+        endDate:
+          type: string
+          description: ODS field FUND_BAL_END_DT, Length 6, Format MMDDYY
+    UpdateSubstantiationPlansRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        addOrUpdateMedicalCarrierMember:
+          $ref: '#/components/schemas/CarrierDetails'
+        addOrUpdateDentalCarrierMember:
+          $ref: '#/components/schemas/CarrierDetails'
+        addOrUpdatePharmacyCarrierMember:
+          $ref: '#/components/schemas/CarrierDetails'
+        addOrUpdateVisionCarrierMember:
+          $ref: '#/components/schemas/CarrierDetails'
+        deleteSubstantiationPlan:
+          pattern: DEN|MED|PHA|VIS
+          type: string
+          description: "Substantiation Plan to be deleted \nValid codes:\nDEN - Dental\n\
+            MED - Medical\nPHA - Pharmacy\nVIS - Vision"
+          example: MED
+        updateMedicalCopayInformation:
+          type: string
+          description: Variable for updating Medical Copay Information
+        updateDentalCopayInformation:
+          type: string
+          description: Variable for updating Dental Copay Information
+        updatePharmacyCopayInformation:
+          type: string
+          description: Variable for updating Pharmacy Copay Information
+        updateVisionCopayInformation:
+          type: string
+          description: Variable for updating Vision Copay Information
+    UpdateSubstantiationPlansResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        updateMedicalSubstantiationPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Medical Substantiation Plan
+          example: {}
+        updateDentalSubstantiationPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Dental Substantiation Plan
+          example: {}
+        updatePharmacySubstantiationPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Pharmacy Substantiation Plan
+          example: {}
+        updateVisionSubstantiationPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Vision Substantiation Plan
+          example: {}
+        deleteSubstantiationPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when deleting Substantiation Plan
+          example: {}
+        updateMedicalCopayPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Medical Copay Plan
+          example: {}
+        updateDentalCopayPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Dental Copay Plan
+          example: {}
+        updatePharmacyCopayPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Pharmacy Copay Plan
+          example: {}
+        updateVisionCopayPlanResponse:
+          type: object
+          properties: {}
+          description: Response received when updating Vision Copay Plan
+          example: {}
+x-original-swagger-version: '2.0'

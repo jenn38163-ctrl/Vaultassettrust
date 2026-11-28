@@ -1,0 +1,4992 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /caseManagement/v2/testLoadDatabase:
+    post:
+      tags:
+      - Case Detail Test data auto insert resource
+      summary: Add case detail to Yugabyte DB.
+      description: 'Service to add case detail to Yugabyte DB '
+      operationId: testLoadDatabase_v2_caseManagement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestLoadDatabaseRequestV2'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseActionResponse'
+      deprecated: false
+      x-proxy-name: testLoadDatabase
+      x-region:
+      - North America
+      x-display: Case Detail Test data auto insert resource
+      x-codegen-request-body-name: body
+  /caseManagement/v2/testLoadDatabaseDirect:
+    post:
+      tags:
+      - Case Detail Test data auto insert resource
+      summary: Add case detail to Yugabyte DB.
+      description: 'Service to add case detail to Yugabyte DB '
+      operationId: testLoadDatabaseDirect_v2_caseManagement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseCreationRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseActionResponse'
+      deprecated: false
+      x-proxy-name: testLoadDatabaseDirect
+      x-region:
+      - North America
+      x-display: Case Detail Test data auto insert resource
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    ActionCodeType:
+      type: object
+      properties:
+        actionTypeName:
+          type: string
+          description: Action type name associated to action code, if not provided
+            will be set as default
+        actionTypeDescription:
+          type: string
+          description: Action type description associated to action code
+        nextWorkDateVariable:
+          pattern: \d+
+          type: string
+          description: Next work date variable which is numeric value associated to
+            action code i.e number of days for next action
+          example: '83933895639632925943738853800448649513091496670'
+        externalStatusCode:
+          type: string
+          description: External status code associated to action code
+        externalStatusReason:
+          pattern: \d+
+          type: string
+          description: External status reason associated to action code should be
+            numeric value only
+          example: '58664248308070440699380104354319478967919367104317156'
+        memoText:
+          type: string
+          description: Memo text description associated to action code
+        chronicleBehaviorIdentifier:
+          type: string
+          description: Chronicle Behavior Identifier to be used for action code
+        letterId:
+          type: string
+          description: Letter Id associated to action code
+    AdditionalClientInfoUpdateRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Additional Client info id for update.
+        actionCodes:
+          type: array
+          description: 'Client Info Action Code Template which consists of configuration
+            fields.Action Code :: Name of the action codeAction Code Description ::
+            Description of the action codeAction Code Type :: Type of action code,
+            if not specified default value is defaultNext Work Date Variable :: Next
+            work date variable which will be a numeric value to add number of days
+            for next actionExternal Status Code :: External status code associated
+            with action codeExternal Status Reason Code :: External status reason
+            code associated with action codeMemo Text :: Memo text associated with
+            action codeLetter Id :: Letter Id associated with action codeChronicle
+            Behavior Identifier :: Chronicle Behavior Identifier to be used for action
+            codeCount As Contact :: The flag which makes the action code counted as
+            contact and can have values as true or falseActive :: The flag which make
+            the template active/inactive'
+          items:
+            $ref: '#/components/schemas/ClientInfoActionCodeTemplate'
+        adjustments:
+          $ref: '#/components/schemas/ClientInfoAdjustmentsTemplate'
+        clusterQueueMappings:
+          type: array
+          description: 'Client Info Cluster Queue Mapping Template which consists
+            of configuration fields - Cluster Name :: The cluster value which is mapped
+            to rules in rule engineQueue :: The queue where cluster value will get
+            picked for processingQueueType :: The type of queue where cluster value
+            will get picked for processing'
+          items:
+            $ref: '#/components/schemas/ClientInfoClusterQueueTemplate'
+        clientInfoLetterTemplate:
+          type: array
+          description: Letter templates use to store Group, List of letterdetails.
+          items:
+            $ref: '#/components/schemas/ClientInfoLetterTemplate'
+        debtMgmtCompanyInfo:
+          type: array
+          description: 'Client Info for Debt Management Company Information.companyName
+            :: Name of company.companyAddressLine1 :: Company address line one.companyAddressLine2
+            :: Company address line two.companyCity :: Company City.companyPhone ::
+            Company phone number.companyFax :: Company fax number.companyContact ::
+            Company contact name.companyState :: Company two-letter abbreviated state.companyZip
+            :: Company zip code.companyEmail :: Company email address.'
+          items:
+            $ref: '#/components/schemas/ClientInfoDebtMgmtCompanyInfoTemplate'
+        rulesets:
+          type: array
+          description: 'Rulesets used by the client. It consist, Name :: Name of the
+            ruleset template.Description :: Description of the template.Value :: Value
+            of the template.Version :: Version of the template.Effective Date :: Date
+            from which this ruleset will be effective. Format: 20YY-MM-DDEffective
+            Time :: Time at which this ruleset will be effective.Expiry Date :: Validity
+            ending date of this template. Format: 20YY-MM-DDExpiry time :: Validity
+            ending time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        promiseConfigList:
+          type: array
+          description: Promise to Pay configuration List
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        settlementConfig:
+          $ref: '#/components/schemas/ClientInfoSettlementConfig'
+        processHighRiskAccount:
+          type: string
+          description: Process High Risk Account config
+    CaseActionResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        fieldKey:
+          type: string
+          description: Field key identifier associated with the action.
+        responseMessage:
+          type: string
+          description: Response for case action.
+        notificationResponse:
+          type: array
+          description: Email notification response.
+          items:
+            $ref: '#/components/schemas/NotificationResponse'
+    CaseChangeRecordModel:
+      type: object
+      properties:
+        fieldName:
+          type: string
+          description: Field which was changed.
+        originalValue:
+          type: string
+          description: Original value of the field.
+        originalValueDescription:
+          type: string
+          description: Only set when the original value can be converted into a descriptive
+            value.
+        newValue:
+          type: string
+          description: New value assigned to the field.
+        newValueDescription:
+          type: string
+          description: Only set when the new value can be converted into a descriptive
+            value.
+    CaseCreationRequest:
+      required:
+      - caseReason
+      - caseTypeId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        identifierOne:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier one for case. Max:25 characters
+          example: 48bKtxLx7DbVVinl1cURilixO
+        identifierTwo:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier two for case. Max:25 characters
+          example: XXVie0AQqH25XhDlZgitXWjoC
+        identifierThree:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier three for case. Max:25 characters
+          example: RpVXKTPuNHKJ2eyyS4ovWIzc6
+        identifierFour:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier four for case. Max:25 characters
+          example: HV4Kt7GdHLoH9vdLewCSWqs9g
+        identifierDate:
+          type: string
+          description: Identifier date for case. Date format:YYYY-MM-DD.
+        agency:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Agency to assign to the case. Max:25 characters.
+          example: vqKtnnnrmTRrNzCDwrEaHrzt0
+        casePriority:
+          pattern: ^([1-9][0-9]{0,1})$
+          type: string
+          description: Priority to assign to the case. This is a numeric value.  If
+            this is not set it will default from the case type. Min:1/Max:99 value.
+          example: '1'
+        issueSummaryDescription:
+          type: string
+          description: Issue summary description
+        issueResolutionDescription:
+          type: string
+          description: Issue resolution  description
+        caseValueClaimed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value claimed. Must follow this pattern \d{1,15}\.\d{2}.
+          example: '2434726.80'
+        caseValueAssessed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value assessed. Must follow this pattern \d{1,15}\.\d{2}
+          example: '582414.92'
+        dataFieldElements:
+          type: array
+          description: Data-fields assigned to the case. You cannot duplicate field-name
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        caseTypeId:
+          type: string
+          description: 'Valid type id to assign to the case. '
+        caseReason:
+          type: string
+          description: Reason for this case.  Must be a reason associated with the
+            case type.
+        customer:
+          type: string
+          description: Customer number associated case.This would the card, account
+            or any identification used to customer with the case. Min:12/ Max:20 characters.
+        fromCaseId:
+          type: string
+          description: Case id from another case for which client, system, prin, agent
+            matches with current case
+        accountNumber:
+          type: string
+          description: AccountNumber information needs to be added
+        caseCreationDate:
+          type: string
+          description: Case Creation Date in back date
+    CaseDetailApprovalRequest:
+      required:
+      - approvalStatus
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case id of the case being requested.
+        approvalStatus:
+          type: string
+          description: 'Approval status of case type. Accepted values: APPROVED, DECLINED,
+            UNDER_REVIEW, WAITING_FOR_INFO or NOT_REQUIRED.'
+    CaseDetailCloseRequest:
+      required:
+      - caseIdList
+      - issueResolutionDescription
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseIdList:
+          maxItems: 20
+          minItems: 1
+          type: array
+          description: 'List of cases to be closed. Minimum 1 and Maximum 20 case
+            ids. '
+          items:
+            type: string
+          example:
+          - V8aZLRafo3
+          - ZJCFMpfMq4
+          - tO5N3Bf7Bi
+          - zvdXeINQGk
+          - ASaDB9q59B
+          - X0JBPAvgYH
+          - dDwCnUtqV1
+          - UX6RFnLaGE
+          - 30rvvoWZiO
+          - gYqxZ9MOrs
+        issueResolutionDescription:
+          type: string
+          description: Description for issue resolution.
+    CaseDetailDeleteRequest:
+      required:
+      - caseIdList
+      - reason
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseIdList:
+          maxItems: 50
+          minItems: 1
+          type: array
+          description: 'List of cases to be deleted. Minimum 1 and Maximum 50 case
+            ids. '
+          items:
+            type: string
+          example:
+          - t3fIc104rO
+          - uat6e2ONyF
+          - yCdfPuEEfa
+          - HUBXZkigIB
+          - '0zjIKolcAc'
+          - YpuZ7jLglo
+          - BqT6nbPjKS
+        reason:
+          type: string
+          description: Delete reason.
+    CaseDetailDeleteResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        responseMessage:
+          type: string
+          description: Response message.
+        casesDeleted:
+          type: array
+          description: The list of cases deleted.
+          items:
+            type: string
+    CaseDetailLookUpRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case id of the case being requested.
+        caseNote:
+          type: string
+          description: note associated with a case
+    CaseDetailLookUpWithPagingRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '9'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        caseId:
+          type: string
+          description: Case id of the case being requested.
+    CaseDetailModel:
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Id associated with the case
+        caseStatus:
+          type: string
+          description: The status of the case.
+        caseStatusDescription:
+          type: string
+          description: The description of the case status.
+        casePriority:
+          type: string
+          description: The priority of the case.
+        reviewDate:
+          type: string
+          description: The review date for the case.
+        userAssigned:
+          type: string
+          description: The user assigned to case.
+        caseTasks:
+          type: array
+          description: The list of caseTasks assigned to the case.
+          items:
+            $ref: '#/components/schemas/CaseTaskElement'
+    CaseDetailOverviewModel:
+      required:
+      - agentId
+      - caseStatusDescription
+      - clientId
+      - groupServiceId
+      - platformId
+      - prinId
+      - systemId
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Id associated with the case
+        userCreated:
+          type: string
+          description: User who created the case.
+        updateUser:
+          type: string
+          description: User who last updated the case.
+        updateDate:
+          type: string
+          description: 'Date the case was last updated. Format: YYYY-MM-DD HH:MI:SS'
+        openDate:
+          type: string
+          description: 'Date the case was opened. Format: YYYY-MM-DD HH:MI:SS'
+        closeDate:
+          type: string
+          description: 'Date the case was closed. Format: YYYY-MM-DD HH:MI:SS'
+        caseTypeId:
+          type: string
+          description: Identifier which references the type of case.
+        caseTypeName:
+          type: string
+          description: Case type name.
+        caseTypeCategory:
+          type: string
+          description: Category of the case type.
+        caseStatus:
+          type: string
+          description: Status of the case.
+        caseStatusDescription:
+          type: string
+          description: Description of the case status.
+        caseReason:
+          type: string
+          description: Reason of the case.
+        casePriority:
+          type: string
+          description: Priority of the case.
+        platformId:
+          type: string
+          description: Platform Id associated with the case
+        groupServiceId:
+          type: string
+          description: Group Service Id associated with the case
+        clientId:
+          type: string
+          description: Client Id associated with the case
+        systemId:
+          type: string
+          description: System Id associated with the case
+        prinId:
+          type: string
+          description: Principle Id associated with the case
+        agentId:
+          type: string
+          description: Agent Id associated with the case
+        customer:
+          type: string
+          description: Customer associated with the case.
+        encryptedCustomer:
+          type: string
+          description: Encrypted customer associated with the case.
+        identifierOne:
+          type: string
+          description: An identifier field for a case.
+        identifierTwo:
+          type: string
+          description: An identifier field for a case.
+        identifierThree:
+          type: string
+          description: An identifier field for a case.
+        identifierFour:
+          type: string
+          description: An identifier field for a case.
+        identifierDate:
+          type: string
+          description: 'An identifier date for a case.  Format: YYYY-MM-DD'
+        reviewDate:
+          type: string
+          description: 'Review date for the case.  Format: YYYY-MM-DD'
+        reviewDateDaysRemaining:
+          type: string
+          description: Days remaining until review date.
+        caseNotes:
+          type: array
+          description: List of notes associated with a case.
+          items:
+            type: string
+        caseNotesDetails:
+          type: array
+          description: List of notes details associated with a case.
+          items:
+            $ref: '#/components/schemas/CaseNotesDetails'
+        documentsFound:
+          type: boolean
+          description: Indicates if this case contains documents
+        agency:
+          type: string
+          description: Agency assigned to the case.
+        agencyPlacedDate:
+          type: string
+          description: 'Date the agency was assigned to the case. Format: YYYY-MM-DD'
+        previousAgency:
+          type: string
+          description: Previous agency assigned to the case.
+        managerCode:
+          type: string
+          description: Manager code for the case. Max:50 characters
+        userAssigned:
+          type: string
+          description: User assigned to the case.
+        userAssignedDate:
+          type: string
+          description: 'Date the user was assigned to the case. Format: YYYY-MM-DD'
+        groupAssigned:
+          type: string
+          description: Group assigned to the case.
+        groupAssignedDate:
+          type: string
+          description: 'Date the group was assigned to the case. Format: YYYY-MM-DD'
+        queueAssigned:
+          type: string
+          description: Group assigned to the case.
+        queueAssignedDate:
+          type: string
+          description: 'Date the user was assigned to the case. Format: YYYY-MM-DD'
+        queueAssignedName:
+          type: string
+          description: Name of the queue assigned to the case.
+        issueSummaryDescription:
+          type: string
+          description: The issue summary description
+        issueResolutionDescription:
+          type: string
+          description: The issue resolution  description
+        caseValueClaimed:
+          type: string
+          description: The case value claimed.
+        caseValueAssessed:
+          type: string
+          description: The case value assessed.
+        caseTasks:
+          type: array
+          description: List of case tasks assigned to the case
+          items:
+            $ref: '#/components/schemas/CaseTaskElement'
+        dataFieldElements:
+          type: array
+          description: Additional data fields associated with the case. The data fields
+            are grouped by category. If category is not set it will be assigned as
+            default.
+          items:
+            $ref: '#/components/schemas/DataFieldCategory'
+        accountFieldsCurrent:
+          type: array
+          description: Current account fields.
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        accountFieldsSnapshot:
+          type: array
+          description: Snapshot of account fields when the case was created. Based
+            on CaseType[displayFieldsStorageIndicator].  SnapShot = 1 or Update =
+            2.
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        accountFieldsUpdated:
+          type: array
+          description: List of modified account fields. Based on CaseType[displayFieldsStorageIndicator].  Update
+            = 2.
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        accountDataMessage:
+          type: string
+          description: Only set when account fields can't be populated and contains
+            the reason.
+        fromCaseId:
+          type: string
+          description: Existing case id from which this case was created.
+        approvalStatus:
+          type: string
+          description: Approval status of case.
+        approvalActionDate:
+          type: string
+          description: 'Date of approval status. Format: YYYY-MM-DD'
+        approvalActionByUser:
+          type: string
+          description: User of approval action.
+        voltageKey:
+          type: string
+          description: Voltage key for the card number.
+        accountNumber:
+          type: string
+          description: Account Number
+        caseCreationDate:
+          type: string
+          description: 'Date the case was created. Format: DD/MM/YYYY'
+    CaseDetailOverviewResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        caseDetail:
+          $ref: '#/components/schemas/CaseDetailOverviewModel'
+    CaseDetailRetrievalByUserIdRequest:
+      required:
+      - userAssigned
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '10000'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        userAssigned:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: Retrieve case and task assigned to UserId.Min:1/ Max:100 Characters.
+          example: x
+    CaseDetailRetrievalByUserIdResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        caseDetailList:
+          type: array
+          description: The list of cases assigned to the user.
+          items:
+            $ref: '#/components/schemas/CaseDetailModel'
+    CaseDetailSearchRecord:
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Identifier associated with the case.
+        userCreated:
+          type: string
+          description: User who created the case.
+        openDate:
+          type: string
+          description: 'Date the case was opened. Format: YYYY-MM-DD'
+        updateDate:
+          type: string
+          description: 'Date the case was last updated. Format: YYYY-MM-DD'
+        closeDate:
+          type: string
+          description: 'Date the case was closed. Format: YYYY-MM-DD HH:MI:SS'
+        caseTypeId:
+          type: string
+          description: Case type id defining the type of case.
+        caseStatus:
+          type: string
+          description: Status of the case.
+        caseStatusDescription:
+          type: string
+          description: Description of the case status.
+        caseReason:
+          type: string
+          description: Reason the case was created.
+        agency:
+          type: string
+          description: Agency assigned to the case.
+        queueAssigned:
+          type: string
+          description: Queue assigned to the case.
+        userAssigned:
+          type: string
+          description: User assigned to the case.
+        clientId:
+          type: string
+          description: Client id associated with the case.
+        priority:
+          type: string
+          description: Priority of the case.
+        identifierOne:
+          type: string
+          description: Identifier field for the case.
+        identifierTwo:
+          type: string
+          description: Identifier field for the case.
+        identifierThree:
+          type: string
+          description: Identifier field for the case.
+        identifierFour:
+          type: string
+          description: Identifier field for the case.
+        identifierDate:
+          type: string
+          description: Identifier date for the case.  Date format(YYYY-MM-DD).
+        reviewDate:
+          type: string
+          description: Review date for the case. Date format(YYYY-MM-DD).
+        reviewDateFlag:
+          type: boolean
+          description: Review date flag is true when review date is set and is after
+            the current date/time.
+        fromCaseId:
+          type: string
+          description: Case id from which case is created.
+        caseTypeName:
+          type: string
+          description: Name of the case type.
+        dataFieldElements:
+          type: array
+          description: Additional data fields associated with the case. The data fields
+            are grouped by category. If category is not set it will be assigned as
+            default.
+          items:
+            $ref: '#/components/schemas/DataFieldCategory'
+        customer:
+          type: string
+          description: Customer number associated case.  This would the card, account
+            or any identification used to customer with the case.
+        voltageKey:
+          type: string
+          description: Voltage key for the card number.
+        accountNumber:
+          type: string
+          description: 'Account number associated with case. '
+    CaseDetailSearchRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '10000'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        caseId:
+          type: string
+          description: The unique identification number of the case.
+        identifierOne:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Match cases with identifier one. Max:25 characters.
+          example: 6SiHSZab9frLRR3Fwrv8dtWXI
+        identifierTwo:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Match cases with identifier two. Max:25 characters.
+          example: G2QAK6WrOB59F44Dg5aWvu6Tf
+        identifierThree:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Match cases with identifier three. Max:25 characters.
+          example: fyX11sixtKnkAKvB4Z9SIPmf1
+        identifierFour:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Match cases with identifier four. Max:25 characters.
+          example: kGZOcucODxJZVpZ4TfZnRswLm
+        identifierDate:
+          type: string
+          description: Match cases with identifier date.  Date format(YYYY-MM-DD).
+        casePriority:
+          pattern: ^\d{1,4}$
+          type: string
+          description: Match cases with identified priority. Min:1/Max:9999 value.
+          example: '467'
+        caseStatus:
+          pattern: ^[1-9][0-9]$
+          type: string
+          description: Match cases with identified status. Min:10/Max:99 value.
+          example: '20'
+        caseTypeId:
+          type: string
+          description: Match cases with identified assigned type id.
+        caseReason:
+          type: string
+          description: Match cases with identified reason.
+        agency:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Match cases with identified agency. Max:25 characters.
+          example: Au32PHp8aspSmzHNoCgwrM0AX
+        queueAssigned:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Match cases with the assigned queue. Max:100 characters.
+          example: ''
+        caseCreationFrom:
+          type: string
+          description: Match cases greater than or equal to the open date. Date format(YYYY-MM-DD).
+        caseCreationTo:
+          type: string
+          description: Match cases less than or equal to the open date. Date format(YYYY-MM-DD).
+        reviewFrom:
+          type: string
+          description: Match cases greater than or equal to the review date. Date
+            format(YYYY-MM-DD).
+        reviewTo:
+          type: string
+          description: Match cases less than or equal to the review date.  Date format(YYYY-MM-DD).
+        updateDateFrom:
+          type: string
+          description: Match cases greater than or equal to the update date. Date
+            format(YYYY-MM-DD).
+        updateDateTo:
+          type: string
+          description: Match cases less than or equal to the update date.  Date format(YYYY-MM-DD).
+        customer:
+          type: string
+          description: Customer number associated case.  This would the card, account
+            or any identification used to customer with the case.
+        userCreated:
+          type: string
+          description: User who created the case.
+        excludeCloseCases:
+          type: boolean
+          description: Exclude cases that have been closed.
+        showCardNumbers:
+          type: boolean
+          description: Automatically query account token service for card numbers
+            mapping.
+        filterSearchResultsWithCustomer:
+          type: boolean
+          description: Allow case search to be included with the Identifier search.
+        accountNumber:
+          type: string
+          description: AccountNumber information needs to be added
+    CaseDetailSearchResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        matchingRecordsCount:
+          type: integer
+          description: Record count matching the criteria.
+          format: int64
+        caseSearchRecordList:
+          type: array
+          description: List of case detail search records which matched the criteria
+          items:
+            $ref: '#/components/schemas/CaseDetailSearchRecord'
+    CaseDetailTaskAddRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: The Case number to which task will be added.
+        taskId:
+          type: string
+          description: The id of case task to be added.
+        taskIdList:
+          type: array
+          description: The list of case task id to be added.
+          items:
+            type: string
+        reviewDate:
+          pattern: (20)\d{2}-\d{2}-\d{2}
+          type: string
+          description: 'Review Date of the Case. If not set it will retain the previous
+            date. Format : YYYY-MM-DD. '
+          example: '2046-89-42'
+        userAssigned:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: User who is reassigned to the Case. If not set it will retain
+            the previous user.
+          example: kLbSUQXCbDhdKoY2FIPPLtLmB
+        casePriority:
+          maxLength: 99
+          minLength: 1
+          pattern: ^(\d?[1-9]|[1-9]0)$
+          type: string
+          description: Priority to assign to the case. This is a numeric value.  If
+            this is not set it will retain the previous priority. Min:1/Max:99 value.
+          example: '10'
+        durationToStartTask:
+          pattern: \d+
+          type: string
+          description: Duration in minutes to start task
+          example: '27597200597113766716490509658796693718'
+    CaseDetailTaskChangeStatusRequest:
+      required:
+      - caseId
+      - caseStatus
+      - eventDescription
+      - eventType
+      - taskStatusList
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id of the case task to be updated.
+        caseStatus:
+          type: integer
+          description: The status of the case to be updated.
+          format: int32
+        taskStatusList:
+          type: array
+          description: List of task with the status changed.
+          items:
+            $ref: '#/components/schemas/CaseTaskStatus'
+        eventType:
+          type: string
+          description: Event type to be recorded in the case update history.
+        eventDescription:
+          type: string
+          description: Event description to be recorded in the case update history.
+    CaseDetailTaskDeleteRequest:
+      required:
+      - caseId
+      - taskId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id which holds the case task to be deleted.
+        taskId:
+          type: string
+          description: The id of case task to be deleted.
+    CaseDetailTaskUpdateRequest:
+      required:
+      - caseId
+      - taskId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id of the case task to be updated.
+        taskId:
+          type: string
+          description: The id of the case task to be updated.
+        note:
+          type: string
+          description: A note link to add to the case detail documents.
+        durationToStartTask:
+          pattern: \d+
+          type: string
+          description: Duration in minutes to start task
+          example: '019986402591583490441823604562989350173154313304626696345772289009766742047444'
+        taskFields:
+          type: array
+          description: Task field names and updated values to be applied to the case
+            task.
+          items:
+            $ref: '#/components/schemas/TaskFieldElement'
+        completionCode:
+          pattern: NOT_COMPLETE|COMPLETE_WITH_ACTION|COMPLETE_WITHOUT_ACTION|COMPLETE_TO_REOPEN|FORCE_COMPLETE_WITH_ACTION|FORCE_COMPLETE_WITHOUT_ACTION
+          type: string
+          description: 'Completion Code is used to determine how to process the update
+            to the case task.<br>The following completion codes:<br>NOT_COMPLETE :
+            Use to only update the tasks fields; <br>COMPLETE_WITH_ACTION : Marks
+            the task complete and perform the associated action if its a system task.
+            With this completion code all previous task prior to this task must be
+            complete.<br>COMPLETE_WITHOUT_ACTION : Marks the task complete but will
+            not perform the associated action if its a system task. With this completion
+            code all previous task prior to this task must be complete.<br>FORCE_COMPLETE_WITH_ACTION:
+            Marks the task complete and perform the associated action if its a system
+            task. It does not matter if the previous task are complete.<br>FORCE_COMPLETE_WITHOUT_ACTION
+            : Marks the task complete but will not perform the associated action if
+            its a system task. It does not matter if the previous task are complete.'
+          example: FORCE_COMPLETE_WITH_ACTION
+        noActionReason:
+          type: string
+          description: Reason why not action is required to complete this task. This
+            is only required when the competition code is COMPLETE_WITHOUT_ACTION
+    CaseDiarizeRequest:
+      required:
+      - caseId
+      - caseNotes
+      - reviewDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id to update with notes.
+        caseNotes:
+          type: string
+          description: Case note to the added to case.
+        reviewDate:
+          pattern: (20)\d{2}-\d{2}-\d{2}
+          type: string
+          description: 'new review date for a case. Format: YYYY-MM-DD'
+          example: '2087-77-43'
+    CaseEventHistoryAddRequest:
+      required:
+      - caseId
+      - eventDescription
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id to create case history event.
+        eventDescription:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Event description for case history event.
+          example: ''
+    CaseEventHistoryModel:
+      required:
+      - caseId
+      - eventDate
+      - eventDescription
+      - eventType
+      - eventUser
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Case id associated with the event history.
+        eventDate:
+          type: string
+          description: 'Date of the event. Format: YYYY-MM-DD HH:MI:SS'
+        eventUser:
+          type: string
+          description: User who created the event.
+        eventDescription:
+          type: string
+          description: Description of the event.
+        eventType:
+          type: string
+          description: Type of the event.
+        caseChangeRecordList:
+          type: array
+          description: Records changed during the event for the case.
+          items:
+            $ref: '#/components/schemas/CaseChangeRecordModel'
+    CaseEventHistoryRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        caseEventHistoryList:
+          type: array
+          description: The list of case event history associated with cases.
+          items:
+            $ref: '#/components/schemas/CaseEventHistoryModel'
+    CaseHistoryModel:
+      required:
+      - caseId
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Case id of the case being requested.
+        updateDate:
+          type: string
+          description: 'The date the case was last updated. Format: YYYY-MM-DD HH:MI:SS'
+        customer:
+          type: string
+          description: Customer associated with the case.
+        reviewDate:
+          type: string
+          description: 'The review date for the case. Format: YYYY-MM-DD'
+        openDate:
+          type: string
+          description: 'The date the case was opened. Format: YYYY-MM-DD HH:MI:SS'
+        closeDate:
+          type: string
+          description: 'The date the case was closed. Format: YYYY-MM-DD HH:MI:SS'
+        agencyPlacedDate:
+          type: string
+          description: 'The date the agency was assigned to the case. Format: YYYY-MM-DD'
+        userAssigned:
+          type: string
+          description: The user assigned to case.
+        userAssignedDate:
+          type: string
+          description: 'The date the user was assigned to the case. Format: YYYY-MM-DD'
+        assignedGroupDate:
+          type: string
+          description: 'The date the group was assigned to the case. Format: YYYY-MM-DD'
+        assignedQueueDate:
+          type: string
+          description: 'The date the user was assigned to the case. Format: YYYY-MM-DD'
+        userCreate:
+          type: string
+          description: The user who created the case.
+        userUpdate:
+          type: string
+          description: The user who last updated the case.
+        identifierDate:
+          type: string
+          description: 'An identifier date for a case. Format: YYYY-MM-DD'
+        caseReason:
+          type: string
+          description: The reason of the case.
+        caseTasks:
+          type: array
+          description: The list of caseTasks assigned to the case.
+          items:
+            $ref: '#/components/schemas/CaseTaskElement'
+        documentDetailList:
+          type: array
+          description: The list of document details associated with the case.
+          items:
+            $ref: '#/components/schemas/DocumentDetail'
+        dataFieldElements:
+          type: array
+          description: The list of data fields assigned to the case
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+    CaseHistoryResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        caseHistories:
+          type: array
+          description: List of case history associated to caseId.
+          items:
+            $ref: '#/components/schemas/CaseHistoryModel'
+    CaseManagementError:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Assigned error code.
+        message:
+          type: string
+          description: Error Message.
+        fieldName:
+          type: string
+          description: Field associated with the error.
+    CaseNoteRequest:
+      required:
+      - caseId
+      - caseNotes
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id to update with notes.
+        caseNotes:
+          type: string
+          description: Case note to the added to case.
+    CaseNotesDetails:
+      type: object
+      properties:
+        caseNote:
+          type: string
+          description: Case note associated with the case
+        user:
+          type: string
+          description: User who added the noyre.
+        createdDate:
+          type: string
+          description: 'Date the note was added. Format: YYYY-MM-DD HH:MI:SS'
+    CaseTaskCreationRequest:
+      required:
+      - name
+      - status
+      - type
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        name:
+          maxLength: 50
+          minLength: 3
+          type: string
+          description: Name for the case task. Min:3/ Max:50 Characters.
+          example: 5raNCvM2LjqQMR2DXnDhF0BHJ5tVStwAUCp1WmaXKHBsVmD2d8
+        status:
+          pattern: ([01])
+          type: string
+          description: Status for case task. This is must be 0 or 1.
+          example: '0'
+        type:
+          pattern: ([123])
+          type: string
+          description: Can only contain 1 = Manual Task, 2 = System Task, 3 = Notification
+            Task
+          example: '2'
+        note:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Note to describe the case task. Note must be less than 100
+            characters.
+          example: ''
+        optional:
+          type: boolean
+          description: Mark a task as optional. In case the task fail doesn't stop
+            the processing for the next task
+        taskElementDefinition:
+          $ref: '#/components/schemas/TaskElementDefinition'
+    CaseTaskElement:
+      required:
+      - taskId
+      - taskName
+      - taskStatus
+      - taskStatusDescription
+      - taskType
+      type: object
+      properties:
+        taskId:
+          type: string
+          description: Case task Id.
+        taskName:
+          type: string
+          description: Case task name.
+        taskStatus:
+          type: string
+          description: Current status of the task associated with the case.
+        taskStatusDescription:
+          type: string
+          description: Current description of the task status associated with the
+            case.
+        taskMessage:
+          type: string
+          description: Message associated with the task status
+        taskType:
+          type: string
+          description: Indicates the type of task.
+        taskFields:
+          type: array
+          description: The data fields captured for the task.
+          items:
+            $ref: '#/components/schemas/TaskFieldElement'
+        serviceName:
+          type: string
+          description: Service name of the system task associated with the case. Manual
+            tasks will not have a service name
+        instructions:
+          type: array
+          description: The list of instructions associated with a manual task. System
+            task will not have instructions
+          items:
+            type: string
+        taskStartDate:
+          type: string
+          description: Date on which task was started
+        taskLastUpdatedDate:
+          type: string
+          description: The last time task was modified
+        taskEligibleToStartDate:
+          type: string
+          description: Date on which task is eligible to start
+        optional:
+          type: boolean
+          description: Mark a task as optional. In case it fail doesn't stop the processing
+            for the next task
+    CaseTaskModel:
+      required:
+      - agentId
+      - clientId
+      - lastUpdateDate
+      - name
+      - principleId
+      - status
+      - statusDescription
+      - systemId
+      - type
+      - userId
+      type: object
+      properties:
+        taskId:
+          type: string
+          description: Id of the case task.
+        lastUpdateDate:
+          type: string
+          description: The last time case type was modified
+        userId:
+          type: string
+          description: The user id who last modified the case-task
+        clientId:
+          type: string
+          description: Client identifier associated with the case-task.
+        systemId:
+          type: string
+          description: System identifier associated with the case-task.
+        principleId:
+          type: string
+          description: Principle identifier associated with the case-task.
+        agentId:
+          type: string
+          description: Agent identifier associated with the case-task.
+        name:
+          type: string
+          description: The name assigned to the case-task.
+        status:
+          type: string
+          description: Current Status of the case-task.  Active=1, InActive=0
+        statusDescription:
+          type: string
+          description: Description of the current Status of the case-task.  Active,
+            InActive
+        type:
+          type: string
+          description: Type of the case-task.  1 = ManualTaskElement, 2 = SystemTaskElement
+        note:
+          type: string
+          description: The note assigned to the case-task.
+        taskElementDefinition:
+          $ref: '#/components/schemas/TaskElementDefinition'
+        optional:
+          type: boolean
+          description: Mark a task as optional. In case the task fail doesn't stop
+            the processing for the next task
+    CaseTaskRetrievalByIdRequest:
+      required:
+      - taskId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        taskId:
+          maxLength: 50
+          minLength: 1
+          type: string
+          description: The specific Case task will be searched. If blank or invalid,
+            the service throw an exception
+          example: NW5khf9I1YLhuiGuZCN0guJqIu5lzWzqe4OanOkAW7f1VyCDbs
+    CaseTaskRetrievalByIdResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        caseTaskModel:
+          $ref: '#/components/schemas/CaseTaskModel'
+    CaseTaskRetrievalRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '48'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        taskId:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: The specific Case task will be searched. If blank the service
+            will return all the case tasks. If invalid the service will return empty
+            list
+          example: 8qnzOolW2v8ia6YJbk9bqNyl2V5886POjw8nx1VgHgv10SdLYf
+    CaseTaskRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        caseTaskModelList:
+          type: array
+          description: List of case tasks.
+          items:
+            $ref: '#/components/schemas/CaseTaskModel'
+    CaseTaskStatus:
+      required:
+      - taskId
+      - taskName
+      - taskStatus
+      type: object
+      properties:
+        taskId:
+          type: string
+          description: The id of the case task to be updated.
+        taskName:
+          type: string
+          description: Case task name.
+        taskStatus:
+          type: integer
+          description: Current status of the task associated with the case.
+          format: int32
+    CaseTaskUpdateRequest:
+      required:
+      - taskId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        taskId:
+          type: string
+          description: The id of case task to be updated.
+        name:
+          maxLength: 50
+          minLength: 3
+          pattern: .*\S.+
+          type: string
+          description: Name for the case task. Min:3/ Max:50 Characters.
+          example: "Vx8t@#s4~2\v5k&rcs&(\"Ia!Y33.\toM`y/%6[hgx50Z:)\r-=ayC"
+        status:
+          pattern: ([01])
+          type: string
+          description: Status for case task. This is can be 0 or 1.
+          example: '1'
+        note:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Note to describe the case task. Max 100 Characters.
+          example: ''
+        optional:
+          type: boolean
+          description: Mark a task as optional. In case the task fail doesn't stop
+            the processing for the next task
+        taskElementDefinition:
+          $ref: '#/components/schemas/TaskElementDefinition'
+    CaseTransferToEntityRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case id to transfer.
+        userId:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: User id assigned to the case. Min:1/Max:100 characters.
+          example: Q
+        queueId:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: Queue id assigned to the case. Min:1/Max:100 characters.
+          example: v
+        notes:
+          type: string
+          description: Notes for case detail transfer.
+    CaseTypeCreateRequest:
+      required:
+      - approvalRequired
+      - caseTypeCategory
+      - defaultPriority
+      - defaultQueueId
+      - displayFieldsStorageIndicator
+      - name
+      - reasons
+      - status
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        status:
+          pattern: '[0-1]'
+          type: string
+          description: Status for case type. Active = 1, InActive = 0
+          example: '1'
+        name:
+          maxLength: 50
+          minLength: 3
+          type: string
+          description: Name for case type. Min:3/Max:50 characters.
+          example: zDQ88rqQVNJAP5YEA6R5zJXVgrDKML7ITZ7KI7YCs7owd4u3TK
+        description:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Description for case type. Max:100 characters
+          example: ''
+        caseTypeCategory:
+          type: string
+          description: Category of the case type values will be SYSTEM_RELATED_ISSUE/SERVICE_RELATED_ISSUE/APPROVAL_REQUIRED_CHANGE/DELAYED_UPDATE_CHANGE
+        reasons:
+          type: array
+          description: Reason list to associate with case type.
+          items:
+            type: string
+        approvalRequired:
+          pattern: ^(?:Y\b|N\b)
+          type: string
+          description: Approval required can be assigned 'Y' or 'N'. If Y, approvalQueue
+            is required.
+          example: N
+        approvalQueue:
+          type: string
+          description: Approval queue for the case type. Required if approvalRequired
+            is 'Y'.
+        defaultQueueId:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: Default queue id for case type. Min:1/Max:100 characters.
+          example: d
+        defaultEscalationQueueId:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Default escalation queue id is used to store a queue id which
+            will be used to assign a case which has exceeded review date without action.
+            Min:0/Max:100 characters.
+          example: ''
+        defaultDays:
+          pattern: ^([1-9][0-9]{0,2})$
+          type: string
+          description: Default days out from the current date the case will be assigned
+            as the review date. Min:1/Max:999 value. If not set it will default to
+            one.
+          example: '9'
+        maxDiarizeDays:
+          pattern: ^([1-9][0-9]{0,2})$
+          type: string
+          description: The maximum number a days a case can be diarized. It cannot
+            be assigned a value less than the default days.  If not set will default
+            to the default days. Min:1/Max:999 value.
+          example: '940'
+        defaultPriority:
+          pattern: ^([1-9][0-9]{0,1})$
+          type: string
+          description: Default priority for case type. Min:1/Max:99 value.
+          example: '34'
+        displayFieldsStorageIndicator:
+          pattern: '[0-3]'
+          type: string
+          description: Indicates how display field will be handled with a case. Display
+            Only = 0, SnapShot = 1, Update = 2 and Inactive = 3.
+          example: '1'
+        displayFields:
+          type: array
+          description: 'Display configuration fields associated with the case-type.
+            If used fields must be present within the Case Type Field Configuration.  Only
+            the Field Type and Field Name will stored with the case type. '
+          items:
+            $ref: '#/components/schemas/CaseTypeFieldConfigModel'
+        tasks:
+          type: array
+          description: Task Id list to associate with the case type. Any tasks assigned
+            must be valid and active.
+          items:
+            type: string
+        bypassTaskOrder:
+          pattern: ^(?:Y\b|N\b)
+          type: string
+          description: By pass task order can be assigned 'Y' or 'N'. Default is N
+          example: N
+    CaseTypeFieldConfigModel:
+      required:
+      - fieldCategory
+      - fieldName
+      - fieldType
+      type: object
+      properties:
+        fieldType:
+          type: string
+          description: The type of field the data is grouped.
+        fieldName:
+          type: string
+          description: The field name for the data element.
+        fieldCategory:
+          type: string
+          description: The category the field is associated.
+    CaseTypeFieldConfigRequest:
+      required:
+      - fieldTypes
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fieldTypes:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Contains the types of field configurations which should be
+            returned.
+          items:
+            type: string
+          example:
+          - '0pQQSxqwJa'
+          - 5bWCxtnsHv
+          - 31cGH0dj4V
+          - j3E9vz62q5
+    CaseTypeFieldConfigResponse:
+      required:
+      - fieldConfigList
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fieldConfigList:
+          type: array
+          description: List of case type field configurations
+          items:
+            $ref: '#/components/schemas/CaseTypeFieldConfigModel'
+    CaseTypeGetByIdRequest:
+      required:
+      - caseTypeId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseTypeId:
+          type: string
+          description: The specific Case type will be searched.
+    CaseTypeGetByNameRequest:
+      required:
+      - caseTypeName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseTypeName:
+          type: string
+          description: The specific Case type will be searched.
+    CaseTypeGetResponse:
+      required:
+      - caseType
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        caseType:
+          $ref: '#/components/schemas/CaseTypeModel'
+    CaseTypeMapping:
+      required:
+      - caseTypeId
+      - caseTypeReason
+      - caseTypeReferenceId
+      type: object
+      properties:
+        caseTypeReferenceId:
+          type: string
+          description: Unique reference name to associate a case type id.
+        caseTypeId:
+          type: string
+          description: The valid case type id to assigned based on the reference id.
+        caseTypeReason:
+          type: string
+          description: Case type reason to utilized.  Must be a valid reason associated
+            with the case type
+    CaseTypeModel:
+      type: object
+      properties:
+        caseTypeId:
+          type: string
+          description: The unique identifier for the case type.
+        lastUpdateDate:
+          type: string
+          description: The last time case type was modified
+        userId:
+          type: string
+          description: The user id who last modified the case-type.
+        clientId:
+          type: string
+          description: Client identifier associated with the case type.
+        systemId:
+          type: string
+          description: System identifier associated with the case type.
+        principleId:
+          type: string
+          description: Principle identifier associated with the case type.
+        agentId:
+          type: string
+          description: Agent identifier associated with the case type.
+        status:
+          type: string
+          description: Current Status of the case-type. Active=1, InActive=0
+        statusDescription:
+          type: string
+          description: Description of the current Status of the case-type.
+        name:
+          type: string
+          description: The name assigned to the case type.
+        description:
+          type: string
+          description: The description of the case type.
+        caseTypeCategory:
+          type: string
+          description: Category of the case type required for billing and audit purposes.
+        reasons:
+          type: array
+          description: The list of reasons assigned to a case-type.
+          items:
+            type: string
+        approvalRequired:
+          type: string
+          description: 'Approval required for the case type. Default : N. If Y, approvalQueue
+            is required.'
+        approvalQueue:
+          type: string
+          description: Approval queue for the case type. Required if approvalRequired
+            is true.
+        defaultQueueId:
+          type: string
+          description: The default queue associated with the case type.
+        defaultQueueName:
+          type: string
+          description: The default queue name associated with the case type.
+        defaultEscalationQueueId:
+          type: string
+          description: Default escalation queue is assigned when a case which has
+            exceeded its review date and is not closed.
+        defaultDays:
+          type: string
+          description: The default days out from the current date assigned to the
+            case review date.
+        maxDiarizeDays:
+          type: string
+          description: The max days from current date a case can be diarized.
+        defaultPriority:
+          type: string
+          description: The default priority associated with the case type.
+        displayFieldsStorageIndicator:
+          type: string
+          description: Indicates how display field will be handled with a case. Display
+            Only = 0, SnapShot = 1, Update = 2 and Inactive = 3
+        bypassTaskOrder:
+          type: string
+          description: By pass task order. Can be 'Y' or 'N'. Default is N.
+        displayFields:
+          type: array
+          description: 'The list of display field configurations. Note: Only the Field
+            Type and Field Name will be populated.'
+          items:
+            $ref: '#/components/schemas/CaseTypeFieldConfigModel'
+        tasks:
+          type: array
+          description: The list of tasks assigned to a case-type.
+          items:
+            type: string
+        caseTaskDetails:
+          type: array
+          description: The list of details of tasks assigned to a case-type.
+          items:
+            $ref: '#/components/schemas/CaseTaskModel'
+    CaseTypeRetrievalRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '702'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        caseTypeId:
+          type: string
+          description: The specific Case type will be searched. If not set will the
+            list of case-types not exceeding the fetch size.
+    CaseTypeRetrievalResponse:
+      required:
+      - caseTypes
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        caseTypes:
+          type: array
+          description: The list of case-types
+          items:
+            $ref: '#/components/schemas/CaseTypeModel'
+    CaseTypeTransferRequest:
+      required:
+      - caseId
+      - caseNotes
+      - caseTypeName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id.
+        caseTypeName:
+          type: string
+          description: Case Type Name.
+        caseNotes:
+          type: string
+          description: Transfer case notes.
+    CaseTypeUpdateRequest:
+      required:
+      - caseTypeCategory
+      - caseTypeId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseTypeId:
+          type: string
+          description: Case type Id for case type.
+        status:
+          pattern: '[0-1]'
+          type: string
+          description: Status for case type. Active = 1, Inactive = 0
+          example: '1'
+        name:
+          maxLength: 50
+          minLength: 3
+          pattern: .*\S.+
+          type: string
+          description: 'Name for case type. If provided then Min:3/Max:50 characters. '
+          example: "3MjL1XT <\fLY.]{gr1=%ske1.u?O\r>&@ZnU(zBO+3|n{*S8\r<;"
+        description:
+          type: string
+          description: Description for case type.
+        caseTypeCategory:
+          type: string
+          description: Category of the case type values will be SYSTEM_RELATED_ISSUE/SERVICE_RELATED_ISSUE/APPROVAL_REQUIRED_CHANGE/DELAYED_UPDATE_CHANGE
+        reasons:
+          type: array
+          description: Reason list for case type.
+          items:
+            type: string
+        approvalRequired:
+          pattern: ^(?:Y\b|N\b)
+          type: string
+          description: Approval required can be assigned 'Y' or 'N'. If Y, approvalQueue
+            is required.
+          example: N
+        approvalQueue:
+          type: string
+          description: Approval queue for the case type. Required if approvalRequired
+            is 'Y'.
+        defaultQueueId:
+          maxLength: 100
+          minLength: 1
+          type: string
+          description: Default queue id for case type. Min:1/Max:100 characters.
+          example: R
+        defaultEscalationQueueId:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Default escalation queue id is used to store a queue name which
+            will be used to assign a case which has exceeded review date without action.
+            Min:0/Max:100 characters.
+          example: ''
+        defaultDays:
+          pattern: ^([1-9][0-9]{0,2})$
+          type: string
+          description: Default days out from the current date the case will be assigned
+            as the review date. Min:1/Max:999 value.
+          example: '163'
+        maxDiarizeDays:
+          pattern: ^([1-9][0-9]{0,2})$
+          type: string
+          description: Maximum number a days a case can be diarized. It cannot be
+            assigned a value less than the default days. Min:1/Max:999 value.
+          example: '9'
+        defaultPriority:
+          pattern: ^([1-9][0-9]{0,1})$
+          type: string
+          description: Default priority for case type. Min:1/Max:99 value.
+          example: '75'
+        displayFieldsStorageIndicator:
+          pattern: '[0-3]'
+          type: string
+          description: Indicates how display field will be handled with a case. Display
+            Only = 0, SnapShot = 1, Update = 2 and Inactive = 3.
+          example: '0'
+        displayFields:
+          type: array
+          description: 'Display configuration fields associated with the case-type.
+            If used fields must be present within the Case Type Field Configuration.  Only
+            the Field Type and Field Name will stored with the case type. '
+          items:
+            $ref: '#/components/schemas/CaseTypeFieldConfigModel'
+        tasks:
+          type: array
+          description: Task list for case type. Any tasks assigned must be valid and
+            active.
+          items:
+            type: string
+        bypassTaskOrder:
+          pattern: ^(?:Y\b|N\b)
+          type: string
+          description: By pass task order can be assigned 'Y' or 'N'. Default is N
+          example: Y
+    CaseTypesByQueueIdRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        queueId:
+          type: string
+          description: The Case types will be searched which have defaultQueue as
+            given queueId.
+    CaseTypesByQueueIdResponse:
+      required:
+      - caseTypes
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        queueDetailModel:
+          $ref: '#/components/schemas/QueueDetailModel'
+        caseTypes:
+          type: array
+          description: The list of case-types
+          items:
+            $ref: '#/components/schemas/CaseTypeModel'
+    CaseUpdateCustomerRequest:
+      required:
+      - caseId
+      - customer
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case identifier.
+        customer:
+          pattern: ^([0-9]{16})$
+          type: string
+          description: Customer is number of length 16.
+          example: '6921725900328407'
+    CaseUpdateRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        identifierOne:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier one for case. Max:25 characters
+          example: gPzfO8u4qt8F4ewSRMj6V5gOt
+        identifierTwo:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier two for case. Max:25 characters
+          example: VbfJfEMMXAuApwCX7nD8n9x5r
+        identifierThree:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier three for case. Max:25 characters
+          example: idtEicla3tmwNNcBD131EQAVO
+        identifierFour:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier four for case. Max:25 characters
+          example: 4U7b5oDnoVRt7gAXfcKad5f5s
+        identifierDate:
+          type: string
+          description: Identifier date for case. Date format:YYYY-MM-DD.
+        agency:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Agency to assign to the case. Max:25 characters.
+          example: LLTHdI9p5derlGSQi9apTZd1j
+        casePriority:
+          pattern: ^([1-9][0-9]{0,1})$
+          type: string
+          description: Priority to assign to the case. This is a numeric value.  If
+            this is not set it will default from the case type. Min:1/Max:99 value.
+          example: '94'
+        issueSummaryDescription:
+          type: string
+          description: Issue summary description
+        issueResolutionDescription:
+          type: string
+          description: Issue resolution  description
+        caseValueClaimed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value claimed. Must follow this pattern \d{1,15}\.\d{2}.
+          example: '029431.83'
+        caseValueAssessed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value assessed. Must follow this pattern \d{1,15}\.\d{2}
+          example: '18669.65'
+        dataFieldElements:
+          type: array
+          description: Data-fields assigned to the case. You cannot duplicate field-name
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        caseId:
+          type: string
+          description: Case identifier.
+        caseStatus:
+          pattern: ^([1-8][0-9]{1,1})$
+          type: string
+          description: 'The new active status to assign case. Note: Case cannot be
+            assigned a closed status from this request.  Min:10/Max:89.'
+          example: '69'
+        managerCode:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Manager code for the case. Max:50 characters
+          example: lT5cBcmutAwt17anPFUlnCU99YslCvb1XG1sblVcrPCbQBREeF
+        accountFieldsUpdated:
+          type: array
+          description: Account fields changed. Only can be applies the fields captured
+            within the snapshot and CaseType[displayFieldsStorageIndicator] is set
+            as Update[2].  Any field updates are only stored within the case.
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        caseCreationDate:
+          type: string
+          description: Case Creation Date in back date
+    ClientInfoActionCodeTemplate:
+      required:
+      - actionCode
+      - actionCodeDescription
+      type: object
+      properties:
+        actionCode:
+          maxLength: 2
+          minLength: 2
+          pattern: ^[A-Z]+$
+          type: string
+          description: Action code for call results and can be 2 capital letters alphabets
+            only
+          example: PW
+        actionCodeDescription:
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Action Code Description for call results can be alphanumeric
+            message text with/without spaces only
+          example: "bPrRst9J92VXU5LKNf\fDk2ZSs4Y3hetV1R\fl4PhGL3dTz9vi"
+        actionTypes:
+          type: array
+          description: Action type name configuration for call results
+          items:
+            $ref: '#/components/schemas/ActionCodeType'
+        countAsContact:
+          type: boolean
+          description: The flag which makes the action code counted as contact and
+            can have values as true or false
+        active:
+          type: boolean
+          description: The flag which makes the template active/inactive can have
+            values as true or false
+    ClientInfoAdjustmentCodesTemplate:
+      required:
+      - adjustmentDescription
+      type: object
+      properties:
+        originalTranCode:
+          maxLength: 3
+          minLength: 3
+          pattern: ^[\d]+$
+          type: string
+          description: Original Transaction Code is a 3 digit code.
+          example: '565'
+        adjustmentDescription:
+          maxLength: 50
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Adjustment description can be alphanumeric message text with/without
+            spaces only
+          example: "liMC3XUlvw528U\vJB tpoayLDO\vsURK"
+        adjustmentTranCode:
+          maxLength: 3
+          minLength: 3
+          pattern: ^[\d]+$
+          type: string
+          description: Adjustment Transaction Code is a 3 digit code.
+          example: '343'
+        adjustmentBatchCode:
+          maxLength: 2
+          minLength: 2
+          pattern: ^[a-zA-Z0-9]+$
+          type: string
+          description: Adjustment Batch Code is a 2 digit alphanumeric code.
+          example: ZS
+        active:
+          type: boolean
+          description: The flag which makes the template active/inactive can have
+            values as true or false
+    ClientInfoAdjustmentGroupsTemplate:
+      required:
+      - groupName
+      type: object
+      properties:
+        groupId:
+          maxLength: 4
+          minLength: 4
+          pattern: ^[a-zA-Z0-9]+$
+          type: string
+          description: Group Id is a 4 digit number
+          example: wmUG
+        groupName:
+          maxLength: 50
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Group Name can be alphanumeric message text with/without spaces
+            only
+          example: Bg uy3bhMrMXGKUWSMTHpE7PXv6c9DBMcBU
+        active:
+          type: boolean
+          description: The flag which makes the template active/inactive can have
+            values as true or false
+    ClientInfoAdjustmentsTemplate:
+      required:
+      - adjustmentCodes
+      - adjustmentGroups
+      type: object
+      properties:
+        adjustmentCodes:
+          type: array
+          description: "Client Info Adjustment Codes Template which consists of configuration\
+            \ fields.   originalTranCode :: Original Transaction Code\" +\n   adjustmentDescription\
+            \ :: Description of Adjustment\" +\n   adjustmentTranCode :: Adjustment\
+            \ Transaction Code\" +\n   adjustmentBatchCode :: Adjustment Batch Code"
+          items:
+            $ref: '#/components/schemas/ClientInfoAdjustmentCodesTemplate'
+        adjustmentGroups:
+          type: array
+          description: "Client Info Adjustment Group Template which consists of configuration\
+            \ fields.   groupId :: Adjustments Group Id\" +\n   groupName :: Adjustments\
+            \ Group Name"
+          items:
+            $ref: '#/components/schemas/ClientInfoAdjustmentGroupsTemplate'
+    ClientInfoBinRangeModel:
+      required:
+      - endingBinSequence
+      - startingBinSequence
+      type: object
+      properties:
+        startingBinSequence:
+          pattern: ^\d{6,16}$
+          type: string
+          description: Client's starting bin sequence.
+          example: '00207116971500'
+        endingBinSequence:
+          pattern: ^\d{6,16}$
+          type: string
+          description: Client's ending bin sequence.
+          example: '466237611'
+    ClientInfoClusterQueueTemplate:
+      required:
+      - clusterName
+      - queue
+      type: object
+      properties:
+        clusterName:
+          type: string
+          description: The cluster value defined for a rule in rules engine
+        queue:
+          type: string
+          description: The queue which is mapped to cluster for processing
+        queueType:
+          type: string
+          description: The type of queue which is mapped to cluster for processing
+    ClientInfoCommonTemplate:
+      required:
+      - name
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name associated with template.
+        description:
+          type: string
+          description: Description associated with template.
+        value:
+          type: string
+          description: Value associated with template.
+        version:
+          type: string
+          description: Version associated with template.
+        effectiveDate:
+          type: string
+          description: 'Effective date associated with template. Format: YYYY-MM-DD'
+        expiryDate:
+          type: string
+          description: 'Expiry date associated with template. Format: YYYY-MM-DD'
+        effectiveTime:
+          type: string
+          description: Effective time associated with template. Expected format HH24:MM
+        expiryTime:
+          type: string
+          description: Expiry time associated with template. Expected format HH24:MM
+        active:
+          type: boolean
+          description: Template config active flag. True - signifies configuration
+            is valid for use.
+    ClientInfoCreateRequest:
+      required:
+      - binSequences
+      - portfolioName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientNumber:
+          type: string
+          description: Client number that is being created.
+        system:
+          type: string
+          description: System number of the client that is being created.
+        prin:
+          type: string
+          description: Principle number of the client that is being created.
+        agent:
+          type: string
+          description: Agent number of the client that is being created.
+        userId:
+          type: string
+          description: User identification id of the client that is being created.
+        reasonCodes:
+          type: array
+          description: Reason codes defined by a client
+          items:
+            type: string
+        portfolioName:
+          type: string
+          description: Client's portfolio name.
+        binSequences:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: List of client's starting and ending bin sequence
+          items:
+            $ref: '#/components/schemas/ClientInfoBinRangeModel'
+        weeklyProcessingDays:
+          $ref: '#/components/schemas/WeeklyProcessingDays'
+        publicHolidays:
+          type: array
+          description: Client's public holidays.
+          items:
+            $ref: '#/components/schemas/PublicHoliday'
+        documentTemplates:
+          type: array
+          description: 'Document templates used to gather information from customer.
+            It consist, Name :: Name of the document template.Description :: Description
+            of the  template.Value :: Value of the template.Effective Date :: Date
+            from which this document will be effective. Format: 20YY-MM-DDEffective
+            Time :: Time at which this document will be effective.Expiry Date :: Validity
+            ending date of this template. Format: 20YY-MM-DDExpiry time :: Validity
+            ending time of this document.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        rulesets:
+          type: array
+          description: 'Rulesets used by the client. It consist, Name :: Name of the
+            ruleset template.Description :: Description of the  template.Value ::
+            Value of the template.Effective Date :: Date from which this ruleset will
+            be effective. Format: 20YY-MM-DDEffective Time :: Time at which this ruleset
+            will be effective.Expiry Date :: Validity ending date of this template.
+            Format: 20YY-MM-DDExpiry time :: Validity ending time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        emailTemplates:
+          type: array
+          description: 'Email templates use to communicate with customer. It consist,
+            Name :: Name of the email template.Description :: Description of the  template.Value
+            :: Value of the template.Effective Date :: Date from which this email
+            template will be effective. Format: 20YY-MM-DDEffective Time :: Time at
+            which this email template will be effective.Expiry Date :: Validity ending
+            date of this template. Format: 20YY-MM-DDExpiry time :: Validity ending
+            time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        clientInfoSchemes:
+          type: array
+          description: The schemes used by the client.
+          items:
+            $ref: '#/components/schemas/ClientInfoScheme'
+        dailyBatchFiles:
+          type: array
+          description: Client's daily batch files processing instructions.
+          items:
+            $ref: '#/components/schemas/DailyBatchFile'
+        clientType:
+          type: string
+          description: Client type value or definition
+        businessId:
+          maxLength: 10
+          minLength: 0
+          type: string
+          description: Business id of client, maximum 10 characters.
+          example: NFqh76GVGI
+        externalContacts:
+          maxItems: 10
+          minItems: 0
+          type: array
+          description: External e-mail contacts, maximum 10 e-mails.
+          items:
+            type: string
+          example:
+          - DcZYa69C2C
+        internalContacts:
+          maxItems: 10
+          minItems: 0
+          type: array
+          description: Internal e-mail contacts, maximum 10 e-mails.
+          items:
+            type: string
+          example:
+          - wV3h3grFtx
+          - XmFeNugmld
+          - aR4G2rUtJJ
+        organizationMode:
+          type: string
+          description: Organization mode processing detail.
+        organizationName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: Name of the organization, maximum 60 characters.
+          example: ''
+        caseTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with case type
+            and case type's reason.
+          items:
+            $ref: '#/components/schemas/CaseTypeMapping'
+        taskTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with task id defined
+            the system.
+          items:
+            $ref: '#/components/schemas/TaskTypeMapping'
+        clientTimeZone:
+          pattern: (^[A-Z]{3})
+          type: string
+          description: Client time zone format is a three character field.
+          example: DXD
+        x500Id:
+          type: string
+          description: Client's x500 id.
+        orgId:
+          type: string
+          description: Client's organization id.
+        additionalFields:
+          type: array
+          description: 'Additional Fields templates use to store non case management
+            specific fields.It consist, Name :: Name of the additional fields template.Description
+            :: Description of the  template.Value :: Value of the template.Effective
+            Date :: Date from which this additional fields template will be effective.
+            Format: 20YY-MM-DDEffective Time :: Time at which this additional fields
+            template will be effective.Expiry Date :: Validity ending date of this
+            template. Format: 20YY-MM-DDExpiry time :: Validity ending time of this
+            template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        clientInfoLetterTemplate:
+          type: array
+          description: Letter templates use to store Group, List of letterdetails.
+          items:
+            $ref: '#/components/schemas/ClientInfoLetterTemplate'
+        autoCloseDaysWithNoAction:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto close days with no action. Min:0/Max:99999
+          example: '1'
+        autoCloseDaysWithoutApproval:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto close days without approval. Min:0/Max:99999
+          example: '4688'
+        autoPurgeDays:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto Purge Days. Min:0/Max:99999
+          example: '44334'
+        actionCodes:
+          type: array
+          description: 'Client Info Action Code Template which consists of configuration
+            fields.Action Code :: Name of the action codeAction Code Description ::
+            Description of the action codeAction Code Type :: Type of action code,
+            if not specified default value is defaultNext Work Date Variable :: Next
+            work date variable which will be a numeric value to add number of days
+            for next actionExternal Status Code :: External status code associated
+            with action codeExternal Status Reason Code :: External status reason
+            code associated with action codeMemo Text :: Memo text associated with
+            action codeChronicle Behavior Identifier :: Chronicle Behavior Identifier
+            to be used for action codeLetter Id :: Letter Id associated with action
+            codeCount As Contact :: The flag which makes the action code counted as
+            contact and can have values as true or falseActive :: The flag which make
+            the template active/inactive'
+          items:
+            $ref: '#/components/schemas/ClientInfoActionCodeTemplate'
+        adjustments:
+          $ref: '#/components/schemas/ClientInfoAdjustmentsTemplate'
+        debtMgmtCompanyInfo:
+          type: array
+          description: 'Client Info for Debt Management Company Information.companyName
+            :: Name of company.companyAddressLine1 :: Company address line one.companyAddressLine2
+            :: Company address line two.companyCity :: Company City.companyPhone ::
+            Company phone number.companyFax :: Company fax number.companyContact ::
+            Company contact name.companyState :: Company two-letter abbreviated state.companyZip
+            :: Company zip code.companyEmail :: Company email address.'
+          items:
+            $ref: '#/components/schemas/ClientInfoDebtMgmtCompanyInfoTemplate'
+        clusterQueueMappings:
+          type: array
+          description: 'Client Info Cluster Queue Mapping Template which consists
+            of configuration fields - Cluster Name :: The cluster value which is mapped
+            to rules in rule engineQueue :: The queue where cluster value will get
+            picked for processingQueueType :: The type of queue where cluster value
+            will get picked for processing'
+          items:
+            $ref: '#/components/schemas/ClientInfoClusterQueueTemplate'
+        promiseConfigList:
+          type: array
+          description: Promise to Pay configuration List
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        settlementConfig:
+          $ref: '#/components/schemas/ClientInfoSettlementConfig'
+        processHighRiskAccount:
+          type: string
+          description: Process High Risk Account config
+        copyDefaultConfig:
+          type: boolean
+          description: Copy Default Config
+    ClientInfoCspaAddRequest:
+      required:
+      - clientInfoId
+      - cspaList
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Client info Id for enquiry.
+        cspaList:
+          maxItems: 20
+          minItems: 1
+          type: array
+          description: CSPA list should contain at least one, but not more than 20.
+          items:
+            type: string
+          example:
+          - 7kCzIruxBX
+          - 2iVjHwko5D
+          - WERbN1WSfr
+          - cTifiMSLNh
+        cspaType:
+          type: string
+          description: CSPA type.
+    ClientInfoCspaRemovalRequest:
+      required:
+      - clientInfoId
+      - cspaList
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Client info Id for enquiry.
+        cspaList:
+          maxItems: 20
+          minItems: 1
+          type: array
+          description: CSPA list should contain at least one, but not more than 20.
+          items:
+            type: string
+          example:
+          - jhT7uC7eUy
+          - A8aJkooWW2
+          - cGKEPkOrVp
+          - XiBWw7KBH0
+          - pUVGbUtSkl
+    ClientInfoDebtMgmtCompanyInfoTemplate:
+      type: object
+      properties:
+        companyName:
+          maxLength: 32
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Debt management company name.
+          example: "FQ6e\nq\v7tWFHo11wWIXzU0WS4\nkPZkos"
+        companyAddressLine1:
+          maxLength: 26
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Debt management company address line one.
+          example: "u9KgDlcCP\vV1IRA"
+        companyAddressLine2:
+          maxLength: 26
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Debt management company address line two.
+          example: "1KhRR9\vWqzQmnMMnYP436\r\fA\r\f"
+        companyCity:
+          maxLength: 18
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Debt management company city.
+          example: "OpO6uV8\nNDQQ \fOYFk"
+        companyPhone:
+          maxLength: 14
+          minLength: 0
+          type: string
+          description: Debt management company phone number.
+        companyFax:
+          maxLength: 14
+          minLength: 0
+          type: string
+          description: Debt management company fax number.
+        companyContact:
+          maxLength: 32
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s]+$
+          type: string
+          description: Debt management company contact.
+          example: "2l9fbfnZ185\t"
+        companyState:
+          maxLength: 2
+          minLength: 0
+          pattern: ^[a-zA-Z]+$
+          type: string
+          description: Debt management company state.
+          example: nT
+        companyZip:
+          maxLength: 10
+          minLength: 0
+          pattern: ^[a-zA-Z0-9\s-]+$
+          type: string
+          description: Debt management company zip.
+          example: CWeJad86pq
+        companyEmail:
+          maxLength: 128
+          minLength: 0
+          pattern: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$
+          type: string
+          description: Debt management company email.
+          example: dl_BGLbWHU3O8PXZsI+b7UE2ouAlW8KzWjYpot3xJdYkOt68@9-kRKzVeGep0h28Z0a.LmIr5g.Hwje
+        active:
+          type: boolean
+          description: The flag which makes the template active/inactive can have
+            values as true or false
+    ClientInfoGetByIdRequest:
+      required:
+      - clientInfoId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Client info Id for enquiry.
+        displayAssociatedCspa:
+          type: boolean
+          description: 'Display associated cspa(s) with client info record when true.
+            Default : false'
+        fieldsToInclude:
+          type: array
+          description: Fields to include in the ClientInfoModel object. If empty all
+            the field will be included
+          items:
+            type: string
+        enableFallback:
+          type: boolean
+          description: This flag performs additional search when set as true to enable
+            fallback mechanism to identify right client info
+    ClientInfoLetterTemplate:
+      required:
+      - letterId
+      type: object
+      properties:
+        letterId:
+          type: string
+          description: Id associated with letter.
+        letterDescription:
+          type: string
+          description: Description associated with letter.
+        letterGroup:
+          type: string
+          description: Group associated with letter.
+        letterCode:
+          type: string
+          description: code associated with letter.
+        variableLetter:
+          type: boolean
+          description: true signifies, it is variable letter.
+        captionMapping:
+          type: object
+          additionalProperties:
+            type: string
+          description: Caption Mapping for variable letter
+          example: {}
+    ClientInfoLookupModel:
+      type: object
+      properties:
+        key:
+          type: string
+        x500Id:
+          type: string
+        orgId:
+          type: string
+        clientId:
+          type: string
+        systemId:
+          type: string
+        principleId:
+          type: string
+        agentId:
+          type: string
+        binSequences:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClientInfoBinRangeModel'
+        active:
+          type: integer
+          format: int32
+        portfolioName:
+          type: string
+        organizationName:
+          type: string
+        userId:
+          type: string
+    ClientInfoModel:
+      type: object
+      properties:
+        clientInfoId:
+          type: string
+          description: ClientInfo id
+        clientId:
+          type: string
+          description: Client id
+        systemId:
+          type: string
+          description: System id
+        principleId:
+          type: string
+          description: Principle id
+        agentId:
+          type: string
+          description: Agent id
+        userId:
+          type: string
+          description: User last updated the client's information.
+        reasonCodes:
+          type: array
+          description: Reason codes defined by a client
+          items:
+            type: string
+        portfolioName:
+          type: string
+          description: Client's portfolio name.
+        binSequences:
+          type: array
+          description: List of client's starting and ending bin sequences.
+          items:
+            $ref: '#/components/schemas/ClientInfoBinRangeModel'
+        startingBinSequence:
+          type: string
+          description: Client's starting bin sequence.
+        endingBinSequence:
+          type: string
+          description: Client's ending bin sequence.
+        weeklyProcessingDays:
+          $ref: '#/components/schemas/WeeklyProcessingDays'
+        publicHolidays:
+          type: array
+          description: Client's public holidays.
+          items:
+            $ref: '#/components/schemas/PublicHoliday'
+        x500Id:
+          type: string
+          description: Client's x500 id.
+        documentTemplates:
+          type: array
+          description: 'Document templates used to gather information from customer.
+            It consist, Name :: Name of the document template.Description :: Description
+            of the  template.Value :: Value of the template.Effective Date :: Date
+            from which this document will be effective. Format: 20YY-MM-DDEffective
+            Time :: Time at which this document will be effective.Expiry Date :: Validity
+            ending date of this template. Format: 20YY-MM-DDExpiry time :: Validity
+            ending time of this document.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        rulesets:
+          type: array
+          description: 'Rulesets used by the client. It consist, Name :: Name of the
+            ruleset template.Description :: Description of the  template.Value ::
+            Value of the template.Effective Date :: Date from which this ruleset will
+            be effective. Format: 20YY-MM-DDEffective Time :: Time at which this ruleset
+            will be effective.Expiry Date :: Validity ending date of this template.
+            Format: 20YY-MM-DDExpiry time :: Validity ending time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        emailTemplates:
+          type: array
+          description: 'Email templates use to communicate with customer. It consist,
+            Name :: Name of the email template.Description :: Description of the  template.Value
+            :: Value of the template.Effective Date :: Date from which this email
+            template will be effective. Format: 20YY-MM-DDEffective Time :: Time at
+            which this email template will be effective.Expiry Date :: Validity ending
+            date of this template. Format: 20YY-MM-DDExpiry time :: Validity ending
+            time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        clientInfoLetterTemplate:
+          type: array
+          description: letter templates
+          items:
+            $ref: '#/components/schemas/ClientInfoLetterTemplate'
+        clientInfoSchemes:
+          type: array
+          description: The schemes used by the client.
+          items:
+            $ref: '#/components/schemas/ClientInfoScheme'
+        dailyBatchFiles:
+          type: array
+          description: Client's daily batch files processing instructions.
+          items:
+            $ref: '#/components/schemas/DailyBatchFile'
+        lastUpdateDate:
+          type: string
+          description: Last update date of the client's information.
+        clientType:
+          type: string
+          description: The type of client
+        businessId:
+          type: string
+          description: Business id of the client
+        externalContacts:
+          type: array
+          description: E-mail list of external contacts
+          items:
+            type: string
+        internalContacts:
+          type: array
+          description: E-mail list of internal contacts
+          items:
+            type: string
+        organizationMode:
+          type: string
+          description: Organization mode processing detail
+        organizationName:
+          type: string
+          description: Name of the organization
+        caseTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with case type
+            and case type's reason.
+          items:
+            $ref: '#/components/schemas/CaseTypeMapping'
+        taskTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with case system
+            task's id
+          items:
+            $ref: '#/components/schemas/TaskTypeMapping'
+        clientTimeZone:
+          type: string
+          description: Client time zone
+        orgId:
+          type: string
+          description: Client's organization id.
+        additionalFields:
+          type: array
+          description: 'Additional Fields templates use to store non case management
+            specific fields.It consist, Name :: Name of the additional fields template.Description
+            :: Description of the  template.Value :: Value of the template.Effective
+            Date :: Date from which this additional fields template will be effective.
+            Format: 20YY-MM-DDEffective Time :: Time at which this additional fields
+            template will be effective.Expiry Date :: Validity ending date of this
+            template. Format: 20YY-MM-DDExpiry time :: Validity ending time of this
+            template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        autoCloseDaysWithNoAction:
+          type: string
+          description: Auto close days with no action.
+        autoCloseDaysWithoutApproval:
+          type: string
+          description: Auto close days without approval.
+        autoPurgeDays:
+          type: string
+          description: Auto Purge Days.
+        processHighRiskAccount:
+          type: string
+          description: Process High Risk Account config
+        actionCodes:
+          type: array
+          description: 'Client Info Action Code Template which consists of configuration
+            fields.Action Code :: Name of the action codeAction Code Description ::
+            Description of the action codeAction Code Type :: Type of action code,
+            if not specified default value is defaultNext Work Date Variable :: Next
+            work date variable which will be a numeric value to add number of days
+            for next actionExternal Status Code :: External status code associated
+            with action codeExternal Status Reason Code :: External status reason
+            code associated with action codeMemo Text :: Memo text associated with
+            action codeChronicle Behavior Identifier :: Chronicle Behavior Identifier
+            to be used for action codeLetter Id :: Letter Id associated with action
+            codeCount As Contact :: The flag which makes the action code counted as
+            contact and can have values as true or falseActive :: The flag which make
+            the template active/inactive'
+          items:
+            $ref: '#/components/schemas/ClientInfoActionCodeTemplate'
+        adjustments:
+          $ref: '#/components/schemas/ClientInfoAdjustmentsTemplate'
+        debtMgmtCompanyInfo:
+          type: array
+          description: 'Client Info for Debt Management Company Information.companyName
+            :: Name of company.companyAddressLine1 :: Company address line one.companyAddressLine2
+            :: Company address line two.companyCity :: Company City.companyPhone ::
+            Company phone number.companyFax :: Company fax number.companyContact ::
+            Company contact name.companyState :: Company two-letter abbreviated state.companyZip
+            :: Company zip code.companyEmail :: Company email address.'
+          items:
+            $ref: '#/components/schemas/ClientInfoDebtMgmtCompanyInfoTemplate'
+        clusterQueueMappings:
+          type: array
+          description: 'Client Info Cluster Queue Mapping Template which consists
+            of configuration fields - Cluster Name :: The cluster value which is mapped
+            to rules in rule engineQueue :: The queue where cluster value will get
+            picked for processingQueueType :: The type of queue where cluster value
+            will get picked for processing'
+          items:
+            $ref: '#/components/schemas/ClientInfoClusterQueueTemplate'
+        promiseConfigList:
+          type: array
+          description: Promise to Pay configuration List
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        settlementConfig:
+          $ref: '#/components/schemas/ClientInfoSettlementConfig'
+        rulesetsConfig:
+          type: array
+          description: 'Rulesets Config used by the client. It consist, Function Name
+            :: Function Name of the ruleSet.Description :: Description of the ruleSet.Current
+            Rule Name :: Current Rule Name of the ruleSet.Current Rule Version ::
+            Current Rule Version of the ruleSet.Next Rule Name :: Next Rule Name of
+            the ruleSet.Next Rule Version :: Next Rule Version of the ruleSet.Next
+            Rule Effective Date :: Date from which this ruleSet will be effective.
+            Format: 20YY-MM-DDNext Rule Effective Time :: Time at which this ruleSet
+            will be effective.'
+          items:
+            $ref: '#/components/schemas/ClientInfoRuleSetModel'
+    ClientInfoResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        clientInfo:
+          $ref: '#/components/schemas/ClientInfoModel'
+        associatedCspaList:
+          type: array
+          description: List of associated cspa(s).
+          items:
+            type: string
+    ClientInfoRetrievalRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '66'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        orgId:
+          type: string
+          description: The orgId for which filtering needs to be done
+        fieldsToInclude:
+          type: array
+          description: Fields to include in the ClientInfoModel object. If empty all
+            the field will be included
+          items:
+            type: string
+    ClientInfoRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        clientInfoList:
+          type: array
+          description: The list of clients info.
+          items:
+            $ref: '#/components/schemas/ClientInfoModel'
+        invalidClientInfoIds:
+          type: array
+          description: The list of clients info record which are not in a correct
+            format.
+          items:
+            type: string
+    ClientInfoRuleSetModel:
+      type: object
+      properties:
+        functionName:
+          type: string
+          description: Function name of the ruleSet.
+        description:
+          type: string
+          description: Description of the ruleSet.
+        currentRuleName:
+          type: string
+          description: Current rule name of the ruleSet.
+        currentRuleVersion:
+          type: string
+          description: Current rule version of the ruleSet.
+        nextRuleName:
+          type: string
+          description: Next rule name of the ruleSet.
+        nextRuleVersion:
+          type: string
+          description: Next rule version of the ruleSet.
+        nextRuleEffectiveDate:
+          type: string
+          description: Effective date for next rule of the ruleSet. Expected format
+            is YYYY-MM-DD
+        nextRuleEffectiveTime:
+          type: string
+          description: Effective time for next rule of the ruleSet. Expected format
+            HH24:MM
+    ClientInfoScheme:
+      required:
+      - name
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name associated with scheme.
+        description:
+          type: string
+          description: Description of the scheme.
+        active:
+          type: boolean
+          description: This value defines if the scheme is active(true) or inactive(false).
+            Default is false.
+    ClientInfoSettlementConfig:
+      type: object
+      properties:
+        configurations:
+          type: array
+          description: Settlement Configuration
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        alertMessages:
+          type: array
+          description: Settlement Alert Message Configuration
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        memoConfigs:
+          type: array
+          description: Settlement Memo Texts Configuration
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        letterConfigs:
+          type: array
+          description: Settlement Letter Configuration
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+    ClientInfoUpdateRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Client info id for enquiry.
+        reasonCodes:
+          type: array
+          description: Reason codes defined by a client
+          items:
+            type: string
+        portfolioName:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Client's portfolio name.
+          example: V
+        binSequences:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: List of client's starting and ending bin sequences.
+          items:
+            $ref: '#/components/schemas/ClientInfoBinRangeModel'
+        weeklyProcessingDays:
+          $ref: '#/components/schemas/WeeklyProcessingDays'
+        publicHolidays:
+          type: array
+          description: Client's public holidays.
+          items:
+            $ref: '#/components/schemas/PublicHoliday'
+        documentTemplates:
+          type: array
+          description: 'Document templates used to gather information from customer.
+            It consist, Name :: Name of the document template.Description :: Description
+            of the  template.Value :: Value of the template.Effective Date :: Date
+            from which this document will be effective. Format: 20YY-MM-DDEffective
+            Time :: Time at which this document will be effective.Expiry Date :: Validity
+            ending date of this template. Format: 20YY-MM-DDExpiry time :: Validity
+            ending time of this document.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        rulesets:
+          type: array
+          description: 'Rulesets used by the client. It consist, Name :: Name of the
+            ruleset template.Description :: Description of the  template.Value ::
+            Value of the template.Effective Date :: Date from which this ruleset will
+            be effective. Format: 20YY-MM-DDEffective Time :: Time at which this ruleset
+            will be effective.Expiry Date :: Validity ending date of this template.
+            Format: 20YY-MM-DDExpiry time :: Validity ending time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        emailTemplates:
+          type: array
+          description: 'Email templates use to communicate with customer. It consist,
+            Name :: Name of the email template.Description :: Description of the  template.Value
+            :: Value of the template.Effective Date :: Date from which this email
+            template will be effective. Format: 20YY-MM-DDEffective Time :: Time at
+            which this email template will be effective.Expiry Date :: Validity ending
+            date of this template. Format: 20YY-MM-DDExpiry time :: Validity ending
+            time of this template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        clientInfoLetterTemplate:
+          type: array
+          description: 'Client Info Letter Template associated with letterId :: Id
+            associated with letter.letterDescription :: Description associated with
+            letter.letterGroup :: Group associated with letter.'
+          items:
+            $ref: '#/components/schemas/ClientInfoLetterTemplate'
+        clientInfoSchemes:
+          type: array
+          description: The schemes used by the client.
+          items:
+            $ref: '#/components/schemas/ClientInfoScheme'
+        dailyBatchFiles:
+          type: array
+          description: Client's daily batch files processing instructions.
+          items:
+            $ref: '#/components/schemas/DailyBatchFile'
+        clientType:
+          type: string
+          description: Client type value or definition
+        businessId:
+          maxLength: 10
+          minLength: 0
+          type: string
+          description: Business id of client, maximum 10 characters.
+          example: EwL5RkL2HS
+        externalContacts:
+          maxItems: 10
+          minItems: 0
+          type: array
+          description: External e-mail contacts, maximum 10 e-mails.
+          items:
+            type: string
+          example:
+          - WMa8ZMhyqj
+          - hMVO2yCVvk
+          - RNVQJAhauq
+          - YsNTG29yP6
+        internalContacts:
+          maxItems: 10
+          minItems: 0
+          type: array
+          description: Internal e-mail contacts, maximum 10 e-mails.
+          items:
+            type: string
+          example:
+          - rKmKr6Pmo7
+        organizationMode:
+          type: string
+          description: Organization mode processing detail
+        organizationName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: Name of the organization, maximum 60 characters.
+          example: ''
+        caseTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with case type
+            and case type's reason.
+          items:
+            $ref: '#/components/schemas/CaseTypeMapping'
+        taskTypeMappings:
+          type: array
+          description: Mapping is used for associating reference id with task id defined
+            the system.
+          items:
+            $ref: '#/components/schemas/TaskTypeMapping'
+        clientTimeZone:
+          pattern: (^[A-Z]{3})
+          type: string
+          description: Client time zone format is a three character field.
+          example: MMS
+        x500Id:
+          type: string
+          description: Client's x500 id.
+        orgId:
+          type: string
+          description: Client's organization id.
+        additionalFields:
+          type: array
+          description: 'Additional Fields templates use to store non case management
+            specific fields.It consist, Name :: Name of the additional fields template.Description
+            :: Description of the  template.Value :: Value of the template.Effective
+            Date :: Date from which this additional fields template will be effective.
+            Format: 20YY-MM-DDEffective Time :: Time at which this additional fields
+            template will be effective.Expiry Date :: Validity ending date of this
+            template. Format: 20YY-MM-DDExpiry time :: Validity ending time of this
+            template.'
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        autoCloseDaysWithNoAction:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto close days with no action. Min:0/Max:99999.
+          example: '4'
+        autoCloseDaysWithoutApproval:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto close days without approval. Min:0/Max:99999.
+          example: '95131'
+        autoPurgeDays:
+          pattern: ^[1-9][0-9]{1,4}$|^\d$
+          type: string
+          description: Auto Purge Days. Min:0/Max:99999.
+          example: '7721'
+        actionCodes:
+          type: array
+          description: 'Client Info Action Code Template which consists of configuration
+            fields.Action Code :: Name of the action codeAction Code Description ::
+            Description of the action codeAction Code Type :: Type of action code,
+            if not specified default value is defaultNext Work Date Variable :: Next
+            work date variable which will be a numeric value to add number of days
+            for next actionExternal Status Code :: External status code associated
+            with action codeExternal Status Reason Code :: External status reason
+            code associated with action codeMemo Text :: Memo text associated with
+            action codeLetter Id :: Letter Id associated with action codeChronicle
+            Behavior Identifier :: Chronicle Behavior Identifier to be used for action
+            codeCount As Contact :: The flag which makes the action code counted as
+            contact and can have values as true or falseActive :: The flag which make
+            the template active/inactive'
+          items:
+            $ref: '#/components/schemas/ClientInfoActionCodeTemplate'
+        adjustments:
+          $ref: '#/components/schemas/ClientInfoAdjustmentsTemplate'
+        debtMgmtCompanyInfo:
+          type: array
+          description: 'Client Info for Debt Management Company Information.companyName
+            :: Name of company.companyAddressLine1 :: Company address line one.companyAddressLine2
+            :: Company address line two.companyCity :: Company City.companyPhone ::
+            Company phone number.companyFax :: Company fax number.companyContact ::
+            Company contact name.companyState :: Company two-letter abbreviated state.companyZip
+            :: Company zip code.companyEmail :: Company email address.'
+          items:
+            $ref: '#/components/schemas/ClientInfoDebtMgmtCompanyInfoTemplate'
+        clusterQueueMappings:
+          type: array
+          description: 'Client Info Cluster Queue Mapping Template which consists
+            of configuration fields - Cluster Name :: The cluster value which is mapped
+            to rules in rule engineQueue :: The queue where cluster value will get
+            picked for processingQueueType :: The type of queue where cluster value
+            will get picked for processing'
+          items:
+            $ref: '#/components/schemas/ClientInfoClusterQueueTemplate'
+        promiseConfigList:
+          type: array
+          description: Promise to Pay configuration List
+          items:
+            $ref: '#/components/schemas/ClientInfoCommonTemplate'
+        settlementConfig:
+          $ref: '#/components/schemas/ClientInfoSettlementConfig'
+        processHighRiskAccount:
+          type: string
+          description: Process High Risk Account config
+        enableFallback:
+          type: boolean
+          description: This flag performs additional search when set as true to enable
+            fallback mechanism to identify right client info
+    ClientInfoUtilityRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        accountNumber:
+          pattern: ^\d{16}$
+          type: string
+          description: Account number
+          example: '6708057928078843'
+        x500Id:
+          pattern: ^[a-zA-Z0-9]{0,8}$
+          type: string
+          description: X500 id
+          example: 8dRkvwX
+        orgId:
+          type: string
+          description: Organization id
+    ClientInfoUtilityResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfo:
+          type: array
+          description: Client information
+          items:
+            $ref: '#/components/schemas/ClientInfoLookupModel'
+    ContactHistoryCreationRequest:
+      required:
+      - behavior
+      - caseId
+      - memoText
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id to create contact history.
+        memoText:
+          maxLength: 2000
+          minLength: 1
+          type: string
+          description: Memo text for contact history
+          example: g
+        behavior:
+          maxLength: 10
+          minLength: 1
+          type: string
+          description: Behavior for contact history
+          example: toYxymiPqT
+    ContactHistoryModel:
+      required:
+      - caseId
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: Id associated with the case
+        behavior:
+          type: string
+          description: Behavior of memo
+        memoId:
+          type: string
+          description: Id of memo
+        memoText:
+          type: string
+          description: Text of memo
+        insertUser:
+          type: string
+          description: Insert user
+        insertDate:
+          type: string
+          description: Insert date of the memo
+    ContactHistoryRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        contactHistoryList:
+          type: array
+          description: Contact history list associated with the case detail.
+          items:
+            $ref: '#/components/schemas/ContactHistoryModel'
+    DailyBatchFile:
+      required:
+      - name
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the file to be processed.
+        followsProcessingDays:
+          type: boolean
+          description: 'Identifies if the file will be processed on processing days.
+            Default: false.'
+        followsHolidayCalender:
+          type: boolean
+          description: 'Identifies if the file will be processed on holidays. Default:
+            false.'
+        reportExtractError:
+          type: boolean
+          description: Error description to show in report
+        reportExtractWarning:
+          type: boolean
+          description: Warning description to show in report
+        reportExtractInformation:
+          type: boolean
+          description: Information description to show in report
+    DailyStatisticsModel:
+      type: object
+      properties:
+        statisticYear:
+          type: string
+          description: The statisticYear associated with the statistic
+        statisticDate:
+          type: string
+          description: The date the statistic was ran
+        caseOpenByUserAssignedCount:
+          type: object
+          additionalProperties:
+            type: string
+          description: The number of cases with open status by assigned user
+          example: {}
+        casesOpenByNumberOfDayOpenCount:
+          type: object
+          additionalProperties:
+            type: string
+          description: The number of cases with open status by number of days in the
+            open status
+          example: {}
+        casesCreatedInLastDayCount:
+          type: string
+          description: The number of cases created in the last day
+        casesCreatedAndOpenInLastDayCount:
+          type: string
+          description: The number of cases created and opened and in the last day
+        casesOpenUnassignedCount:
+          type: string
+          description: The number of cases open, unassigned
+        casesWaitingCustomerInputCount:
+          type: string
+          description: The number of cases waiting for customer input
+        casesOpenCount:
+          type: string
+          description: Total number of tickets open in the system for all users
+    DataFieldCategory:
+      type: object
+      properties:
+        category:
+          type: string
+          description: Category group of the data field elements.
+        dataFieldElements:
+          type: array
+          description: The list of data fields associated with the category.
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+    DataFieldElement:
+      required:
+      - fieldName
+      type: object
+      properties:
+        fieldName:
+          type: string
+          description: Field name
+        fieldValue:
+          type: string
+          description: Field value
+        fieldLabel:
+          type: string
+          description: Field label
+        fieldCategory:
+          type: string
+          description: Field Category
+    DocumentDeleteRequest:
+      required:
+      - caseId
+      - documentIdRemovalList
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id associated with Document.
+        documentIdRemovalList:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: ' Document Id(s) to be deleted.'
+          items:
+            type: string
+          example:
+          - uGI8PL9Kr5
+          - 5lKm3dfrXW
+          - fxOZNSLii6
+    DocumentDetail:
+      required:
+      - caseDocumentId
+      - caseId
+      type: object
+      properties:
+        caseId:
+          type: string
+          description: The case id associated with the document detail.
+        caseDocumentId:
+          type: string
+          description: The unique identifier for the document detail.
+        documentName:
+          type: string
+          description: The name of the document detail.
+        documentLink:
+          type: string
+          description: The link associated with the document detail.
+        documentType:
+          type: string
+          description: The type of document.
+        documentIdentifierOne:
+          type: string
+          description: The document identifier one of the document detail.
+        documentObjectId:
+          type: string
+          description: The document object id of the document detail.
+        documentUpdateDate:
+          type: string
+          description: The date the document detail was last updated.
+        documentUpdateUser:
+          type: string
+          description: The user who last updated by the document detail.
+    DocumentDetailAddRequest:
+      required:
+      - caseId
+      - documentDescription
+      - documentLink
+      - documentName
+      - documentType
+      - status
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case Id associated with Document.
+        documentName:
+          type: string
+          description: Name by which document will be saved.
+        documentType:
+          type: string
+          description: Type of the document.
+        documentLink:
+          type: string
+          description: Document link where document are stored.
+        documentObjectId:
+          type: string
+          description: Object Id for document.
+        documentDescription:
+          type: string
+          description: Description for Document.
+        status:
+          pattern: ([01])
+          type: string
+          description: Status for document.
+          example: '0'
+        documentIdentifierOne:
+          type: string
+          description: Identifier for document.
+    DocumentDetailsResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        documentDetailList:
+          type: array
+          description: The list of document details associated with the case.
+          items:
+            $ref: '#/components/schemas/DocumentDetail'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+    LetterConfig:
+      type: object
+      properties:
+        letterGroup:
+          type: string
+          description: Group associated with letter.
+        letterDetails:
+          type: array
+          description: 'Letter details associated with letterId : Id associated with
+            letter letterDescription : Description associated with letter.'
+          items:
+            $ref: '#/components/schemas/LetterDetails'
+    LetterConfigListRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        clientInfoId:
+          type: string
+          description: Client Info Id for getting the list for config
+    LetterConfigListResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        letterConfig:
+          type: array
+          description: Letter configs with details
+          items:
+            $ref: '#/components/schemas/LetterConfig'
+    LetterDetails:
+      required:
+      - letterId
+      type: object
+      properties:
+        letterId:
+          type: string
+          description: Id associated with letter.
+        letterDescription:
+          type: string
+          description: Description associated with letter.
+    MapResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        responseMap:
+          type: object
+          additionalProperties:
+            type: object
+            properties: {}
+          example: {}
+    MonthlyStatisticsModel:
+      type: object
+      properties:
+        statisticYear:
+          type: string
+          description: The statisticYear associated with the statistic
+        statisticDate:
+          type: string
+          description: The date the statistic was ran
+        statisticMonth:
+          type: string
+          description: The statisticMonth the statistic was ran
+        monthlyTotalByStatus:
+          type: object
+          additionalProperties:
+            type: string
+          description: Monthly totals by type for the last 6 months
+          example: {}
+        monthlyTotalByType:
+          type: object
+          additionalProperties:
+            type: string
+          description: Monthly totals by status for the last 6 months
+          example: {}
+        monthlyTotalByReason:
+          type: object
+          additionalProperties:
+            type: string
+          description: Monthly totals by reason for the last 6 months
+          example: {}
+    NotificationInfo:
+      type: object
+      properties:
+        reconciliationId:
+          type: string
+        clientName:
+          type: string
+        application:
+          type: string
+        dateNotificationSent:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        dateNotificationUpdated:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        notificationStatus:
+          type: string
+        templateName:
+          type: string
+        notificationCompletion:
+          type: integer
+          format: int32
+    NotificationResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        notificationInfo:
+          $ref: '#/components/schemas/NotificationInfo'
+    PanelContentAddRequest:
+      required:
+      - panelContentPageName
+      - panelContentText
+      - status
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        panelContentText:
+          type: string
+          description: Text of the panel content being added.
+        panelContentPageName:
+          type: string
+          description: page name of the panel content being added.
+        status:
+          pattern: DRAFT|REVIEW|APPROVED|PUBLISHED|EXPIRED
+          type: string
+          description: Status of the content being added.
+          example: REVIEW
+    PanelContentByIdRequest:
+      required:
+      - panelContentId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        panelContentId:
+          type: string
+          description: The specific panel content will be searched based on the panelContentId.
+            If a contentId is not passed in, the service will throw an exception.
+            If the panel content for the given panelContentId is not found, the service
+            will throw an exception.
+    PanelContentByIdResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        panelContentModel:
+          $ref: '#/components/schemas/PanelContentModel'
+    PanelContentModel:
+      required:
+      - agentId
+      - clientId
+      - principleId
+      - systemId
+      - userId
+      type: object
+      properties:
+        panelContentId:
+          type: string
+          description: Panel Content ID of the content being requested.
+        versionNumber:
+          type: string
+          description: Version number of the content being requested.
+        panelContentPageName:
+          type: string
+          description: Page name of the panel content being requested.
+        panelContentText:
+          type: string
+          description: Text of the panel content being requested.
+        activationDate:
+          type: string
+          description: Activation date of the content being requested.
+        status:
+          type: string
+          description: Status of the content being requested.
+        clientId:
+          type: string
+          description: Client identifier associated with the panel content.
+        systemId:
+          type: string
+          description: System identifier associated with the panel content.
+        principleId:
+          type: string
+          description: Principle identifier associated with the panel content.
+        agentId:
+          type: string
+          description: Agent identifier associated with the panel content.
+        userId:
+          type: string
+          description: The user id who last modified the panel content.
+    PanelContentRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '8'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        panelContentId:
+          type: string
+          description: The specific panel content will be searched based on the contentId.
+            If blank the service will return a list of all panel contents. If not
+            found the service will return empty list.
+    PanelContentResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        panelContentModelList:
+          type: array
+          description: List of panel contents associated to contentId.
+          items:
+            $ref: '#/components/schemas/PanelContentModel'
+        response:
+          type: string
+          description: Response for panel content save.
+    PanelContentUpdateRequest:
+      required:
+      - panelContentId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        panelContentId:
+          type: string
+          description: Panel Content ID of the content being updated.
+        panelContentText:
+          type: string
+          description: Text of the panel content being updated.
+        status:
+          pattern: DRAFT|REVIEW|APPROVED|PUBLISHED|EXPIRED
+          type: string
+          description: Status of the content being updated.
+          example: REVIEW
+    PublicHoliday:
+      required:
+      - publicHolidayDate
+      type: object
+      properties:
+        publicHolidayDate:
+          type: string
+          description: Public holiday date. Expected format YYYY-MM-DD.
+    QueueDetailCreateRequest:
+      required:
+      - accessLevel
+      - queueName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        queueName:
+          type: string
+          description: Name of the queue.
+        queueGroupIdOwner:
+          type: string
+          description: The user group id which owns the queue.
+        accessGroupIds:
+          uniqueItems: true
+          type: array
+          description: Additional user group ids which can access the queue.
+          items:
+            type: string
+        accessLevel:
+          type: string
+          description: 'Access level assigned to the user groups. Accepted values:
+            NOACCESS, VIEW or UPDATE.'
+        autoUserAssign:
+          type: boolean
+          description: Enable auto user assign for the queue.
+        storeUnassigned:
+          type: boolean
+          description: Enable store assign user to the queueid:UNASSIGNED. This option
+            can make this partition grow. if the case is not close
+        queueType:
+          type: string
+          description: Queue Type is kind of classification/functional type defined
+            for a queue.
+        sortWith:
+          type: string
+          description: SortWith is a field which will used to sort mapped accounts.
+        x500Id:
+          type: string
+          description: x500Id for the client which helps uniquely identify the queues
+        ascendingOrder:
+          type: boolean
+    QueueDetailGetByIdRequest:
+      required:
+      - queueId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        queueId:
+          type: string
+          description: Queue id for used for retrieving the queue detail record
+    QueueDetailGetByIdResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        queueDetail:
+          $ref: '#/components/schemas/QueueDetailModel'
+    QueueDetailModel:
+      type: object
+      properties:
+        clientId:
+          type: string
+          description: Client id
+        systemId:
+          type: string
+          description: System id
+        principleId:
+          type: string
+          description: Principle id
+        agentId:
+          type: string
+          description: Agent id
+        userId:
+          type: string
+          description: User last updated the client's information.
+        queueId:
+          type: string
+          description: Queue id
+        queueName:
+          type: string
+          description: Name of the Queue
+        queueGroupIdOwner:
+          type: string
+          description: The user group id which owns the queue.
+        accessGroupIds:
+          uniqueItems: true
+          type: array
+          description: Additional user group which can access the queue.
+          items:
+            type: string
+        accessLevel:
+          type: string
+          description: Access level for the user groups. This can be NOACCESS, VIEW
+            or UPDATE.
+        autoUserAssign:
+          type: boolean
+          description: Enable auto user assign for the queue.
+        storeUnassigned:
+          type: boolean
+          description: Enable store assign user to the queueid:UNASSIGNED. This option
+            can make this partition grow. if the case is not close
+        queueType:
+          type: string
+          description: Queue Type is kind of classification/functional type defined
+            for a queue.
+        sortWith:
+          type: string
+          description: SortWith is a field which will used to sort mapped accounts.
+        dateCreated:
+          type: string
+          description: Created date
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        dateUpdated:
+          type: string
+          description: Updated date
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        x500Id:
+          type: string
+          description: x500Id for the client which helps uniquely identify the queues
+        ascendingOrder:
+          type: boolean
+    QueueDetailRetrievalRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '10000'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        x500Id:
+          type: string
+          description: x500Id for the client which helps uniquely identify the queues
+    QueueDetailRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        queueDetails:
+          type: array
+          description: A queue detail.
+          items:
+            $ref: '#/components/schemas/QueueDetailModel'
+        invalidQueueIds:
+          type: array
+          description: The list of queue detail record which are not in a correct
+            format.
+          items:
+            type: string
+    QueueDetailUpdateRequest:
+      required:
+      - queueId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        queueId:
+          type: string
+          description: Queue id.
+        queueName:
+          maxLength: 2147483647
+          minLength: 1
+          pattern: .*\S.+
+          type: string
+          description: Queue name.
+          example: "enfs1)IjSpy|.XYh`>)E\rkX)lhV9'!@=\fU((5eB3h[mr.EAO\fic&W=?K$&U1'3(dW4~k,yHzN1k!O\
+            \ _Bx\v&*)lL\\\f\f\"qQNgglv_1M\"*\"74C^2qv4l/t:rg\"j^Voyf!mO&3;K(}\"+[@J78FoN"
+        queueGroupIdOwner:
+          maxLength: 2147483647
+          minLength: 1
+          pattern: .*\S.+
+          type: string
+          description: The user group id which owns the queue.
+          example: 3-DM<rfaf<^.%yq;f9>-&|#[E.[5:A;GNM}
+        accessGroupIds:
+          uniqueItems: true
+          type: array
+          description: Additional user group which can access the queue.
+          items:
+            type: string
+        accessLevel:
+          type: string
+          description: 'Access level assigned to the user groups. Accepted values:
+            NOACCESS, VIEW or UPDATE.'
+        autoUserAssign:
+          type: boolean
+          description: Enable auto user assign for the queue.
+        storeUnassigned:
+          type: boolean
+          description: Enable store assign user to the queueid:UNASSIGNED. This option
+            can make this partition grow. if the case is not close
+        queueType:
+          type: string
+          description: Queue Type is kind of classification/functional type defined
+            for a queue.
+        sortWith:
+          type: string
+          description: SortWith is a field which will used to sort mapped accounts.
+        x500Id:
+          type: string
+          description: x500Id for the client which helps uniquely identify the queues
+        ascendingOrder:
+          type: boolean
+    RetrieveLoyaltyPointsDetailsRequest:
+      required:
+      - caseId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        caseId:
+          type: string
+          description: Case id of the case being requested.
+    RetrieveLoyaltyPointsDetailsResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        availablePoints:
+          type: string
+          description: Reward available points.
+        rewardsProgramsDescription:
+          type: array
+          description: List of Program descriptions of the assigned programs.
+          items:
+            type: string
+    SecureArchiveRequest:
+      required:
+      - archiveId
+      - caseId
+      - requestType
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        archiveId:
+          type: string
+          description: Secure Archive uuid associated with the object for which extraction
+            is being performed
+        caseId:
+          type: string
+          description: Case Id associated with the archiveId for which object extraction
+            is being performed
+        requestType:
+          type: string
+          description: Request Type to associated with this uuid either Request or
+            Response
+        bypassCaseIdCheck:
+          type: boolean
+          description: The flag used to stop validating the given uuid exists in given
+            case Id.
+    SecureArchiveResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jsonData:
+          type: string
+        responseStatus:
+          type: array
+          description: The response status of the service call
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+    StatisticRetrievalResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        dailyStatisticsList:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyStatisticsModel'
+        monthlyStatistics:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonthlyStatisticsModel'
+    StatisticsRetrievalRequest:
+      required:
+      - statisticYear
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '10000'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        statisticYear:
+          pattern: ^(19)[5-9]\d|(2\d{3})$
+          type: string
+          description: The year the statistic was generated. Must be at least 1950
+            and cannot exceed 2999.
+          example: '1963'
+        statsToInclude:
+          pattern: DAILY_STATS|MONTHLY_STATS|DAILY_MONTHLY_STATS
+          type: string
+          description: The statistics to be include in the response. The values admitted
+            are DAILY_STATS, MONTHLY_STATS and DAILY_MONTHLY_STATS. Default value
+            is DAILY_MONTHLY_STATS
+          example: DAILY_MONTHLY_STATS
+        numberOfMonths:
+          pattern: ^(\s*|[1-9]|1[012])$
+          type: string
+          description: The number of months to be retrieved. The value must be between
+            1 and 12. The default values is 6.
+          example: "\t \n \n \t\f\t\v\f \t \n\t\n  \f \n\t \n\n\n\v"
+    SystemTaskField:
+      type: object
+      properties:
+        name:
+          type: string
+        required:
+          type: boolean
+        defaultValue:
+          type: string
+    SystemTaskFieldsRequest:
+      required:
+      - serviceName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        serviceName:
+          type: string
+          description: Name of service to find.
+    SystemTaskFieldsResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        name:
+          type: string
+        fields:
+          type: array
+          description: The list of fields associated with a system task.
+          items:
+            $ref: '#/components/schemas/SystemTaskField'
+    SystemTaskListRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+    SystemTaskListResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        serviceNames:
+          type: array
+          items:
+            type: string
+    TaskElementDefinition:
+      type: object
+      properties:
+        serviceName:
+          type: string
+          description: Service Name to be processes as part of a system task when
+            the task is completed when associated with a case. The service name must
+            be a valid. This is only required and used with System Task(Task type
+            = 2).
+        taskFields:
+          type: array
+          description: 'This is a list used by both system and manual tasks. <br>System
+            tasks: This will contain the default values to associate with a service.
+            The field name must match a valid field name for the associated service.
+            <br>Manual Tasks:  This will contain the fields which needs to be captured.
+            <br>'
+          items:
+            $ref: '#/components/schemas/TaskFieldElement'
+        instructions:
+          type: array
+          description: 'This is a list of instructions associated with a task. <br>This
+            is only used with Manual Task(Task type = 1) and will be ignored by other
+            task types. <br>Each instruction : Min:1/Max:100'
+          items:
+            type: string
+        memoBehavior:
+          type: string
+          description: Memo behavior associated with the task.  This is only used
+            with Manual Task and will be ignored by system or notification tasks.
+        memoTextDefault:
+          type: string
+          description: Default memo text associated with the task.  This is only used
+            with Manual Task and will be ignored by system or notification tasks.
+        notificationPayload:
+          type: object
+          additionalProperties:
+            type: string
+          description: Payload sent to the receiver.
+          example: {}
+        notificationTemplateName:
+          type: string
+          description: Template name used to send out a notification.
+        notificationEmail:
+          type: string
+          description: Email address used to send notification to the receiver.
+    TaskFieldElement:
+      type: object
+      properties:
+        fieldName:
+          type: string
+          description: Field name of the task element. The value length should be
+            minimum 2 and maximum 50 characters.
+        fieldValue:
+          type: string
+          description: Field value of the task element
+        fieldLabel:
+          type: string
+          description: Field label of the task element. The value length should be
+            minimum 5 and maximum 100 characters.
+        fieldRequired:
+          type: boolean
+          description: Field Required of the task element. The default value is false.
+    TaskTypeMapping:
+      required:
+      - caseTaskId
+      - caseTaskReferenceId
+      type: object
+      properties:
+        caseTaskReferenceId:
+          type: string
+          description: Unique reference name to associate a task id.
+        caseTaskId:
+          type: string
+          description: The valid task id to assigned based on the reference id.
+    TestConfigDataCreateRequestV2:
+      required:
+      - groupServiceId
+      - key
+      - platformId
+      - recordType
+      - valueObject
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        key:
+          pattern: ^\d+$
+          type: string
+          description: The key of the ConfigData record being created.
+          example: '9656325640406960466991507'
+        recordType:
+          pattern: ^\w+$
+          type: string
+          description: The recordType of the ConfigData record being created.
+          example: 8Ry5U0ZhzmLAZRSbpsqW
+        name:
+          type: string
+          description: The name of the ConfigData record being created.
+        platformId:
+          type: string
+          description: The platformId of the ConfigData record being created.
+        groupServiceId:
+          type: string
+          description: The groupServiceId of the ConfigData record being created.
+        valueObject:
+          type: string
+          description: The valueObject of the ConfigData record being created.
+    TestLoadDatabaseRequestV2:
+      required:
+      - app
+      - caseReason
+      - caseTypeId
+      - customer
+      - recordCount
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        identifierOne:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier one for case. Max:25 characters
+          example: dRHfLiaylwXq88PURDhVR3zTZ
+        identifierTwo:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier two for case. Max:25 characters
+          example: qucdz8niUGptA19bAWRp9zcAB
+        identifierThree:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier three for case. Max:25 characters
+          example: aUvUvKT5BmJjpCPj4rUkLiSnm
+        identifierFour:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Identifier four for case. Max:25 characters
+          example: 4fhvfiVpr3z3aFhqUYTpkNlZs
+        identifierDate:
+          type: string
+          description: Identifier date for case. Date format:YYYY-MM-DD.
+        agency:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Agency to assign to the case. Max:25 characters.
+          example: 2I1uymG9EIN9I79pnNTRVMFY4
+        casePriority:
+          pattern: ^([1-9][0-9]{0,1})$
+          type: string
+          description: Priority to assign to the case. This is a numeric value.  If
+            this is not set it will default from the case type. Min:1/Max:99 value.
+          example: '89'
+        issueSummaryDescription:
+          type: string
+          description: Issue summary description
+        issueResolutionDescription:
+          type: string
+          description: Issue resolution  description
+        caseValueClaimed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value claimed. Must follow this pattern \d{1,15}\.\d{2}.
+          example: '101691814340606.94'
+        caseValueAssessed:
+          pattern: ^\d{1,15}\.\d{2}$
+          type: string
+          description: Case value assessed. Must follow this pattern \d{1,15}\.\d{2}
+          example: '00269178059966.80'
+        dataFieldElements:
+          type: array
+          description: Data-fields assigned to the case. You cannot duplicate field-name
+          items:
+            $ref: '#/components/schemas/DataFieldElement'
+        app:
+          type: string
+          description: 'Valid app to assign to the case. '
+        recordCount:
+          minimum: 1
+          type: integer
+          description: Number of case detail records to create
+          format: int32
+          example: 1
+        caseTypeId:
+          type: string
+          description: 'Valid case type '
+        customer:
+          type: string
+          description: 'Customer value '
+        caseReason:
+          type: string
+          description: 'case reason '
+    TestMigrateTablesRequestV2:
+      required:
+      - caseDetail
+      - configData
+      - userDetail
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userDetail:
+          type: boolean
+          description: If true migrate user_detail table data from Cassandra to YugabyteDB
+        configData:
+          type: boolean
+          description: If true migrate config_data table data from Cassandra to YugabyteDB
+        caseDetail:
+          type: boolean
+          description: If true migrate case_detail2 table data from Cassandra to YugabyteDB
+    UnassignedCasesInQueueRetrievalRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '755'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        queueId:
+          type: string
+          description: Queue id to search cases unassigned.
+        clientId:
+          type: string
+          description: Client id to search cases unassigned.
+    UserAssignedToCaseCreateRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userId:
+          pattern: ^[A-Za-z0-9-_]*$
+          type: string
+          description: User id to assign cases.
+          example: qnL_slr8tdfZSpGk5nZUW_lWNZeZRPHN
+        cases:
+          uniqueItems: true
+          type: array
+          description: Case id list to be assigned.
+          items:
+            type: string
+    UserAssignedToCaseModel:
+      type: object
+      properties:
+        clientId:
+          type: string
+          description: Client id associated with the user.
+        userId:
+          type: string
+          description: User id.
+        count:
+          type: integer
+          description: Count of case assigned to user.
+          format: int32
+        caseList:
+          type: array
+          description: List of all cases assigned to user.
+          items:
+            type: string
+        updatedDate:
+          type: string
+          description: Last updated date.
+    UserAssignedToCaseSearchRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userId:
+          pattern: ^[A-Za-z0-9-_]*$
+          type: string
+          description: User id to search case assigned.
+          example: 9_2bCNxTIadyPC4hMI5_MDxPjmBtVRDdkacg5Zb
+        queueId:
+          type: string
+          description: Queue id to search case assigned.
+        groupId:
+          type: string
+          description: Group id to search case assigned.
+    UserAssignedToCaseSearchResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        userAssignedToCase:
+          type: array
+          description: Response list of user case assignment based on search criteria.
+          items:
+            $ref: '#/components/schemas/UserAssignedToCaseModel'
+    UserDetailCreateRequest:
+      required:
+      - groupId
+      - userId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userId:
+          pattern: ^[A-Za-z0-9-_]*$
+          type: string
+          description: The UserId is which will be added to Case Management. The user
+            must reside within the ESS system
+          example: PhnGWb6nE46NW_ilZHWMPhLs6KgjUBMKHRpTzkALSptB6v0FKr1wA_
+        dailyWorkTime:
+          pattern: ((1440)|((14)[3210]\d{1})|(1)[3210]\d{2}|[1-9][0-9]{0,2})
+          type: string
+          description: The daily work time the user is expected to work in minutes.
+            Cannot exceed 1440(24 hours).  If not provided will default to 480 minutes.
+          example: '7'
+        groupId:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: The group-id assigned to the user.
+          example: HOQ7eYQTkeipEbYoHl0PMTZiZ
+        firstName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User first name.  last name is required if populated.
+          example: dyvMh3ko67w3OGLO271RmYYnH
+        lastName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User last name.  If not provided it will use the values associated
+            with ESS.
+          example: iT1cm7ezTCsmltPimdGdP5kpi
+        middleName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User middle name. first name is required if populated.
+          example: m0EeL83mKY28quRxuVQNZOpTD
+    UserDetailDeactivateRequest:
+      required:
+      - userId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userId:
+          type: string
+          description: The UserId added to Case Management and to be deactivated.
+            The user must reside within the ESS system
+    UserDetailSearchRequest:
+      required:
+      - groupId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        fetchSize:
+          pattern: ^([1-9][0-9]{0,3}|10000)$
+          type: string
+          description: Number of rows to be fetch. Max value 1000.
+          example: '10000'
+        pagingKey:
+          type: string
+          description: If provided the search will resume from the current position.
+            All search criteria must remain the same to utilize this field.  If not
+            set the search will start at the first record.
+        groupId:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: The group-id assigned to the user.
+          example: JU9EffWMn2qziUMbCOThRgMj2
+    UserDetailSearchResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        errors:
+          type: array
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/CaseManagementError'
+        responseStatus:
+          type: string
+          description: Status of the service call.
+        pagingKey:
+          type: string
+          description: The paging key for the next set of records with the same criteria.
+        userDetailList:
+          type: array
+          description: List of user detail which matched search criteria.
+          items:
+            $ref: '#/components/schemas/UserSearchDetail'
+    UserDetailUpdateRequest:
+      required:
+      - groupId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        userId:
+          pattern: ^[A-Za-z0-9-_]*$
+          type: string
+          description: User Id.
+          example: -qu21rkcn98
+        firstName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User first name.  last name is required if populated.
+          example: 7RJ0mICAPV5frOijbf7enLPyJ
+        lastName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User last name.  If not provided it will use the values associated
+            with ESS.
+          example: 2tq9Nzdx0XyxzqPgAPBx1TDqY
+        middleName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: User middle name. first name is required if populated.
+          example: 6CQg5oNdnoXFOqQRTnBGSvMbK
+        dailyWorkTime:
+          pattern: ((1440)|((14)[3210]\d{1})|(1)[3210]\d{2}|[1-9][0-9]{0,2})
+          type: string
+          description: The daily work time the user is expected to work in minutes.
+            Cannot exceed 1440(24 hours).
+          example: '1440'
+        groupId:
+          maxLength: 25
+          minLength: 1
+          type: string
+          description: The group-id assigned to the user.
+          example: B7WMGvePAvECKT5v1XxZ3N4SP
+    UserSearchDetail:
+      type: object
+      properties:
+        userId:
+          type: string
+          description: The user id associated with the userDetail.
+        groupId:
+          type: string
+          description: The group id assigned to the user.
+        firstName:
+          type: string
+          description: User first name.
+        lastName:
+          type: string
+          description: User last name.
+        middleName:
+          type: string
+          description: User middle name.
+        dailyWorkTime:
+          type: string
+          description: The daily work time the user is expected to work in minutes.
+    WeeklyProcessingDays:
+      type: object
+      properties:
+        mondayProcessing:
+          type: boolean
+          description: 'Monday processing indicator: process(true), do not process(false).
+            Default: false'
+        tuesdayProcessing:
+          type: boolean
+          description: 'Tuesday processing indicator: process(true), do not process(false).
+            Default: false'
+        wednesdayProcessing:
+          type: boolean
+          description: 'Wednesday processing indicator: process(true), do not process(false).
+            Default: false'
+        thursdayProcessing:
+          type: boolean
+          description: 'Thursday processing indicator: process(true), do not process(false).
+            Default: false'
+        fridayProcessing:
+          type: boolean
+          description: 'Friday processing indicator: process(true), do not process(false).
+            Default: false'
+        saturdayProcessing:
+          type: boolean
+          description: 'Saturday processing indicator: process(true), do not process(false).
+            Default: false'
+        sundayProcessing:
+          type: boolean
+          description: 'Sunday processing indicator: process(true), do not process(false).
+            Default: false'
+x-original-swagger-version: '2.0'

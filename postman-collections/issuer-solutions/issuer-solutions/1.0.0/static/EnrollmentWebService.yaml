@@ -1,0 +1,1607 @@
+openapi: 3.0.3
+info:
+  title: EnrollmentWebService
+  version: 1.0.5
+servers:
+- url: https://ms-api-enrollment-mn-qa-api.apps.qdosxdftsm0001.fiserv.one/
+  description: QA url
+tags:
+- name: EnrollmentWebService
+paths:
+  /v1/Enrollment/DiscoveryType/{discoveryType}:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: This API endpoint is part of the EnrollmentWebService, allowing
+        clients to retrieve specific discovery type information based on the provided
+        discoveryType path parameter.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: path
+        name: discoveryType
+        required: true
+        schema:
+          type: string
+          enum:
+          - all
+          - cciDiscoveryType
+          - ewaDiscoveryType
+          - irtDiscoveryType
+          - checkIssuanceDiscoveryType
+          - p2pDiscoveryType
+          - paystubDiscoveryType
+          - piggyDiscoveryType
+          - tipsDiscoveryType
+          - userControlDiscoveryType
+          - walletDiscoveryType
+          - cardActivationDiscoveryType
+      responses:
+        '200':
+          description: Successful operation
+          headers:
+            jwt-token:
+              schema:
+                type: string
+              description: renewed token can be part of res headers.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/CciDiscoveryTypeResponse'
+                - $ref: '#/components/schemas/GetDiscoveryTypeResponse'
+      x-proxy-name: DiscoveryType
+      x-display: EnrollmentWebService
+      operationId: '{discoveryType}_pe_v1/Enrollment/DiscoveryT'
+  /v1/Enrollment/CommunicationPreferences:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: This API endpoint is part of the EnrollmentWebService, designed
+        to retrieve communication preferences related to user accounts.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/getCommunicationPreferencesResponse'
+                - $ref: '#/components/schemas/Signin286Response'
+              examples:
+                getCommunicationPreferencesResponseExample:
+                  summary: '00 - Success'
+                getCommunicationPreferences06Response:
+                  summary: '06 - DB Error'
+                  value:
+                    title: about:blank
+                    status: 200
+                    instance: /v1/communicationpreferences
+                    responseCode: 6
+                    responseDescription: DB Error
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+      x-proxy-name: CommunicationPreferences
+      x-display: EnrollmentWebService
+      operationId: CommunicationPreferences_nt_v1/Enrollm
+  /v1/Enrollment/GetProfile:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint serves two purposes, retrieving user profile information
+        and updating it. It is part of the EnrollmentWebService, providing a secure
+        method for clients to manage their profile details.
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          headers:
+            x-pi-token:
+              schema:
+                type: string
+              description: use this token for sub sequient APIs in request headers.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getProfileResponse'
+      x-proxy-name: GetProfile
+      x-display: EnrollmentWebService
+      operationId: GetProfile_nt_v1/Enrollm
+  /v1/Enrollment/UpdateProfile:
+    post:
+      tags:
+      - UpdateProfile
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      requestBody:
+        description: updates the profile details of a person.
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/ProfileUpdateRequest'
+            examples:
+              Example1:
+                summary: Same Billing Address and Shipping Address
+              Example2:
+                summary: different Billing Address and Shipping Address
+                value:
+                  firstName: John Doe
+                  lastName: Derrer
+                  billingAddress1: 2900 Westside Pkwy
+                  billingAddress2: billingAddress2
+                  billingCity: Alpharetta
+                  billingState: GA
+                  billingZipCode: 30004
+                  homePhone: 68459213556
+                  workPhone: 68459213558
+                  emailAddress: name@email.com
+                  shippingSameAsBilling: N
+                  shippingAddress1: 5000 Eastside Pkwy
+                  shippingAddress2: billingAddress2
+                  shippingCity: Alpharetta
+                  shippingState: GA
+                  shippingZipCode: 30004
+                  cellPhone: 68459213545
+                  tmxSessionId: 550e8400-e29b-41d4-a716-446655440000
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/profileUpdateResponse'
+              examples:
+                SigninResponseExample:
+                  summary: '00 - Success'
+      x-proxy-name: UpdateProfile
+      x-display: EnrollmentWebService
+      operationId: UpdateProfile_nt_v1/Enrollm
+  /v1/Enrollment/QuickViewSettings/Details:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint enables clients to retrieve the quick view settings
+        related to their enrollment preferences. This POST request will provide information
+        regarding balance visibility and related flags.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      responses:
+        '200':
+          description: Success response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  viewBalanceFlag:
+                    type: string
+                    example: Y/N
+                  viewAllFlag:
+                    type: string
+                    description: piggy balance flag
+                    example: Y/N
+      x-proxy-name: Details
+      x-display: EnrollmentWebService
+      operationId: Details_gs_v1/Enrollment/QuickViewSetti
+  /v1/Enrollment/QuickViewSettings/Update:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to update their quick view settings
+        preferences related to balance visibility. This POST request is designed for
+        clients who wish to modify how their balance information is displayed.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quickViewSettings:
+                  type: object
+                  properties:
+                    viewBalanceFlag:
+                      type: string
+                      example: Y/N
+                    viewAllFlag:
+                      type: string
+                      example: Y/N
+      responses:
+        '200':
+          description: Success response
+          content:
+            application/json:
+              schema:
+                type: object
+      x-proxy-name: Update
+      x-display: EnrollmentWebService
+      operationId: Update_gs_v1/Enrollment/QuickViewSetti
+  /v1/Enrollment/Notification/Preferences:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to retrieve their notification
+        preferences related to alerts and updates within the EnrollmentWebService.
+        This GET request provides detailed information on the types of notifications
+        that a user can manage.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      responses:
+        '200':
+          description: Success response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notifications:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        alertId:
+                          type: string
+                          example: 2
+                        alertName:
+                          type: string
+                          example: Deposits
+                        pushAlertFlag:
+                          type: string
+                          example: N
+                        emailFlag:
+                          type: string
+                          example: Y
+                        amount:
+                          type: string
+                          example: null
+      x-proxy-name: Preferences
+      x-display: EnrollmentWebService
+      operationId: Preferences_on_v1/Enrollment/Notificat
+  /v1/Enrollment/UserCredentials/Setup:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint is designed to establish user credentials during
+        the enrollment process. This POST request allows users to input registration
+        details such as a username and password, facilitating account setup.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                registrationToken:
+                  type: string
+                  description: Registration token generated in step-1 of registration
+                    flow.
+                  example: g5b33gc0-5646-11eb-ce53-4295dc136745
+                userName:
+                  type: string
+                  example: dpay7111
+                password:
+                  type: string
+                  example: Password@1
+                confirmPassword:
+                  type: string
+                  example: Password@1
+      responses:
+        '200':
+          description: Success response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserCredentialsResponse'
+      x-proxy-name: Setup
+      x-display: EnrollmentWebService
+      operationId: Setup_ls_v1/Enrollment/UserCredenti
+  /v1/Enrollment/Communication-Preferences/Setup:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to establish their communication
+        preferences as part of the enrollment process. This POST request enables users
+        to configure their preferences for receiving notifications and other communications.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                registrationToken:
+                  type: string
+                  description: Registration token generated in step-1 of registration
+                    flow.
+                  example: g5b33gc0-5646-11eb-ce53-4295dc136745
+                userAccountPreferences:
+                  type: object
+                  properties:
+                    optinFlag:
+                      type: string
+                      example: Y
+                    helpfulTips:
+                      type: string
+                      example: Y
+                    surveys:
+                      type: string
+                      example: N
+                    offers:
+                      type: string
+                      example: Y
+      responses:
+        '200':
+          headers:
+            x-api-uuid:
+              schema:
+                type: string
+              description: request unique identifier from apigee.
+              required: true
+          description: Success response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  responseCode:
+                    type: string
+                    example: 0
+                  responseDescription:
+                    type: string
+                    example: Approval
+                  responseTimeStamp:
+                    type: string
+                    example: 2024-03-20 19:56:13.395000+00:00
+      x-proxy-name: CommunicationPreference-Setup
+      x-display: EnrollmentWebService
+      operationId: Setup_es_v1/Enrollment/Communication-Preferen
+  /v1/Enrollment/Communication-Preferences/Update:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to update their existing communication
+        preferences. This POST request is essential for users who wish to modify how
+        they receive communications and notifications.
+      parameters:
+      - in: header
+        name: Content-Type
+        description: appliacation/json; charset=utf-8
+        schema:
+          type: string
+          format: json
+        required: true
+      - in: header
+        name: Accept
+        description: accepts response in application/json
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: User-Agent
+        description: software client making the request
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-api-clientid
+        description: client id from nginx proxy based on orgid
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: x-pi-token
+        description: jwt-token
+        schema:
+          type: string
+          format: json
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommunicationPreferencesRequest'
+      responses:
+        '200':
+          description: Success response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/successfulResponse'
+              examples:
+                GetQuickViewResponseExample:
+                  summary: '00 - Success'
+                EmailAddressAndConfirmEmailDoesNotMatchExample:
+                  summary: 296 - EMAILADDRESS_AND_CONFIRM_EMAILADDRESS_DOES_NOT_MATCH
+                  value:
+                    type: about:blank
+                    title: ok
+                    status: 200
+                    instance: /v1/Enrollment/Communication-Preferences/Update
+                    responseCode: 296
+                    responseDescription: EmailAddress and ConfirmEmailAddress does
+                      not macth
+                    erroCode: 296
+                    errorMessage: EmailAddress and ConfirmEmailAddress does not macth
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+                MoreSettingIDRecievedThanExpectedExample:
+                  summary: 297 - MORE_SETTING_ID_REVIEVED_THAN_EXPECTED
+                  value:
+                    type: about:blank
+                    title: ok
+                    status: 200
+                    instance: /v1/Enrollment/Communication-Preferences/Update
+                    responseCode: 297
+                    responseDescription: More Setting Id recieved than expected
+                    erroCode: 297
+                    errorMessage: More Setting Id recieved than expected
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+                InvalidSettingIDExample:
+                  summary: 287 - INVALID_SETTING_ID
+                  value:
+                    type: about:blank
+                    title: ok
+                    status: 200
+                    instance: /v1/Enrollment/Communication-Preferences/Update
+                    responseCode: 287
+                    responseDescription: Invalid Setting ID
+                    erroCode: 287
+                    errorMessage: Invalid Setting ID
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+                InvalidSettingValueExample:
+                  summary: 288 - INVALID_SETTING_VALUE
+                  value:
+                    type: about:blank
+                    title: ok
+                    status: 200
+                    instance: /v1/Enrollment/Communication-Preferences/Update
+                    responseCode: 288
+                    responseDescription: Invalid Setting value
+                    erroCode: 288
+                    errorMessage: Invalid Setting value
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+                InvalidEmailAddressResponseExample:
+                  summary: 84 - INVALID_EMAIL_ADDRESS
+                  value:
+                    type: about:blank
+                    title: ok
+                    status: 200
+                    instance: /v1/Enrollment/Communication-Preferences/Update
+                    responseCode: 84
+                    responseDescription: Invalid Email Address
+                    erroCode: 84
+                    errorMessage: Invalid Email Address
+                    responseTimeStamp: 2024-03-20 19:56:13.395000+00:00
+      x-proxy-name: CommunicationPreferences-Update
+      x-display: EnrollmentWebService
+      operationId: Update_es_v1/Enrollment/Communication-Preferen
+  /v1/Enrollment/SetProfile:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to update user profile information.
+        This POST request enables users to modify their personal details, such as
+        contact information and address, to ensure their profile is current and accurate.
+      parameters:
+      - in: header
+        name: x-api-uuid
+        description: Unique identifier for the API request
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-user-token
+        description: JWT token for user authentication
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-api-clientid
+        description: Client ID from Nginx proxy based on org ID
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-api-sourceid
+        description: Source ID for the API request
+        schema:
+          type: string
+        required: true
+      requestBody:
+        description: Profile update request
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                firstName:
+                  type: string
+                  example: arul
+                lastName:
+                  type: string
+                  example: arul
+                homePhone:
+                  type: string
+                  example: '4747654499'
+                workPhone:
+                  type: string
+                  example: '4747654456'
+                emailAddress:
+                  type: string
+                  example: arulraj.rabindranath@firstdata.com
+                shippingSameAsBilling:
+                  type: string
+                  example: Y
+                billingAddress1:
+                  type: string
+                  example: 1234 streeet
+                billingAddress2:
+                  type: string
+                  example: ''
+                billingCity:
+                  type: string
+                  example: Atlanta
+                billingState:
+                  type: string
+                  example: GA
+                billingZipCode:
+                  type: string
+                  example: '30308'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  responseCode:
+                    type: string
+                    example: '00'
+                  responseDescription:
+                    type: string
+                    example: Approval
+                  responseTimeStamp:
+                    type: string
+                    example: '2025-03-31T08:58:40.029996710'
+      x-proxy-name: SetProfile
+      x-display: EnrollmentWebService
+      operationId: SetProfile_nt_v1/Enrollm
+  /v1/Enrollment/Notifications/Preferences:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to update their notification preferences.
+        This POST request enables users to specify how they would like to receive
+        notifications, including email options and communication preferences.
+      parameters:
+      - in: header
+        name: x-api-uuid
+        description: Unique identifier for the API request
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-user-token
+        description: JWT token for user authentication
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-api-clientid
+        description: Client ID from Nginx proxy based on org ID
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: x-api-sourceid
+        description: Source ID for the API request
+        schema:
+          type: string
+        required: true
+      requestBody:
+        description: Notification preference update request
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                emailAddress:
+                  type: string
+                  example: johnathan.archie@fiserv.com
+                notificationFlag:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                        example: '1'
+                      value:
+                        type: string
+                        example: N
+                emailFlag:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                        example: '1'
+                      value:
+                        type: string
+                        example: Y
+                amount:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                        example: '5'
+                      value:
+                        type: string
+                        example: '10.00'
+                language:
+                  type: string
+                  example: EN_US
+      responses:
+        '200':
+          description: Successful updated preferences
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  responseCode:
+                    type: string
+                    example: '00'
+                  responseDescription:
+                    type: string
+                    example: Approval
+                  responseTimeStamp:
+                    type: string
+                    example: '2025-03-26T17:27:24.595261412'
+      x-proxy-name: SetNotificationsPreference
+      x-display: EnrollmentWebService
+      operationId: Preferences_ns_v1/Enrollment/Notificati
+  /v1/Enrollment/FraudAlerts:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint allows clients to retrieve information related
+        to fraud alerts for a user. This GET request provides essential details that
+        may be relevant for security and awareness regarding potential fraudulent
+        activities.
+      parameters:
+      - name: x-user-token
+        in: header
+        required: true
+        description: User authentication token
+        schema:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+      - name: x-api-clientid
+        in: header
+        required: true
+        description: Client ID
+        schema:
+          type: string
+          example: '17'
+      - name: x-api-sourceid
+        in: header
+        required: true
+        description: API source ID
+        schema:
+          type: string
+          example: '6'
+      - name: x-api-uuid
+        in: header
+        required: true
+        description: Unique identifier for the request
+        schema:
+          type: string
+          example: a8e44c91-c4a5-4fca-af16-2116f775eee5
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cellPhone:
+                    type: string
+                    nullable: true
+                    example: null
+                  email:
+                    type: string
+                    example: satheesh.marisamy@firstdata.com
+                  firstName:
+                    type: string
+                    example: betty
+                  lastName:
+                    type: string
+                    example: cooper
+      x-proxy-name: FraudAlerts
+      x-display: EnrollmentWebService
+      operationId: FraudAlerts_nt_v1/Enrollm
+  /v1/Enrollment/State:
+    post:
+      tags:
+      - EnrollmentWebService
+      description: The API endpoint retrieves a list of states and their respective
+        details. This GET request is essential for users and applications that need
+        to access state information, which can be utilized in various enrollment processes.
+      parameters:
+      - name: x-api-sourceid
+        in: header
+        required: true
+        description: API source ID
+        schema:
+          type: string
+          example: '6'
+      - name: x-api-uuid
+        in: header
+        required: true
+        description: Unique identifier for the request
+        schema:
+          type: string
+          example: ace93bcb-9525-4c0f-af9e-fbe64fdfa302
+      - name: x-api-clientid
+        in: header
+        required: true
+        description: Client ID
+        schema:
+          type: string
+          example: '17'
+      - name: x-user-token
+        in: header
+        required: true
+        description: User authentication token
+        schema:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    stateCode:
+                      type: string
+                      example: NY
+                    countryCode:
+                      type: string
+                      example: USA
+                    name:
+                      type: string
+                      example: New York
+      x-proxy-name: State
+      x-display: EnrollmentWebService
+      operationId: State_nt_v1/Enrollm
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CciDiscoveryTypeResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseDescription:
+          type: string
+          example: Approval
+        responseTimeStamp:
+          type: string
+          example: 2024-04-12 05:48:32.430000+00:00
+        getDiscoveryTypeReturn:
+          type: object
+          properties:
+            CciDiscoveryDetail:
+              $ref: '#/components/schemas/CciDiscoveryDetail'
+          example: {}
+    CciDiscoveryDetail:
+      type: object
+      properties:
+        cciDiscoveryType:
+          type: string
+          example: 12
+        cellPhoneStatusId:
+          type: string
+          example: 1
+        emailStatusId:
+          type: string
+          example: 2
+    GetDiscoveryTypeResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseDescription:
+          type: string
+          example: Approval
+        responseTimeStamp:
+          type: string
+          example: 2024-04-12 05:48:32.430000+00:00
+        getDiscoveryTypeReturn:
+          $ref: '#/components/schemas/GetDiscoveryTypeReturn'
+    GetDiscoveryTypeReturn:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseTimeStamp:
+          type: string
+          example: 2024-07-22 15:35:13.192000+00:00
+        responseDescription:
+          type: string
+          example: 2024-07-22 15:35:13.192000+00:00
+        billPayDiscoveryDetails:
+          $ref: '#/components/schemas/billPayDiscovery'
+        budgetDiscoveryDetails:
+          $ref: '#/components/schemas/budgetDiscovery'
+        cciDiscoveryDetail:
+          $ref: '#/components/schemas/CciDiscoveryDetail'
+        ewaDiscoveryDetails:
+          $ref: '#/components/schemas/ewaDiscovery'
+        gyftDiscoveryDetails:
+          $ref: '#/components/schemas/GyftDetail'
+        irtDiscoveryDetails:
+          $ref: '#/components/schemas/irtDiscovery'
+        mnCheckIssuanceDiscoveryDetails:
+          $ref: '#/components/schemas/MnCheckIssuanceDiscoveryDetails'
+        p2pDiscoveryDetails:
+          $ref: '#/components/schemas/p2pDiscoveryDetails'
+        paystubDiscoveryDetails:
+          $ref: '#/components/schemas/PsDetail'
+        piggyDiscoveryDetails:
+          $ref: '#/components/schemas/piggyBankDiscoveryDetails'
+        referralDiscoveryDetails:
+          $ref: '#/components/schemas/ReferralDiscoveryDetails'
+        tipsDiscoveryDetails:
+          $ref: '#/components/schemas/tipsDiscoveryDetails'
+        userControlDiscoveryDetails:
+          $ref: '#/components/schemas/UserControlDiscoveryDetails'
+        cardActivationDetails:
+          $ref: '#/components/schemas/CardActivationDetails'
+        walletDiscoveryDetails:
+          $ref: '#/components/schemas/WalletDiscoveryDetails'
+    billPayDiscovery:
+      type: object
+      properties:
+        billPayDiscoveryType:
+          type: string
+          example: 3
+    budgetDiscovery:
+      type: object
+      properties:
+        bDiscoveryType:
+          type: string
+          example: 1
+    ewaDiscovery:
+      type: object
+      properties:
+        ewaDiscoveryType:
+          type: string
+          example: 1
+    GyftDetail:
+      type: object
+      properties:
+        gyftDiscoveryType:
+          type: string
+          example: 2
+    irtDiscovery:
+      type: object
+      properties:
+        irtDiscoveryType:
+          type: string
+          example: 0
+    MnCheckIssuanceDiscoveryDetails:
+      type: object
+      properties:
+        mNCheckIssuanceDiscoveryType:
+          type: string
+          example: 2
+    p2pDiscoveryDetails:
+      type: object
+      properties:
+        p2pDiscoveryType:
+          type: string
+          example: 1
+    PsDetail:
+      type: object
+      properties:
+        psDiscoveryType:
+          type: string
+          example: 1
+        authType:
+          type: string
+          example: 0
+        authElements:
+          type: object
+          example: {}
+        psEmployeeID:
+          type: string
+          example: 0
+        psEmployerID:
+          type: string
+          example: 1002
+        psEmployerName:
+          type: string
+          example: 7-11
+    psAuthElements:
+      type: array
+      items:
+        type: object
+        properties:
+          variableLabel:
+            type: string
+            example: Personal User Id
+          variableMaxLen:
+            type: string
+            example: 16
+          variableMinLen:
+            type: string
+            example: 8
+          variableName:
+            type: string
+            example: PersonalUserId
+          variableType:
+            type: string
+            example: INT
+    piggyBankDiscoveryDetails:
+      type: object
+      properties:
+        aPDiscoveryType:
+          type: string
+          example: 2
+        pBDiscoveryType:
+          type: string
+          example: 2
+        maxNumberOfSubAccounts:
+          type: string
+          example: 3
+        numberOfSubAccounts:
+          type: string
+          example: 0
+    ReferralDiscoveryDetails:
+      type: object
+      properties:
+        referralDiscoveryType:
+          type: string
+          example: 1
+    tipsDiscoveryDetails:
+      type: object
+      properties:
+        tipsDiscoveryType:
+          type: string
+          example: 1
+    CardActivationDetails:
+      type: object
+      properties:
+        cardNum:
+          type: string
+          example: null
+        eligibileForMobileActivate:
+          type: string
+          example: N
+        pinResetReq:
+          type: string
+          example: N
+    WalletDiscoveryDetails:
+      type: object
+      properties:
+        discoveryType:
+          type: string
+          example: 3
+    UserControlDiscoveryDetails:
+      type: object
+      properties:
+        userControlDiscoveryType:
+          type: string
+          example: 4
+    getCommunicationPreferencesResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseTimeStamp:
+          type: string
+          example: 2015-10-05T09:00:000Z
+        responseDescription:
+          type: string
+          example: Approval
+        emailaddress:
+          type: string
+          example: abc@fiserv.com
+        CommunicationPreferences:
+          type: array
+          items:
+            type: object
+            properties:
+              description:
+                type: string
+                example: Econsent
+              settingID:
+                type: integer
+                example: 1
+              settingValue:
+                type: string
+                example: Y
+    Signin286Response:
+      type: object
+      properties:
+        type:
+          type: string
+          example: null
+        title:
+          type: string
+          example: User account is locked out
+        status:
+          type: integer
+          example: 286
+        instance:
+          type: string
+          example: API uri
+        responseCode:
+          type: integer
+          example: error code from wsresponse table
+        responseDescription:
+          type: string
+          example: error msg from wsresponse table
+        responseTimeStamp:
+          type: string
+          example: 2024-03-20 19:56:13.395000+00:00
+        success:
+          type: string
+          example: Y
+    getProfileResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseTimeStamp:
+          type: string
+          example: 2015-10-05T09:00:000Z
+        responseDescription:
+          type: string
+          example: Approval
+        firstName:
+          type: string
+          example: Bonnie
+        lastName:
+          type: string
+          example: Bennet
+        address1:
+          type: string
+          example: street
+        address2:
+          type: string
+          example: street2
+        city:
+          type: string
+          example: Pune
+        state:
+          type: string
+          example: Maharashtra
+        zipCode:
+          type: string
+          example: string
+        homePhone:
+          type: string
+          example: 68459213556
+        workPhone:
+          type: string
+          example: 89763223345
+        emailAddress:
+          type: string
+          example: acb@abc.com
+        nameEditable:
+          type: boolean
+          example: true
+        cellPhone:
+          type: string
+          example: 8795423468
+        shippingSameAsBilling:
+          type: string
+          example: N
+        poboxVerbiageInd:
+          type: string
+          example: 0
+        billingAddress1:
+          type: string
+          example: street
+        billingAddress2:
+          type: string
+          example: street2
+        billingCity:
+          type: string
+          example: Pune
+        billingState:
+          type: string
+          example: Maharashtra
+        billingZipCode:
+          type: string
+          example: string
+        CciDetails:
+          type: object
+          example:
+            '1': 2
+            '2': 0
+    ProfileUpdateRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: John Doe
+        lastName:
+          example: Derrer
+        billingAddress1:
+          type: string
+          example: 2900 Westside Pkwy
+        billingAddress2:
+          type: string
+          example: billingAddress2
+        billingCity:
+          type: string
+          example: Alpharetta
+        billingState:
+          type: string
+          example: GA
+        billingZipCode:
+          type: string
+          example: 30004
+        homePhone:
+          type: string
+          example: 68459213556
+        workPhone:
+          type: string
+          example: 68459213558
+        emailAddress:
+          type: string
+          example: name@email.com
+        shippingSameAsBilling:
+          type: string
+          example: Y
+        shippingAddress1:
+          type: string
+          example: 2900 Westside Pkwy
+        shippingAddress2:
+          type: string
+          example: billingAddress2
+        shippingCity:
+          type: string
+          example: Alpharetta
+        shippingState:
+          type: string
+          example: GA
+        shippingZipCode:
+          type: string
+          example: 30004
+        cellPhone:
+          type: string
+          example: 68459213545
+        tmxSessionId:
+          example: 550e8400-e29b-41d4-a716-446655440000
+    profileUpdateResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseDescription:
+          type: string
+          example: Approval
+        responseTimeStamp:
+          type: string
+          example: 2024-04-12 05:48:32.430000+00:00
+    UserCredentialsResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: 0
+        responseDescription:
+          type: string
+          example: Approval
+        responseTimeStamp:
+          type: string
+          example: 2024-04-12 05:48:32.430000+00:00
+        showOptions:
+          $ref: '#/components/schemas/ShowOptionsResponse'
+    ShowOptionsResponse:
+      type: object
+      properties:
+        showOptin:
+          type: string
+          example: N
+        showEconsent:
+          type: string
+          example: Y
+    CommunicationPreferencesRequest:
+      type: object
+      properties:
+        emailAddress:
+          type: string
+          example: test@gmail.com
+        confirmEmailAddress:
+          type: string
+          example: test@gmail.com
+        CommunicationPreferences:
+          type: object
+          example: {}
+    CommunicationPreferenceList:
+      type: array
+      items:
+        oneOf:
+        - $ref: '#/components/schemas/HelpfulTips'
+        - $ref: '#/components/schemas/Offers'
+        - $ref: '#/components/schemas/Surveys'
+        - $ref: '#/components/schemas/eConsent'
+    HelpfulTips:
+      type: object
+      properties:
+        description:
+          type: string
+          example: Helpful Tips
+        settingId:
+          type: string
+          example: 1
+        settingValue:
+          type: string
+          example: Y
+    eConsent:
+      type: object
+      properties:
+        Description:
+          type: string
+          example: eConsent
+        settingId:
+          type: string
+          example: 4
+        settingValue:
+          type: string
+          example: Y
+    Offers:
+      type: object
+      properties:
+        description:
+          type: string
+          example: Offers
+        settingId:
+          type: string
+          example: 2
+        settingValue:
+          type: string
+          example: Y
+    Surveys:
+      type: object
+      properties:
+        description:
+          type: string
+          example: Surveys
+        settingId:
+          type: string
+          example: 3
+        settingValue:
+          type: string
+          example: Y
+    successfulResponse:
+      type: object
+      properties:
+        responseCode:
+          type: string
+          example: '00'
+        responseDescription:
+          type: string
+          example: Success
+        responseTimeStamp:
+          type: string
+          example: 2024-04-12 05:48:32.430000+00:00

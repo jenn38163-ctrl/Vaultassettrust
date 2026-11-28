@@ -1,0 +1,293 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /channels/v1/DCHAlertHistory:
+    post:
+      tags:
+      - channels
+      summary: Get alert history from DCH for a given ClientID
+      description: 'The FindAlertHistoryFromDchService function enables you to get
+        the
+
+        alert history from DCH engine for 30 days for a given ClientID
+
+        The request can be made either with Affinity Number , account Number or
+
+        Account NTT number.
+
+        This fetches account numbers from affinity number using ACCOUNT_RELATIONSHIP
+        API.'
+      operationId: DCHAlertHistory_v1_channels
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FindAlertHistoryFromDchRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindAlertHistoryFromDchResponse'
+      deprecated: false
+      x-proxy-name: DCHAlertHistory
+      x-region:
+      - North America
+      x-display: channels
+      x-codegen-request-body-name: body
+  /channels/v1/findAlertHistoryFromDch:
+    post:
+      tags:
+      - channels
+      summary: Get alert history from DCH for a given ClientID
+      description: 'The FindAlertHistoryFromDchService function enables you to get
+        the
+
+        alert history from DCH engine for 30 days for a given ClientID
+
+        The request can be made either with Affinity Number , account Number or
+
+        Account NTT number.
+
+        This fetches account numbers from affinity number using ACCOUNT_RELATIONSHIP
+        API.'
+      operationId: findAlertHistoryFromDch_v1_channels
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FindAlertHistoryFromDchRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindAlertHistoryFromDchResponse'
+      deprecated: false
+      x-proxy-name: findAlertHistoryFromDch
+      x-region:
+      - North America
+      x-display: channels
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+    AlertHistoryMessage:
+      type: object
+      properties:
+        alertHistoryMessageIdentifier:
+          type: string
+        transactionIdentifier:
+          type: string
+        alertIdentifier:
+          type: string
+        alertTypeCode:
+          type: string
+        alertHistoryMessageReceivedTimestamp:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        alertHistoryMessageSentTimestamp:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:47Z'
+        alertHistoryMessageSubjectText:
+          type: string
+        communicationChannelCode:
+          type: string
+        communicationContactAddressText:
+          type: string
+        clientIdentifier:
+          type: string
+        systemIdentifier:
+          type: string
+        principalIdentifier:
+          type: string
+        agentIdentifier:
+          type: string
+        presentationInstrumentIdentifier:
+          type: string
+        presentationInstrumentNontransactingTokenIdentifier:
+          type: string
+        accountIdentifier:
+          type: string
+        accountNontransactingTokenIdentifier:
+          type: string
+    FindAlertHistoryFromDchRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        applicationName:
+          type: string
+          description: 'the source which calls the service. Example: ECS. Maps to
+            source in DCH /alert-history request'
+        clientIdentifier:
+          type: string
+          description: Mandatory field. The client identifier. Maps to client in DCH
+            /alert-history request.
+        accountAffinityIdentifier:
+          type: string
+          description: The affinity identifier. Pass if you need to get accounts for
+            this number from account relationships.
+        accountNontransactingTokenIdentifier:
+          type: string
+          description: Maps to searchValue - 'accountNumberDpi' in DCH request /alert-history
+        transactionIdentifier:
+          type: string
+          description: optional txID
+        searchStartTimestamp:
+          type: string
+          description: 'this is the startDate timeStamp of DCH alert-history Example:
+            "startDate": "2025-02-05T17:22:47.807Z"'
+        searchEndTimestamp:
+          type: string
+          description: 'this is the endDate timeStamp of DCH alert-history  Example:
+            "endDate": "2025-02-05T17:22:47.807Z"'
+        maximumRetrivalRecordCount:
+          type: integer
+          description: Maximum number of records to be retrieved. Maps to limitRecords
+            in DCH /alert-history request
+          format: int32
+    FindAlertHistoryFromDchResponse:
+      type: object
+      properties:
+        result:
+          type: array
+          description: Map with results of the operation per client from DCH  alert-history.
+          items:
+            $ref: '#/components/schemas/AlertHistoryMessage'
+        returnCode:
+          type: integer
+          description: returnCode from DCH alert-history.
+          format: int32
+        errorMessage:
+          type: string
+          description: errorMessage from DCH alert-history.
+x-original-swagger-version: '2.0'

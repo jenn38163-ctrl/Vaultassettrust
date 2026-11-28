@@ -1,0 +1,4413 @@
+openapi: 3.0.1
+info:
+  title: Gen3WebService
+  version: 1.0.2
+servers:
+- url: http://localhost:8080
+  description: Localhost server url
+tags:
+- name: Gen3WebService
+paths:
+  /v1/gen3/crossProgramRetailFundingExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                crossProgramRetailFundingExt:
+                  $ref: '#/components/schemas/crossProgramRetailFundingExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  crossProgramRetailFundingExtResponse:
+                    $ref: '#/components/schemas/crossProgramRetailFundingExtResponse'
+      x-proxy-name: crossProgramRetailFundingExt
+      x-display: Gen3WebService
+      operationId: crossProgramRetailFundingExt_n3_v1/g
+  /v1/gen3/crossProgramRetailFunding:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                crossProgramRetailFunding:
+                  $ref: '#/components/schemas/crossProgramRetailFunding'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  crossProgramRetailFundingResponse:
+                    $ref: '#/components/schemas/crossProgramRetailFundingResponse'
+      x-proxy-name: crossProgramRetailFunding
+      x-display: Gen3WebService
+      operationId: crossProgramRetailFunding_n3_v1/g
+  /v1/gen3/getTransactionDetails:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getTransactionDetails:
+                  $ref: '#/components/schemas/getTransactionDetails'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getTransactionDetailsResponse:
+                    $ref: '#/components/schemas/getTransactionDetailsResponse'
+      x-proxy-name: getTransactionDetails
+      x-display: Gen3WebService
+      operationId: getTransactionDetails_n3_v1/g
+  /v1/gen3/setDefaultFundingSource:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                setDefaultFundingSource:
+                  $ref: '#/components/schemas/setDefaultFundingSource'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setDefaultFundingSourceResponse:
+                    $ref: '#/components/schemas/setDefaultFundingSourceResponse'
+      x-proxy-name: setDefaultFundingSource
+      x-display: Gen3WebService
+      operationId: setDefaultFundingSource_n3_v1/g
+  /v1/gen3/getAccountDataExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getAccountDataExt:
+                  $ref: '#/components/schemas/getAccountDataExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getAccountDataExtResponse:
+                    $ref: '#/components/schemas/getAccountDataExtResponse'
+      x-proxy-name: getAccountDataExt
+      x-display: Gen3WebService
+      operationId: getAccountDataExt_n3_v1/g
+  /v1/gen3/createInstantIssueNowExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                createInstantIssueNowExt:
+                  $ref: '#/components/schemas/createInstantIssueNowExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  createInstantIssueNowExtResponse:
+                    $ref: '#/components/schemas/createInstantIssueNowExtResponse'
+      x-proxy-name: createInstantIssueNowExt
+      x-display: Gen3WebService
+      operationId: createInstantIssueNowExt_n3_v1/g
+  /v1/gen3/postTransAndFee:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                postTransAndFee:
+                  $ref: '#/components/schemas/postTransAndFee'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  postTransAndFeeResponse:
+                    $ref: '#/components/schemas/postTransAndFeeResponse'
+      x-proxy-name: postTransAndFee
+      x-display: Gen3WebService
+      operationId: postTransAndFee_n3_v1/g
+  /v1/gen3/getTransactionHistoryExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getTransactionHistoryExt:
+                  $ref: '#/components/schemas/getTransactionHistoryExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getTransactionHistoryExtResponse:
+                    $ref: '#/components/schemas/getTransactionHistoryExtResponse'
+      x-proxy-name: getTransactionHistoryExt
+      x-display: Gen3WebService
+      operationId: getTransactionHistoryExt_n3_v1/g
+  /v1/gen3/viewFundingSource:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                viewFundingSource:
+                  $ref: '#/components/schemas/viewFundingSource'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  viewFundingSourceResponse:
+                    $ref: '#/components/schemas/viewFundingSourceResponse'
+      x-proxy-name: viewFundingSource
+      x-display: Gen3WebService
+      operationId: viewFundingSource_n3_v1/g
+  /v1/gen3/createInstantIssueNowEncr:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                createInstantIssueNowEncr:
+                  $ref: '#/components/schemas/createInstantIssueNowEncr'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  createInstantIssueNowEncrResponse:
+                    $ref: '#/components/schemas/createInstantIssueNowEncrResponse'
+      x-proxy-name: createInstantIssueNowEncr
+      x-display: Gen3WebService
+      operationId: createInstantIssueNowEncr_n3_v1/g
+  /v1/gen3/authenticate:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                authenticate:
+                  $ref: '#/components/schemas/authenticate'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authenticateResponse:
+                    $ref: '#/components/schemas/authenticateResponse'
+      x-proxy-name: authenticate
+      x-display: Gen3WebService
+      operationId: authenticate_n3_v1/g
+  /v1/gen3/getAcctDataAndSSN:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getAcctDataAndSSN:
+                  $ref: '#/components/schemas/getAcctDataAndSSN'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getAcctDataAndSSNResponse:
+                    $ref: '#/components/schemas/getAcctDataAndSSNResponse'
+      x-proxy-name: getAcctDataAndSSN
+      x-display: Gen3WebService
+      operationId: getAcctDataAndSSN_n3_v1/g
+  /v1/gen3/getTransactionHistoryMobile:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getTransactionHistoryMobile:
+                  $ref: '#/components/schemas/getTransactionHistoryMobile'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getTransactionHistoryMobileResponse:
+                    $ref: '#/components/schemas/getTransactionHistoryMobileResponse'
+      x-proxy-name: getTransactionHistoryMobile
+      x-display: Gen3WebService
+      operationId: getTransactionHistoryMobile_n3_v1/g
+  /v1/gen3/retailReloadPreAuthExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                retailReloadPreAuthExt:
+                  $ref: '#/components/schemas/retailReloadPreAuthExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  retailReloadPreAuthExtResponse:
+                    $ref: '#/components/schemas/retailReloadPreAuthExtResponse'
+      x-proxy-name: retailReloadPreAuthExt
+      x-display: Gen3WebService
+      operationId: retailReloadPreAuthExt_n3_v1/g
+  /v1/gen3/lookupReferralCode:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lookupReferralCode:
+                  $ref: '#/components/schemas/lookupReferralCode'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lookupReferralCodeResponse:
+                    $ref: '#/components/schemas/lookupReferralCodeResponse'
+      x-proxy-name: lookupReferralCode
+      x-display: Gen3WebService
+      operationId: lookupReferralCode_n3_v1/g
+  /v1/gen3/getAccountData:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getAccountData:
+                  $ref: '#/components/schemas/getAccountData'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getAccountDataResponse:
+                    $ref: '#/components/schemas/getAccountDataResponse'
+      x-proxy-name: getAccountData
+      x-display: Gen3WebService
+      operationId: getAccountData_n3_v1/g
+  /v1/gen3/identityCheck:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identityCheck:
+                  $ref: '#/components/schemas/identityCheck'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  identityCheckResponse:
+                    $ref: '#/components/schemas/identityCheckResponse'
+      x-proxy-name: identityCheck
+      x-display: Gen3WebService
+      operationId: identityCheck_n3_v1/g
+  /v1/gen3/mnPay:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mnPay:
+                  $ref: '#/components/schemas/mnPay'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mnPayResponse:
+                    $ref: '#/components/schemas/mnPayResponse'
+      x-proxy-name: mnPay
+      x-display: Gen3WebService
+      operationId: mnPay_n3_v1/g
+  /v1/gen3/authenticateSecondaryCredentials:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                authenticateSecondaryCredentials:
+                  $ref: '#/components/schemas/authenticateSecondaryCredentials'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authenticateSecondaryCredentialsResponse:
+                    $ref: '#/components/schemas/authenticateSecondaryCredentialsResponse'
+      x-proxy-name: authenticateSecondaryCredentials
+      x-display: Gen3WebService
+      operationId: authenticateSecondaryCredentials_n3_v1/g
+  /v1/gen3/setAccountType:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                setAccountType:
+                  $ref: '#/components/schemas/setAccountType'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setAccountTypeResponse:
+                    $ref: '#/components/schemas/setAccountTypeResponse'
+      x-proxy-name: setAccountType
+      x-display: Gen3WebService
+      operationId: setAccountType_n3_v1/g
+  /v1/gen3/retailReloadReversalExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                retailReloadReversalExt:
+                  $ref: '#/components/schemas/retailReloadReversalExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  retailReloadReversalExtResponse:
+                    $ref: '#/components/schemas/retailReloadReversalExtResponse'
+      x-proxy-name: retailReloadReversalExt
+      x-display: Gen3WebService
+      operationId: retailReloadReversalExt_n3_v1/g
+  /v1/gen3/removeFundingSource:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                removeFundingSource:
+                  $ref: '#/components/schemas/removeFundingSource'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  removeFundingSourceResponse:
+                    $ref: '#/components/schemas/removeFundingSourceResponse'
+      x-proxy-name: removeFundingSource
+      x-display: Gen3WebService
+      operationId: removeFundingSource_n3_v1/g
+  /v1/gen3/getInstantIssueNowStatus:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getInstantIssueNowStatus:
+                  $ref: '#/components/schemas/getInstantIssueNowStatus'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getInstantIssueNowStatusResponse:
+                    $ref: '#/components/schemas/getInstantIssueNowStatusResponse'
+      x-proxy-name: getInstantIssueNowStatus
+      x-display: Gen3WebService
+      operationId: getInstantIssueNowStatus_n3_v1/g
+  /v1/gen3/createInstantIssueNowExtEncr:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                createInstantIssueNowExtEncr:
+                  $ref: '#/components/schemas/createInstantIssueNowExtEncr'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  createInstantIssueNowExtEncrResponse:
+                    $ref: '#/components/schemas/createInstantIssueNowExtEncrResponse'
+      x-proxy-name: createInstantIssueNowExtEncr
+      x-display: Gen3WebService
+      operationId: createInstantIssueNowExtEncr_n3_v1/g
+  /v1/gen3/enrollFundingSource:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enrollFundingSource:
+                  $ref: '#/components/schemas/enrollFundingSource'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  enrollFundingSourceResponse:
+                    $ref: '#/components/schemas/enrollFundingSourceResponse'
+      x-proxy-name: enrollFundingSource
+      x-display: Gen3WebService
+      operationId: enrollFundingSource_n3_v1/g
+  /v1/gen3/changeFundingSource:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                changeFundingSource:
+                  $ref: '#/components/schemas/changeFundingSource'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  changeFundingSourceResponse:
+                    $ref: '#/components/schemas/changeFundingSourceResponse'
+      x-proxy-name: changeFundingSource
+      x-display: Gen3WebService
+      operationId: changeFundingSource_n3_v1/g
+  /v1/gen3/identityCheckAnswers:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identityCheckAnswers:
+                  $ref: '#/components/schemas/identityCheckAnswers'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  identityCheckAnswersResponse:
+                    $ref: '#/components/schemas/identityCheckAnswersResponse'
+      x-proxy-name: identityCheckAnswers
+      x-display: Gen3WebService
+      operationId: identityCheckAnswers_n3_v1/g
+  /v1/gen3/createInstantIssueNow:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                createInstantIssueNow:
+                  $ref: '#/components/schemas/createInstantIssueNow'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  createInstantIssueNowResponse:
+                    $ref: '#/components/schemas/createInstantIssueNowResponse'
+      x-proxy-name: createInstantIssueNow
+      x-display: Gen3WebService
+      operationId: createInstantIssueNow_n3_v1/g
+  /v1/gen3/retailReloadExt:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                retailReloadExt:
+                  $ref: '#/components/schemas/retailReloadExt'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  retailReloadExtResponse:
+                    $ref: '#/components/schemas/retailReloadExtResponse'
+      x-proxy-name: retailReloadExt
+      x-display: Gen3WebService
+      operationId: retailReloadExt_n3_v1/g
+  /v1/gen3/getAccountDataLimited:
+    post:
+      tags:
+      - Gen3WebService
+      parameters:
+      - name: x-api-sourceipaddress
+        in: header
+        description: sourceIPAddress from which the request is coming(Ex - 10.135.52.75
+          for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceurl
+        in: header
+        description: Sourceurl for web or mobile.
+        required: false
+        schema:
+          type: string
+      - name: x-api-userid
+        in: header
+        description: API userID
+        required: false
+        schema:
+          type: string
+      - name: x-api-sourceid
+        in: header
+        description: sourceId from which the request is coming(Ex - 6 for mobile).
+        required: false
+        schema:
+          type: string
+      - name: x-auth-required
+        in: header
+        description: auth required flag(Ex - true / false).
+        required: false
+        schema:
+          type: string
+      - name: x-api-clientId
+        in: header
+        description: ClientId of the customer who wants to signIn.
+        required: false
+        schema:
+          type: string
+      - name: x-user-token
+        in: header
+        description: JWT token from apigee that will have personId
+        required: false
+        schema:
+          type: string
+      - name: x-api-requesttimestamp
+        in: header
+        description: request timestamp from apigee
+        required: false
+        schema:
+          type: string
+      - name: x-api-uuid
+        in: header
+        description: uuid for the request generated from UI(Ex - 550e8400-e29b-41d4-a716-446655440000
+          ).
+        required: false
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Supports only application/json
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                getAccountDataLimited:
+                  $ref: '#/components/schemas/getAccountDataLimited'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  getAccountDataLimitedResponse:
+                    $ref: '#/components/schemas/getAccountDataLimitedResponse'
+      x-proxy-name: getAccountDataLimited
+      x-display: Gen3WebService
+      operationId: getAccountDataLimited_n3_v1/g
+components:
+  schemas:
+    CreateInstantIssueNowExtResponse:
+      required:
+      - orderNumber
+      - programID
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          accountBalance:
+            type: number
+            format: float
+          acctNumber:
+            type: string
+          cardNumber:
+            type: string
+          expDate:
+            type: string
+            format: date-time
+          orderNumber:
+            type: integer
+            format: int64
+          programID:
+            type: integer
+            format: int64
+    AuthenticateResponse:
+      allOf:
+      - $ref: '#/components/schemas/AuthenticateResponseBase'
+      - type: object
+        properties:
+          accessToken:
+            type: string
+          customerServicePhoneNumber:
+            type: string
+          last4CardNum:
+            type: string
+          listOfAvailableFeatures:
+            $ref: '#/components/schemas/ArrayOf_xsd_string'
+          listOfSecAuthCredentials:
+            $ref: '#/components/schemas/ArrayOf_xsd_string'
+          secondaryAccessToken:
+            type: string
+          termsAndConditionUrl:
+            type: string
+          websiteURL:
+            type: string
+    SecondaryAuthenticateResponse:
+      allOf:
+      - $ref: '#/components/schemas/AuthenticateResponseBase'
+      - type: object
+        properties:
+          accessToken:
+            type: string
+          customerServicePhoneNumber:
+            type: string
+          last4CardNum:
+            type: string
+          listOfAvailableFeatures:
+            $ref: '#/components/schemas/ArrayOf_xsd_string'
+          termsAndConditionUrl:
+            type: string
+          websiteURL:
+            type: string
+    AuthenticateResponseBase:
+      type: object
+      properties:
+        auditNo:
+          type: string
+        responseCode:
+          type: string
+        responseDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        responseDescription:
+          type: string
+        traceID:
+          type: string
+    GetAccountDataExtResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          accountNumber:
+            type: string
+          accountReason:
+            type: string
+          accountStatus:
+            type: string
+          availableBalance:
+            type: string
+          cardExpDate:
+            type: string
+          cardNumber:
+            type: string
+          cardReason:
+            type: string
+          cardStatus:
+            type: string
+          city:
+            type: string
+          countryCode:
+            type: string
+          dayPhone:
+            type: string
+          dob:
+            type: string
+          eveningPhone:
+            type: string
+          firstName:
+            type: string
+          idCheckStatus:
+            type: string
+          lastName:
+            type: string
+          postalCode:
+            type: string
+          stateCode:
+            type: string
+          street1:
+            type: string
+          street2:
+            type: string
+    GetAccountDataLtdResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          accountStatus:
+            type: string
+          cardStatus:
+            type: string
+          dayPhone:
+            type: string
+          email:
+            type: string
+          eveningPhone:
+            type: string
+          firstName:
+            type: string
+          lastName:
+            type: string
+    FundingSource:
+      required:
+      - correlationID
+      type: object
+      properties:
+        authenticated:
+          type: string
+        cardAssociation:
+          type: string
+        city:
+          type: string
+        correlationID:
+          type: integer
+          format: int64
+        country:
+          type: string
+        customerNameOnAccount:
+          type: string
+        defaultFundingSource:
+          type: string
+        emailAddress:
+          type: string
+        expirationDate:
+          type: string
+        fundingSourceCardNum:
+          type: string
+        fundingSourceName:
+          type: string
+        fundingSourceType:
+          type: string
+        postalCode:
+          type: string
+        stateCode:
+          type: string
+        street1:
+          type: string
+        street2:
+          type: string
+        telephoneNumber:
+          type: string
+        telephoneType:
+          type: string
+    ViewFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          fundingSources:
+            $ref: '#/components/schemas/ArrayOf_tns3_FundingSource'
+    SetDefaultFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          csPhoneNumber:
+            type: string
+    SetAccountTypeResponse:
+      required:
+      - targetProgramID
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          targetProgramID:
+            type: integer
+            format: int64
+    ChangeFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          authenticated:
+            type: string
+          authenticationFailureReason:
+            type: string
+          correlationID:
+            type: string
+          csPhoneNumber:
+            type: string
+    RemoveFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          csPhoneNumber:
+            type: string
+    EnrollFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          authenticated:
+            type: string
+          authenticationFailureReason:
+            type: string
+          correlationID:
+            type: string
+          csPhoneNumber:
+            type: string
+    Gen3WSResponseBase:
+      type: object
+      properties:
+        auditNo:
+          type: string
+        responseCode:
+          type: string
+        responseDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        responseDesc:
+          type: string
+        traceId:
+          type: string
+    FDPSWsResponseBase:
+      type: object
+      properties:
+        auditNo:
+          type: string
+        responseCode:
+          type: string
+        responseDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        responseDesc:
+          type: string
+        traceId:
+          type: string
+    RetailReloadRespExt:
+      allOf:
+      - $ref: '#/components/schemas/POSWsRespBase'
+      - type: object
+        properties:
+          accountNum:
+            type: string
+          acctBalance:
+            type: number
+            format: float
+          fName:
+            type: string
+          lName:
+            type: string
+          zipCode:
+            type: string
+    RetailReloadPreAuthRespExt:
+      allOf:
+      - $ref: '#/components/schemas/POSWsRespBase'
+      - type: object
+        properties:
+          accountNum:
+            type: string
+          acctBalance:
+            type: number
+            format: float
+          fName:
+            type: string
+          lName:
+            type: string
+          zipCode:
+            type: string
+    POSWsRespBase:
+      allOf:
+      - $ref: '#/components/schemas/FDPSWsResponseBase'
+      - type: object
+        properties:
+          clientTransNum:
+            type: string
+          postDate:
+            type: string
+    RetailReloadReversalResp:
+      allOf:
+      - $ref: '#/components/schemas/POSWsRespBase'
+      - type: object
+    GetTransactionDetailsResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          getGyftTransactionDetailsResponse:
+            $ref: '#/components/schemas/ArrayOf_tns11_GetGyftTransactionDetailsResponse'
+    MobileResponseBase:
+      type: object
+      properties:
+        auditNo:
+          type: string
+        responseCode:
+          type: string
+        responseDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        responseDescription:
+          type: string
+    MNPayResponse:
+      required:
+      - transId
+      allOf:
+      - $ref: '#/components/schemas/MobileResponseBase'
+      - type: object
+        properties:
+          amount:
+            type: number
+            format: float
+          transId:
+            type: integer
+            format: int64
+    GetGyftTransactionDetailsResponse:
+      required:
+      - purchaseTransId
+      - reversalTransId
+      type: object
+      properties:
+        merchantTransDate:
+          type: string
+        purchaseTransDate:
+          type: string
+        purchaseTransDesc:
+          type: string
+        purchaseTransId:
+          type: integer
+          format: int64
+        reversalTransDate:
+          type: string
+        reversalTransDesc:
+          type: string
+        reversalTransId:
+          type: integer
+          format: int64
+        transAmount:
+          type: number
+          format: float
+    ViewCrossProgramRetailFundingExtSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/POSWsRespBase'
+      - type: object
+        properties:
+          transId:
+            type: string
+    ViewCrossProgramRetailFundingSourceResponse:
+      allOf:
+      - $ref: '#/components/schemas/POSWsRespBase'
+      - type: object
+    ArrayOf_tns3_FundingSource:
+      type: object
+      properties:
+        item:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundingSource'
+    ArrayOf_xsd_string:
+      type: object
+      properties:
+        item:
+          type: array
+          items:
+            type: string
+    ArrayOf_tns11_GetGyftTransactionDetailsResponse:
+      type: object
+      properties:
+        item:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetGyftTransactionDetailsResponse'
+    enrollFundingSource:
+      required:
+      - fundingSourceRequest
+      type: object
+      properties:
+        fundingSourceRequest:
+          $ref: '#/components/schemas/EnrollFundingSourceReq'
+    changeFundingSourceResponse:
+      required:
+      - changeFundingSourceReturn
+      type: object
+      properties:
+        changeFundingSourceReturn:
+          type: object
+          example: {}
+    retailReloadExtResponse:
+      required:
+      - retailReloadExtReturn
+      type: object
+      properties:
+        retailReloadExtReturn:
+          type: object
+          example: {}
+    authenticateResponse:
+      required:
+      - authenticateReturn
+      type: object
+      properties:
+        authenticateReturn:
+          type: object
+          example: {}
+    retailReloadPreAuthExtResponse:
+      required:
+      - retailReloadPreAuthExtReturn
+      type: object
+      properties:
+        retailReloadPreAuthExtReturn:
+          type: object
+          example: {}
+    getAccountData:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNum
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNum:
+          type: string
+    getInstantIssueNowStatus:
+      required:
+      - requestDate
+      - traceID
+      - locationID
+      - deviceID
+      - originalProgramID
+      - originalRequestDate
+      - originalTraceID
+      - voidRequested
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceID:
+          type: string
+        locationID:
+          type: string
+        deviceID:
+          type: string
+        originalProgramID:
+          type: string
+        originalRequestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        originalTraceID:
+          type: string
+        voidRequested:
+          type: string
+    authenticateSecondaryCredentials:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - secondaryAccessToken
+      - dateOfBirth
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        secondaryAccessToken:
+          type: string
+        dateOfBirth:
+          type: string
+    getAccountDataLimited:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNum
+      - cvv
+      - expDate
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNum:
+          type: string
+        cvv:
+          type: string
+        expDate:
+          type: string
+    postTransAndFee:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNumber
+      - transTypeId
+      - transAmount
+      - feeAmount
+      - alternateDescription
+      - preAuthRequested
+      - zipCodeValidationReq
+      - zipCode
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        transTypeId:
+          type: string
+        transAmount:
+          type: number
+          format: float
+        feeAmount:
+          type: number
+          format: float
+        alternateDescription:
+          type: string
+        preAuthRequested:
+          type: string
+        zipCodeValidationReq:
+          type: string
+        zipCode:
+          type: string
+    removeFundingSourceResponse:
+      required:
+      - removeFundingSourceReturn
+      type: object
+      properties:
+        removeFundingSourceReturn:
+          type: object
+          example: {}
+    identityCheckAnswers:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - cardNum
+      - accountNumber
+      - idologyIDNumber
+      - questionAnswers
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        idologyIDNumber:
+          type: string
+        questionAnswers:
+          $ref: '#/components/schemas/Map'
+    getInstantIssueNowStatusResponse:
+      required:
+      - getInstantIssueNowStatusReturn
+      type: object
+      properties:
+        getInstantIssueNowStatusReturn:
+          type: object
+          example: {}
+    retailReloadExt:
+      required:
+      - input
+      type: object
+      properties:
+        input:
+          type: object
+          example: {}
+    getAccountDataResponse:
+      required:
+      - getAccountDataReturn
+      type: object
+      properties:
+        getAccountDataReturn:
+          type: string
+    crossProgramRetailFundingExtResponse:
+      required:
+      - crossProgramRetailFundingExtReturn
+      type: object
+      properties:
+        crossProgramRetailFundingExtReturn:
+          type: object
+          example: {}
+    createInstantIssueNow:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - programId
+      - cardCount
+      - expDate
+      - loadAmount
+      - employerId
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        programId:
+          type: string
+        cardCount:
+          type: string
+        expDate:
+          type: string
+        loadAmount:
+          type: number
+          format: float
+        employerId:
+          type: string
+    lookupReferralCodeResponse:
+      required:
+      - lookupReferralCodeReturn
+      type: object
+      properties:
+        lookupReferralCodeReturn:
+          type: object
+          example: {}
+    setDefaultFundingSource:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - cardNum
+      - accountNumber
+      - correlationID
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        correlationID:
+          type: string
+    getAccountDataLimitedResponse:
+      required:
+      - getAccountDataLimitedReturn
+      type: object
+      properties:
+        getAccountDataLimitedReturn:
+          type: object
+          example: {}
+    getAcctDataAndSSN:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNum
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNum:
+          type: string
+    authenticateSecondaryCredentialsResponse:
+      required:
+      - authenticateSecondaryCredentialsReturn
+      type: object
+      properties:
+        authenticateSecondaryCredentialsReturn:
+          type: object
+          example: {}
+    getTransactionDetails:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - token
+      - refNumber
+      - requestDate
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        token:
+          type: string
+        refNumber:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+    setAccountType:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNum
+      - accountComments
+      - requestType
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNum:
+          type: string
+        accountComments:
+          type: string
+        requestType:
+          type: string
+    crossProgramRetailFunding:
+      required:
+      - clientTransNum
+      - deviceId
+      - locationId
+      - requestDate
+      - traceId
+      - alternateDesc
+      - amount
+      - cardHolderAccNumber
+      - corpFundingAcctNum
+      type: object
+      properties:
+        clientTransNum:
+          type: string
+        deviceId:
+          type: string
+        locationId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        alternateDesc:
+          type: string
+        amount:
+          type: number
+          format: float
+        cardHolderAccNumber:
+          type: string
+        corpFundingAcctNum:
+          type: string
+    identityCheck:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - cardNum
+      - accountNumber
+      - firstName
+      - lastName
+      - address
+      - city
+      - state
+      - zipCode
+      - ssn
+      - dob
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        ssn:
+          type: string
+        dob:
+          type: string
+    retailReloadReversalExtResponse:
+      required:
+      - retailReloadReversalExtReturn
+      type: object
+      properties:
+        retailReloadReversalExtReturn:
+          type: object
+          example: {}
+    identityCheckResponse:
+      required:
+      - identityCheckReturn
+      type: object
+      properties:
+        identityCheckReturn:
+          type: string
+    lookupReferralCode:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - referralCode
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        referralCode:
+          type: string
+    createInstantIssueNowEncr:
+      required:
+      - request
+      type: object
+      properties:
+        request:
+          type: string
+    enrollFundingSourceResponse:
+      required:
+      - enrollFundingSourceReturn
+      type: object
+      properties:
+        enrollFundingSourceReturn:
+          type: object
+          example: {}
+    getTransactionHistoryExt:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNumber
+      - accountNum
+      - beginDate
+      - endDate
+      - setNumber
+      - maxRecord
+      - clientTransNum
+      - transId
+      - transAmount
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNumber:
+          type: string
+        accountNum:
+          type: string
+        beginDate:
+          type: string
+        endDate:
+          type: string
+        setNumber:
+          type: string
+        maxRecord:
+          type: string
+        clientTransNum:
+          type: string
+        transId:
+          type: string
+        transAmount:
+          type: string
+    createInstantIssueNowExt:
+      required:
+      - requestDate
+      - traceID
+      - locationID
+      - deviceID
+      - programID
+      - cardDesignID
+      - expDate
+      - loadAmount
+      - embossingLine4
+      - shippingType
+      - useCardCarrier
+      - firstName
+      - lastName
+      - street1
+      - street2
+      - city
+      - stateCode
+      - postalCode
+      - countryCode
+      - emailAddress
+      - languageCode
+      - referralCode
+      - emailOptIn
+      - shippingStreet1
+      - shippingStreet2
+      - shippingCity
+      - shippingStateCode
+      - shippingPostalCode
+      - shippingCountryCode
+      - employerId
+      - memberId
+      - ssn
+      - dob
+      - phoneNumber
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceID:
+          type: string
+        locationID:
+          type: string
+        deviceID:
+          type: string
+        programID:
+          type: string
+        cardDesignID:
+          type: string
+        expDate:
+          type: string
+        loadAmount:
+          type: number
+          format: float
+        embossingLine4:
+          type: string
+        shippingType:
+          type: string
+        useCardCarrier:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        street1:
+          type: string
+        street2:
+          type: string
+        city:
+          type: string
+        stateCode:
+          type: string
+        postalCode:
+          type: string
+        countryCode:
+          type: string
+        emailAddress:
+          type: string
+        languageCode:
+          type: string
+        referralCode:
+          type: string
+        emailOptIn:
+          type: string
+        shippingStreet1:
+          type: string
+        shippingStreet2:
+          type: string
+        shippingCity:
+          type: string
+        shippingStateCode:
+          type: string
+        shippingPostalCode:
+          type: string
+        shippingCountryCode:
+          type: string
+        employerId:
+          type: string
+        memberId:
+          type: string
+        ssn:
+          type: string
+        dob:
+          type: string
+        phoneNumber:
+          type: string
+    getAcctDataAndSSNResponse:
+      required:
+      - getAcctDataAndSSNReturn
+      type: object
+      properties:
+        getAcctDataAndSSNReturn:
+          type: string
+    createInstantIssueNowExtEncrResponse:
+      required:
+      - createInstantIssueNowExtEncrReturn
+      type: object
+      properties:
+        createInstantIssueNowExtEncrReturn:
+          type: string
+    mnPay:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - token
+      - merchantId
+      - refNumber
+      - transTypeId
+      - transAmount
+      - transactionType
+      - transId
+      - addTransDesc
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        token:
+          type: string
+        merchantId:
+          type: string
+        refNumber:
+          type: string
+        transTypeId:
+          type: string
+        transAmount:
+          type: string
+        transactionType:
+          type: string
+        transId:
+          type: string
+        addTransDesc:
+          type: string
+    changeFundingSource:
+      required:
+      - changeFundingSourceReq
+      type: object
+      properties:
+        changeFundingSourceReq:
+          $ref: '#/components/schemas/ChangeFundingSourceReq'
+    createInstantIssueNowExtEncr:
+      required:
+      - request
+      type: object
+      properties:
+        request:
+          type: string
+    viewFundingSource:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - cardNum
+      - accountNumber
+      - correlationID
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        correlationID:
+          type: string
+    getAccountDataExtResponse:
+      required:
+      - getAccountDataExtReturn
+      type: object
+      properties:
+        getAccountDataExtReturn:
+          type: object
+          example: {}
+    mnPayResponse:
+      required:
+      - mnPayReturn
+      type: object
+      properties:
+        mnPayReturn:
+          type: object
+          example: {}
+    authenticate:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - userId
+      - password
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        userId:
+          type: string
+        password:
+          type: string
+    setAccountTypeResponse:
+      required:
+      - setAccountTypeReturn
+      type: object
+      properties:
+        setAccountTypeReturn:
+          type: object
+          example: {}
+    setDefaultFundingSourceResponse:
+      required:
+      - setDefaultFundingSourceReturn
+      type: object
+      properties:
+        setDefaultFundingSourceReturn:
+          type: object
+          example: {}
+    getTransactionDetailsResponse:
+      required:
+      - getTransactionDetailsReturn
+      type: object
+      properties:
+        getTransactionDetailsReturn:
+          type: object
+          example: {}
+    createInstantIssueNowEncrResponse:
+      required:
+      - createInstantIssueNowEncrReturn
+      type: object
+      properties:
+        createInstantIssueNowEncrReturn:
+          type: string
+    getAccountDataExt:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNum
+      - accountNum
+      - cvv
+      - expDate
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNum:
+          type: string
+        accountNum:
+          type: string
+        cvv:
+          type: string
+        expDate:
+          type: string
+    crossProgramRetailFundingResponse:
+      required:
+      - crossProgramRetailFundingReturn
+      type: object
+      properties:
+        crossProgramRetailFundingReturn:
+          type: object
+          example: {}
+    getTransactionHistoryExtResponse:
+      required:
+      - getTransactionHistoryExtReturn
+      type: object
+      properties:
+        getTransactionHistoryExtReturn:
+          type: string
+    getTransactionHistoryMobileResponse:
+      required:
+      - getTransactionHistoryMobileReturn
+      type: object
+      properties:
+        getTransactionHistoryMobileReturn:
+          type: string
+    createInstantIssueNowExtResponse:
+      required:
+      - createInstantIssueNowExtReturn
+      type: object
+      properties:
+        createInstantIssueNowExtReturn:
+          type: object
+          example: {}
+    crossProgramRetailFundingExt:
+      required:
+      - clientTransNum
+      - deviceId
+      - locationId
+      - requestDate
+      - traceId
+      - alternateDesc
+      - amount
+      - cardHolderAccNumber
+      - corpFundingAcctNum
+      - cardHolderCardNumber
+      type: object
+      properties:
+        clientTransNum:
+          type: string
+        deviceId:
+          type: string
+        locationId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        alternateDesc:
+          type: string
+        amount:
+          type: number
+          format: float
+        cardHolderAccNumber:
+          type: string
+        corpFundingAcctNum:
+          type: string
+        cardHolderCardNumber:
+          type: string
+    viewFundingSourceResponse:
+      required:
+      - viewFundingSourceReturn
+      type: object
+      properties:
+        viewFundingSourceReturn:
+          type: object
+          example: {}
+    removeFundingSource:
+      required:
+      - requestDate
+      - traceId
+      - locationId
+      - deviceId
+      - cardNum
+      - accountNumber
+      - correlationID
+      type: object
+      properties:
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceId:
+          type: string
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        cardNum:
+          type: string
+        accountNumber:
+          type: string
+        correlationID:
+          type: string
+    postTransAndFeeResponse:
+      required:
+      - postTransAndFeeReturn
+      type: object
+      properties:
+        postTransAndFeeReturn:
+          type: string
+    createInstantIssueNowResponse:
+      required:
+      - createInstantIssueNowReturn
+      type: object
+      properties:
+        createInstantIssueNowReturn:
+          type: string
+    retailReloadReversalExt:
+      required:
+      - input
+      type: object
+      properties:
+        input:
+          type: object
+          example: {}
+    retailReloadPreAuthExt:
+      required:
+      - input
+      type: object
+      properties:
+        input:
+          type: object
+          example: {}
+    identityCheckAnswersResponse:
+      required:
+      - identityCheckAnswersReturn
+      type: object
+      properties:
+        identityCheckAnswersReturn:
+          type: string
+    getTransactionHistoryMobile:
+      required:
+      - locationId
+      - deviceId
+      - traceId
+      - requestDate
+      - cardNumber
+      - accountNum
+      - accessToken
+      - beginDate
+      - endDate
+      - setNumber
+      - maxRecord
+      type: object
+      properties:
+        locationId:
+          type: string
+        deviceId:
+          type: string
+        traceId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        cardNumber:
+          type: string
+        accountNum:
+          type: string
+        accessToken:
+          type: string
+        beginDate:
+          type: string
+        endDate:
+          type: string
+        setNumber:
+          type: string
+        maxRecord:
+          type: string
+    GetInstantIssueStatusResponse:
+      required:
+      - orderNumber
+      - programID
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          accountBalance:
+            type: string
+          acctNum:
+            type: string
+          cardNum:
+            type: string
+          expDate:
+            type: string
+            format: date-time
+          orderNumber:
+            type: integer
+            format: int64
+          originalRequestResult:
+            type: string
+          originalResponseCode:
+            type: string
+          originalResponseDescription:
+            type: string
+          programID:
+            type: integer
+            format: int64
+    RetailReloadPreAuthRequest:
+      allOf:
+      - $ref: '#/components/schemas/PosRequest'
+      - type: object
+    RequestBase:
+      type: object
+      properties:
+        clientTransNum:
+          type: string
+        deviceId:
+          type: string
+        locationId:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        traceID:
+          type: string
+    RetailReloadRequest:
+      allOf:
+      - $ref: '#/components/schemas/PosRequest'
+      - type: object
+        properties:
+          waiveFee:
+            type: string
+    EnrollFundingSourceReq:
+      type: object
+      properties:
+        CVV:
+          type: string
+        SSN:
+          type: string
+        accountNumber:
+          type: string
+        authenticationRequested:
+          type: string
+        cardAssociation:
+          type: string
+        cardNum:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        customerNameOnAccount:
+          type: string
+        defaultFundingSource:
+          type: string
+        deviceId:
+          type: string
+        dob:
+          type: string
+        emailAddress:
+          type: string
+        expirationDate:
+          type: string
+        fundingSourceCardNum:
+          type: string
+        fundingSourceName:
+          type: string
+        locationId:
+          type: string
+        postalCode:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        stateCode:
+          type: string
+        street1:
+          type: string
+        street2:
+          type: string
+        telephoneNumber:
+          type: string
+        telephoneType:
+          type: string
+        traceId:
+          type: string
+    ChangeFundingSourceReq:
+      type: object
+      properties:
+        CVV:
+          type: string
+        SSN:
+          type: string
+        accountNumber:
+          type: string
+        cardAssociation:
+          type: string
+        cardNum:
+          type: string
+        city:
+          type: string
+        correlationId:
+          type: string
+        country:
+          type: string
+        customerNameOnAccount:
+          type: string
+        defaultFundingSource:
+          type: string
+        deviceId:
+          type: string
+        dob:
+          type: string
+        emailAddress:
+          type: string
+        expirationDate:
+          type: string
+        fundingSourceCardNum:
+          type: string
+        fundingSourceName:
+          type: string
+        locationId:
+          type: string
+        postalCode:
+          type: string
+        requestDate:
+          type: string
+          format: date-time
+          example: '2025-06-05T09:00:50Z'
+        stateCode:
+          type: string
+        street1:
+          type: string
+        street2:
+          type: string
+        telephoneNumber:
+          type: string
+        telephoneType:
+          type: string
+        traceId:
+          type: string
+    RetailReloadReversalRequest:
+      allOf:
+      - $ref: '#/components/schemas/PosRequest'
+      - type: object
+        properties:
+          ctnreversal:
+            type: string
+    PosRequest:
+      allOf:
+      - $ref: '#/components/schemas/RequestBase'
+      - type: object
+        properties:
+          acctNum:
+            type: string
+          amount:
+            type: number
+            format: float
+          cardNum:
+            type: string
+          locationCity:
+            type: string
+          locationState:
+            type: string
+          merchantName:
+            type: string
+    LookupReferralCodeResponse:
+      allOf:
+      - $ref: '#/components/schemas/Gen3WSResponseBase'
+      - type: object
+        properties:
+          acquisitionUrl:
+            type: string
+          errorResolutionURL:
+            type: string
+          errorResolutionURLSpanish:
+            type: string
+          feesUrl:
+            type: string
+          feesUrlSpanish:
+            type: string
+          offerDescription:
+            type: string
+          offerDescriptionSpanish:
+            type: string
+          offerName:
+            type: string
+          offerNameSpanish:
+            type: string
+          privacyUrl:
+            type: string
+          privacyUrlSpanish:
+            type: string
+          termConditionUrl:
+            type: string
+          termConditionUrlSpanish:
+            type: string
+    Map:
+      type: object
+      properties:
+        item:
+          type: array
+          items:
+            $ref: '#/components/schemas/mapItem'
+    mapItem:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: string

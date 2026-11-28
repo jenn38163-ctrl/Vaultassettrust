@@ -1,0 +1,331 @@
+openapi: 3.0.1
+info:
+  title: Contextual Messaging - CBES API
+  description: Explore Contextual Messaging - CBES TDI_GET_TRANSACTION_LIST API Documentation
+    - Due to YAML limitations, we are representing /perform.do?opId=TDI_GET_TRANSACTION_LIST&apiVersion=v2.0
+    as /perform.do?opId=TDI_GET_TRANSACTION_LIST&apiVersion=v2.0/opId-TDI_GET_TRANSACTION_LIST.
+  version: 26.0.4
+servers:
+- url: https://cat-alertcrtl-ext.fiservapps.com/fiserver/cbes/perform.do?opId=TDI_GET_TRANSACTION_LIST&apiVersion=v2.0
+tags:
+- name: Contextual Messaging
+  description: perform.do?opId=TDI_GET_TRANSACTION_LIST&apiVersion=v2.0
+paths:
+  /opId-TDI_GET_TRANSACTION_LIST:
+    post:
+      tags:
+      - Contextual Messaging
+      summary: Contextual Messaging TDI_GET_TRANSACTION_LIST API will be stateless.
+        CredentialBasedAuthenticationStrategy will be used for endpoint validation.
+        The API backend flow will be like existing GET_TRANSACTION_LIST API only the
+        request and response fields will change..
+      description: "Contextual Messaging Transaction Data with Enrichment API (Push\
+        \ and Pull both) provides the capability for financial institution (FI) to\
+        \ support their additional in-house use cases like e.g. data analytics, customer\
+        \ support, etc Pull API Transaction Data Intelligence (TDI) API in MCS will\
+        \ be wrapper on existing CBES GET_TRANSACTION_LIST API.  TDI request and response\
+        \ will be a subset of existing GET_TRANSACTION_LIST API. Push API TDI push\
+        \ notification will be driven by FI feature level. There will be no change\
+        \ in existing transaction notification. TDI_GET_TRANSACTION_LIST API will\
+        \ be stateless. CredentialBasedAuthenticationStrategy will be used for endpoint\
+        \ validation. The API backend flow will be like existing GET_TRANSACTION_LIST\
+        \ API only the request and response fields will change.<br><br> <b>Relates\
+        \ to:</b>\n\n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>Contextual Messaging\
+        \ API, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMSAPI/resource/CMSAPI.pdf\"\
+        > click here</a>.</div></blockquote>   <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>Contextual Messaging Service, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMS/resource/CMS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      parameters:
+      - name: username
+        in: header
+        description: Basic Auth Username, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: password
+        in: header
+        description: Basic Auth Password, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Request content type
+        schema:
+          type: string
+          default: application/json
+      - name: opId
+        in: header
+        description: Operation Id
+        schema:
+          type: string
+          default: TDI_GET_TRANSACTION_LIST
+      - name: apiVersion
+        in: header
+        description: apiVersion
+        schema:
+          type: string
+          default: v2.0
+      requestBody:
+        description: API is used to get history of alert messages. Note that the messages
+          will not match the exact notification message sent to the subscribers
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+      deprecated: false
+      x-proxy-name: TDI_GET_TRANSACTION_LIST
+      x-region:
+      - North America
+      x-display: TDI_GET_TRANSACTION_LIST
+      operationId: opId-TDI_GET_TRANSACTION_LIST__opId-TDI_GET_TRANSACTION_L
+components:
+  schemas:
+    Request:
+      type: object
+      required:
+      - subscriberReferenceId
+      - fiToken
+      - appToken
+      properties:
+        subscriberReferenceId:
+          type: string
+          description: Subscriber reference id
+          example: PMSIC0441
+        cardReferenceIds:
+          type: array
+          items:
+            type: string
+          description: The list of card reference ids which belong to the subscriberReferenceId,
+            If it is not provided, the default is to return the transactions for all
+            cards of this subscriber.
+          example:
+          - '123455'
+          - '123456'
+        transactionStartDate:
+          type: number
+          description: Unix time stamp in milliseconds for the start date/time of
+            the transaction list. It must be present if transactionEndDate is present.
+            If it is not provided, the default is to return transactions for the last
+            30 days.
+          example: '1682872160000'
+        transactionEndDate:
+          type: number
+          description: Unix time stamp in milliseconds for the end date/time of the
+            transaction list. It must be present if transactionStartDate is present.
+            If it is not provided, the default is to return transactions for the last
+            30 days.
+          example: '1682958560000'
+        fiToken:
+          type: string
+          description: Fi Token - unique number to identify an FI. This will be provided
+            by processor
+          example: unified
+        appToken:
+          type: string
+          description: Unique application endpoint identifier provided by FI or processor.
+            All APIs carry the appToken to identify the Mobile/Online Banking Server
+            endpoint
+          example: fdalertsapi
+    Response:
+      type: object
+      properties:
+        apiVersion:
+          type: string
+          description: API Version
+          example: v2.0
+        opId:
+          type: string
+          description: Operation ID
+          example: TDI_GET_TRANSACTION_LIST
+        responseDataList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseDataList'
+          description: Response Data List
+        responseStatus:
+          $ref: '#/components/schemas/ResponseStatus'
+    ResponseStatus:
+      type: object
+      properties:
+        messageCode:
+          type: string
+          description: Transaction search completed successfully
+          example: TXN_100
+        responseCode:
+          type: string
+          description: Response Code
+          example: '0'
+        operationTraceId:
+          type: string
+          description: Operation Trace Id for reference API
+          example: fbb373dfondotccf3c1optrc4ae2ccapibb4c9efa323538af-7-5-5
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+    AdditionalInfo:
+      type: object
+      properties:
+        FI_NAME:
+          type: string
+          description: FI Name
+          example: UNFCMPCF4
+        FI_CONTACT:
+          type: string
+          description: FI Contact
+          example: ''
+    Address:
+      type: object
+      properties:
+        streetAddress:
+          type: string
+          description: Merchant Street Address
+          example: 8701 Johnson Dr
+        city:
+          type: string
+          description: Merchant city
+          example: Merriam
+        state:
+          type: string
+          description: Merchant state
+          example: KS
+        postalCode:
+          type: string
+          description: Merchant postalCode
+          example: '66202'
+        country:
+          type: string
+          description: Merchant country
+          example: United States
+    Location:
+      type: object
+      properties:
+        latitude:
+          type: string
+          description: Merchant Street latitude
+          example: '39.021748'
+        longitude:
+          type: string
+          description: Merchant Street longitude
+          example: '-94.68742'
+    Merchant:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Merchant Name
+          example: Whole Foods
+        url:
+          type: string
+          description: Merchant URL
+          example: https://www.wholefoodsmarket.com
+        logoURL:
+          type: string
+          description: Merchant Logo URL
+          example: https://d2cb8y6unbbd1u.cloudfront.net/logo/ bd02e929-2cee-4c72-a0c8-2d780d82990f.png
+        phone:
+          type: string
+          description: Merchant Phone
+          example: '+19137899275'
+        hours:
+          type: object
+          description: Merchant Working hours
+          example:
+            Monday:
+            - - '8:00'
+              - '22:00'
+            Tuesday:
+            - - '8:00'
+              - '22:00'
+        address:
+          $ref: '#/components/schemas/Address'
+        location:
+          $ref: '#/components/schemas/Location'
+    EnrichmentData:
+      type: object
+      properties:
+        enrichmentStatus:
+          type: string
+          enum:
+          - MERCHANT_NAME_PARSED
+          - MERCHANT_NAME_STANDARDIZED
+          - MERCHANT_AND_STORE_RESOLVED
+          - MERCHANT_RESOLVED
+          description: Enrichment Status
+          example: MERCHANT_RESOLVED
+        merchant:
+          $ref: '#/components/schemas/Merchant'
+    ResponseDataList:
+      type: object
+      properties:
+        cardReferenceId:
+          type: string
+          description: Card Reference ID
+          example: '26039'
+        transactionReferenceId:
+          type: string
+          description: Transaction Reference ID
+          example: '32046'
+        amount:
+          type: number
+          description: Transaction amount
+          example: '-6.86'
+        mccCode:
+          type: string
+          description: Merchant category code
+          example: '5411'
+        merchantName:
+          type: string
+          description: Merchant Name
+          example: WHOLEFDS LGT 100 15980
+        transactionTime:
+          type: number
+          description: Transaction Time
+          example: '1682939887000'
+        terminalId:
+          type: string
+          description: Terminal Id
+          example: TRMID028
+        transactionTypeCode:
+          type: string
+          description: Transaction Type Code
+          example: cp
+        merchantTypeCode:
+          type: string
+          description: Merchant Type Code
+          example: GROCERIES
+        currencyCode:
+          type: string
+          description: Currency Code
+          example: '840'
+        networkTransactionId:
+          type: string
+          description: Network Transaction Id
+          example: '925385826826095'
+        acquirerId:
+          type: string
+          description: Acquirer Id
+          example: '401214'
+        enrichmentData:
+          $ref: '#/components/schemas/EnrichmentData'
+x-config:
+  tryItOut: true
+  tryItOutLogin:
+    enable: true
+    developerApps:
+      enable: false
+      requestHeaderName: x-apikey

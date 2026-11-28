@@ -1,0 +1,492 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /OperationsAndExecution/InstallmentLoans/CreateLoan:
+    post:
+      tags:
+      - installmentloans
+      summary: Create loan endpoint allows the creation of a new loan account on the
+        Fiserv platform. It sets up the loan amortization schedule and enables monetization.
+        The request includes details such as the loan specifications, transaction
+        details, and account information. The response provides the account and loan
+        details along with the amortization schedule.***Loan Director product required
+        as well as possible development, initial amortization schedule only.***
+      operationId: CreateLoan_ns_OperationsAndExecution/InstallmentLo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLoanRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateLoanResponse'
+      deprecated: false
+      x-proxy-name: CreateLoan
+      x-region:
+      - North America
+      x-display: installmentloans
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:45Z'
+    AddressDetails:
+      required:
+      - city
+      - state
+      - streetAddress
+      - zipCode
+      type: object
+      properties:
+        streetAddress:
+          type: string
+          description: Customer's street address
+          example: One Verizon Way
+        city:
+          type: string
+          description: Customer's city
+          example: Basking Ridge
+        state:
+          pattern: ^\s*|\w{2}
+          type: string
+          description: Customer's state
+          example: NJ
+        zipCode:
+          pattern: ^\s*|^.{5,10}$
+          type: string
+          description: Customer's zip code
+          example: '07920'
+    AmortizationScheduleField:
+      type: object
+      properties:
+        loanInstallmentStatus:
+          type: string
+          description: Status of Loan installment, one of - Blank, Billed, Suspended,Paid,
+            Closed
+          example: Billed
+          enum:
+          - PLANNED
+          - ACTIVE
+          - BILLED
+          - SUSPENDED
+          - PAID
+          - CLOSED
+        installmentNumber:
+          type: integer
+          description: Installment Number
+          format: int32
+          example: 1
+        cycleDate:
+          type: string
+          description: Date of the installment cycle, Length 8, format - yyyy-MM-dd
+          example: 2024-11-25
+        monthlyInstallment:
+          type: string
+          description: Monthly Installment Amount. Amount has an expected format of
+            9.99 and a maximum length of 14, including the decimal point.
+          example: '29.97'
+        monthlyPrincipal:
+          type: string
+          description: Monthly Principal Amount. Amount has an expected format of
+            9.99 and a maximum length of 14, including the decimal point.
+          example: '28.00'
+        monthlyInterest:
+          type: string
+          description: Monthly Interest Amount. Amount has an expected format of 9.99
+            and a maximum length of 14, including the decimal point.
+          example: '1.32'
+        startingPrincipalBalance:
+          type: string
+          description: Starting Principal Balance
+          example: '1000'
+        balanceAfterCycle:
+          type: string
+          description: Balance Amount after current cycle. Amount has an expected
+            format of 9.99 and a maximum length of 14, including the decimal point.
+          example: '1001.97'
+        balanceWithPayment:
+          type: string
+          description: Balance Amount after payment. Amount has an expected format
+            of 9.99 and a maximum length of 14, including the decimal point.
+          example: $971.58
+    CreateLoanAccountDetails:
+      type: object
+      properties:
+        accountId:
+          type: string
+          description: 16 digit account number
+          example: '0001123445667778'
+        timeZone:
+          type: string
+          description: Timezone of the create loan account received in the request
+          example: PT
+    CreateLoanDetails:
+      required:
+      - loanTermMonths
+      - openDateTime
+      - region
+      type: object
+      properties:
+        promotionId:
+          type: string
+          description: A valid promotion id as included in the loan catalog
+          example: VT360499
+        loanStatus:
+          type: string
+          description: One of - Active, Suspended, Reinstated, Cancelled, Paid, Charged-off.
+            Will be Active for new loans.
+          example: Active
+          enum:
+          - ACTIVE
+          - SUSPENDED
+          - REINSTATED
+          - CANCELLED
+          - PAID
+          - CHARGED_OFF
+        lastStatusUpdateDate:
+          type: string
+          description: 'Date of last status update date format: yyyy-MM-dd'
+          example: 2024-11-25
+        lastScheduleUpdateDate:
+          type: string
+          description: 'Date of last amortization schedule change(due to cycle code
+            change, paydown, paid etc), format: yyyy-MM-dd'
+          example: 2024-11-25
+        promotionAnnualInterestRate:
+          type: string
+          description: Rate of interest applied on the loan. Rate of interest has
+            an expected format of 9.99.
+          example: '4.99'
+        promotionPaymentFixedAmount:
+          type: string
+          description: Fixed monthly installment amount. Amount has an expected format
+            of 9.99 and a maximum length of 14, including the decimal point.
+          example: '29.97'
+        originalTransactionAmount:
+          type: string
+          description: Amount of transaction (principal) before interest/fees are
+            applied. Amount has an expected format of 9.99 and a maximum length of
+            14, including the decimal point.
+          example: '1000.00'
+        interestBalance:
+          type: string
+          description: Total Interest Balance for the loan. This is the total unpaid
+            interest balance as per the amortization schedule. Amount has an expected
+            format of 9.99 and a maximum length of 14, including the decimal point.
+          example: '3.42'
+        principalBalance:
+          type: string
+          description: Total Principal Balance. This is the outstanding principal
+            balance unpaid for the loan. Amount has an expected format of 9.99 and
+            a maximum length of 14, including the decimal point.
+          example: '1000.00'
+        totalBalance:
+          type: string
+          description: Total Balance = Principal + Interest. This is the buyout balance.
+            Amount has an expected format of 9.99 and a maximum length of 14, including
+            the decimal point.
+          example: '1103.42'
+        openDateTime:
+          type: string
+          description: 'Date time the loan account was opened, format: yyyy-MM-dd
+            hh:mm:ss'
+          example: 2024-12-25 10:25:24
+        region:
+          type: string
+          description: Region of the loan. Valid values - E1, P1, P4, E6
+          example: E1
+        loanTermMonths:
+          type: integer
+          description: Duration of the loan in months
+          format: int32
+        cycleCode:
+          type: integer
+          description: Billing cycle code for the loan
+          format: int32
+          example: 1
+        clientCustomLoanAttributes:
+          type: string
+          description: Client custom loan attributes, optional, max 512 characters.
+          example: QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVphYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NTY3ODkrQUJDREVGR0hJSktM
+    CreateLoanRequest:
+      required:
+      - customer
+      - loanDetails
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        customer:
+          $ref: '#/components/schemas/CustomerDetails'
+        loanDetails:
+          $ref: '#/components/schemas/RequestLoanDetails'
+    CreateLoanResponse:
+      required:
+      - accountDetails
+      - loanDetails
+      type: object
+      properties:
+        accountDetails:
+          $ref: '#/components/schemas/CreateLoanAccountDetails'
+        loanDetails:
+          $ref: '#/components/schemas/CreateLoanDetails'
+        amortizationSchedule:
+          type: array
+          description: Loan installment schedule for the tenured months as per promo
+            code.
+          items:
+            $ref: '#/components/schemas/AmortizationScheduleField'
+    CustomerDetails:
+      required:
+      - address
+      - name
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/CustomerNameDetails'
+        address:
+          $ref: '#/components/schemas/AddressDetails'
+    CustomerNameDetails:
+      required:
+      - firstName
+      - lastName
+      type: object
+      properties:
+        firstName:
+          type: string
+          description: Customer's first name
+          example: John
+        middleName:
+          type: string
+          description: Customer's middle name
+          example: William
+        lastName:
+          type: string
+          description: Customer's last name
+          example: Smith
+    RequestLoanDetails:
+      required:
+      - billingCycleCode
+      - firstInstallmentAmount
+      - firstInstallmentDate
+      - lastInstallmentAmount
+      - openDateTime
+      - originalTransactionAmount
+      - originalTransactionDateTime
+      - promotionId
+      - region
+      - timeZone
+      type: object
+      properties:
+        promotionId:
+          type: string
+          description: A valid promotion id as included in the loan catalog
+          example: VT360499
+        openDateTime:
+          type: string
+          description: 'Date opened, format: yyyy-MM-dd hh:mm:ss. openDateTime must
+            be either up to 365 days in the past or current date or 1 day in future'
+          example: 2024-12-15 12:24:02
+        timeZone:
+          pattern: ^\s*|(PT|MT|CT|ET)$
+          type: string
+          description: Timezone of the create loan account received in the request.
+            Valid values - PT, MT, CT, ET
+          example: PT
+        billingCycleCode:
+          maximum: 31
+          minimum: 1
+          type: integer
+          description: Billing Cycle Code which determines the day the loan cycles/generates
+            interest
+          format: int32
+          example: 30
+        originalTransactionDateTime:
+          type: string
+          description: 'Date of the transaction, format: yyyy-MM-dd hh:mm:ss. originalTransactionDateTime
+            can be up to 365 days prior to current date, current date, or may be 1
+            day in the future based on time zone.'
+          example: 2024-12-15 10:42:16
+        originalTransactionAmount:
+          pattern: ^\s*|\d{1,11}\.\d{2}
+          type: string
+          description: Amount of transaction (principal) before interest/fees are
+            applied. Transaction amount has an expected format of 9.99 and a maximum
+            length of 14, including the decimal point.
+          example: '1000.00'
+        firstInstallmentDate:
+          type: string
+          description: 'Date of the first cycle/installment date. This date should
+            align with the associated cycle code, format: yyyy-MM-dd. May be up to
+            31 days in the future.'
+          example: 2024-12-25
+        firstInstallmentAmount:
+          pattern: ^\s*|\d{1,11}\.\d{2}
+          type: string
+          description: This is the first installment pay amount published as per the
+            offer promotion catalog. Value must match transaction amount from loan
+            catalog. Amount has an expected format of 9.99 and a maximum length of
+            14, including the decimal point.
+          example: '29.97'
+        lastInstallmentAmount:
+          pattern: ^\s*|\d{1,11}\.\d{2}
+          type: string
+          description: This is the last installment pay amount published as per the
+            offer promotion catalog. Value must match transaction amount from loan
+            catalog. Amount has an expected format of 9.99 and a maximum length of
+            14, including the decimal point.
+          example: '29.98'
+        requireAmortizationSchedule:
+          pattern: ^([yYnN])$
+          type: string
+          description: Flag identifying if the amortization schedule should be included
+            in the response. Valid values Y or N. If not populated, 'Y' will be set.
+            Default - 'Y'
+          example: Y
+        undoCancelFlag:
+          pattern: ^([yYnN])$
+          type: string
+          description: Flag that identifies if current request is to update an existing
+            account/amortization schedule with a new first installment date. If undoCancelFlag
+            is Y, amortization schedule must be in a "Cancelled" status. Default -
+            'N'.  *** Restricted use***
+          example: N
+        region:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: Region of the loan, not required, client defined 1 or 2 digit
+            alpha/numeric field.
+          example: E1
+        clientCustomLoanAttributes:
+          pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
+          type: string
+          description: Client custom loan attributes, optional, max 512 characters.
+          example: QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVphYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NTY3ODkrQUJDREVGR0hJSktM
+x-original-swagger-version: '2.0'

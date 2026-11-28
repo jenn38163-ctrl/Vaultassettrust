@@ -1,0 +1,250 @@
+openapi: 3.0.1
+info:
+  title: Contextual Messaging - CBES API
+  description: Explore Contextual Messaging - CBES REGISTER_VALID_USER API Documentation
+    -  Due to YAML limitations, we are representing /perform.do?opId=REGISTER_VALID_USER&apiVersion=v2.0
+    as /perform.do?opId=REGISTER_VALID_USER&apiVersion=v2.0/opId-REGISTER_VALID_USER.
+  version: 26.0.4
+servers:
+- url: https://cat-alertcrtl-ext.fiservapps.com/fiserver/cbes/perform.do?opId=REGISTER_VALID_USER&apiVersion=v2.0
+tags:
+- name: Contextual Messaging
+  description: perform.do?opId=REGISTER_VALID_USER&apiVersion=v2.0
+paths:
+  /opId-REGISTER_VALID_USER:
+    post:
+      tags:
+      - Contextual Messaging
+      summary: Contextual Messaging REGISTER_VALID_USER API is invoked by the Mobile/Online
+        Banking Server to register a new user  with the list of card numbers (or associated
+        account numbers/customer ids), or to update registration when the list of
+        card numbers changes
+      description: "Contextual Messaging REGISTER_VALID_USER API is invoked by the\
+        \ Mobile/Online Banking Server to register a new user with the list of card\
+        \ numbers (or associated account numbers/customer ids), or to update registration\
+        \ when the list of card numbers changes.  The card numbers (or associated\
+        \ account numbers/customer ids) provided can be either encrypted or in plain\
+        \ text. To exchange encrypted card numbers, the \u201CisEncrypted\u201D field\
+        \ needs to be set to TRUE. Mobile/Online Banking provider needs to follow\
+        \ encryption instructions as below. Ondot shares public key offline to encrypt\
+        \ card numbers.Mobile/Online Banking Server needs to encrypt all card numbers\
+        \ using the key shared by Ondot.  Once encrypted, all card numbers must be\
+        \ encoded as Base64.Encoded card numbers must be sent as part of cardList.If\
+        \ the above steps are not followed, the API call will result in responseCode=2,\
+        \ messageCode=REG_1057.Ondot recommends initially starting the integration\
+        \ without encryption for testing/debugging purposes, and then adding encryption\
+        \ after functional validation of the API.Below are the request and response\
+        \ parameters for the API apart from the Common parameters covered earlier\
+        \ in the document.\n<br><br> <b>NOTE:</b> <br><br> <b> DELETE_CARDS_RVU -\
+        \ Supports targeted deletion of tokens/cards using delete flags (deleteRegistrationTokens\
+        \ and deleteAllRegistrationTokens) in the request body.</b> <BR/> <BR/> If\
+        \ deleteRegistrationTokens is set to true, it deletes mentioned card under\
+        \ cardList/registrationTokenList and drops other existing card numbers for\
+        \ the user.If set to false/null, API behaves normally.Default is FALSE.This\
+        \ cannot be set to true along with additionalRegistrationTokens as true.This\
+        \ takes effect only if cardList/registrationTokenList is not empty. <BR/>\
+        \ <BR/> If deleteAllRegistrationTokens is set to true, it deletes all provisioned\
+        \ cards.Default is false. This takes effect only if / registrationTokenList\
+        \ is empty <br><br> <b>Relates to:</b> <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>Contextual Messaging API, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMSAPI/resource/CMSAPI.pdf\"\
+        > click here</a>.</div></blockquote>   <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>Contextual Messaging Service, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/CMS/resource/CMS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      parameters:
+      - name: username
+        in: header
+        description: Basic Auth Username, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: password
+        in: header
+        description: Basic Auth Password, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Request content type
+        schema:
+          type: string
+          default: application/json
+      - name: opId
+        in: header
+        description: Operation Id
+        schema:
+          type: string
+          default: REGISTER_VALID_USER
+      - name: apiVersion
+        in: header
+        description: apiVersion
+        schema:
+          type: string
+          default: v2.0
+      requestBody:
+        description: To register a new user with the list of card numbers (or associated
+          account numbers/customer ids), or to update registration when the list of
+          card numbers changes.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+      deprecated: false
+      x-proxy-name: REGISTER_VALID_USER
+      x-region:
+      - North America
+      x-display: REGISTER_VALID_USER
+      operationId: opId-REGISTER_VALID_USER__opId-REGISTER_VALID_U
+components:
+  schemas:
+    Request:
+      type: object
+      required:
+      - registrationTokenList
+      - subscriberReferenceId
+      - fiToken
+      - appToken
+      properties:
+        registrationTokenList:
+          type: array
+          items:
+            type: string
+          example:
+          - '4530809999723898'
+        subscriberReferenceId:
+          type: string
+          description: Subscriber Reference ID
+          example: 3c7c5e13ondotd7a0sub41a9aac09eab2f9fa336-5-3-0-0
+        isEncrypted:
+          type: boolean
+          description: Defines whether the card numbers are encrypted. values are
+            True - encrypted or False - clear
+          example: 'false'
+        fiToken:
+          type: string
+          description: Fi Token - unique number to identify an FI. This will be provided
+            by processor
+          example: unified
+        additionalRegistrationTokens:
+          type: boolean
+          description: "Can be used to add cards/accounts without sending full list\
+            \ of cards. If set to TRUE, the cards sent will be added to the existing\
+            \ list. Setting this to TRUE will ensure the existing valid registered\
+            \ cards for that subscriber will remain in the subscriber\u2019s list.\
+            \ Default value is FALSE. When set to FALSE the user\u2019s existing list\
+            \ of cards will be replaced by the list sent in registrationtokenlist.\
+            \ This takes effect only if registrationTokenList is not empty be set\
+            \ to true along with additionalRegistrationTokens as true. This takes\
+            \ effect only if cardList/registrationTokenList is not empty."
+          example: 'false'
+        deleteRegistrationTokens:
+          type: boolean
+          description: If set to true, it deletes mentioned card under cardList/registrationTokenList
+            and drops other existing card numbers for the user. If set to false/null,
+            API behaves normally.Default is FALSE.This cannot be set to true along
+            with additionalRegistrationTokens as true. This takes effect only if cardList/registrationTokenList
+            is not empty.
+          example: 'false'
+        deleteAllRegistrationTokens:
+          type: boolean
+          description: If set to true, it deletes all provisioned cards.Default is
+            false. This takes effect only if / registrationTokenList is empty
+          example: 'false'
+        appToken:
+          type: string
+          description: Unique application endpoint identifier provided by FI or processor.
+            All APIs carry the appToken to identify the Mobile/Online Banking Server
+            endpoint
+          example: fdalertsapi
+        language:
+          type: string
+          description: Language
+          example: us-en
+    Response:
+      type: object
+      properties:
+        apiVersion:
+          type: string
+          description: API Version
+          example: v2.0
+        opId:
+          type: string
+          description: Operation ID
+          example: REGISTER_VALID_USER
+        responseDataList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseDataList'
+          description: Response Data List
+        responseStatus:
+          $ref: '#/components/schemas/ResponseStatus'
+    ResponseStatus:
+      type: object
+      properties:
+        messageCode:
+          type: string
+          description: Subscriber has been successfully created and cards provisioned.
+          example: REG_121
+        responseCode:
+          type: string
+          description: Response Code
+          example: '0'
+        operationTraceId:
+          type: string
+          description: Operation Trace Id for reference API
+          example: 36419497ondotcc761boptrc4602ccapib88089548e2ae1df-7-5-5
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+    AdditionalInfo:
+      type: object
+      properties:
+        APPLICATION_NAME:
+          type: string
+          description: Application Name
+          example: MConsole OBO App
+        FI_NAME:
+          type: string
+          description: FI Name
+          example: UNFCMPCF4
+        FI_CONTACT:
+          type: string
+          description: FI Contact
+          example: ''
+    ResponseDataList:
+      type: object
+      properties:
+        fiToken:
+          type: string
+          description: FI Token
+          example: UNFCMPCF4
+        subscriberReferenceId:
+          type: string
+          description: Subscriber Reference ID
+          example: 3c7c5e13ondotd7a0sub41a9aac09eab2f9fa336-5-3-0-0
+        operationCompleted:
+          type: boolean
+          description: operationCompleted
+          example: true
+x-config:
+  tryItOut: true
+  tryItOutLogin:
+    enable: true
+    developerApps:
+      enable: false
+      requestHeaderName: x-apikey

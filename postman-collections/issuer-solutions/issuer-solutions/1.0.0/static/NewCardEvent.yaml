@@ -1,0 +1,189 @@
+openapi: 3.0.1
+info:
+  title: Contextual Messaging - CBES API
+  description: Explore Contextual Messaging - CBES newCardEvent API Documentation
+    - https://cat-alertcrtl-ext.fiservapps.com/fiserver/newCardEvent/request.do.
+  version: 26.0.4
+servers:
+- url: https://cat-alertcrtl-ext.fiservapps.com/fiserver
+tags:
+- name: Contextual Messaging
+  description: newCardEvent/request.do
+paths:
+  /newCardEvent/request.do:
+    post:
+      tags:
+      - Contextual Messaging
+      summary: When there is a New Card registration in OPTIS, this new card event
+        is triggered and used to register the card in Mobile Card Services ApplicationMobile
+        Card Services Application. The Financial Institution (FI) has to be opted
+        in for this feature at the FI level in Mobile Card Services Application.
+      description: 'This API is used when there is a New Card Number registration
+        in OPTIS. The Financial Institution (FI) has to be opted in for this feature
+        at the FI level in Mobile Card Services Application.<br><br> <b>Relates to:</b>   <blockquote
+        style="border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:
+        3px; padding: 1em;" ><div>Contextual Messaging API, <a target="_blank" title="Click
+        to open in a new tab" href="https://documentation.fiserv.com/bundle/CMSAPI/resource/CMSAPI.pdf">
+        click here</a>.</div></blockquote>   <blockquote style="border-left: 0.375em
+        solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;"
+        ><div>Contextual Messaging Service, <a target="_blank" title="Click to open
+        in a new tab" href="https://documentation.fiserv.com/bundle/CMS/resource/CMS.pdf">
+        click here</a>.</div></blockquote>'
+      parameters:
+      - in: header
+        name: userName
+        description: Basic Auth Username shared between the FI/processor and the Mobile/Online
+          Banking Server.
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: password
+        description: Basic Auth Password shared between the FI/processor and the Mobile/Online
+          Banking Server.
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: Content-Type
+        description: Request content type
+        required: true
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        description: When there is a New Card Number registration in OPTIS.  The Financial
+          Institution (FI) has to be opted in for this feature at the FI level in
+          Mobile Card Services Application.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+      deprecated: false
+      x-proxy-name: newCardEvent
+      x-region:
+      - North America
+      x-display: newCardEvent
+      operationId: request.do_nt_newCardEv
+components:
+  schemas:
+    Request:
+      type: object
+      required:
+      - requestTime
+      - clientId
+      - clientApplicationName
+      - cardNumber
+      properties:
+        requestTime:
+          type: integer
+          description: Requested time for card replacement.
+          example: '02182025'
+        clientId:
+          type: string
+          description: Fiserv's identification value for the financial institution.
+          example: TC01
+        clientApplicationName:
+          type: string
+          description: Name of the application that is consuming the Web Service
+          example: Test Client
+        cardNumber:
+          type: number
+          description: Clear Full Credit/Debit Card Number 15 or 16 digits
+          example: ''
+    Response:
+      type: object
+      properties:
+        responseStatus:
+          $ref: '#/components/schemas/ResponseStatus'
+        csStatus:
+          $ref: '#/components/schemas/csStatus'
+        schemaVersion:
+          type: string
+          description: Version Number associated with the published web service schema.
+          example: V0201
+        clientId:
+          type: string
+          description: Fiserv's identification value for the financial institution.
+            Usually, this is known as the Routing & Transit (R & T) number.Mobile
+            Card Services Application will be provided the FI ID during the FI On-boarding
+            done via mConsole.
+          example: TC01
+        system:
+          type: string
+          description: Card Services platform associated to the paired clientId.
+          example: ''
+        clientVendorName:
+          type: string
+          description: Client vendor identifier. Entity that initiates the web service.
+            This may be who owns/produces the Client Application.
+          example: 'null'
+        clientAuditId:
+          type: string
+          description: Identifier provided to track user activities, preferably at
+            the granularity of the user level. Suggested values include a user identifier
+            from the source system which might prove helpful in troubleshooting.
+          example: ''
+        systemRecordIdentifier:
+          type: string
+          description: Version of the application calling this web service. This is
+            an optional field within the CS Standard Header.
+          example: 3+oRsN+BytvAgDgy6+4uBSyFtBr5QzGebrh5DgBofRA=
+        clientApplicationName:
+          type: string
+          description: Name of the application calling this web service.
+          example: ''
+        clientVersion:
+          type: string
+          description: Version of the application calling this web service.
+          example: v010
+    ResponseStatus:
+      type: object
+      properties:
+        messageCode:
+          type: string
+          description: Card Replacement request received and will get processed during
+            batch execution
+          example: NCE_100
+        message:
+          type: string
+          description: Event completed successfully
+          example: Event completed successfully.
+        responseCode:
+          type: string
+          description: Response Code
+          example: '2'
+        operationTraceId:
+          type: string
+          description: Operation Trace Id for reference API
+          example: 36419497ondotcc761boptrc4602ccapib88089548e2ae1df-7-5-5
+        additionalInfo:
+          type: string
+          description: additional Information
+          example: 'null'
+    csStatus:
+      type: object
+      properties:
+        statusDesc:
+          type: string
+          description: status message
+          example: Event completed successfully.
+        statusCode:
+          type: string
+          description: status code
+          example: WS_100
+x-config:
+  tryItOut: true
+  tryItOutLogin:
+    enable: true
+    developerApps:
+      enable: false
+      requestHeaderName: x-apikey

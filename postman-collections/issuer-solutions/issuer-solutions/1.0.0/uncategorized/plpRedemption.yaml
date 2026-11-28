@@ -1,0 +1,4352 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /plpRedemption/v1/cancelRedemptionOrder:
+    post:
+      tags:
+      - plpRedemption
+      summary: Cancel Redemption Order
+      description: 'Cancel a redemption for an account.
+
+        Required Fields: orderId
+
+        Optional Fields: accountId for the redemption.
+
+        ODS Calls: Add Memo - 1 call'
+      operationId: cancelRedemptionOrder_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRedemptionOrderRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedemptionOrderResponse'
+      deprecated: false
+      x-proxy-name: cancelRedemptionOrder
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/getRedeemedRewards:
+    post:
+      tags:
+      - plpRedemption
+      summary: Get Redeemed Rewards
+      operationId: getRedeemedRewards_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetRedeemedRewardsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetRedeemedRewardsResponse'
+      deprecated: false
+      x-proxy-name: getRedeemedRewards
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/getUnMaskedRedemptionDetailsInfo:
+    post:
+      tags:
+      - plpRedemption
+      summary: Unmask redemption Details info
+      description: 'This service orchestrates calls to decrypt voltage encrypted personal
+        identifier info.
+
+        Required Fields: common.accountId.
+
+        '
+      operationId: getUnMaskedRedemptionDetailsInfo_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetUnMaskedRedemptionDetailsInfoRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUnMaskedRedemptionDetailsInfoResponse'
+      deprecated: false
+      x-proxy-name: getUnMaskedRedemptionDetailsInfo
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/getUnMaskedRedemptionItemsInfo:
+    post:
+      tags:
+      - plpRedemption
+      summary: Unmask Redemption Items Info
+      description: 'This service orchestrates calls to decrypt voltage encrypted Redemption
+        Items Info.
+
+        Required Fields: common.accountId.'
+      operationId: getUnMaskedRedemptionItemsInfo_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetUnmaskRedemptionItemsInfoRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUnmaskRedemptionItemsInfoResponse'
+      deprecated: false
+      x-proxy-name: getUnMaskedRedemptionItemsInfo
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/isOrderCancellable:
+    post:
+      tags:
+      - plpRedemption
+      summary: IsOrderCancellable
+      description: 'The isOrderCancellable API determines if the redemption order
+        is allowed to cancel or not.
+
+        Required Fields: common.accountId or orderNumber.'
+      operationId: isOrderCancellable_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IsOrderCancellableRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IsOrderCancellableResponse'
+      deprecated: false
+      x-proxy-name: isOrderCancellable
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemCertificateBatch:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Certificate Batch
+      description: "Redeem points via certificate batch.\nRequired Fields: common.accountId\
+        \ or common.presentationId, certificateAmount, certificateIdentifier, changeMadeBy,\
+        \ processingDate.\nOptional Fields: loyaltyDistributionBucketIdentifier, rewardType\n\
+        ODS Calls:\n1. Get User Profile - 1 call\n2. Cap Fields (Online - Customer\
+        \ Inquiry, Offline - Customer Search) - 1 call\n3. Memo Add - 1 Call<br/>This\
+        \ service doesn't validate that the account has the rewards needed to fulfill\
+        \ the redemption. These \nredemptions have already been fulfilled. The request\
+        \ is to record the already fulfilled redemption."
+      operationId: redeemCertificateBatch_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CertificateBatchRedemptionRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemCertificateBatch
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemCharityDeposit:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Charity Deposit
+      description: 'Redeem points via charity deposit.
+
+        Required Fields: common.accountId or common.presentationId, amountToRedeem,
+        changeMadeBy, distributionBucketIdentifierloyaltyCharityTargetIdentifier.
+
+        Optional Fields: emailAddress, channel, rewardType, donatedBy, referenceInput
+
+        ODS Calls:
+
+        1. Get User Profile - 1 call
+
+        2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search) - 1 call
+
+        3. Memo Add - 1 Call'
+      operationId: redeemCharityDeposit_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemCharityDepositRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemCharityDeposit
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemCustomStore:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem custom store
+      description: 'Creates a custom store redemption.
+
+        Required Fields: common.accountId or common.presentationId, amountToRedeem.
+
+        ODS Calls:
+
+        1. Get User Profile - 1 call
+
+        2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search) - 1 call
+
+        3. Memo Add - 1 Call'
+      operationId: redeemCustomStore_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemCustomStoreRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemCustomStore
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemDirectDeposit:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Direct Deposit
+      description: 'Redeem points via direct deposit.
+
+        Required Fields: common.accountId or common.presentationId, accountNickname,
+        amountToRedeem, changeMadeBy, channel.
+
+        Optional Fields: emailAddress, rewardType, distributionBucketIdentifier.
+
+        ODS Calls:
+
+        1. Get User Profile - 1 call
+
+        2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search) - 1 call
+
+        3. Memo Add - 1 Call'
+      operationId: redeemDirectDeposit_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemDirectDepositRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemDirectDeposit
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemGiftPoints:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Gift Points
+      description: 'Redeem points by gifting to another account.
+
+        Required Fields: common.accountId or common.presentationId, amountToRedeem,
+        changeMadeBy, channel, distributionBucketIdentifier, giftedEmailAddress, giftedAccountNumber.
+
+        Optional Fields: emailAddress, channel, rewardType, giftMessage.
+
+        ODS Calls:
+
+        1. Get User Profile - 1 call
+
+        2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search) - 1 call
+
+        3. Memo Add - 1 Call'
+      operationId: redeemGiftPoints_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemGiftPointsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemGiftPoints
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemNoDistributionReward:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem No Distribution Reward
+      description: "Redeem No Distribution Reward.\nRequired Fields: common.accountId\
+        \ or common.presentationId, changeMadeBy, processingDate, channel, rewardType,\
+        \ rewardAmount, distributionBucketIdentifier. Optional Fields:\_offlineFiid.\n\
+        Note: Redemption available only when Redeem No Distribution functionality\
+        \ is enabled."
+      operationId: redeemNoDistributionReward_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemNoDistributionRewardRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemNoDistributionReward
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemPayWithPoints:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Pay With Points
+      description: "Creates the pay with points redemption.\nRequired Fields: common.accountId\
+        \ or common.presentationId, changeMadeBy, processingDate, channel, fulfillmentAgent,\
+        \ \ndistributionBucketIdentifier, redemptionAmount, industryTranId, transactionCode,\
+        \ transactionDate, transactionAmount, \nmerchantName, origPartnerid\nODS Calls:\n\
+        1. Get User Profile - 1 call\n2. Cap Fields (Online - Customer Inquiry, Offline\
+        \ - Customer Search) - 1 call\n3. Memo Add - 1 Call"
+      operationId: redeemPayWithPoints_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BaseRedeemPointsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemPayWithPoints
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemPurchaseEraser:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Purchase Eraser
+      description: 'Redeem purchase eraser.
+
+        Required Fields: common.accountId or common.presentationId, amountToRedeem,
+        changeMadeBy, channel, distributionBucketIdentifier, transactionsToErase.
+        Optional Fields: channel, emailAddress, rewardType, accountType, account,
+        nickname, routingNumber, accountOwner.
+
+        ODS Calls:
+
+        1. Get User Profile - 1 call
+
+        2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search) - 1 call
+
+        3. Memo Add - 1 Call'
+      operationId: redeemPurchaseEraser_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemPurchaseEraserRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemPurchaseEraser
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemRewards:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Rewards using points or dollars available in the distributionBucket.
+      operationId: redeemRewards_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedemptionOrderRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetRedeemedRewardsResponse'
+      deprecated: false
+      x-proxy-name: redeemRewards
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemStatementCredit:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Statement Credit - CADJREV RPC
+      description: "Redeem points via statement credit. Creates statement credit using\
+        \ CADJREV RPC.\nRequired Fields: common.accountId or common.presentationId,\
+        \ amountToRedeem,\_changeMadeBy, channel.\nOptional Fields:\_ batchPrefix,\
+        \ emailAddress, rewardType, distributionBucketIdentifier.\nODS Calls:\n1.\
+        \ Get User Profile - 1 call\n2. Cap Fields (Online - Customer Inquiry, Offline\
+        \ - Customer Search) - 1 call\n3. Memo Add - 1 Call"
+      operationId: redeemStatementCredit_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemStatementCreditRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemStatementCredit
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redeemStatementCreditBatch:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Statement Credit - NO CADJREV RPC
+      description: "Creates a statement credit redemption, but does not actually create\
+        \ statement credit using CADJREV RPC.\nRequired Fields: common.accountId or\
+        \ common.presentationId, changeMadeBy, processingDate, channel, statementCreditAmount,\
+        \ statementCreditIdentifier.\nOptional Fields: loyaltyDistributionBucketIdentifier,\
+        \ rewardType.\nODS Calls:\n1. Get User Profile - 1 call\n2. Cap Fields (Online\
+        \ - Customer Inquiry, Offline - Customer Search) - 1 call\n3. Memo Add - 1\
+        \ Call <br/>This service doesn't validate that the account has the rewards\
+        \ needed to fulfill the redemption. These \nredemptions have already been\
+        \ fulfilled. The request is to record the already fulfilled redemption. "
+      operationId: redeemStatementCreditBatch_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemStatementCreditBatchRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemPointsResponse'
+      deprecated: false
+      x-proxy-name: redeemStatementCreditBatch
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/redemptionOrder:
+    post:
+      tags:
+      - plpRedemption
+      summary: Redeem Points
+      description: "Redeem points for an account.\nRequired Fields: orderId, addressLine1,\
+        \ chanel, firstName, itemQuantity, lastName, orderDateTime, status, telephoneNumber,\
+        \ redemptionAmount, vendorId, vendorName, redemptionItems, redemptionItems.RedemptionItem.id,\
+        \ redemptionItems.RedemptionItem.quantity, redemptionItems.RedemptionItem.itemCost,\
+        \ redemptionItems.RedemptionItem.totalPointsAmount, redemptionItems.RedemptionItem.partnerFulfilStatus,\
+        \ redemptionItems.RedemptionItem.orderDetails.\nODS Calls:\n1. Get User Profile\
+        \ - 1 call\n2. Cap Fields (Online - Customer Inquiry, Offline - Customer Search)\
+        \ - 1 call\n3. Memo Add - 1 Call<br/>Redemptions types of Statement Credit\
+        \ Batch and Certificate Batch will not return the error \"Account does not\
+        \ \nhave enough points for this redemption\". These two types of redemptions\
+        \ will not validate that the account \nhas the rewards needed to fulfill the\
+        \ redemption. These redemptions have already been fulfilled. The request is\
+        \ \nto record the already fulfilled redemption. "
+      operationId: redemptionOrder_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedemptionOrder'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedemptionOrderResponse'
+      deprecated: false
+      x-proxy-name: redemptionOrder
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+  /plpRedemption/v1/updateRedemptionOrder:
+    post:
+      tags:
+      - plpRedemption
+      summary: Update redemption order item.
+      operationId: updateRedemptionOrder_v1_plpRedemption
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePayment'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetRedeemedRewardsResponse'
+      deprecated: false
+      x-proxy-name: updateRedemptionOrder
+      x-region:
+      - North America
+      x-display: plpRedemption
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+    ActivityInfo:
+      type: object
+      properties:
+        activityDate:
+          type: string
+          description: 'Activity date. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        activityName:
+          type: string
+          description: Activity name. Optional.
+        bookingCount:
+          type: integer
+          description: Booking count. Optional.
+          format: int32
+        location:
+          type: string
+          description: Location. Optional.
+        reservationId:
+          type: string
+          description: Reservation ID. Optional.
+    BaseRedeemPointsRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      - distributionBucketIdentifier
+      - merchantName
+      - processingDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: '1'
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '5'
+        distributionBucketIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: distributionBucketIdentifier
+          example: chpglPJt
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        processingDate:
+          type: string
+          description: Date the system process pay with points.
+          format: date
+          example: '2026-02-26'
+        origPartnerId:
+          type: string
+          description: PartnerID for which the paypoints redemption is made.
+        industryTranId:
+          type: string
+          description: Transaction  identifier by which the pay with points transaction
+            has been made.
+        transactionCode:
+          type: string
+          description: Type of transaction by which the pay with points has been made.
+        transactionDate:
+          type: string
+          description: Date the pay with points transaction been made.
+          format: date
+          example: '2026-02-26'
+        merchantName:
+          type: string
+          description: Name of the merchant where the pay with points been made.
+        transactionAmount:
+          type: number
+          description: Transaction Amount.
+    CancelRedemptionOrderRequest:
+      required:
+      - changeMadeBy
+      - channel
+      - orderId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          type: string
+          description: Name of agent or name of cardholder making the request
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        orderId:
+          maximum: 999999999999999
+          type: integer
+          description: OrderId returned when creating the redemption with service
+            redemptionOrder. Length 15.
+          format: int64
+          example: 999999999999999
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '2'
+        rejectCd:
+          type: string
+          description: Cancelled Redemption item Reject Code
+        rejectReason:
+          type: string
+          description: Cancelled Redemption item Reject Reason
+        totalNonPointsAmount:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Total non points to return to the account. Must be positive.
+            Length 15.
+        redeemGiftPoint:
+          type: boolean
+    Category:
+      required:
+      - categoryId
+      - categoryName
+      - categoryType
+      type: object
+      properties:
+        categoryId:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Unique ID of the category. Length 20.
+          example: fHQmmL9o3e6bPSG9JYzJ
+        categoryName:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of category.
+          example: b
+        categoryType:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Category type.
+          example: B
+    CertificateBatch:
+      required:
+      - certificateAmount
+      - certificateIdentifier
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for certificate batch. Length 15.
+          example: LZG356lnnBPRiIv
+        certificateIdentifier:
+          type: string
+          description: Certificate identifier.
+        certificateAmount:
+          type: number
+          description: Certificate amount.
+    CertificateBatchRedemptionRequest:
+      required:
+      - certificateAmount
+      - certificateIdentifier
+      - certificateRewardAmount
+      - changeMadeBy
+      - channel
+      - processingDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          type: string
+          description: Name of agent making request.
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        certificateRewardAmount:
+          type: number
+          description: Amount to redeem.
+        certificateAmount:
+          type: number
+          description: Amount of certificate issued.
+        processingDate:
+          type: string
+          description: Processing date. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        certificateIdentifier:
+          type: string
+          description: Certificate identifier.
+        loyaltyDistributionBucketIdentifier:
+          type: string
+          description: Unique identifier of distribution bucket to use. Will attempt
+            to find a valid bucket, if not provided.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '1'
+        reRun:
+          type: boolean
+          description: fulfillment job re-run
+        redeemGiftPoint:
+          type: boolean
+    CertificateInfo:
+      type: object
+      properties:
+        certificateIdentifier:
+          type: string
+          description: the certificate identifier.
+        certificateAmount:
+          type: number
+          description: the certificate amount.
+        realTimeRewardId:
+          type: string
+          description: the real-time reward ID.
+        issuedCertificateItems:
+          type: array
+          description: List of certificates issued from the certificate database.
+          items:
+            $ref: '#/components/schemas/IssuedCertificateItem'
+        outOfCertificateItems:
+          type: array
+          description: List of oops certificates to be issued when run out of certificates
+            in the certificate database.
+          items:
+            $ref: '#/components/schemas/OopsCertificateItem'
+    CertificateIssueProcessType:
+      type: object
+      properties:
+        code:
+          type: string
+        display:
+          type: string
+    CertificateIssueType:
+      type: object
+      properties:
+        code:
+          type: string
+        display:
+          type: string
+    CertificateItem:
+      type: object
+      properties:
+        issuedCertificateItems:
+          type: array
+          description: List of certificates issued from the certificate database.
+          items:
+            $ref: '#/components/schemas/IssuedCertificateItem'
+        outOfCertificateItems:
+          type: array
+          description: List of oops certificates to be issued when run out of certificates
+            in the certificate database.
+          items:
+            $ref: '#/components/schemas/OopsCertificateItem'
+    CharityDeposit:
+      required:
+      - account
+      - accountType
+      - charityName
+      - routingNumber
+      type: object
+      properties:
+        accountType:
+          pattern: CHECKING|SAVINGS
+          type: string
+          description: 'Type of account.
+
+            #### Valid Codes:
+
+            **CHECKING**,
+
+            **SAVINGS**.'
+          example: CHECKING
+        account:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Account number. Length 16.
+          example: m7964OgeTbpLTlTf
+        routingNumber:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Routing number. Length 9.
+          example: zWKMzqtEx
+        charityName:
+          type: string
+          description: Name of charity.
+        referenceInput:
+          type: string
+          description: Reference input value.
+        donatedBy:
+          type: string
+          description: Donation to be received in the name of.
+    ConfirmationInfo:
+      required:
+      - authorizationCode
+      - confirmationNumber
+      - returnCode
+      - settlementSubmissionDate
+      - totalAmount
+      type: object
+      properties:
+        confirmationNumber:
+          type: string
+          description: Unique number assigned by PayPoint for this payment.
+        totalAmount:
+          type: number
+          description: Payment value in dollars and cents.
+        settlementSubmissionDate:
+          type: string
+          description: Settlement Submission Date. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        authorizationCode:
+          type: string
+          description: Credit Card Processors Authorization Code when returnCode is
+            "Payment_Success".
+        returnCode:
+          type: string
+          description: Valid value Payment_Success.
+    CruiseInfo:
+      type: object
+      properties:
+        bookingCount:
+          type: integer
+          description: Booking count. Optional.
+          format: int32
+        cruiseLineName:
+          type: string
+          description: Cruise line name. Optional.
+        cruiseName:
+          type: string
+          description: Cruise name. Optional.
+        departureDate:
+          type: string
+          description: 'Departure date. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        departurePort:
+          type: string
+          description: Departure port. Optional.
+        endDestination:
+          type: string
+          description: End destination. Optional.
+        reservationId:
+          type: string
+          description: Reservation ID. Optional.
+        returnDate:
+          type: string
+          description: 'Return date. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+    CustomStore:
+      type: object
+      properties:
+        id:
+          type: string
+        supplierName:
+          type: string
+        supplierItemName:
+          type: string
+        supplierItemDescription:
+          type: string
+        categoryPath:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        quantity:
+          type: string
+        itemCost:
+          type: string
+        deliveryMethod:
+          type: string
+        partnerFulfillmentId:
+          type: string
+        partnerFulfilDateTime:
+          type: string
+        partnerFulfilStatus:
+          type: string
+        vendorId:
+          type: string
+        vendorName:
+          type: string
+    DepartureArrivalDetails:
+      required:
+      - airportCode
+      - airportName
+      - dateTime
+      - terminal
+      type: object
+      properties:
+        airportCode:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Airport code. Length 3.
+          example: HkN
+        airportName:
+          type: string
+          description: Airport name.
+        terminal:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Terminal. Length 25.
+          example: hd0eZZgQMofulUES92nNh7bJ3
+        dateTime:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Date and time. Length 25.
+          example: N7yyJ3LYOuBDCCxhs61fTobHN
+    DirectDeposit:
+      required:
+      - account
+      - accountOwner
+      - accountType
+      - id
+      - nickname
+      - routingNumber
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for direct deposit. Length 15.
+          example: CI6iHlOc5TJDHxr
+        accountType:
+          pattern: CHECKING|SAVINGS
+          type: string
+          description: 'Type of account.
+
+            #### Valid Codes:
+
+            **CHECKING**,
+
+            **SAVINGS**.'
+          example: SAVINGS
+        accountOwner:
+          maxLength: 26
+          minLength: 0
+          type: string
+          description: Name of account owner. Length 26.
+          example: 1Uy61L0ZGKIJ19hEk7SzxRlLlq
+        account:
+          maxLength: 17
+          minLength: 0
+          type: string
+          description: Account number. Length 17.
+          example: 3moDix9mCMJWaa1Rx
+        routingNumber:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Routing number. Length 9.
+          example: cD3VRvrw1
+        nickname:
+          type: string
+          description: Account nickname.
+        confirmationInfo:
+          $ref: '#/components/schemas/ConfirmationInfo'
+    DirectDepositInfo:
+      type: object
+      properties:
+        accountType:
+          type: string
+          description: the direct deposit account type.
+        accountOwner:
+          type: string
+          description: the account owner of the deposit account.
+        account:
+          type: string
+          description: the deposit account.
+        routingNumber:
+          type: string
+          description: the routing number of the deposit account.
+        nickname:
+          type: string
+          description: the nickname for the deposit account.
+        donatedBy:
+          type: string
+          description: the name of the person donating to the charity.
+    ElectronicDeliveryInfo:
+      required:
+      - gyftRedemptionUrl
+      - gyftTransactionId
+      type: object
+      properties:
+        gyftTransactionId:
+          maximum: 999999999999999
+          type: integer
+          description: Gyft transaction id. Length 15.
+          example: 999999999999999
+        gyftRedemptionUrl:
+          maxLength: 200
+          minLength: 0
+          type: string
+          description: Gyft redemption URL. Length 200.
+          example: ''
+    EventInfo:
+      required:
+      - bookingCount
+      - eventDateTime
+      - seats
+      - venueName
+      type: object
+      properties:
+        bookingCount:
+          type: integer
+          description: Number of tickets booked
+        eventDateTime:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Date and time. Length 40.
+          example: jdYS584l6LAFaeUBu1dfhX1BG0FGRoojPHKJWzTc
+        seats:
+          type: array
+          description: Seats booked
+          items:
+            type: string
+        venueName:
+          type: string
+          description: Name of venue.
+    Flight:
+      required:
+      - id
+      - itinerary
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for flight item. Length 15.
+          example: xxQ6yFJ52agJ7p1
+        itinerary:
+          $ref: '#/components/schemas/Itinerary'
+    FlightInfo:
+      type: object
+      properties:
+        airlinePassengerNameRecord:
+          type: string
+          description: Airline passenger name record. Optional.
+        bookingCount:
+          type: integer
+          description: Booking count. Optional.
+          format: int32
+        directionIndicator:
+          type: string
+          description: Direction indicator. Optional.
+        fareClass:
+          type: string
+          description: Fare class. Optional.
+        supplierPassengerNameRecord:
+          type: string
+          description: Supplier passenger name record. Optional.
+        flightLegs:
+          type: array
+          description: Flight legs. Optional.
+          items:
+            $ref: '#/components/schemas/FlightLeg'
+    FlightLeg:
+      type: object
+      properties:
+        arrivalAirportCode:
+          type: string
+          description: Arrival airport code. Optional
+        arrivalDateTime:
+          type: string
+          description: 'Arrival date time.. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        carrierName:
+          type: string
+          description: Carrier name. Optional.
+        departDateTime:
+          type: string
+          description: 'Depart date time.. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        departureAirportCode:
+          type: string
+          description: Departure airport code. Optional.
+        flightNumber:
+          type: string
+          description: Flight number. Optional.
+    GetRedeemedRewards:
+      type: object
+      properties:
+        orderId:
+          type: integer
+          description: Order id
+          format: int64
+        orderConfirmationId:
+          type: string
+          description: Order confirmation id
+        activityDateTime:
+          type: string
+          description: Activity date time.
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        activityDate:
+          type: string
+          description: Date the redemption was requested. Format mm/dd/yyyy.
+        postDate:
+          type: string
+          description: Processing date. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        activityCode:
+          type: string
+          description: Activity code.
+        activityCodeLabel:
+          type: string
+          description: Activity code label.
+        channel:
+          type: string
+          description: Channel.
+        firstName:
+          type: string
+          description: First name.
+        lastName:
+          type: string
+          description: First name.
+        addressLine1:
+          type: string
+          description: Address line1.
+        addressLine2:
+          type: string
+          description: Address line2.
+        addressLine3:
+          type: string
+          description: Address line3.
+        addressLine4:
+          type: string
+          description: Address line4.
+        city:
+          type: string
+          description: City.
+        state:
+          type: string
+          description: State.
+        zip:
+          type: string
+          description: Zip code.
+        country:
+          type: string
+          description: Country code.
+        emailAddress:
+          type: string
+          description: Email address.
+        companyName:
+          type: string
+          description: Name of the Company where the redemption fulfillment was sent.
+        vendorName:
+          type: string
+          description: Vendor name.
+        distributionBucketId:
+          type: string
+          description: Distribution bucket identifier.
+        totalRewardsRedeemed:
+          $ref: '#/components/schemas/PaymentAmount'
+        totalCustomerPayment:
+          $ref: '#/components/schemas/PaymentAmount'
+        fulfillmentAgent:
+          type: string
+          description: Fulfillment agent.
+        status:
+          type: string
+          description: RedemptionOrder status.
+        orderStatusName:
+          type: string
+          description: Order status name.
+        storeName:
+          type: string
+          description: Store name.
+        items:
+          type: array
+          description: Item details.
+          items:
+            $ref: '#/components/schemas/RedeemedItem'
+        orderPayments:
+          type: array
+          description: Order details.
+          items:
+            $ref: '#/components/schemas/OrderPayment'
+        telephoneNumber:
+          type: string
+          description: the telephone number associated with the redemption.
+        webPresentationId:
+          type: string
+          description: the Web presentation Id used with the redemption.
+        channelName:
+          type: string
+          description: name of the channel for the redemption. The valid values for
+            this field are "Agent Portal", "Loyalty Site", "Third-Party", "Batch",
+            "Client API", "PubSub", "Client BRU"
+        cardLast4:
+          type: string
+          description: the last 4 digits of the credit card used as payment on the
+            redemption
+    GetRedeemedRewardsRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        startDate:
+          type: string
+          description: 'Find orders starting at this date and time in milliseconds.
+            Valid format : YYYY-MM-DD hh:mm:ss'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        endDate:
+          type: string
+          description: 'Find orders ending at this date and time in milliseconds.
+            Valid format : YYYY-MM-DD hh:mm:ss'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        vendorId:
+          type: string
+          description: Vendor identifier.
+        storeId:
+          maximum: 999
+          minimum: 1
+          type: integer
+          format: int64
+          example: 905
+        redemptionOrderId:
+          type: integer
+          description: Redemption order id. Optional.
+        pageSize:
+          maximum: 100
+          minimum: 1
+          type: integer
+          description: The number of records to return per page. Default 25.
+          format: int32
+          example: 74
+        pageIndex:
+          minimum: 1
+          type: integer
+          description: Index number of the requested page of records. Default 1.
+          format: int32
+          example: 1
+        searchText:
+          type: string
+          description: Text to search for. Only the fields specified in the supplied
+            fieldsToSearch array will be searched. When searching Order Date, format
+            the date as MM/DD/YYYY
+        fieldsToSearch:
+          type: array
+          description: 'Fields to search for searchText.
+
+            ####Valid Fields:
+
+            **activityDate**,
+
+            **activityDateTime**,
+
+            **postDate**,
+
+            **orderId**,
+
+            **storeName**,
+
+            **activityCodeLabel**,
+
+            **orderStatusName**,
+
+            **rewardsTotal**.'
+          items:
+            type: string
+        sortBy:
+          type: string
+          description: "Field to sort by. \n####Valid Fields:\n**activityDateTime**,\n\
+            **postDate**,\n**orderId**,\n**storeName**,\n**activityCodeLabel**,\n\
+            **orderStatusName**,\n**rewardsTotal**."
+        sortDirection:
+          type: string
+          description: 'Direction to sort the activity history. Default is DESC.
+
+            #### Valid Codes:
+
+            **ASC** - Ascending,
+
+            **DESC** - Descending.'
+          enum:
+          - ASC
+          - DESC
+          example: DESC
+        activityCode:
+          type: string
+          description: activityCode to search for
+    GetRedeemedRewardsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        totalRedemptionsCount:
+          type: integer
+          description: The number of records to return per page.
+          format: int32
+        moreRedemptions:
+          type: string
+          description: Y/N - indicates if more redemption orders exist for the search
+            criteria.
+        pageIndex:
+          type: integer
+          description: Replay the selected page index.  When no pageIndex was provided,
+            this would default to 1
+          format: int32
+        orders:
+          type: array
+          description: Orders
+          items:
+            $ref: '#/components/schemas/GetRedeemedRewards'
+    GetUnMaskedRedemptionDetailsInfoRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        fulfillmentAgent:
+          type: string
+          description: Encrypted Fulfillment Agent.
+        purchaserEmail:
+          type: string
+          description: Encrypted Purchaser Email.
+        telephoneNumber:
+          type: string
+          description: Encrypted Telephone Number.
+        firstName:
+          type: string
+          description: Encrypted First Name.
+        lastName:
+          type: string
+          description: Encrypted Last Name.
+        companyName:
+          type: string
+          description: Encrypted companyName.
+        addressLine1:
+          type: string
+          description: Encrypted Address Line 1.
+        addressLine2:
+          type: string
+          description: Encrypted Address Line 2.
+        addressLine3:
+          type: string
+          description: Encrypted Address Line 3.
+        addressLine4:
+          type: string
+          description: Encrypted Address Line 4.
+        city:
+          type: string
+          description: Encrypted City.
+        state:
+          type: string
+          description: Encrypted State.
+        zipCode:
+          type: string
+          description: Encrypted Zip Code.
+        country:
+          type: string
+          description: Encrypted Country Code.
+        maskedFulfillmentAgent:
+          type: string
+          description: Encrypted Masked Fulfillment Agent.
+        maskedPurchaserEmail:
+          type: string
+          description: Encrypted Masked Purchaser Email.
+        maskedTelephoneNumber:
+          type: string
+          description: Encrypted Masked Telephone Number.
+        maskedFirstName:
+          type: string
+          description: Encrypted Masked First Name.
+        maskedLastName:
+          type: string
+          description: Encrypted Masked Last Name.
+        maskedCompanyName:
+          type: string
+          description: Encrypted Masked Company Name.
+        maskedAddressLine1:
+          type: string
+          description: Encrypted Masked Address Line 1.
+        maskedAddressLine2:
+          type: string
+          description: Encrypted Masked Address Line 2.
+        maskedAddressLine3:
+          type: string
+          description: Encrypted Masked Address Line 3.
+        maskedAddressLine4:
+          type: string
+          description: Encrypted Masked Address Line 4.
+        maskedCity:
+          type: string
+          description: Encrypted Masked City.
+        maskedState:
+          type: string
+          description: Encrypted Masked State.
+        maskedZipCode:
+          type: string
+          description: Encrypted Masked Zip Code.
+        maskedCountry:
+          type: string
+          description: Encrypted Masked Country Code.
+        redeemGiftPoint:
+          type: boolean
+    GetUnMaskedRedemptionDetailsInfoResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        fulfillmentAgent:
+          type: string
+          description: Decrypted Fulfillment Agent.
+        purchaserEmail:
+          type: string
+          description: Decrypted Purchaser Email.
+        telephoneNumber:
+          type: string
+          description: Decrypted Telephone Number.
+        firstName:
+          type: string
+          description: Decrypted First Name.
+        lastName:
+          type: string
+          description: Decrypted Last Name.
+        companyName:
+          type: string
+          description: Decrypted Company Name.
+        addressLine1:
+          type: string
+          description: Decrypted Address Line 1.
+        addressLine2:
+          type: string
+          description: Decrypted Address Line 2.
+        addressLine3:
+          type: string
+          description: Decrypted Address Line 3.
+        addressLine4:
+          type: string
+          description: Decrypted Address Line 4.
+        city:
+          type: string
+          description: Decrypted City.
+        state:
+          type: string
+          description: Decrypted State.
+        zipCode:
+          type: string
+          description: Decrypted Zip Code.
+        country:
+          type: string
+          description: Decrypted Country Code.
+    GetUnmaskRedemptionItemsInfoRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        digitalGiftCardLink:
+          type: string
+          description: Encrypted digital GiftCard Link.
+        receivingEmail:
+          type: string
+          description: Encrypted receiving Email.
+        receivingAccount:
+          type: string
+          description: Encrypted receiving Account.
+        certificateIdentifier:
+          type: string
+          description: Encrypted certificate Identifier.
+        certificatePin:
+          type: string
+          description: Encrypted certificate Pin.
+        routingNumber:
+          type: string
+          description: Encrypted routing Number.
+        account:
+          type: string
+          description: Encrypted account
+        partnerIdentificationNumber:
+          type: string
+          description: Encrypted partner Identification Number.
+        merchantNumber:
+          type: string
+          description: Encrypted merchant Number.
+        maskedDigitalGiftCardLink:
+          type: string
+          description: Encrypted digital GiftCard Link.
+        maskedReceivingEmail:
+          type: string
+          description: Encrypted receiving Email.
+        maskedReceivingAccount:
+          type: string
+          description: Encrypted receiving Account.
+        maskedCertificateIdentifier:
+          type: string
+          description: Encrypted certificate Identifier.
+        maskedCertificatePin:
+          type: string
+          description: Encrypted certificate Pin.
+        maskedRoutingNumber:
+          type: string
+          description: Encrypted routing Number.
+        maskedAccount:
+          type: string
+          description: Encrypted account
+        maskedPartnerIdentificationNumber:
+          type: string
+          description: Encrypted partner Identification Number.
+        maskedMerchantNumber:
+          type: string
+          description: Encrypted merchant Number.
+        redeemGiftPoint:
+          type: boolean
+    GetUnmaskRedemptionItemsInfoResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        digitalGiftCardLink:
+          type: string
+          description: Decrypted digital GiftCard Link.
+        receivingEmail:
+          type: string
+          description: Decrypted receiving Email.
+        receivingAccount:
+          type: string
+          description: Decrypted receiving Account.
+        certificateIdentifier:
+          type: string
+          description: Decrypted certificate Identifier.
+        certificatePin:
+          type: string
+          description: Decrypted certificate Pin.
+        routingNumber:
+          type: string
+          description: Decrypted routing Number.
+        account:
+          type: string
+          description: Decrypted account
+        partnerIdentificationNumber:
+          type: string
+          description: Decrypted partner Identification Number.
+        merchantNumber:
+          type: string
+          description: Decrypted merchant Number.
+    GiftCard:
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for gift card item. Length 15.
+          example: eLMmA94TnPHnAlA
+        electronicDeliveryInfo:
+          $ref: '#/components/schemas/ElectronicDeliveryInfo'
+    GiftCardInfo:
+      type: object
+      properties:
+        digitalGiftCardLink:
+          type: string
+          description: the link to the digital gift card.
+    GiftPoints:
+      required:
+      - id
+      - message
+      - receivingAccount
+      - receivingAccountDistributionBucketIdentifier
+      - receivingAccountHierarchyId
+      - receivingEmail
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for gift points. Length 15.
+          example: ymvr0LwADJpAS2N
+        receivingEmail:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Email address to receive the points. Length 50.
+          example: 5oKr85AUpfueQVIq6oxRWDEppqotfj8l3FED73mC370nYFIDVi
+        receivingAccount:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Account identifier to receive the points. Length 16.
+          example: tVGD6CqExbhURK3j
+        message:
+          maxLength: 200
+          minLength: 0
+          type: string
+          description: Message to send to the receiver. Length 200.
+          example: ''
+        receivingAccountHierarchyId:
+          type: integer
+          description: Account hierarchy identifier to receive the points.
+          format: int64
+        receivingAccountDistributionBucketIdentifier:
+          pattern: '[A-Z0-9]{8}'
+          type: string
+          description: Distribution bucket identifier to receive the points. Length
+            8.
+          example: 4XWJNTJJ
+    GiftPointsInfo:
+      type: object
+      properties:
+        receivingEmail:
+          type: string
+          description: the receiving email for the gifted rewards.
+        receivingAccount:
+          type: string
+          description: the receiving account for the gifted rewards.
+        message:
+          type: string
+          description: the message sent to the recipient of the gifted rewards.
+        receivingAccountDistributionBucketIdentifier:
+          type: string
+          description: the distribution bucket identifier of the recipient of the
+            gifted rewards.
+    Hotel:
+      required:
+      - hotel
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for hotel item. Length 15.
+          example: p0Trt2oCV7zeyZN
+        hotel:
+          $ref: '#/components/schemas/HotelInformation'
+    HotelInfo:
+      type: object
+      properties:
+        checkInDate:
+          type: string
+          description: 'Check in date. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        checkOutDate:
+          type: string
+          description: 'Check out date. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        hotelName:
+          type: string
+          description: Hotel name. Optional.
+        numberOfRooms:
+          type: integer
+          description: Number of rooms. Optional.
+          format: int32
+        reservationId:
+          type: string
+          description: Reservation ID. Optional.
+        hotelAddress:
+          type: string
+          description: 'Hotel Addresss. Optional.Max length 255.Format example: 1231
+            West Peachtree Street NE, Atlanta, GA 30309, US'
+        roomType:
+          type: string
+          description: 'Description of room. Optional. Max length 200. Format example:
+            Executive Suite, 1 Bedroom, Business Lounge Access, Oceanfront'
+    HotelInformation:
+      required:
+      - checkInDateTime
+      - checkOutDateTime
+      - location
+      - name
+      - nights
+      - phone
+      - rooms
+      type: object
+      properties:
+        name:
+          type: string
+          description: Hotel name.
+        phone:
+          type: string
+          description: Hotel phone number.
+        checkInDateTime:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Check in date and time. Length 25.
+          example: K8IDKW12VE0ORkzqgE8yKHKen
+        checkOutDateTime:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Check out date and time. Length 25.
+          example: zwx0kZK2WusPEoXWC0uKjpkPY
+        nights:
+          type: integer
+          description: Length of stay in nights.
+          format: int32
+        checkingInstructions:
+          type: string
+          description: Checking instructions.
+        location:
+          $ref: '#/components/schemas/Location'
+        rooms:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Room information.
+          items:
+            $ref: '#/components/schemas/Room'
+        alternateEmail:
+          type: string
+          description: Alternate email address.
+        specialCheckInInstructions:
+          type: string
+          description: Special check in instructions.
+    IsOrderCancellableRequest:
+      required:
+      - orderNumber
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        orderNumber:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: 'OrderId.
+
+            When it is provided it is the key to the redemption order (along with
+            account).
+
+            When not provided, PLP must generate a unique number and persist as the
+            Order Id.'
+          example: w
+        redeemGiftPoint:
+          type: boolean
+    IsOrderCancellableResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        orderNumber:
+          type: string
+          description: Order number provided on Request or when not provided, PLP
+            generated Order Id.
+        allowAgentCancellation:
+          type: boolean
+          description: AllowAgentCancellation
+    IssuedCertificateItem:
+      required:
+      - certificateAmount
+      - certificateDate
+      - certificateExpirationDate
+      - certificateIdentifier
+      type: object
+      properties:
+        certificateIdentifier:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: Certificate number from the certificate database. Max length
+            40.
+          example: 6ljPrYsdPEKRLRXgtjHnguJ8wndsFwRZURrqftho
+        certificateAmount:
+          type: number
+          description: Denomination of the certificate number.
+        certificateDate:
+          type: string
+          description: Issue date of the certificate number. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        certificateExpirationDate:
+          type: string
+          description: Expiration date of the certificate number. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        certificatePin:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Pin of the certificate number. Max length 4.
+          example: XXTi
+        certificateIssueType:
+          $ref: '#/components/schemas/CertificateIssueType'
+        certificateIssueProcessType:
+          $ref: '#/components/schemas/CertificateIssueProcessType'
+        payoutType:
+          $ref: '#/components/schemas/PayoutType'
+    Itinerary:
+      required:
+      - sectors
+      - travelers
+      type: object
+      properties:
+        additionalEmails:
+          maxLength: 254
+          minLength: 0
+          type: string
+          description: Additional email addresses. Length 254.
+          example: ''
+        travelers:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Travelers.
+          items:
+            $ref: '#/components/schemas/Traveler'
+        sectors:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Sectors.
+          items:
+            $ref: '#/components/schemas/Sector'
+    Location:
+      required:
+      - address1
+      type: object
+      properties:
+        address1:
+          type: string
+          description: Address line 1.
+        address2:
+          type: string
+          description: Address line 2.
+        city:
+          type: string
+          description: City.
+        region:
+          type: string
+          description: Region.
+        country:
+          type: string
+          description: Country.
+        postalCode:
+          type: string
+          description: Postal code.
+    Merchandise:
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for merchandise item. Length 15.
+          example: 9MSZx9BOrDBVgmE
+        manufacture:
+          type: string
+          description: Manufacture.
+        storeId:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Store identifier. Length 9.
+          example: oT8pt1LDu
+        storeName:
+          type: string
+          description: Store name.
+        storeAddressLine1:
+          type: string
+          description: Store address line 1.
+        storeAddressLine2:
+          type: string
+          description: Store address line 2.
+        storeAddressLine3:
+          type: string
+          description: Store address line 3.
+        storeAddressLine4:
+          type: string
+          description: Store address line 4.
+        storeCity:
+          type: string
+          description: Store city.
+        storeRegion:
+          type: string
+          description: Store region.
+        storePostalCode:
+          type: string
+          description: Store postal code.
+        storeCountry:
+          type: string
+          description: Store country.
+        storePhone:
+          type: string
+          description: Store phone number.
+        storeAddressLat:
+          type: string
+          description: Store address latitude.
+        storeAddressLon:
+          type: string
+          description: Store address longitude.
+        storeDailyHours:
+          type: array
+          description: Daily hours for store.
+          items:
+            $ref: '#/components/schemas/StoreDailyHours'
+    MerchandisePickupInfo:
+      type: object
+      properties:
+        storeName:
+          type: string
+          description: the name of the store to pick up the redemption item.
+        storeAddressLine1:
+          type: string
+          description: the address of the store to pick up the redemption item.
+        storeCity:
+          type: string
+          description: the city of the store to pick up the redemption item.
+        storePostalCode:
+          type: string
+          description: the postal code of the store to pick up the redemption item.
+        storeCountry:
+          type: string
+          description: the country of the store to pick up the redemption item.
+        storePhone:
+          type: string
+          description: the phone number of the store to pick up the redemption item.
+    Offline:
+      required:
+      - id
+      - offlineText
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for offline order details. Length 15.
+          example: klGk4qufraAqPrx
+        offlineText:
+          type: string
+          description: Offline order details text.
+    OnDemandCertificate:
+      required:
+      - certificateAmount
+      - certificateIdentifier
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for onDemand certificate. Length 15.
+          example: 5LPGfTEchni0Ysy
+        certificateIdentifier:
+          type: string
+          description: Certificate identifier.
+        certificateAmount:
+          type: number
+          description: Certificate amount.
+    OopsCertificateItem:
+      required:
+      - certificateAmount
+      - certificateCount
+      type: object
+      properties:
+        certificateAmount:
+          type: number
+          description: Denomination of the certificate number.
+        certificateCount:
+          type: integer
+          description: Count of the run out of certificates for each denomination.
+          format: int32
+    Order:
+      required:
+      - orderId
+      type: object
+      properties:
+        orderId:
+          type: integer
+          description: Identifier for the redemption order.
+          format: int64
+        confirmationId:
+          type: string
+          description: PLP generated confirmation identifier for the redemption order.
+    OrderDetails:
+      type: object
+      properties:
+        merchandise:
+          $ref: '#/components/schemas/Merchandise'
+        giftCard:
+          $ref: '#/components/schemas/GiftCard'
+        statementCredit:
+          $ref: '#/components/schemas/StatementCredit'
+        giftPoints:
+          $ref: '#/components/schemas/GiftPoints'
+        directDeposit:
+          $ref: '#/components/schemas/DirectDeposit'
+        offline:
+          $ref: '#/components/schemas/Offline'
+        statementCreditBatch:
+          $ref: '#/components/schemas/StatementCreditBatch'
+        certificateBatch:
+          $ref: '#/components/schemas/CertificateBatch'
+        onDemandCertificate:
+          $ref: '#/components/schemas/OnDemandCertificate'
+        travelInfo:
+          $ref: '#/components/schemas/TravelInfo'
+        realTimeReward:
+          $ref: '#/components/schemas/RealTimeReward'
+        charityDeposit:
+          $ref: '#/components/schemas/CharityDeposit'
+        purchaseEraser:
+          $ref: '#/components/schemas/PurchaseEraser'
+        eventInfo:
+          $ref: '#/components/schemas/EventInfo'
+        payWithPoints:
+          $ref: '#/components/schemas/PayWithPoints'
+        customStore:
+          $ref: '#/components/schemas/CustomStore'
+    OrderItemDetails:
+      type: object
+      properties:
+        statementCreditInfo:
+          $ref: '#/components/schemas/StatementCreditInfo'
+        pwpItemDetail:
+          $ref: '#/components/schemas/PwpItemDetail'
+        merchandisePickupInfo:
+          $ref: '#/components/schemas/MerchandisePickupInfo'
+        giftCardInfo:
+          $ref: '#/components/schemas/GiftCardInfo'
+        giftPointsInfo:
+          $ref: '#/components/schemas/GiftPointsInfo'
+        certificateInfo:
+          $ref: '#/components/schemas/CertificateInfo'
+        directDepositInfo:
+          $ref: '#/components/schemas/DirectDepositInfo'
+        payWithPointsTransactionInfo:
+          $ref: '#/components/schemas/PayWithPointsTransactionInfo'
+        purchaseEraserItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/PurchaseEraserItem'
+        cruiseInfo:
+          $ref: '#/components/schemas/CruiseInfo'
+        activityInfo:
+          $ref: '#/components/schemas/ActivityInfo'
+        hotelInfo:
+          $ref: '#/components/schemas/HotelInfo'
+        rentalCarInfo:
+          $ref: '#/components/schemas/RentalCarInfo'
+        flightInfo:
+          $ref: '#/components/schemas/FlightInfo'
+        pwpFee:
+          $ref: '#/components/schemas/PwpFee'
+        statementCredit:
+          $ref: '#/components/schemas/StatementCredit'
+        flight:
+          $ref: '#/components/schemas/Flight'
+        hotel:
+          $ref: '#/components/schemas/Hotel'
+        merchandise:
+          $ref: '#/components/schemas/Merchandise'
+        giftCard:
+          $ref: '#/components/schemas/GiftCard'
+        purchaseEraser:
+          $ref: '#/components/schemas/PurchaseEraser'
+        statementCreditBatch:
+          $ref: '#/components/schemas/StatementCreditBatch'
+        directDeposit:
+          $ref: '#/components/schemas/DirectDeposit'
+        charityDeposit:
+          $ref: '#/components/schemas/CharityDeposit'
+        giftPoints:
+          $ref: '#/components/schemas/GiftPoints'
+        customStore:
+          $ref: '#/components/schemas/CustomStore'
+        costPerPointCashBack:
+          type: number
+        certificateBatch:
+          $ref: '#/components/schemas/CertificateBatch'
+        payWithPoints:
+          $ref: '#/components/schemas/PayWithPoints'
+        offline:
+          $ref: '#/components/schemas/Offline'
+        travelInfo:
+          $ref: '#/components/schemas/TravelInfo'
+        eventInfo:
+          $ref: '#/components/schemas/EventInfo'
+    OrderPayment:
+      type: object
+      properties:
+        tenderType:
+          type: string
+          description: 'Type of Financial Activity..
+
+            #### Valid tender type:
+
+            **10** - Redemption,
+
+            **20** - Rewards Refund,**30** - Customer Card Payment,**40** - Customer
+            Card Refund.'
+        financialActivityAmount:
+          $ref: '#/components/schemas/PaymentAmount'
+        costPerPoint:
+          type: number
+          description: Cost per point.
+        pmtPostDate:
+          type: string
+          description: The posted date of the financial activity.
+          format: date
+          example: '2026-02-26'
+        dollarAmountOfRewards:
+          type: number
+          description: Used for tenderTypes - Redemption (10) & Rewards Refund (20).  The
+            dollar equivalent of the rewards used.
+        pmtActivityDateTime:
+          type: string
+          description: This is the date time of the financial activity.
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+    PayWithPoints:
+      type: object
+      properties:
+        id:
+          type: string
+        partnerIdentificationNumber:
+          type: string
+        industryTranId:
+          type: string
+        transactionCode:
+          type: string
+        transactionDate:
+          type: string
+          format: date
+          example: '2026-02-26'
+        merchantName:
+          type: string
+        rewardAmount:
+          type: number
+          format: double
+        transactionAmount:
+          type: number
+    PayWithPointsTransactionInfo:
+      type: object
+      properties:
+        partnerIdentificationNumber:
+          type: string
+          description: the PWP partner identification number for the transaction.
+        industryTranId:
+          type: string
+          description: the industry transaction ID for the PWP transaction.
+        transactionCode:
+          type: string
+          description: the transaction code for the PWP transaction.
+        transactionDate:
+          type: string
+          description: the Pay with Points transaction date.
+          format: date
+          example: '2026-02-26'
+        merchantName:
+          type: string
+          description: the merchant name for the transaction.
+        transactionAmount:
+          type: number
+          description: the amount of the transaction.
+    PaymentAmount:
+      required:
+      - amount
+      type: object
+      properties:
+        amount:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Amount
+        currency:
+          type: string
+          description: 'Currency.
+
+            #### Valid currency:
+
+            Points,
+
+            Dollars.'
+    PayoutType:
+      type: object
+      properties:
+        code:
+          type: string
+          description: "Payout Option set for Product Offering Real Time Rewards distribution\
+            \ types.\nValid Codes: \n0 - Daily File Only, 1 - Mainframe Payout Process."
+        display:
+          type: string
+          description: "Payout Option set for Product Offering Real Time Rewards distribution\
+            \ types.\nValid Codes: \n0 - Daily File Only, 1 - Mainframe Payout Process."
+      description: "Payout Option set for Product Offering Real Time Rewards distribution\
+        \ types.\nValid Codes: \n0 - Daily File Only, 1 - Mainframe Payout Process."
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    PurchaseEraser:
+      required:
+      - id
+      - purchaseEraserItems
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for purchase eraser. Length 15.
+          example: YYobFPB5I6RXWSq
+        cardNumberLastFour:
+          type: string
+          description: Last 4 digits of the card for purchase eraser.
+        accountType:
+          pattern: CHECKING|SAVINGS
+          type: string
+          description: 'Type of account.
+
+            #### Valid Codes:
+
+            **CHECKING**,
+
+            **SAVINGS**. Required if direct deposit eraser.'
+          example: CHECKING
+        accountOwner:
+          maxLength: 26
+          minLength: 0
+          type: string
+          description: Name of account owner. Length 26. Required if direct deposit
+            eraser.
+          example: XlgsMHXxV5IOaAM0KHvQkdR7iW
+        account:
+          maxLength: 17
+          minLength: 0
+          type: string
+          description: Account number. Length 17. Required if direct deposit eraser.
+          example: a0JO2DZ8xVOb6Naa4
+        routingNumber:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Routing number. Length 9. Required if direct deposit eraser.
+          example: oo6q5T82H
+        nickname:
+          type: string
+          description: Account nickname. Required if direct deposit eraser.
+        memberId:
+          type: string
+          description: Member Id of the card for purchase eraser.
+        displayName:
+          type: string
+          description: Display Name of the card for purchase eraser.
+        purchaseEraserItems:
+          type: array
+          description: List of purchase eraser items for purchase eraser.
+          items:
+            $ref: '#/components/schemas/PurchaseEraserItem'
+        confirmationInfo:
+          $ref: '#/components/schemas/ConfirmationInfo'
+    PurchaseEraserItem:
+      type: object
+      properties:
+        tranDate:
+          type: string
+          description: Date of transaction.
+        description:
+          type: string
+          description: Brief description of transaction.
+        type:
+          type: string
+          description: Type of transaction.
+        industryTransactionId:
+          type: string
+          description: Industry transaction identifier.
+        itemAmount:
+          type: number
+          description: Item amount.
+        rewardAmount:
+          type: number
+          description: Transaction value in dollars and cents.
+        rewardTotal:
+          type: number
+          description: Total points.
+        rebateRemainingAmount:
+          type: number
+          description: Rebate remaining amount.
+    PwpFee:
+      type: object
+      properties:
+        feeType:
+          type: string
+        feePercentage:
+          type: number
+        feeAmount:
+          type: number
+    PwpItemDetail:
+      type: object
+      properties:
+        merchantName:
+          type: string
+          description: Merchant name
+        merchantIdentifier:
+          type: string
+          description: Merchant identifier
+        partnerOriginUrl:
+          type: string
+          description: Partner origin url
+        partnerOrderId:
+          type: string
+          description: Partner order id
+        partnerTransactionId:
+          type: string
+          description: Partner txn id
+        balanceIdentifier:
+          type: string
+          description: Balance identifier
+        accountAccessUuid:
+          type: string
+          description: Account access uuid
+    RealTimeReward:
+      required:
+      - realTimeRewardId
+      type: object
+      properties:
+        realTimeRewardId:
+          type: string
+          description: Unique identifier for real time reward item. Length 22.
+        partnerIdentificationNumber:
+          maxLength: 17
+          minLength: 0
+          type: string
+          description: PartnerIdentificationNumber. Max length 17.
+          example: EuQOdUUlPsCCwZS3n
+        affinityNumber:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Affinity Number. Max length 16.
+          example: fBgNHg8esINzbbjo
+        electronicBillIndicator:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: eBill Indicator. Max length 1.
+          example: M
+        certificates:
+          $ref: '#/components/schemas/CertificateItem'
+    RedeemCharityDepositRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      - loyaltyCharityTargetIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: M
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '3'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        loyaltyCharityTargetIdentifier:
+          type: string
+          description: Unique identifier of the charity target.
+        donatedBy:
+          type: string
+          description: Donation to be received in the name of.
+        referenceInput:
+          type: string
+          description: 'Additional string data requested by charity like "Member Name,
+            Member account #".'
+    RedeemCustomStoreRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: N
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '1'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for gift points.
+          example: ZCLb1lKozoIvI2k
+        goodsId:
+          type: string
+          description: Goods Id.
+        lineNumber:
+          type: string
+          description: Line number.
+        supplierName:
+          type: string
+          description: Supplier name.
+        supplierItemName:
+          type: string
+          description: Supplier item name.
+        supplierItemDescription:
+          type: string
+          description: Supplier item description.
+        categoryPath:
+          type: array
+          description: Category path.
+          items:
+            $ref: '#/components/schemas/Category'
+        quantity:
+          type: string
+          description: Quantity.
+        deliveryMethod:
+          type: string
+          description: Delivery method.
+        partnerFulfillmentId:
+          type: string
+          description: Partner fulfillmentId.
+        partnerFulfilStatus:
+          type: string
+          description: Partner fulfilStatus.
+        partnerFulfilDateTime:
+          type: integer
+          description: Partner fulfilDateTime.
+        totalPointsAmount:
+          type: number
+          description: Total points amount.
+        costPerPointAmount:
+          type: number
+          description: Cost per points amount.
+        vendorId:
+          type: string
+          description: Vendor Id.
+        vendorName:
+          type: string
+          description: Vendor Name.
+        itemQuantity:
+          type: integer
+          description: Item quantity.
+          format: int32
+        itemTaxAmount:
+          type: number
+          description: Item tax amount.
+        itemRewardCost:
+          type: number
+          description: Item reward cost.
+        storeId:
+          type: integer
+          description: Store Id.
+          format: int64
+        totalNonPointsAmount:
+          type: number
+          description: Total non points amount.
+    RedeemDirectDepositRequest:
+      required:
+      - accountNickname
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: P
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '5'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        accountNickname:
+          type: string
+          description: Custom name by which the saved target DDA details are identified.
+    RedeemGiftPointsRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      - giftedAccountDistributionBucketIdentifier
+      - giftedAccountHierarchyId
+      - giftedAccountNumber
+      - giftedEmailAddress
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: '0'
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '4'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        giftedEmailAddress:
+          type: string
+          description: Email address to receive the gifted points.
+        giftedAccountNumber:
+          type: string
+          description: Account number points were gifted to.
+        giftedAccountHierarchyId:
+          type: integer
+          description: Hierarchy id of the giftedAccountNumber.
+          format: int64
+        giftedAccountDistributionBucketIdentifier:
+          type: string
+          description: Distribution bucket identifier that will receive the gifted
+            points.
+        giftMessage:
+          pattern: "^[a-zA-Z0-9\xC0-\xFF'{},:_=$%() ./-]*$"
+          type: string
+          description: Text message include in the email sent to the receiver of the
+            gifted points.
+          example: "M\xFF\xEF\xE5\xD54pIa\xFFoT\xCE\xCE\xE9\xF2Zlz\xF3\xEF\xEA\xF1\
+            k\xFCBt\xE1P:\xD0\xDD\xE4WCI\xE6AyjOc\xDF9E(\xF2\xED=$\xE6wC\xFD4\xD7\xDC\
+            \xF1w\xFBz\xF94I\xEB1\xFF\xC80\xCDPpeoGGCW\xFD/I8\xD6\xF3\xCCezlk\xC0\
+            v\xC7\xE4\xEB"
+    RedeemItem:
+      required:
+      - itemDollarUnitCost
+      - itemLineNumber
+      - itemQuantity
+      - itemRewardUnitCost
+      - itemUnitTaxAmount
+      type: object
+      properties:
+        itemLineNumber:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: Item line number. Length 3
+          format: int64
+          example: 528
+        itemGoodsId:
+          maxLength: 200
+          minLength: 0
+          type: string
+          description: Item goods identifier. Length 200.
+          example: ''
+        itemName:
+          type: string
+          description: Item name.
+        itemDescription:
+          type: string
+          description: Item description.
+        itemCategoryType:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Item category type.
+          example: '1'
+        itemQuantity:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: Item quantity.
+          format: int64
+          example: 438
+        itemDollarUnitCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Item dollar unit cost.
+        itemUnitTaxAmount:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Item unit tax amount.
+        itemRewardUnitCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Item Reward unit amount.
+        partnerFulfillmentId:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Partner fulfillment identifier.
+          example: 32Ts7HyJZjqsWbiTYDXzHDPnIfFZUpft7nvYdC3B
+        deliveryMethod:
+          type: string
+          description: delivery method.
+        itemDetails:
+          $ref: '#/components/schemas/OrderItemDetails'
+    RedeemNoDistributionRewardRequest:
+      required:
+      - changeMadeBy
+      - channel
+      - distributionBucketIdentifier
+      - rewardAmount
+      - rewardType
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          type: string
+          description: Name of agent or name of cardholder making the request
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        rewardType:
+          $ref: '#/components/schemas/RewardType'
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        processingDate:
+          type: string
+          description: Processing date. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL(1),\
+            \ CONSUMERSITE(2), THIRDPARTY(3), PLPBATCH(4), CLIENTAPI(5)."
+          example: '2'
+        rewardAmount:
+          type: number
+          description: Reward Amount to redeem.
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket.Redemption valid
+            only for distribution bucket types PT - Points and DR - Dollars
+        redeemGiftPoint:
+          type: boolean
+    RedeemPointsResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        orderNumber:
+          type: string
+          description: Order number for this redemption transaction.
+        confirmationId:
+          type: string
+          description: Order confirmation id for this redemption transaction.
+        remainingRewardsPoints:
+          type: number
+          description: Available points remaining after deducting the points redeemed,
+            decimal or integer.
+        giftedAccountNumber:
+          type: string
+          description: Gifted Account Number
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+        houseHold:
+          type: boolean
+        normalGiftAccount:
+          type: boolean
+    RedeemPurchaseEraserRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: '1'
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '2'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        transactionsToPartialRebate:
+          type: array
+          description: List of industryTransactions enabling partial redemption from
+            total rewards using purchase transactions selected by user to be erased.
+          items:
+            $ref: '#/components/schemas/transactionsToPartialRebate'
+        transactionsToErase:
+          type: array
+          description: List of industryTransactions from purchase transactions selected
+            by user to be erased.
+          items:
+            type: string
+        account:
+          type: string
+          description: Account number. Length 17.
+        accountType:
+          pattern: CHECKING|SAVINGS
+          type: string
+          description: 'Type of account.
+
+            #### Valid Codes:
+
+            **CHECKING**,
+
+            **SAVINGS**.'
+          example: CHECKING
+        accountOwner:
+          maxLength: 26
+          minLength: 0
+          type: string
+          description: Name of account owner. Length 26.
+          example: 3Ko0cor9DLpkDHeoEy2AEYol7Q
+        nickname:
+          type: string
+          description: Account nickname.
+        routingNumber:
+          type: string
+          description: Bank routing/transit number
+        memberId:
+          type: string
+          description: Member Id
+        displayName:
+          type: string
+          description: Display Name
+        cardNumberLastFour:
+          type: string
+          description: Card Last four number
+    RedeemStatementCreditBatchRequest:
+      required:
+      - changeMadeBy
+      - channel
+      - processingDate
+      - statementCreditAmount
+      - statementCreditIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          type: string
+          description: Batch job name.
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        processingDate:
+          type: string
+          description: Processing date.
+          format: date
+          example: '2026-02-26'
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '1'
+        statementCreditAmount:
+          type: number
+          description: Statement credit amount.
+        statementCreditIdentifier:
+          type: integer
+          description: Unique identifier for the statement credit redemption.
+        loyaltyDistributionBucketIdentifier:
+          type: string
+          description: Unique identifier of distribution bucket to use. Will attempt
+            to find a valid bucket, if not provided.
+        cashbackOnAt:
+          type: boolean
+          description: Flag for cash back on AT requests, false by default.
+        redeemGiftPoint:
+          type: boolean
+    RedeemStatementCreditRequest:
+      required:
+      - amountToRedeem
+      - changeMadeBy
+      - channel
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        changeMadeBy:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Name of agent or name of cardholder making the request.
+          example: U
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        itemCost:
+          maximum: 999999999999999
+          minimum: 0
+          type: number
+          description: Cost of item. Length 15.
+        orderId:
+          type: integer
+          description: orderId to send, in case the end client wish to provide orderId
+            for internal redemptions.
+          format: int64
+        amountToRedeem:
+          type: number
+          description: Amount to redeem, decimal or integer.
+        emailAddress:
+          type: string
+          description: Email address to send the redemption confirmation email to.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '5'
+        distributionBucketIdentifier:
+          type: string
+          description: Unique identifier for the distribution bucket, length = 8,
+            can be A-Z (uppercase) or 0-9.
+        costPerPointCashBack:
+          type: number
+          description: cash per point gift point requests, decimal or integer.
+        batchPrefix:
+          type: string
+          description: Batch prefix to use. Optional.
+        statementCreditIdentifier:
+          type: integer
+          description: Unique identifier for the statement credit redemption, integer.
+    RedeemedItem:
+      required:
+      - itemCategory
+      - itemCost
+      - itemDescription
+      - itemLineNumber
+      - itemName
+      - itemProcessingDate
+      - itemQuantity
+      - itemRewardCost
+      - itemStatus
+      - itemStatusDate
+      - itemTaxAmount
+      type: object
+      properties:
+        itemLineNumber:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: Item line number. Length 3
+          format: int64
+          example: 58
+        lineNumberSeqId:
+          type: integer
+          description: Item line number sequence identifier. Length 3
+          format: int64
+        itemName:
+          type: string
+          description: Item name.
+        itemDescription:
+          type: string
+          description: Item description.
+        itemStatus:
+          type: string
+          description: Item status.
+        itemStatusDate:
+          type: string
+          description: Item status date.
+        itemProcessingDate:
+          type: string
+          description: Item processing date.
+          format: date
+          example: '2026-02-26'
+        itemCategory:
+          maxLength: 2147483647
+          minLength: 1
+          type: string
+          description: Item category type.
+          example: n
+        itemQuantity:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: the item quantity.
+          format: int64
+          example: 752
+        itemCost:
+          maximum: 999999999999999
+          type: number
+          description: Item dollar unit cost.
+        itemTaxAmount:
+          maximum: 999999999999999
+          type: number
+          description: Item unit tax amount.
+        itemRewardCost:
+          maximum: 999999999999999
+          type: number
+          description: Item unit tax amount.
+        deliveryMethod:
+          type: string
+          description: delivery method.
+        itemDetails:
+          $ref: '#/components/schemas/OrderItemDetails'
+        deliveryMethodName:
+          type: string
+          description: the delivery method for the item. The valid values for this
+            field are "Shipped", "Standard", "Expedited", "In-store pickup", "Electronic".
+        distributionMethod:
+          type: string
+          description: the purchase eraser delivery method. The valid values for this
+            field are "Direct Deposit Checking", "Direct Deposit Savings", "Statement
+            Credit".
+        shippingCarrier:
+          type: string
+          description: the carrier used for shipping the redemption item.
+        trackingNumber:
+          type: string
+          description: the carrier's tracking number for the redemption item.
+    RedemptionItem:
+      required:
+      - id
+      - itemCost
+      - itemRewardCost
+      - lineNumber
+      - partnerFulfilStatus
+      - quantity
+      type: object
+      properties:
+        id:
+          maximum: 999999999999999
+          type: integer
+          description: Unique identifier for redemption item. Length 15.
+          example: 999999999999999
+        lineNumber:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: Line number. Length 3.
+          example: 68
+        goodsId:
+          maxLength: 200
+          minLength: 0
+          type: string
+          description: Goods identifier. Length 200.
+          example: ''
+        supplierName:
+          type: string
+          description: Name of supplier.
+        supplierItemName:
+          type: string
+          description: Supplier item name.
+        supplierItemDescription:
+          type: string
+          description: Supplier item description.
+        categoryPath:
+          type: array
+          description: Category paths.
+          items:
+            $ref: '#/components/schemas/Category'
+        quantity:
+          maximum: 999
+          minimum: 1
+          type: integer
+          description: Item quantity for redemption.
+          example: 64
+        itemCost:
+          maximum: 999999999999999
+          type: number
+          description: Cost of item. Length 15.
+        itemRewardCost:
+          maximum: 999999999999999
+          type: number
+          description: Item reward amount. Length 15.
+        itemTaxAmount:
+          maximum: 999999999999999
+          type: number
+          description: Item tax amount. Length 15.
+        orderDetails:
+          $ref: '#/components/schemas/OrderDetails'
+        deliveryMethod:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Delivery method. Default deliveryMethod is S.
+
+            #### Valid Codes:
+
+            **S** - Standard,
+
+            **X** - Expedited,
+
+            **P** - In-store pickup,
+
+            **E** - Electronic.
+
+            '
+          example: S
+        partnerFulfillmentId:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Partner fulfillment identifier. Length 40.
+          example: 5IJrkevYiMWn551jGlDndsvNrV15GVFsOIjWNMDs
+        partnerFulfilDateTime:
+          maximum: 9999999999999
+          type: integer
+          description: Date and time of partner fulfillment, in milliseconds since
+            January 1, 1970. Length 13.
+          example: 9999999999999
+        partnerFulfilStatus:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: Partner fulfill status. Length 2.
+          example: Do
+        trackingNumber:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Tracing number. Length 50.
+          example: UWmBmbOUXZcdbvJCXsxte1oivb1JG4M5fLvQDOi3okMTVPWg1N
+        image:
+          maxLength: 600
+          minLength: 0
+          type: string
+          description: Image URL. Length 600.
+          example: ''
+        experienceTiming:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Experience timing. Length 20.
+          example: mSYmfI5ynyet1GoJQMLI
+        cruiseInformation:
+          maxLength: 200
+          minLength: 0
+          type: string
+          description: Cruise information. Length 200.
+          example: ''
+    RedemptionOrder:
+      required:
+      - addressLine1
+      - channel
+      - firstName
+      - fulfillmentAgent
+      - itemQuantity
+      - lastName
+      - orderDateTime
+      - redemptionAmount
+      - redemptionItems
+      - status
+      - storeId
+      - telephoneNumber
+      - vendorId
+      - vendorName
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        fulfillmentAgent:
+          maxLength: 80
+          minLength: 0
+          type: string
+          description: Name of agent making the redemption. Length 80.
+          example: ''
+        orderId:
+          maximum: 999999999999999
+          type: integer
+          description: 'Unique identifier for redemption record. Required for status:
+            U, C and F'
+          format: int64
+          example: 999999999999999
+        distributionBucketIdentifier:
+          type: string
+        addressLine1:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 1.
+          example: MR0Ejb0mcZMU4O07bvN5GaPIBTapFnt64K7caIJUf612IpqfTF
+        addressLine2:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 2. Max Length 50. This field is required if city,
+            state, and zipCode are not provided.
+          example: Zmrfmm4XLODxjhNsNUWnewOQmdFAZKNPOjyqKHBa8slW07t7mS
+        addressLine3:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 3. Max Length 50.
+          example: xHlmPE8gaw2k60TNBboe6CFud4OzOlmf0oSe41qbzR2Td5KRwP
+        addressLine4:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 4. Max Length 50.
+          example: jYnsolQB2PeLInZ6YkbjB2QzMTHFUQw2BKk4FIo7p4UuNwrhS2
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: "Where the request originated.\n Valid channel : AGENTPORTAL,\
+            \ CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI."
+          example: '3'
+        city:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: 'City name. This is required, If categoryCode in ''MO'', ''PC'',
+            ''AP'' '
+          example: ElW95fA9LdWR2bTeEmovG0wP5
+        companyName:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Company name. This is required, If categoryCode in 'MO', 'PC',
+            'AP'
+          example: iWCzDScCdtcMl8osCDDV11MVdWwFWgkqt1jvELxvUWIF5nJB6W
+        cruise:
+          type: boolean
+        directDeposit:
+          type: boolean
+        eventTicket:
+          type: boolean
+        experience:
+          type: boolean
+        firstName:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: First name.
+          example: 3nic9NXUNtMSFUFZUu2VkYlIf8ri9GETupILONQ9
+        flight:
+          type: boolean
+        giftCard:
+          type: boolean
+        hotel:
+          type: boolean
+        itemQuantity:
+          maximum: 999999999
+          type: integer
+          description: Item quantity.
+          format: int32
+          example: 999999999
+        lastName:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Last name.
+          example: BaNMRv8CLBhGK1DPC4YlBHIEaxTvyupBNprk63vX
+        merchandise:
+          type: boolean
+        orderDateTime:
+          type: string
+          description: Date and time in milliseconds.
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        redemptionItems:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Redemption items.
+          items:
+            $ref: '#/components/schemas/RedemptionItem'
+        splitTenderAccountLastFour:
+          type: string
+          description: Split tender account last four. Length 4.
+        state:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: State abbreviation. Length 2. This is required, If categoryCode
+            in 'MO', 'PC', 'AP'
+          example: i1
+        statementCredit:
+          type: boolean
+        status:
+          pattern: '[OUF]'
+          type: string
+          description: 'Redemption status.
+
+            #### Valid Codes:
+
+            **O** - Ordered,
+
+            **U** - Updated,
+
+            **F** - Fraud.'
+          example: U
+        subProductCode:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: Sub product code.
+          example: ID
+        telephoneNumber:
+          maxLength: 19
+          minLength: 0
+          type: string
+          description: Telephone number.
+          example: c2cgGpciPSdqT0pv6ko
+        totalNonPointsAmount:
+          maximum: 999999999999999
+          type: number
+          description: Total non-points amount. Length 15.
+        vendorId:
+          type: string
+          description: First Data assigned vendor identifier.
+        vendorName:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: Vendor name. Length 25.
+          example: lBpVMBQZnuQ6jEox3LESN7bK3
+        vendorProgram:
+          maxLength: 20
+          minLength: 0
+          type: string
+          description: Vendor catalog program for redemption. Length 20.
+          example: t685MHeIyDMzNoRC2zhj
+        webPresentationCode:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Web presentation code.
+          example: hcJoPMq2
+        zipCode:
+          maxLength: 14
+          minLength: 0
+          type: string
+          description: Zip code. Length 14. This is required, If categoryCode in 'MO',
+            'PC', 'AP'
+          example: GVjNdW1dKOYL9u
+        country:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Country code. Length 3.
+          example: vgF
+        updateTimestamp:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        redemptionHierarchyId:
+          type: integer
+          format: int64
+        certificate:
+          type: boolean
+        processingDate:
+          type: string
+          description: Processing date.
+          format: date
+          example: '2026-02-26'
+        rentalCar:
+          type: boolean
+        purchaseEraser:
+          type: string
+          description: Purchase Eraser
+        noDistributionReward:
+          type: string
+          description: Flag to track no distribution reward.
+        burnFlag:
+          type: boolean
+          description: Flag is used to by-pass the burn rule if it is true and realtime
+            reward type.
+        redemptionOption:
+          type: string
+          description: Redemption Option
+        payWithPoints:
+          type: string
+          description: Flag to track Pay with Points.
+        raceConditionCheck:
+          type: boolean
+        storeId:
+          maximum: 999
+          type: integer
+          description: storeId
+          format: int64
+          example: 999
+        storeName:
+          type: string
+          description: storeName
+        orderType:
+          type: string
+          description: orderType
+        emailPrimary:
+          type: string
+          description: Primary email.
+        emailSecondary:
+          type: string
+          description: Secondary email.
+        emailPurchaser:
+          type: string
+          description: Purchaser email.
+        redeemGiftPoint:
+          type: boolean
+        redemptionAmount:
+          maximum: 999999999999999
+          type: number
+          description: Dollar and cents amount or points to redeem. Length 15.
+    RedemptionOrderRequest:
+      required:
+      - addressLine1
+      - channel
+      - distributionBucketId
+      - firstName
+      - items
+      - lastName
+      - noOfItems
+      - orderType
+      - paymentQuantity
+      - payments
+      - storeId
+      - userId
+      - vendorId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        orderId:
+          maximum: 999999999999999
+          type: integer
+          description: 'orderId is optional.
+
+            When it is provided it is the key to the redemption order (along with
+            account).
+
+            When not provided, PLP must generate a unique number and persist as the
+            Order Id.'
+          format: int64
+          example: 999999999999999
+        distributionBucketId:
+          pattern: '|[A-Z0-9]{8}'
+          type: string
+          description: Distribution bucket identifier.
+          example: CMFJFE1D
+        vendorId:
+          type: integer
+          description: Identifier for the entity providing the redemption order.
+          format: int64
+        storeId:
+          maximum: 999
+          type: integer
+          description: Identifier for the store providing the redemption item(s) on
+            the order.
+          format: int64
+          example: 999
+        orderType:
+          type: string
+          description: Order type.
+        channel:
+          pattern: '[1-5]'
+          type: string
+          description: 'Identifier for the channel providing the redemption order.
+
+            Valid channel : AGENTPORTAL, CONSUMERSITE, THIRDPARTY, PLPBATCH, CLIENTAPI.'
+          example: '2'
+        firstName:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: First name.
+          example: Fbp9wG7atgFXSg7QW4fTAPxg59DSjtUzeXfOLTkT
+        lastName:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Last name.
+          example: G7Q1C8QdBFXsFoV9iOK0zmujVl7KaBbKNgXsRwcI
+        addressLine1:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 1. Max Length 50.
+          example: 6GkB92zLzgOzozrgAM3tBJ7j0GFSsUxTPJordaVFyIiFBO7923
+        addressLine2:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 2. Max Length 50. This field is required if city,
+            state, and zipCode are not provided.
+          example: GbMTrOEGC8et1MxUPScVieV0ZEcPy00AP3tauh7RAjBasEOd4T
+        addressLine3:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 3. Max Length 50.
+          example: BBj2QhvnLpwYegFKEuEfLPLRrXWHo5to0BNKNi4KrNbiXrBYFX
+        addressLine4:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Address line 4. Max Length 50.
+          example: jtlyKTesT7KeYsNvaeD5w3uG23PKzYfrkPGclTVEsfWS4TxZtb
+        city:
+          maxLength: 25
+          minLength: 0
+          type: string
+          description: City name.
+          example: HD82Ravfi3HGZpqla3rKV0321
+        state:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: State abbreviation. Length 2.
+          example: zi
+        zip:
+          maxLength: 14
+          minLength: 0
+          type: string
+          description: Zip code. Length 14.
+          example: 2sBNSU9pFzNG6h
+        country:
+          type: string
+          description: Country code. Length 3.
+        primaryEmail:
+          type: string
+          description: Primary email.
+        emailPurchaser:
+          type: string
+          description: Email purchaser.
+        subProductCode:
+          type: string
+          description: Sub product code.
+        userId:
+          type: string
+          description: User id.
+        noOfItems:
+          minimum: 1
+          type: integer
+          description: Number of items included in the order.
+          format: int64
+          example: 1
+        paymentQuantity:
+          pattern: '[1-2]'
+          type: string
+          description: Payment quantity.
+          example: '1'
+        items:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Redemption items.
+          items:
+            $ref: '#/components/schemas/RedeemItem'
+        payments:
+          type: array
+          description: Payment amount.
+          items:
+            $ref: '#/components/schemas/PaymentAmount'
+        noDistributionReward:
+          type: string
+          description: No distribution reward.
+        payWithPoints:
+          type: string
+          description: Pay with Points.
+        orderStatus:
+          type: integer
+          format: int64
+        redeemGiftPoint:
+          type: boolean
+    RedemptionOrderResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        confirmationId:
+          type: string
+          description: Order confirmation number for this redemption transaction.
+        orderId:
+          type: string
+          description: Order number for this redemption transaction.
+        pointsRedeemable:
+          type: number
+          description: Available points remaining after deducting the points redeemed.
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+        houseHold:
+          type: boolean
+    RentalCarInfo:
+      type: object
+      properties:
+        carMakeModel:
+          type: string
+          description: Car make and model. Optional.
+        dropOffDate:
+          type: string
+          description: 'Drop off date.. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        pickUpDate:
+          type: string
+          description: 'Pick up date.. Optional. Format example: 2018-07-10T15:21:28.419Z'
+          format: date-time
+          example: '2026-02-26T11:30:56Z'
+        rentalLocation:
+          type: string
+          description: Rental location. Optional.
+        reservationId:
+          type: string
+          description: Reservation ID. Optional.
+        vendorName:
+          type: string
+          description: Vendor name. Optional.
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    RewardType:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: "####Valid code values: 0,1,-1\n 0 - Points,\n 1 - Dollars,\n\
+            \ -1 - INVALID"
+          format: int32
+        display:
+          type: string
+          description: "####Valid display values: Points, Dollars, INVALID\n 0 - Points,\n\
+            \ 1 - Dollars,\n -1 - INVALID"
+      description: "RewardType \n####Valid Codes: 0,1,-1\n####Valid Values: Points,\
+        \ Dollars, INVALID\n 0 - Points,\n 1 - Dollars,\n -1 - INVALID"
+    Room:
+      required:
+      - description
+      - guestFirstName
+      - guestLastName
+      - numberOfAdults
+      - numberOfChildren
+      - price
+      - smokingPreferred
+      type: object
+      properties:
+        description:
+          type: string
+          description: Room description.
+        confirmationNumber:
+          type: string
+          description: Confirmation number.
+        guestFirstName:
+          type: string
+          description: Guest's first name.
+        guestLastName:
+          type: string
+          description: Guest's last name.
+        guestEmail:
+          type: string
+          description: Guest's email address.
+        guestPhone:
+          type: string
+          description: Guest's phone number.
+        smokingPreferred:
+          pattern: '[YN]'
+          type: string
+          description: 'Smoking preferred.
+
+            ####Valid Codes:
+
+            **Y**: Yes,
+
+            **N**: No.'
+          example: Y
+        numberOfAdults:
+          type: integer
+          description: Number of adults.
+          format: int32
+        numberOfChildren:
+          type: integer
+          description: Number of children.
+          format: int32
+        price:
+          maximum: 999999999999999
+          type: number
+          description: Price of room. Length 15.
+    Sector:
+      required:
+      - bookingAirlineCode
+      - bookingAirlineName
+      - id
+      - segments
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for sector. Length 15.
+          example: bY0gP22XvEszo9V
+        bookingAirlineCode:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Booking airline code. Length 3.
+          example: 4aa
+        bookingAirlineName:
+          type: string
+          description: Booking airline name.
+        segments:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Segments.
+          items:
+            $ref: '#/components/schemas/Segment'
+    Segment:
+      required:
+      - arrivalDetails
+      - carrierCode
+      - carrierName
+      - connection
+      - departureDetails
+      - flightNumber
+      - flightTime
+      - id
+      - stops
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for segment. Length 15.
+          example: ptZHwqC6rq56WD7
+        carrierCode:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Carrier code. Length 3.
+          example: Te3
+        carrierName:
+          maxLength: 50
+          minLength: 0
+          type: string
+          description: Carrier name. Length 50.
+          example: 5XRrf96OmY3GO5ZWEhNBTnYJEx1KKprj50kkL7Qrc7j51yKpMS
+        flightNumber:
+          maximum: 999999
+          type: integer
+          description: Flight number. Length 6.
+          format: int32
+          example: 999999
+        flightTime:
+          maxLength: 13
+          minLength: 0
+          type: string
+          description: Flight time. Length 13.
+          example: acHaf3UGPx5RK
+        connection:
+          type: string
+          description: 'Connection.
+
+            ####Valid Codes:
+
+            **Y** - Yes,
+
+            **N** - No.'
+        stops:
+          maximum: 99
+          type: integer
+          description: Number of stops. Length 2.
+          format: int32
+          example: 99
+        departureDetails:
+          $ref: '#/components/schemas/DepartureArrivalDetails'
+        arrivalDetails:
+          $ref: '#/components/schemas/DepartureArrivalDetails'
+        fareClass:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Fare class. Length 15.
+          example: V6Z5YqyHFsTBRZN
+    StatementCredit:
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for statement credit. Length 15.
+          example: PK0dMbvxt0JIGst
+        batchPrefix:
+          maxLength: 2
+          minLength: 0
+          type: string
+          description: Batch prefix to use with CADJREV RPC. Length 2.
+          example: Hw
+        merchantNumber:
+          type: string
+          description: Merchant Processing Number.
+        merchantDescription:
+          type: string
+          description: Merchant Processing Description.
+    StatementCreditBatch:
+      required:
+      - cycleDate
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for statement credit batch. Length 15.
+          example: bULrKDoRgbxafsH
+        cycleDate:
+          type: string
+          description: Cycle date. Format YYYY-MM-DD.
+          format: date
+          example: '2026-02-26'
+    StatementCreditInfo:
+      type: object
+      properties:
+        cardNumberLastFour:
+          type: string
+          description: Card number last four
+        merchantNumber:
+          type: string
+          description: Merchant number
+        merchantDescription:
+          type: string
+          description: Merchant description
+        batchPrefix:
+          type: string
+          description: Batch prefix
+        transactionCode:
+          type: string
+          description: Transaction code
+    StoreDailyHours:
+      required:
+      - day
+      - hours
+      type: object
+      properties:
+        day:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Day of week. Length 9.
+          example: WftR4b3mi
+        hours:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: Store hours. Length 12.
+          example: Tb3nrfgzFRke
+    TravelInfo:
+      type: object
+      properties:
+        activityInfo:
+          $ref: '#/components/schemas/ActivityInfo'
+        cruiseInfo:
+          $ref: '#/components/schemas/CruiseInfo'
+        flightInfo:
+          $ref: '#/components/schemas/FlightInfo'
+        hotelInfo:
+          $ref: '#/components/schemas/HotelInfo'
+        rentalCarInfo:
+          $ref: '#/components/schemas/RentalCarInfo'
+    Traveler:
+      required:
+      - firstName
+      - id
+      type: object
+      properties:
+        id:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: Unique identifier for traveler. Length 15.
+          example: HarSUgOh7KnB9UT
+        firstName:
+          type: string
+          description: First name.
+        middleName:
+          type: string
+          description: Middle name.
+        lastName:
+          type: string
+          description: Last name.
+        gender:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Gender flag. Length 1.
+          example: e
+        dateOfBirth:
+          maxLength: 10
+          minLength: 0
+          type: string
+          description: Date of birth. Length 10.
+          example: u8PKB43mXu
+        adult:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: Adult flag. Length 1.
+          example: '9'
+        ticketPrice:
+          maximum: 999999999999999
+          type: number
+          description: Ticket price. Length 15.
+        frequentFlyerNumber:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: Frequent flyer number. Length 100.
+          example: ''
+    UpdateItem:
+      required:
+      - itemLineNumber
+      - itemQuantity
+      - newItemStatus
+      type: object
+      properties:
+        itemLineNumber:
+          type: integer
+          description: Line number identifier for the order.
+          format: int64
+        itemQuantity:
+          type: integer
+          description: The quantity of the itemLineNumber to be updated.
+          format: int64
+        newItemStatus:
+          type: integer
+          description: The new status of the redemption order item.
+          format: int64
+        shippingCompanyName:
+          type: string
+          description: Shipping company name, Provided when the Item.newItemStatus
+            is Fulfilled(5).
+        trackingNumber:
+          type: string
+          description: Tracking number, Provided when the Item.newItemStatus is Fulfilled(5).
+    UpdateItemDetails:
+      type: object
+      properties:
+        digitalGiftCardLink:
+          type: string
+          description: Digital gift card link, Provided when fulfillment of an electronic
+            gift card.
+    UpdatePayment:
+      required:
+      - order
+      - payments
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        transactionId:
+          type: string
+          description: Transaction id.
+        userId:
+          type: string
+          description: User id.
+        order:
+          $ref: '#/components/schemas/Order'
+        item:
+          $ref: '#/components/schemas/UpdateItem'
+        itemDetails:
+          $ref: '#/components/schemas/UpdateItemDetails'
+        payments:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Payment.
+          items:
+            type: object
+            properties: {}
+    transactionsToPartialRebate:
+      required:
+      - industryTransactionId
+      type: object
+      properties:
+        industryTransactionId:
+          type: string
+          description: industryTransactionId from purchase transaction selected by
+            user to be erased
+        rewardAmount:
+          type: number
+          description: Reward amount from purchase transaction selected by user to
+            be erased
+        rewardTotal:
+          type: number
+          description: Total amount for the item from purchase transaction selected
+            by user to be erased
+x-original-swagger-version: '2.0'

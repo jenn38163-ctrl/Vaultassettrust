@@ -1,0 +1,171 @@
+openapi: 3.0.1
+info:
+  title: Contextual Messaging - CBES API
+  description: Explore Contextual Messaging - CBES DELETE_SESSION API Documentation
+    -  Due to YAML limitations, we are representing /perform.do?opId=DELETE_SESSION&apiVersion=v2.0
+    as /perform.do?opId=DELETE_SESSION&apiVersion=v2.0/opId-DELETE_SESSION.
+  version: 26.0.4
+servers:
+- url: https://cat-alertcrtl-ext.fiservapps.com/fiserver/cbes/perform.do?opId=DELETE_SESSION&apiVersion=v2.0
+tags:
+- name: Contextual Messaging
+  description: perform.do?opId=DELETE_SESSION
+paths:
+  /opId-DELETE_SESSION:
+    post:
+      tags:
+      - Contextual Messaging
+      summary: Contextual Messaging DELETE_SESSION API is invoked by the Mobile/Online
+        Banking Server to used to kill the current session for a user.
+      description: 'Contextual Messaging DELETE_SESSION API is invoked by the Mobile/Online
+        Banking Server to to kill the current session for a user. Once successful,
+        mobile banking server will need to create new sessions for subsequent calls.<br><br>
+        <b>Relates to:</b> <blockquote style="border-left: 0.375em solid #40a9ff;
+        background-color: #e6f7ff; border-radius: 3px; padding: 1em;" ><div>Contextual
+        Messaging API, <a target="_blank" title="Click to open in a new tab" href="https://documentation.fiserv.com/bundle/CMSAPI/resource/CMSAPI.pdf">
+        click here</a>.</div></blockquote>   <blockquote style="border-left: 0.375em
+        solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;"
+        ><div>Contextual Messaging Service, <a target="_blank" title="Click to open
+        in a new tab" href="https://documentation.fiserv.com/bundle/CMS/resource/CMS.pdf">
+        click here</a>.</div></blockquote>'
+      parameters:
+      - name: username
+        in: header
+        description: Basic Auth Username, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: password
+        in: header
+        description: Basic Auth Password, shared between the FI or processor and the
+          Mobile/Online Banking Server. Conditional, depending on the configuration
+          in the MCS Server.
+        required: true
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Request content type
+        schema:
+          type: string
+          default: application/json
+      - name: opId
+        in: header
+        description: Operation Id
+        schema:
+          type: string
+          default: DELETE_SESSION
+      - name: apiVersion
+        in: header
+        description: apiVersion
+        schema:
+          type: string
+          default: v2.0
+      requestBody:
+        description: The DELETE_SESSION API is used to kill the current session for
+          a user.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+      deprecated: false
+      x-proxy-name: DELETE_SESSION
+      x-region:
+      - North America
+      x-display: DELETE_SESSION
+      operationId: opId-DELETE_SESSION__opId-DELETE_SESS
+components:
+  schemas:
+    Request:
+      type: object
+      required:
+      - subscriberReferenceId
+      - fiToken
+      - appToken
+      properties:
+        subscriberReferenceId:
+          type: string
+          description: Subscriber Reference ID
+          example: 3c7c5e13ondotd7a0sub41a9aac09eab2f9fa336-5-3-0-0
+        fiToken:
+          type: string
+          description: Fi Token
+          example: UNFCMPCF4
+        appToken:
+          type: string
+          description: APP Token
+          example: MConsoleOBOApp
+    Response:
+      type: object
+      properties:
+        apiVersion:
+          type: string
+          description: API Version
+          example: v2.0
+        opId:
+          type: string
+          description: Operation ID
+          example: DELETE_SESSION
+        responseDataList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResponseDataList'
+          description: Response Data List
+        responseStatus:
+          $ref: '#/components/schemas/ResponseStatus'
+    ResponseStatus:
+      type: object
+      properties:
+        messageCode:
+          type: string
+          description: Session has been successfully deleted
+          example: LOGOUT_100
+        responseCode:
+          type: string
+          description: Response Code
+          example: '0'
+        operationTraceId:
+          type: string
+          description: Operation Trace Id for reference API
+          example: 36419497ondotcc761boptrc4602ccapib88089548e2ae1df-7-5-5
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+    AdditionalInfo:
+      type: object
+      properties:
+        FI_NAME:
+          type: string
+          description: FI Name
+          example: UNFCMPCF4
+        FI_CONTACT:
+          type: string
+          description: FI Contact
+          example: ''
+    ResponseDataList:
+      type: object
+      properties:
+        fiToken:
+          type: string
+          description: FI Token
+          example: UNFCMPCF4
+        subscriberReferenceId:
+          type: string
+          description: Subscriber Reference ID
+          example: 3c7c5e13ondotd7a0sub41a9aac09eab2f9fa336-5-3-0-0
+x-config:
+  tryItOut: true
+  tryItOutLogin:
+    enable: true
+    developerApps:
+      enable: false
+      requestHeaderName: x-apikey

@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  app:
+    image: node:18-alpine
+    container_name: banking-hub-app
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST_URL=https://emfi.fiservapis.com/
+      - API_KEY_NAME=emfi_Sovereign trust_all_0jHItk
+      - API_KEY=O745gPN0E1qVrfGNbu3JlXPtQU1CLE1GkrsIneh6dNDSZBOK
+      - API_SECRET=0SPyGajS3lPgm8YUNHlIuukzRramSIm5McNj94z0IaBff5lNtOWlDpBg8uAiGllc
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    working_dir: /usr/src/app
+    command: sh -c "npm ci --only=production && npm run build && npm run start"
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
+    container_name: banking-hub-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+volumes:
+  redis_data:

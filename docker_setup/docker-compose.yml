@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    networks:
+      - sentinel-net
+
+  verifier:
+    build: .
+    volumes:
+      - ./incoming_manifests:/app/incoming_manifests
+      - ./logs:/app/logs
+    networks:
+      - sentinel-net
+
+networks:
+  sentinel-net:
+    driver: bridge

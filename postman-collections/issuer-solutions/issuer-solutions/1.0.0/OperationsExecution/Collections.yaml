@@ -1,0 +1,3084 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /collections/v1/actionEntry:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      - XR
+      summary: ACTION_ENTRY ODS View
+      description: "The ACTION_ENTRY view provides access to Action Entry information\
+        \ using\nsearch functions not available with the AENTRY view. Required Fields:\
+        \ common.accountId or\ncommon.presentationId or common.system<br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>ACTION_ENTRY View, <a\
+        \ target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: actionEntry_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionEntryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionEntryResponse'
+      deprecated: false
+      x-proxy-name: actionEntry
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/addActionEntry:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      summary: XAAPROC RPC
+      description: "The XAAPROC function adds an action entry on the cardholder account\
+        \ being worked.\nAction entry codes identify telephone calls and other actions\
+        \ made by the collector while working the account.\nThis function emulates\
+        \ the XAA transaction.\nRequired Fields: common.accountId, collectorCode,\
+        \ and entryCode. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>XAAPROC RPC, <a target=\"_blank\" title=\"Click to open in\
+        \ a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: addActionEntry_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddActionEntryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddActionEntryResponse'
+      deprecated: false
+      x-proxy-name: addActionEntry
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/addIrs21099cForm:
+    post:
+      tags:
+      - Collections
+      summary: IRS2_1099C_FORM_ADD RPC
+      description: The IRS2_1099C_FORM_ADD function enables you to add a record for
+        each account that has been discharged of debt for the previous tax year.
+      operationId: addIrs21099cForm_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddUpdateIrs21099cFormRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionsUpdateResult'
+      deprecated: false
+      x-proxy-name: addIrs21099cForm
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+  /collections/v1/collectionHistory:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      - XH
+      summary: COL_HISTORY ODS View
+      description: "The COL_HISTORY view provides access to collection account history\
+        \ information. Required Fields: Entered Identifier (common.accountId or common.presentationId),\
+        \ selectFields. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>COL_HISTORY View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: collectionHistory_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionHistoryResponse'
+      deprecated: false
+      x-proxy-name: collectionHistory
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/collectionQueue:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      summary: COL_QUEUE ODS View
+      description: "The COL_QUEUE view is used to retrieve selected information about\
+        \ cardholder accounts in the Collections System. Required Fields: systemIdentifier,\
+        \ principalIdentifier, collector, internalAccountStatus, selectFields. <br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>COL_QUEUE View, <a target=\"_blank\" title=\"Click to open in a new\
+        \ tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: collectionQueue_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionQueueRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionQueueResponse'
+      deprecated: false
+      x-proxy-name: collectionQueue
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/collectionQueueTotal:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      summary: COL_QUE_TOT ODS View
+      description: "The COL_QUE_TOT view returns the number of accounts and outstanding\
+        \ balance in status D, Delinquent, status O, Overlimit, and status X, Delinquent\
+        \ and Overlimit, work queues. Required Fields: systemIdentifier, principalIdentifier,\
+        \ selectFields. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>COL_QUE_TOT View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: collectionQueueTotal_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionQueueTotalRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionQueueTotalResponse'
+      deprecated: false
+      x-proxy-name: collectionQueueTotal
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/collectionQueues:
+    post:
+      tags:
+      - Collections
+      - Operations & Execution
+      - Collection
+      - XD
+      - XO
+      - XX
+      summary: COLLECTION_QUEUE View
+      description: "The COLLECTION_QUEUE view is used to sort collection accounts\
+        \ in work queues according to the criteria established in the Collection Sequence\
+        \ parameter in the Collections Sorting section (CO CC CS) of the Product Control\
+        \ File. Accounts will remain in the same sequence throughout the processing\
+        \ day, regardless of their worked status when the view is refreshed.<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>COLLECTION_QUEUE View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: collectionQueues_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionQueuesRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionQueuesResponse'
+      deprecated: false
+      x-proxy-name: collectionQueues
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Collections
+      x-child-product-name: Operations & Execution
+  /collections/v1/collectionStatus:
+    post:
+      tags:
+      - Collections
+      - Cards Accounts Management/Payments
+      - Operations & Execution
+      - Collection
+      - XC
+      summary: COL_STATUS ODS View
+      description: "The COL_STATUS view provides access to collection account information.\
+        \ Required Fields: Entered Identifier (common.accountId or common.presentationId),\
+        \ selectFields. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left:\
+        \ 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding:\
+        \ 1em;\" ><div>COL_STATUS View, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: collectionStatus_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionStatusRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionStatusResponse'
+      deprecated: false
+      x-proxy-name: collectionStatus
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+      x-group-name: Cards Accounts Management/Payments
+      x-child-product-name: Operations & Execution
+  /collections/v1/deleteIrs21099cForm:
+    post:
+      tags:
+      - Collections
+      summary: IRS2_1099C_FORM_DELETE FRPC
+      description: The IRS2_1099C_FORM_DELETE function enables you enables you to
+        delete an existing record for an account that has been discharged of debt
+        for the previous tax year.
+      operationId: deleteIrs21099cForm_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteIrs21099cFormRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionsUpdateResult'
+      deprecated: false
+      x-proxy-name: deleteIrs21099cForm
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+  /collections/v1/promiseToPayHistory:
+    post:
+      tags:
+      - Collections
+      summary: COLLECTION_PTP_DETAILS  ODS View
+      description: 'The COLLECTION_PTP_DETAILS  view provides access to Promise To
+        Pay History. Required Fields: Entered Identifier common.accountId. '
+      operationId: promiseToPayHistory_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromiseToPayHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromiseToPayHistoryResponse'
+      deprecated: false
+      x-proxy-name: promiseToPayHistory
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+  /collections/v1/updateIrs21099cForm:
+    post:
+      tags:
+      - Collections
+      summary: IRS2_1099C_FORM_UPDATE FRPC
+      description: 'The IRS2_1099C_FORM_UPDATE function enables you to update a record
+        for each account that has been discharged of debt for the previous tax year.
+        Required fields: common.accountId, taxYearDate, primaryCustomerName, cityName,
+        stateIdentifier, postalCode, dischargeDate, dischargeAmount, debtOriginCode,
+        bankruptcyIndicator, reportTypeCode, creditorName, creditorAddressLineoneText,
+        creditorCityName, creditorStateCode, creditorPostalCode, creditorIdentifier,
+        creditorPhoneIdentifer'
+      operationId: updateIrs21099cForm_v1_collections
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddUpdateIrs21099cFormRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionsUpdateResult'
+      deprecated: false
+      x-proxy-name: updateIrs21099cForm
+      x-region:
+      - North America
+      x-display: Collections
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        queryParamsMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: This list will be used to read the query parameters that are
+            sent in a request to our RESTful API
+          example: {}
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:03Z'
+    ActionEntryFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        actionEntryCode:
+          type: string
+          description: 'ODS field ACTN_ENTR_CD, Length 17. '
+        actionEntryDate:
+          type: string
+          description: 'ODS field ACTN_ENTR_DT, Length 6. '
+        actionEntryPrefixCode:
+          type: string
+          description: 'ODS field ACCT_ENTR_PRFX_CD, Length 2. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        collectorIdentifier:
+          type: string
+          description: 'ODS field CLLC_ID, Length 3. '
+        convertedEnteredIdentifier:
+          type: string
+          description: 'ODS field CNVR_ENTR_ID, Length 19. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        principleIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        sequenceIdentifier:
+          type: string
+          description: 'ODS field SQNC_ID, Length 2. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+    ActionEntryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        actionEntryPrefixCode:
+          type: string
+          description: 'Code representing the prefix of the action entry code. Format
+            XXXX. '
+        actionEntryDate:
+          type: string
+          description: 'Date of the action entry. Format YYMMDD. '
+    ActionEntryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        actionEntryFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionEntryFields'
+    AddActionEntryRequest:
+      required:
+      - collectorCode
+      - entryCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        collectorCode:
+          type: string
+          description: 'Code representing the collector working the account. '
+        entryCode:
+          type: string
+          description: 'You can define the Entry Code parameter as a standard action
+            entry, an expense fee entry, or a promise to pay entry. '
+    AddActionEntryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        sequenceNumber:
+          type: string
+          description: 'Sequence Number assigned to the action entry. '
+    AddIrs21099cFormRequest:
+      required:
+      - bankruptcyIndicator
+      - cityName
+      - creditorAddressLineoneText
+      - creditorCityName
+      - creditorIdentifier
+      - creditorName
+      - creditorPhoneIdentifier
+      - creditorPostalCode
+      - creditorStateCode
+      - debtOriginCode
+      - dischargeAmount
+      - dischargeDate
+      - postalCode
+      - primaryCustomerName
+      - reportTypeCode
+      - stateIdentifier
+      - taxYearDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        taxYearDate:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: ODS field TAX_YEAR_DT, Length 4
+          example: EJJc
+        primaryCustomerName:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field PRMR_CUST_NM, Length 26
+          example: pRXE0NfdWGugtq4NIGLNraUPEZ
+        secondaryCustomerName:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field SCND_CUST_NM, Length 26
+          example: 3XRvjXF1IDWuXJBD37hQJu2oGi
+        addressLineOneText:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field ADDR_LINE_ONE_TX, Length 26
+          example: kNu1GN5DOECfJmTBAceAF0BJzd
+        addressLineTwoText:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field ADDR_LINE_TWO_TX, Length 26
+          example: eW2iYAZvn0CkYcO1DWL2SU5XYb
+        cityName:
+          maxLength: 29
+          minLength: 1
+          type: string
+          description: ODS field CITY_NM, Length 29
+          example: pSOWeqfOEZmBJSWKqs5rwfFwKUVtv
+        stateIdentifier:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: ODS field STAT_ID, Length 2
+          example: EI
+        postalCode:
+          maxLength: 9
+          minLength: 5
+          type: string
+          description: ODS field PSTL_CD, Length 9
+          example: gGafbomae
+        primarySocialSecurityNumberIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field PRMR_SSN_ID, Length 9
+          example: OIAFq2NKj
+        secondarySocialSecurityNumberIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field SCND_SSN_ID, Length 9
+          example: 94wvGoWWM
+        dischargeDate:
+          maxLength: 8
+          minLength: 8
+          type: string
+          description: ODS field DSCH_DT, Length 8
+          example: rd4ItzMi
+        dischargeAmount:
+          maxLength: 12
+          minLength: 1
+          pattern: \d{1,12}
+          type: string
+          description: ODS field DSCH_AM, Length 12
+          example: '411439281'
+        interestIncludedinDischargeAmount:
+          maxLength: 12
+          minLength: 1
+          pattern: \d{1,12}
+          type: string
+          description: ODS field INTR_INCL_DSCH_AM, Length 12
+          example: '305241736959'
+        debtOriginCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field DEBT_ORGN_CD, Length 1
+          example: m
+        bankruptcyIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field BKCY_IN, Length 1
+          example: V
+        reportTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field RPRT_TYPE_CD, Length 1
+          example: w
+        creditorName:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: ODS field CRDT_NM, Length 40
+          example: Zn1ViT34jQKgyqVz7Ky4GZbJpjqd7NilHJJRWBn7
+        creditorAddressLineoneText:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: ODS field CRDT_ADDR_LINE_ONE_TX, Length 40
+          example: ZY8sRPOOSPzmxITb5r7jamCBRS5yhuhAVn3VO0LI
+        creditorCityName:
+          maxLength: 29
+          minLength: 1
+          type: string
+          description: ODS field CRDT_CITY_NM, Length 29
+          example: GKjJePRWoNI9zQ1TPNMQD64MH8j4u
+        creditorStateCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: ODS field CRDT_STAT_CD, Length 2
+          example: NP
+        creditorPostalCode:
+          maxLength: 9
+          minLength: 5
+          type: string
+          description: ODS field CRDT_PSTL_CD, Length 9
+          example: Cp537HN5F
+        creditorIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field CRDT_ID, Length 9
+          example: OrtXdad2Q
+        creditorPhoneIdentifier:
+          maxLength: 10
+          minLength: 1
+          type: string
+          description: ODS field CRDT_PHON_ID, Length 10
+          example: VLo5ENVUU8
+        eventCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field EVNT_CD, Length 1
+          example: z
+    AddUpdateIrs21099cFormRequest:
+      required:
+      - bankruptcyIndicator
+      - cityName
+      - creditorAddressLineoneText
+      - creditorCityName
+      - creditorIdentifier
+      - creditorName
+      - creditorPhoneIdentifier
+      - creditorPostalCode
+      - creditorStateCode
+      - debtOriginCode
+      - dischargeAmount
+      - dischargeDate
+      - postalCode
+      - primaryCustomerName
+      - reportTypeCode
+      - stateIdentifier
+      - taxYearDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        taxYearDate:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: ODS field TAX_YEAR_DT, Length 4
+          example: zCzM
+        primaryCustomerName:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field PRMR_CUST_NM, Length 26
+          example: A7uaGbet07CCHL05sEdYOeQdVN
+        secondaryCustomerName:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field SCND_CUST_NM, Length 26
+          example: Wiz03NCHPH0O4eWIBX3lI96ieL
+        addressLineOneText:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field ADDR_LINE_ONE_TX, Length 26
+          example: apvi4Koh0DcnYF4FKunpg76ATf
+        addressLineTwoText:
+          maxLength: 26
+          minLength: 1
+          type: string
+          description: ODS field ADDR_LINE_TWO_TX, Length 26
+          example: nkIcryG4bJDqiHv7f5cR151Dzm
+        cityName:
+          maxLength: 29
+          minLength: 1
+          type: string
+          description: ODS field CITY_NM, Length 29
+          example: Dm7HJFcoRlCeFIzVt05n2rL3ZYJNQ
+        stateIdentifier:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: ODS field STAT_ID, Length 2
+          example: 2Q
+        postalCode:
+          maxLength: 9
+          minLength: 5
+          type: string
+          description: ODS field PSTL_CD, Length 9
+          example: GtmwkNesZ
+        primarySocialSecurityNumberIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field PRMR_SSN_ID, Length 9
+          example: zbVo35FXw
+        secondarySocialSecurityNumberIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field SCND_SSN_ID, Length 9
+          example: s3YeY9Nbo
+        dischargeDate:
+          maxLength: 8
+          minLength: 8
+          type: string
+          description: ODS field DSCH_DT, Length 8
+          example: wzHuubhs
+        dischargeAmount:
+          maxLength: 12
+          minLength: 1
+          pattern: \d{1,12}
+          type: string
+          description: ODS field DSCH_AM, Length 12
+          example: '28084768'
+        interestIncludedinDischargeAmount:
+          maxLength: 12
+          minLength: 1
+          pattern: \d{1,12}
+          type: string
+          description: ODS field INTR_INCL_DSCH_AM, Length 12
+          example: '1604386'
+        debtOriginCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field DEBT_ORGN_CD, Length 1
+          example: b
+        bankruptcyIndicator:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field BKCY_IN, Length 1
+          example: z
+        reportTypeCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field RPRT_TYPE_CD, Length 1
+          example: D
+        creditorName:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: ODS field CRDT_NM, Length 40
+          example: '0OzigJfDDXhebIeooxLB4h8xdKPpXzbxUK7LU5qC'
+        creditorAddressLineoneText:
+          maxLength: 40
+          minLength: 1
+          type: string
+          description: ODS field CRDT_ADDR_LINE_ONE_TX, Length 40
+          example: MBkoSY4d4e0qosCn1Rkg6OQp1Hojg5AJiQ7NNTBM
+        creditorCityName:
+          maxLength: 29
+          minLength: 1
+          type: string
+          description: ODS field CRDT_CITY_NM, Length 29
+          example: bkDraoeK4zw1IialWfBPiMa4bFwHZ
+        creditorStateCode:
+          maxLength: 2
+          minLength: 2
+          type: string
+          description: ODS field CRDT_STAT_CD, Length 2
+          example: yY
+        creditorPostalCode:
+          maxLength: 9
+          minLength: 1
+          type: string
+          description: ODS field CRDT_PSTL_CD, Length 9
+          example: 32qGvxnYI
+        creditorIdentifier:
+          maxLength: 9
+          minLength: 9
+          type: string
+          description: ODS field CRDT_ID, Length 9
+          example: Hx9jyXrfT
+        creditorPhoneIdentifier:
+          maxLength: 10
+          minLength: 1
+          type: string
+          description: ODS field CRDT_PHON_ID, Length 10
+          example: A31dYfQeSc
+        eventCode:
+          maxLength: 1
+          minLength: 1
+          type: string
+          description: ODS field EVNT_CD, Length 1
+          example: B
+    CollectionHistoryFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountId:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        agentId:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        agentNumber:
+          type: string
+          description: 'ODS field COLHST_AGENT, Length 4. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field COLHST_ACCOUNT_NO, Length 16. '
+        city:
+          type: string
+          description: 'ODS field CITY, Length 18. '
+        collectionsEntryDate:
+          type: string
+          description: 'ODS field COLHST_ENTRY_DATE, Length 6, Format YYMMDD. '
+        collectionsExitDate:
+          type: string
+          description: 'ODS field COLHST_EXIT_DATE, Length 6, Format YYMMDD. '
+        convertedEnteredId:
+          type: string
+          description: 'ODS field CNVR_ENTR_ID, Length 19. '
+        cyclesDelinquent:
+          type: string
+          description: 'ODS field COLHST_CYCLES_DLQ, Length 1. '
+        enteredId:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        highestAccountBalance:
+          type: string
+          description: 'ODS field COLHST_HIGH_ACCT_BAL, Length 19, Format 9999999999999999.99. '
+        highestDaysDelinquent:
+          type: string
+          description: 'ODS field COLHST_HIGH_DAYS_DLQ, Length 3, Format 999. '
+        highestDelinquentAmount:
+          type: string
+          description: 'ODS field COLHST_HIGH_DLQ_AMT, Length 19, Format 9999999999999999.99. '
+        primaryName:
+          type: string
+          description: 'ODS field PRIMARY_NAME, Length 26. '
+        paymentReversals:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_REVERSALS, Length 1. '
+        principalAddress1:
+          type: string
+          description: 'ODS field ADDRESS_1, Length 26. '
+        principalAddress2:
+          type: string
+          description: 'ODS field ADDRESS_2, Length 26. '
+        principalId:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        principalNumber:
+          type: string
+          description: 'ODS field COLHST_PRIN, Length 4. '
+        promiseToPayAmt:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_AMT, Length 19, Format 9999999999999999.99. '
+        promiseToPayAmtActuallyPaid:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_KEPT_AMT, Length 19, Format 9999999999999999.99. '
+        promiseToPayAmtNotReceived:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_BROKEN_AMT, Length 19, Format 9999999999999999.99. '
+        promiseToPayChangedCount:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_CHANGED_CT, Length 3, Format 999. '
+        promiseToPayCount:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_CT, Length 3, Format 999. '
+        promiseToPayKeptCount:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_KEPT_CT, Length 3, Format 999. '
+        promiseToPayNotKeptCount:
+          type: string
+          description: 'ODS field COLHST_PROM_PAY_BROKEN_CT, Length 3, Format 999. '
+        sequenceNumber:
+          type: string
+          description: 'ODS field COLHST_SEQUENCE, Length 3, Format 999. '
+        stateCountry:
+          type: string
+          description: 'ODS field STATE_COUNTRY, Length 3, Format 999. '
+        systemId:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field COLHST_SYS, Length 4. '
+        zipPostalCode:
+          type: string
+          description: 'ODS field ZIP_POSTAL_CODE, Length 10. '
+    CollectionHistoryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - jny05tJjqm
+          - vZqbJDVBLQ
+          - Ru3De0BPul
+          - CUNqXA33ZC
+          - sxDov2oQYC
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '7068769985061179367611640702642159854941174495196025685740051050058675901697'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '060825787583019798058231916230'
+    CollectionHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collectionHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionHistoryFields'
+    CollectionPromiseToPayFields:
+      type: object
+      properties:
+        promiseToPayTakenDate:
+          type: string
+          description: 'ODS Field PTP_TAKN_DT, Length 8, Format: CCYYMMDD. '
+        promiseToPayStatusCode:
+          type: string
+          description: 'ODS Field PTP_STTS_IN, Length 1. '
+        promiseToPayPromisedDate:
+          type: string
+          description: "ODS Field PTP_PRMS_DT, Length 8 , format \u2013 CCYYMMDD . "
+        promiseToPayPromisedAmount:
+          type: string
+          description: 'ODS Field PTP_PRMS_AM, Length 19,Format :999999999999999.99. '
+        promiseToPayBrokenAmount:
+          type: string
+          description: 'ODS Field PTP_BRKN_AM, Length 19,Format :999999999999999.99. '
+        promiseToPayKeptAmount:
+          type: string
+          description: 'ODS Field PTP_KEPT_AM, Length 19,Format :999999999999999.99. '
+        promiseToPayChangeDate:
+          type: string
+          description: "ODS Field PTP_CHNG_DT, Length 8,format \u2013 CCYYMMDD. "
+        maintenanceTimestamp:
+          type: string
+          description: 'ODS Field MNTN_TS, Length 28 , The timestamp format follows
+            "yyyy-MM-dd HH:mm:ss.ffffff". '
+        promiseToPayEndDate:
+          type: string
+          description: "ODS Field PTP_END_DT, Length 8 , format \u2013 CCYYMMDD. "
+        terminalIdentifier:
+          type: string
+          description: ODS Field PTP_CHNG_TERM_ID, Length 4.
+        operatorIdentifier:
+          type: string
+          description: ODS Field PTP_CHNG_OPRT_ID, Length 3.
+        originalTerminalIdentifier:
+          type: string
+          description: ODS Field PTP_ORIG_TERM_ID, Length 4.
+        originalOperatorIdentifier:
+          type: string
+          description: ODS Field PTP_ORIG_OPRT_ID, Length 3.
+        enteredIdentifier:
+          type: string
+          description: ODS Field ENTR_ID, Length 19.
+    CollectionQueueFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_PRIN_ID, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_SYS_ID, Length 4. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field COLINDX_ACCOUNT_NUMBER, Length 16. '
+        collectorCode:
+          type: string
+          description: 'ODS field COLINDX_COLLECTOR, Length 3. '
+        collectionsInternalStatusCode:
+          type: string
+          description: 'ODS field COLINDX_INT_STATUS, Length 1. '
+        principalNumber:
+          type: string
+          description: 'ODS field COLINDX_PRIN, Length 4. '
+        reassignmentFlag:
+          type: string
+          description: 'ODS field COLINDX_REASSIGN_FLAG, Length 1. '
+        sequenceNumber:
+          type: string
+          description: 'ODS field COLINDX_SEQUENCE, Length 9. '
+        systemNumber:
+          type: string
+          description: 'ODS field COLINDX_SYS, Length 4. '
+        timeZoneIdentifier:
+          type: string
+          description: 'ODS field COLINDX_TIME_ZONE, Length 1. '
+        delinquentAmount:
+          type: string
+          description: 'ODS field COL_AMT_DLQ_CRDT_LMT, Length 16, Format 9999999999999999. '
+        currentAccountBalance:
+          type: string
+          description: 'ODS field COL_CUR_BALANCE, Length 16, Format 9999999999999999. '
+        numberOfDaysDelinquent:
+          type: string
+          description: 'ODS field COL_DAYS_DLQ, Length 3, Format 999. '
+        externalStatusCode:
+          type: string
+          description: 'ODS field COL_EXT_STATUS, Length 1. '
+        internalStatusCode:
+          type: string
+          description: 'ODS field COL_INT_STATUS, Length 1. '
+        workedFlag:
+          type: string
+          description: 'ODS field COL_WORKED_FLG, Length 1. '
+        collectionsWorkDate:
+          type: string
+          description: 'ODS field COL_WRK_DATE, Length 6, Format YYMMDD. '
+        collectionsWorkTime:
+          type: string
+          description: 'ODS field COL_WRK_TIME, Length 4, Format HHMM. '
+        collectionsWorkedCode:
+          type: string
+          description: 'ODS field COL_WORKED_CODE, Length 1. '
+        newTdyOrPreviousCode:
+          type: string
+          description: 'ODS field NEW_TDY_OR_PRVS_CD, Length 1. '
+    CollectionQueueRequest:
+      required:
+      - collector
+      - endSequence
+      - internalAccountStatus
+      - principalIdentifier
+      - selectFields
+      - startSequence
+      - systemIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        systemIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'FDR-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting. If your institution
+            uses the combined system option, enter the value for the System Combination
+            Flag in the Collections Sorting section (CO CC CS) of the Product Control
+            File for the systemIdentifier parameter. Format XXXX. '
+          example: gTNl
+        principalIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting.
+            If your institution uses the combined principal option, enter the value
+            for the Prin Combination Flag in the Collections Sorting section (CO CC
+            CS) of the Product Control File for the principalIdentifier parameter.
+            Format XXXX. '
+          example: NCfC
+        collector:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: 'Collector assigned to the accounts you want to display. Length
+            3. '
+          example: ZXP
+        internalAccountStatus:
+          pattern: '[DOX]'
+          type: string
+          description: 'Code representing the internal account status. Valid Codes:
+            D - Delinquent, O - Overlimit, X - Delinquent and overlimit. '
+          example: X
+        timeZone:
+          pattern: \d
+          type: string
+          description: 'Code representing the customer''s time zone. Valid Codes:
+            0 - Other time zones, or time zone queuing option not available, 1 - Samoa
+            time zone, 2 - Hawaii time zone, 3 - Alaska time zone, 4 - Pacific time
+            zone, 5 - Mountain time zone, 6 - Central time zone, 7 - Eastern time
+            zone, 8 - Atlantic time zone, 9 - Newfoundland time zone. This parameter
+            can be used in conjunction with the time zone of your institution to limit
+            the accounts that may currently be worked. If you do not know the customer''s
+            time zone or if you do not set the Time Zone Queuing Indicator parameter
+            in the Miscellaneous Collection Controls section (CO CC MC) of the Product
+            Control File, this parameter will default to 0. '
+          example: '9'
+        timeZoneEnd:
+          pattern: \d
+          type: string
+          description: 'Code representing the end range of the customer''s time zone
+            when using timeZoneRelationalOperator "BETWEEN". Valid Codes: 0 - Other
+            time zones, or time zone queuing option not available, 1 - Samoa time
+            zone, 2 - Hawaii time zone, 3 - Alaska time zone, 4 - Pacific time zone,
+            5 - Mountain time zone, 6 - Central time zone, 7 - Eastern time zone,
+            8 - Atlantic time zone, 9 - Newfoundland time zone. This field is required
+            when timeZoneRelationalOperator is "BETWEEN". '
+          example: '9'
+        timeZoneRelationalOperator:
+          type: string
+          description: 'The operator to use for timeZone. Valid Operators: EQUALS,
+            NOT_EQUALS, LESS_THAN, LESS_THAN_OR_EQUAL, GREATER_THAN, GREATER_THAN_OR_EQUAL,
+            BETWEEN. When BETWEEN, results with time zones between timeZone and timeZoneEnd
+            will be returned. Default value is set to EQUALS. '
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: LESS_THAN_OR_EQUAL
+        reassignmentCode:
+          pattern: '[R]'
+          type: string
+          description: 'Code representing whether an account has been temporarily
+            assigned to the specified collector. Valid Code: R. '
+          example: R
+        reassignmentCodeRelationalOperator:
+          type: string
+          description: 'The relational operator to use for reassignmentCode. Valid
+            Operators: EQUALS, NOT_EQUALS. Default value is set to EQUALS. '
+          enum:
+          - BETWEEN
+          - EQUAL
+          - GREATER_THAN
+          - GREATER_THAN_OR_EQUAL
+          - LESS_THAN
+          - LESS_THAN_OR_EQUAL
+          - NOT_EQUAL
+          example: EQUAL
+        workedCode:
+          maxLength: 1
+          minLength: 0
+          type: string
+          description: 'Code representing a message reminder or other special condition
+            for an account in the Collections System. Valid Codes: * - Work date and/or
+            time for this account have been changed today, F - Work date and/or time
+            for this account are up to 30 days in the future. The System assigns codes
+            * and F. You can define and assign all other codes. Length 1.'
+          example: t
+    CollectionQueueResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collectionQueueFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionQueueFields'
+    CollectionQueueTotalFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        principalIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_PRIN_ID, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_SYS_ID, Length 4. '
+        collectorCode:
+          type: string
+          description: 'ODS field COLTOT_COLLECTOR, Length 3. '
+        totalCurrentAmountOutstandingForFourCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfFourCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_D&X_CNT, Length 7, Format 9999999. '
+        currentNumberOfFourCycleStatusDxCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_DX_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsFourCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsFourCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsFourCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsFourCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_120_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForFiveCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfFiveCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsFiveCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsFiveCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsFiveCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsFiveCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_150_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForSixCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfSixCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsSixCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsSixCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsSixCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsSixCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_180_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForSevenCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfSevenCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsSevenCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsSevenCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsSevenCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsSevenCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_210_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForOneCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfOneCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsOneCycleDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsOneCycleDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsOneCycleDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsOneCycleDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_30_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForTwoCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfTwoCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsTwoCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsTwoCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsTwoCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsTwoCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_60_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForThreeCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfThreeCycleStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsThreeCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsThreeCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForCollectionAccountsThreeCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfCollectionAccountsThreeCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_90_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        totalCurrentNumberOfStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_D&X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForDelinquentCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_D_AMNT, Length 19, Format 9999999999999999.99. '
+        totalCurrentNumberOfDelinquentCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_D_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForOverlimitCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_O_AMNT, Length 19, Format 9999999999999999.99. '
+        totalCurrentNumberOfOverlimitCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_O_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForDelinquentAndOverlimitCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_X_AMNT, Length 19, Format 9999999999999999.99. '
+        totalCurrentNumberOfDelinquentAndOverlimitCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_TOT_X_CNT, Length 7, Format 9999999. '
+        totalCurrentAmountOutstandingForChargedOffStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfChargedOffStatusDAndXCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_D&X_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForChargedOffDelinquentCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_D_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfChargedOffDelinquentCollectionAccounts:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_D_CNT, Length 7, Format 9999999. '
+        currentAmountOutstandingForChargedOffCollectionAccountsDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_X_AMNT, Length 19, Format 9999999999999999.99. '
+        currentNumberOfChargedOffCollectionAccountsDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_CUR_Z_STAT_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForFourCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfFourCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsFourCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileFourCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsFourCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileFourCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_120_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForFiveCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfFiveCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsFiveCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileFiveCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsFiveCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileFiveCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_150_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForSixCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfSixCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsSixCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileSixCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsSixCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileSixCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_180_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForSevenCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfSevenCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsSevenCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileSevenCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsSevenCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileSevenCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_210_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForOneCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfOneCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsOneCycleDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileOneCycleDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsOneCycleDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileOneCycleDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_30_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForTwoCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfTwoCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsTwoCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileTwoCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsTwoCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileTwoCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_60_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForThreeCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfThreeCycleStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsThreeCyclesDelinquentOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileThreeCyclesDelinquent:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForCollectionAccountsThreeCyclesDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfCollectionAccountsOnFileThreeCyclesDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_90_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        totalNumberOfStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_D&X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForDelinquentCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_D_AMNT, Length 19, Format 9999999999999999.99. '
+        totalNumberOfDelinquentCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_D_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForOverlimitCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_O_AMNT, Length 19, Format 9999999999999999.99. '
+        totalNumberOfOverlimitCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_O_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForDelinquentAndOverlimitCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_X_AMNT, Length 19, Format 9999999999999999.99. '
+        totalNumberOfDelinquentAndOverlimitCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_TOT_X_CNT, Length 7, Format 9999999. '
+        totalAmountOutstandingForChargedOffStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_D&X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfChargedOffStatusDAndXCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_D&X_CNT, Length 7, Format 9999999. '
+        amountOutstandingForChargedOffDelinquentCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_D_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfChargedOffDelinquentCollectionAccountsOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_D_CNT, Length 7, Format 9999999. '
+        amountOutstandingForChargedOffCollectionAccountsDelinquentAndOverlimitOnFile:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_X_AMNT, Length 19, Format 9999999999999999.99. '
+        numberOfChargedOffCollectionAccountsOnFileDelinquentAndOverlimit:
+          type: string
+          description: 'ODS field COLTOT_FILE_Z_STAT_X_CNT, Length 7, Format 9999999. '
+        principalNumber:
+          type: string
+          description: 'ODS field COLTOT_PRIN, Length 4. '
+        systemNumber:
+          type: string
+          description: 'ODS field COLTOT_SYS, Length 4. '
+    CollectionQueueTotalRequest:
+      required:
+      - endSequence
+      - principalIdentifier
+      - selectFields
+      - startSequence
+      - systemIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        systemIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'FDR-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting. Format XXXX. '
+          example: g6M8
+        principalIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting.
+            Format XXXX. '
+          example: DZUZ
+        collector:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: 'Identifier of the collector assigned to the accounts. Length
+            3. '
+          example: VBf
+    CollectionQueueTotalResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collectionQueueTotalFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionQueueTotalFields'
+    CollectionQueuesFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: ODS field ACCT_ID, Length 16
+        cardholderAccountIdentifier:
+          type: string
+          description: ODS field CHD_ACCT_ID, Length 16
+        cardholderTimeZoneCode:
+          type: string
+          description: ODS field CHD_TIME_ZONE_CD, Length 1
+        collectorIdentifier:
+          type: string
+          description: ODS field CLLC_ID, Length 3
+        currentBalanceAmount:
+          type: string
+          description: ODS field CRRN_BAL_AM, Length 16, Format 9999999999999999
+        cycleToDateAmount:
+          type: string
+          description: ODS field CTD_AM, Length 16, Format 9999999999999999
+        cycleToDateCount:
+          type: string
+          description: ODS field CTD_CT, Length 3, Format 999
+        daysDelinquentCount:
+          type: string
+          description: ODS field DAYS_DLNQ_CT, Length 3, Format 999
+        delinquentAmount:
+          type: string
+          description: ODS field DLNQ_AM, Length 16, Format 9999999999999999
+        externalStatusCode:
+          type: string
+          description: ODS field EXTR_STTS_CD, Length 1
+        firstCollectionReportDate:
+          type: string
+          description: ODS field FRST_CLLC_RPRT_DT, Length 6, Format YYMMDD
+        fiveCycleDelinquentAmount:
+          type: string
+          description: ODS field FIVE_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        fourCycleDelinquentAmount:
+          type: string
+          description: ODS field FOUR_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        internalStatusCode:
+          type: string
+          description: ODS field INRL_STTS_CD, Length 1
+        oneCycleDelinquentAmount:
+          type: string
+          description: ODS field ONE_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        previousQueueCode:
+          type: string
+          description: ODS field PRVS_QUE_CD, Length 1
+        collectorQueuePrincipalIdentifier:
+          type: string
+          description: ODS field CLLC_QUE_PRIN_ID, Length 4
+        principalIdentifier:
+          type: string
+          description: ODS field PRIN_ID, Length 4
+        promisePaymentAmount:
+          type: string
+          description: ODS field PRMS_PYMT_AM, Length 19, Format 9999999999999999.99
+        promisePaymentDate:
+          type: string
+          description: ODS field PRMS_PYMT_DT, Length 8, Format YYYYMMDD
+        queueInternalStatusCode:
+          type: string
+          description: ODS field QUE_INRL_STTS_CD, Length 1
+        queueReferralCode:
+          type: string
+          description: ODS field QUE_RFRR_CD, Length 1
+        reassignedCollectorCode:
+          type: string
+          description: ODS field RSSG_CLLC_CD, Length 3
+        reassignmentCode:
+          type: string
+          description: ODS field RSSG_CD, Length 1
+        securityStatusCode:
+          type: string
+          description: ODS field SCRT_STTS_CD, Length 1
+        sequenceNumber:
+          type: string
+          description: ODS field SQNC_NR, Length 9
+        sevenCycleDelinquentAmount:
+          type: string
+          description: ODS field SEVN_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        sixCycleDelinquentAmount:
+          type: string
+          description: ODS field SIX_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        collectorQueueSystemIdentifier:
+          type: string
+          description: ODS field CLLC_QUE_SYS_ID, Length 4
+        systemIdentifier:
+          type: string
+          description: ODS field SYS_ID, Length 4
+        threeCycleDelinquentAmount:
+          type: string
+          description: ODS field THRE_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        twoCycleDelinquentAmount:
+          type: string
+          description: ODS field TWO_CYCL_DLNQ_AM, Length 19, Format 9999999999999999.99
+        workCode:
+          type: string
+          description: ODS field WORK_CD, Length 1
+        workDate:
+          type: string
+          description: ODS field WORK_DT, Length 8, Format YYYYMMDD
+        workTime:
+          type: string
+          description: ODS field WORK_TM, Length 4, Format HHMM
+    CollectionQueuesRequest:
+      required:
+      - collectorIdentifier
+      - endSequence
+      - internalStatusCode
+      - principalIdentifier
+      - selectFields
+      - startSequence
+      - systemIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - om0EVQrBAu
+          - '0iJlSDdGX6'
+          - '0OBWIo3IHL'
+          - hSoNtHrmQI
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '48765'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '4669179688908535629017776373214'
+        systemIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'FDR-assigned identifier of the level used to group Principal
+            Identifiers together for processing and reporting. If your institution
+            uses the combined system option, enter the value for the System Combination
+            Flag in the Collections Sorting section (CO CC CS) of the Product Control
+            File for the systemIdentifier parameter. Format XXXX. '
+          example: k2Xt
+        principalIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: 'Client-defined identifier of the level within a System Identifier
+            that is used to group Agent Identifiers together for processing and reporting.
+            If your institution uses the combined principal option, enter the value
+            for the Prin Combination Flag in the Collections Sorting section (CO CC
+            CS) of the Product Control File for the principalIdentifier parameter.
+            Format XXXX. '
+          example: WTWF
+        collectorIdentifier:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Identifier of the collector assigned to the accounts you want
+            to display.
+          example: cnR
+        internalStatusCode:
+          type: string
+          description: 'Code representing the internal account status.
+
+            Valid codes:
+
+            D - Delinquent
+
+            O - Overlimit
+
+            X - Delinquent and overlimit'
+    CollectionQueuesResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collectionQueuesFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionQueuesFields'
+    CollectionStatusRequest:
+      required:
+      - selectFields
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+    CollectionStatusResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        demandAchPaymentAmount:
+          type: string
+          description: 'ODS field ACH_DMND_PYMN_AM, Length 19, Format 9999999999999999.99. '
+        demandAchPaymentAccountType:
+          type: string
+          description: 'ODS field ACH_DMND_PYMN_CD, Length 1. '
+        adaptiveControlGenericOneIdentifier:
+          type: string
+          description: 'ODS field ACS_GNRC_ONE_ID, Length 15. '
+        principalAddress1:
+          type: string
+          description: 'ODS field ADDRESS_1, Length 26. '
+        principalAddress2:
+          type: string
+          description: 'ODS field ADDRESS_2, Length 26. '
+        additionalCrossReferenceNumber1:
+          type: string
+          description: 'ODS field ADD_CROSS_REF_1, Length 16. '
+        additionalCrossReferenceNumber2:
+          type: string
+          description: 'ODS field ADD_CROSS_REF_2, Length 16. '
+        advertisingInsertNumber:
+          type: string
+          description: 'ODS field ADV_INS_NUM, Length 1. '
+        advertisingMessageName:
+          type: string
+          description: 'ODS field ADV_MESSAGE_NAME, Length 8. '
+        advertisingTextIdentifier:
+          type: string
+          description: 'ODS field ADV_TEXT_ID, Length 8. '
+        agentNumber:
+          type: string
+          description: 'ODS field AGENT, Length 4. '
+        agentBankName:
+          type: string
+          description: 'ODS field AGNT_BANK_NM, Length 34. '
+        agentIdentifier:
+          type: string
+          description: 'ODS field AGNT_ID, Length 4. '
+        americanExpressAirflightInsuranceCode:
+          type: string
+          description: 'ODS field AMEX_AIRF_INSR_CD, Length 1. '
+        americanExpressBaggageInsuranceCode:
+          type: string
+          description: 'ODS field AMEX_BAGG_INSR_CD, Length 1. '
+        americanExpressFrequentAirTravelersOptionAnniversaryDate:
+          type: string
+          description: 'ODS field AMEX_FATO_ANNV_DT, Length 8, Format YYYYMMDD. '
+        annualChargeYearNumberOfPurchasesCount:
+          type: string
+          description: 'ODS field ANNL_NMBR_PRCH_CT, Length 3, Format 999. '
+        authorizationFlag:
+          type: string
+          description: 'ODS field ATV_AUTH_FLG, Length 1. '
+        availableCredit:
+          type: string
+          description: 'ODS field ATV_AVAL_CRD, Length 16, Format 9999999999999999. '
+        behaviorScore:
+          type: string
+          description: 'ODS field ATV_BEHAV_SCORE, Length 3. '
+        cardholderAccountNumber:
+          type: string
+          description: 'ODS field ATV_CARDHDLR, Length 16. '
+        creditLimit:
+          type: string
+          description: 'ODS field ATV_CRD_LMT, Length 16, Format 9999999999999999. '
+        creditBureauScore:
+          type: string
+          description: 'ODS field ATV_CREDIT_BUREAU_SCORE, Length 3. '
+        cashAdvanceOutstandingBalance:
+          type: string
+          description: 'ODS field ATV_CSH_ADV_BAL, Length 16, Format 9999999999999999. '
+        currentBalance:
+          type: string
+          description: 'ODS field ATV_CUR_BAL, Length 16, Format 9999999999999.99. '
+        statusCodeLastChangeDate:
+          type: string
+          description: 'ODS field ATV_DATE_STAT_CHG, Length 6, Format YYMMDD. '
+        daysDelinquent:
+          type: string
+          description: 'ODS field ATV_DAY_DLQ, Length 3, Format 999. '
+        expirationDate:
+          type: string
+          description: 'ODS field ATV_EXP_DATE, Length 4, Format MMYY. '
+        externalStatusCode:
+          type: string
+          description: 'ODS field ATV_EXT_STAT, Length 1. '
+        statusCodeInternal:
+          type: string
+          description: 'ODS field ATV_INT_STAT, Length 1. '
+        monthsGrossActive:
+          type: string
+          description: 'ODS field ATV_MO_GRS_ACT, Length 3, Format 999. '
+        randomDigits:
+          type: string
+          description: 'ODS field ATV_RANDOM_DIGITS, Length 2, Format 99. '
+        numberOfTimesOneCycleDelinquent:
+          type: string
+          description: 'ODS field ATV_TM_DLQ_1CYC, Length 3, Format 999. '
+        numberOfTimesTwoCyclesDelinquent:
+          type: string
+          description: 'ODS field ATV_TM_DLQ_2CYC, Length 3, Format 999. '
+        numberOfTimesThreeCyclesDelinquent:
+          type: string
+          description: 'ODS field ATV_TM_DLQ_3CYC, Length 3, Format 999. '
+        authorizationTotal:
+          type: string
+          description: 'ODS field AUTH_TOTAL_AMT, Length 15, Format 999999999999999. '
+        availableFundsAmount:
+          type: string
+          description: 'ODS field AVLB_FUND_AM, Length 14, Format 99999999999999. '
+        availableFundsProcessingPortfolioIdentifier:
+          type: string
+          description: 'ODS field AVLB_FUND_PRCS_PRTF_ID, Length 4. '
+        availableFundsProcessingStrategyIdentifier:
+          type: string
+          description: 'ODS field AVLB_FUND_PRCS_STRT_ID, Length 4. '
+        behaviorScoreReasonCode1:
+          type: string
+          description: 'ODS field BEHAVIOR_SCR_RESN_CD_1, Length 7. '
+        behaviorScoreReasonCode2:
+          type: string
+          description: 'ODS field BEHAVIOR_SCR_RESN_CD_2, Length 7. '
+        behaviorScoreReasonCode3:
+          type: string
+          description: 'ODS field BEHAVIOR_SCR_RESN_CD_3, Length 7. '
+        behaviorScoreReasonCode4:
+          type: string
+          description: 'ODS field BEHAVIOR_SCR_RESN_CD_4, Length 7. '
+        behaviorScoreReceiptDate:
+          type: string
+          description: 'ODS field BHVR_SCOR_RCPT_DT, Length 8, Format YYYYMMDD. '
+        bonusPreviousYearDollars:
+          type: string
+          description: 'ODS field BONUS_PREV_YR_DOL, Length 19, Format 9999999999999999.99. '
+        cashAdvanceInterestAmount:
+          type: string
+          description: 'ODS field CASH_ADVN_INTR_AM, Length 15, Format 999999999999.99. '
+        cashCreditLineAmount:
+          type: string
+          description: 'ODS field CASH_CRDT_LINE_AM, Length 16, Format 9999999999999999. '
+        cashAdvanceCreditLineReviewDate:
+          type: string
+          description: 'ODS field CASH_LINE_REVW_DT, Length 6, Format YYYYMM. '
+        creditBureauReportFlag:
+          type: string
+          description: 'ODS field CB_RPT_FLG, Length 1. '
+        currentCycleToDateMerchandisePrincipalAmount:
+          type: string
+          description: 'ODS field CHDP_CURR_CTD_MRCH_PRIN_NR, Length 19, Format 9999999999999999.99. '
+        miscellaneousChargesAmount:
+          type: string
+          description: 'ODS field CHDP_MISC_CHRG_AM, Length 15, Format 999999999999.99. '
+        miscellaneousAmount:
+          type: string
+          description: 'ODS field CHDP_MISC_NR, Length 19, Format 9999999999999999.99. '
+        openCycleInterestAndServiceChargeAmount:
+          type: string
+          description: 'ODS field CHDP_OPEN_CYCL_INTS_NR, Length 15, Format 999999999999.99. '
+        lastCycleMerchandisePrincipalAmount:
+          type: string
+          description: 'ODS field CHDP_OPEN_CYCL_MRCH_BINT_NR, Length 19, Format 9999999999999999.99. '
+        previousCycleMerchandisePrincipalAmount:
+          type: string
+          description: 'ODS field CHDP_OPEN_CYCL_MRCH_NBNT_NR, Length 19, Format 9999999999999999.99. '
+        customerInquiryManagementSystemCimsProductCode:
+          type: string
+          description: 'ODS field CIMS_PROD_CD, Length 3. '
+        cityPrincipalCardholder:
+          type: string
+          description: 'ODS field CITY, Length 18. '
+        collectionQueuePrincipalIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_PRIN_ID, Length 4. '
+        collectionQueueSystemIdentifier:
+          type: string
+          description: 'ODS field CLLC_QUE_SYS_ID, Length 4. '
+        clientIdentifier:
+          type: string
+          description: 'ODS field CLNT_ID, Length 4. '
+        authorizationStrategyIdentifier:
+          type: string
+          description: 'ODS field CMMR_CARD_STRT_ID, Length 4. '
+        convertedEnteredIdentifier:
+          type: string
+          description: 'ODS field CNVR_ENTR_ID, Length 19. '
+        collectorCode:
+          type: string
+          description: 'ODS field COL_COLL_CODE, Length 3. '
+        dateAccountEnteredCollections:
+          type: string
+          description: 'ODS field COL_COLL_DATE, Length 6, Format YYMMDD. '
+        amountOneCycleDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_1_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountTwoCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_2_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountThreeCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_3_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountFourCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_4_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountFiveCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_5_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountSixCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_6_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        amountSevenCyclesDelinquent:
+          type: string
+          description: 'ODS field COL_CYC_7_AMT_DLQ, Length 19, Format 9999999999999999.99. '
+        cycleToDateAmount:
+          type: string
+          description: 'ODS field COL_CYC_TD_AMT, Length 16, Format 9999999999999999. '
+        cycleToDateDebits:
+          type: string
+          description: 'ODS field COL_CYC_TD_DEBITS, Length 3, Format 999. '
+        nextWorkDate:
+          type: string
+          description: 'ODS field COL_NX_WRK_DATE, Length 6, Format YYMMDD. '
+        nextWorkTime:
+          type: string
+          description: 'ODS field COL_NX_WRK_TIME, Length 5, Format HH:MM. '
+        principalCombinationFlag:
+          type: string
+          description: 'ODS field COL_PRIN, Length 4. '
+        promiseToPayAmount:
+          type: string
+          description: 'ODS field COL_PRO_AMT, Length 19, Format 9999999999999999.99. '
+        promiseToPayDate:
+          type: string
+          description: 'ODS field COL_PRO_DATE, Length 6, Format YYMMDD. '
+        reassignmentFlag:
+          type: string
+          description: 'ODS field COL_REFERRAL_FLG, Length 1. '
+        secondaryStatusChange:
+          type: string
+          description: 'ODS field COL_SEC_STATUS, Length 1. '
+        systemCombinationFlag:
+          type: string
+          description: 'ODS field COL_SYS, Length 4. '
+        workDateChangeFlag:
+          type: string
+          description: 'ODS field COL_WD_CHG_FLG, Length 1. '
+        workedFlag:
+          type: string
+          description: 'ODS field COL_WORKED_FLG, Length 1. '
+        creditBureauAttributes:
+          type: string
+          description: 'ODS field CRDT_BUR_ATTRBTS, Length 3. '
+        creditBureauDate:
+          type: string
+          description: 'ODS field CRDT_BUR_DATE, Length 6, Format YYMMDD. '
+        creditBureauCode:
+          type: string
+          description: 'ODS field CRDT_BUR_ID, Length 1. '
+        creditBureauLocalCode:
+          type: string
+          description: 'ODS field CRDT_BUR_LOCL_BUR, Length 4. '
+        lastStatementCreditProtectionBaseAmount:
+          type: string
+          description: 'ODS field CRDT_LIFE_BASE_AM, Length 19, Format 9999999999999999.99. '
+        creditLifeIndicator:
+          type: string
+          description: 'ODS field CRD_LIFE_IND, Length 1. '
+        creditLifeStatus:
+          type: string
+          description: 'ODS field CRD_LIFE_STAT, Length 1. '
+        creditBureauScoreNumber:
+          type: string
+          description: 'ODS field CREDIT_SCORE, Length 3. '
+        holdCorrespondenceFlag:
+          type: string
+          description: 'ODS field CRRS_FLAG, Length 1. '
+        cycleToDateLateCharge:
+          type: string
+          description: 'ODS field CTD_LATE_CHG, Length 15, Format 999999999999.99. '
+        currentCreditLineChangeDate:
+          type: string
+          description: 'ODS field CURR_CRDT_LINE_CHNG_DT, Length 8, Format YYYYMMDD. '
+        dateCreditLineIncreased:
+          type: string
+          description: 'ODS field DATE_CRD_INC, Length 4, Format MMYY. '
+        dateLastAddressChange:
+          type: string
+          description: 'ODS field DATE_LAST_ADDR_CHG, Length 6, Format YYMMDD. '
+        primaryCustomerBirthDate:
+          type: string
+          description: 'ODS field DATE_OF_BIRTH, Length 8, Format YYYYMMDD. '
+        delinquentAmount:
+          type: string
+          description: 'ODS field DELQ_AMT, Length 16, Format 9999999999999999. '
+        delinquentStartDate:
+          type: string
+          description: 'ODS field DLNQ_STRT_DT, Length 8, Format YYYYMMDD. '
+        employeeAccountCode:
+          type: string
+          description: 'ODS field EMPLOYEE_ACCT_CD, Length 1. '
+        enteredIdentifier:
+          type: string
+          description: 'ODS field ENTR_ID, Length 19. '
+        fixedPaymentFutureAmount:
+          type: string
+          description: 'ODS field FIXD_PMNT_FUTR_AM, Length 19, Format 9999999999999999.99. '
+        fixedPayment:
+          type: string
+          description: 'ODS field FIX_PAY, Length 19, Format 9999999999999999.99. '
+        fraudScore:
+          type: string
+          description: 'ODS field FRAUD_SCORE_CD, Length 3. '
+        fourthPreviousReturnAmount:
+          type: string
+          description: 'ODS field FRTH_PREV_RETURN_AM, Length 19, Format 9999999999999999.99. '
+        highRiskPermanentCollectorIdentifier:
+          type: string
+          description: 'ODS field HIGH_RISK_PRMN_CLLC_ID, Length 3. '
+        primaryCustomerHomePhoneNumber:
+          type: string
+          description: 'ODS field HOME_PHONE, Length 10. '
+        incentiveAnnualCashRate:
+          type: string
+          description: 'ODS field INCN_ANNL_CASH_RT, Length 5, Format 99999. '
+        incentiveAnnualMerchandiseRate:
+          type: string
+          description: 'ODS field INCN_ANNL_MDSE_RT, Length 5, Format 99999. '
+        incentiveEffectiveEndDate:
+          type: string
+          description: 'ODS field INCN_EFFC_END_DT, Length 6, Format YYMMDD. '
+        incentivePlannedEndDate:
+          type: string
+          description: 'ODS field INCN_PLAN_END_DT, Length 6, Format YYMMDD. '
+        incentiveStartDate:
+          type: string
+          description: 'ODS field INCN_STRT_DT, Length 6, Format YYMMDD. '
+        insertMethodName1:
+          type: string
+          description: 'ODS field INS_METHOD_NAME_1, Length 8. '
+        insertMethodName2:
+          type: string
+          description: 'ODS field INS_METHOD_NAME_2, Length 8. '
+        insertMethodName3:
+          type: string
+          description: 'ODS field INS_METHOD_NAME_3, Length 8. '
+        insertMethodName4:
+          type: string
+          description: 'ODS field INS_METHOD_NAME_4, Length 8. '
+        insertMethodName5:
+          type: string
+          description: 'ODS field INS_METHOD_NAME_5, Length 8. '
+        minimumPaymentDueInterestOnlyMonthsCount:
+          type: string
+          description: 'ODS field INT_ONLY_MNTHS, Length 3, Format 999. '
+        irsHomeEquityReportFlag:
+          type: string
+          description: 'ODS field IRS_HE_RPT_FLG, Length 1. '
+        lastAnnualChargeDate:
+          type: string
+          description: 'ODS field LAST_ANN_CHG_DATE, Length 4, Format MMYY. '
+        lastDataElementUpdatedOnline:
+          type: string
+          description: 'ODS field LAST_ELEMENT_UPD, Length 4. '
+        lastReturnAmount:
+          type: string
+          description: 'ODS field LAST_RETURN_AM, Length 19, Format 99999999999999999.99. '
+        lastStatementCashAdvance:
+          type: string
+          description: 'ODS field LAST_STMT_CASH, Length 19, Format 9999999999999999.99. '
+        lastStatementMerchandise:
+          type: string
+          description: 'ODS field LAST_STMT_MERCH, Length 19, Format 9999999999999999.99. '
+        lastTrueReageTypeCode:
+          type: string
+          description: 'ODS field LAST_TRUE_REAG_CD, Length 1. '
+        lifetimeHighBalanceAmount:
+          type: string
+          description: 'ODS field LFTM_HIGH_BAL_AM, Length 19, Format 9999999999999999.99. '
+        minimumPaymentDueEndDate:
+          type: string
+          description: 'ODS field MIN_PMNT_DUE_END_DT, Length 6, Format YYMMDD. '
+        minimumPaymentDueInterestRate:
+          type: string
+          description: 'ODS field MIN_PMNT_DUE_RT, Length 8, Format 99.99999. '
+        minimumPaymentDueStartDate:
+          type: string
+          description: 'ODS field MIN_PMNT_DUE_STRT_DT, Length 6, Format YYMMDD. '
+        minimumPaymentDueOverrideCode:
+          type: string
+          description: 'ODS field MIN_PMNT_OVRR_CD, Length 1. '
+        miscellaneousThirteenthText:
+          type: string
+          description: 'ODS field MISC_THRT_ID, Length 50. '
+        mothersMaidenName:
+          type: string
+          description: 'ODS field MOM_MAID_NAME, Length 8. '
+        nextStrategyDate:
+          type: string
+          description: 'ODS field NEXT_STGY_DT, Length 8, Format YYYYMMDD. '
+        addressFlag:
+          type: string
+          description: 'ODS field NM_ADDRESS, Length 1. '
+        alternateCustomerNumber:
+          type: string
+          description: 'ODS field NM_ALT_CUSTOMER_NO, Length 23. '
+        amountInDispute:
+          type: string
+          description: 'ODS field NM_AMT_IN_DSP, Length 19, Format 9999999999999999.99. '
+        amountOfLastCashAdvance:
+          type: string
+          description: 'ODS field NM_AMT_LAST_CASH, Length 15, Format 999999999999.99. '
+        lastPaymentAmount:
+          type: string
+          description: 'ODS field NM_AMT_LAST_PAY, Length 19, Format 9999999999999999.99. '
+        amountOfLastMerchandiseSale:
+          type: string
+          description: 'ODS field NM_AMT_LAST_SALE, Length 15, Format 999999999999.99. '
+        automaticPaymentEndDate:
+          type: string
+          description: 'ODS field NM_AUTO_END_DT, Length 6, Format YYMMDD. '
+        autoReageDate:
+          type: string
+          description: 'ODS field NM_AUTO_REAGE_DT, Length 4, Format YYMM. '
+        automaticPaymentStartDate:
+          type: string
+          description: 'ODS field NM_AUTO_STRT_DT, Length 8, Format YYYYMMDD. '
+        billingCycleCode:
+          type: string
+          description: 'ODS field NM_BCYCLE_CD, Length 2. '
+        behaviorScoreDelinquentScenario:
+          type: string
+          description: 'ODS field NM_BEHAV_DLQ_SCEN, Length 4. '
+        businessTelephoneFlag:
+          type: string
+          description: 'ODS field NM_BUSINESS_PHONE, Length 1. '
+        cacsCollectorIdentifier:
+          type: string
+          description: 'ODS field NM_CACS_COLLECTOR, Length 4. '
+        cacsCollectionReason:
+          type: string
+          description: 'ODS field NM_CACS_REASON, Length 1. '
+        cacsCollectionRoutingCriteria:
+          type: string
+          description: 'ODS field NM_CACS_USER_ROUTING, Length 2. '
+        statusReasonCode:
+          type: string
+          description: 'ODS field NM_CHRG_OFF_CD, Length 2. '
+        creditLineChangeAmount:
+          type: string
+          description: 'ODS field NM_CRLINE_CHANGE_AMT, Length 15, Format 999999999999999. '
+        creditLineChangeDate:
+          type: string
+          description: 'ODS field NM_CRLINE_CHANGE_DATE, Length 4, Format MMYY. '
+        currentMinimumPaymentDue:
+          type: string
+          description: 'ODS field NM_CUR_MIN_PAY_DUE, Length 16, Format 9999999999999999. '
+        accountCrossReferenceAffinityNumber:
+          type: string
+          description: 'ODS field NM_CUST_XREF, Length 16. '
+        dateHighestBalance:
+          type: string
+          description: 'ODS field NM_DATE_HI_BALANCE, Length 6, Format YYMMDD. '
+        dateLastCashAdvance:
+          type: string
+          description: 'ODS field NM_DATE_LAST_CASH, Length 6, Format YYMMDD. '
+        dateLastDelinquency:
+          type: string
+          description: 'ODS field NM_DATE_LAST_DELQ, Length 6, Format YYMMDD. '
+        dateLastDebitTransaction:
+          type: string
+          description: 'ODS field NM_DATE_LAST_DR, Length 6, Format YYMMDD. '
+        dateLastMerchandiseSale:
+          type: string
+          description: 'ODS field NM_DATE_LAST_SALE, Length 6, Format YYMMDD. '
+        lastMonetaryDate:
+          type: string
+          description: 'ODS field NM_DAT_LAST_MN, Length 6, Format YYMMDD. '
+        lastPaymentDate:
+          type: string
+          description: 'ODS field NM_DAT_LST_PAY, Length 6, Format YYMMDD. '
+        customerDeceasedCode:
+          type: string
+          description: 'ODS field NM_DECEASED, Length 1. '
+        designatedAutomaticPaymentAmount:
+          type: string
+          description: 'ODS field NM_DESIGNATED_AUTOPAY_AMT, Length 19, Format 9999999999999999.99. '
+        homePhoneStatusCode:
+          type: string
+          description: 'ODS field NM_HOME_PHONE, Length 1. '
+        lastCreditBureauFlag:
+          type: string
+          description: 'ODS field NM_LAST_CRDT_BURE_IND, Length 1. '
+        reageLastDate:
+          type: string
+          description: 'ODS field NM_LAST_REAGE_DT, Length 8, Format YYYYMMDD. '
+        miscellaneousField1:
+          type: string
+          description: 'ODS field NM_MISC_FLD_1, Length 4. '
+        miscellaneousField10:
+          type: string
+          description: 'ODS field NM_MISC_FLD_10, Length 10. '
+        miscellaneousField2:
+          type: string
+          description: 'ODS field NM_MISC_FLD_2, Length 5. '
+        miscellaneousField3:
+          type: string
+          description: 'ODS field NM_MISC_FLD_3, Length 7. '
+        miscellaneousField4:
+          type: string
+          description: 'ODS field NM_MISC_FLD_4, Length 10. '
+        miscellaneousField5:
+          type: string
+          description: 'ODS field NM_MISC_FLD_5, Length 8. '
+        miscellaneousField6:
+          type: string
+          description: 'ODS field NM_MISC_FLD_6, Length 12. '
+        miscellaneousField7:
+          type: string
+          description: 'ODS field NM_MISC_FLD_7, Length 10. '
+        miscellaneousField8:
+          type: string
+          description: 'ODS field NM_MISC_FLD_8, Length 10. '
+        miscellaneousField9:
+          type: string
+          description: 'ODS field NM_MISC_FLD_9, Length 10. '
+        nonDelinquentMinimumPaymentDue:
+          type: string
+          description: 'ODS field NM_NON_DLQ_MPD, Length 19, Format 9999999999999999.99. '
+        paymentHistory:
+          type: string
+          description: 'ODS field NM_PAY_HIST, Length 12. '
+        phoneCardIdentification:
+          type: string
+          description: 'ODS field NM_PHONE_CARD_ID, Length 1. '
+        personalIdentificationNumberPinChangeDate:
+          type: string
+          description: 'ODS field NM_PIN_CHANGE_DATE, Length 6, Format YYMMDD. '
+        reageCounter:
+          type: string
+          description: 'ODS field NM_REAGE_CNT, Length 2, Format 99. '
+        accountClosedByCardholderRequestDate:
+          type: string
+          description: 'ODS field NM_REQ_CLOSED_DATE, Length 6, Format YYMMDD. '
+        statusReasonChangeDate:
+          type: string
+          description: 'ODS field NM_RSNCD_DATE_CHNG, Length 8, Format YYYYMMDD. '
+        skipPaymentEligibilityIndicator:
+          type: string
+          description: 'ODS field NM_SKIP_ELGB_IN, Length 1. '
+        solicitationFlag:
+          type: string
+          description: 'ODS field NM_SOLICITATN_FLAG, Length 1. '
+        timesInDispute:
+          type: string
+          description: 'ODS field NM_TM_DSP, Length 3, Format 999. '
+        timesCycledOverlimit:
+          type: string
+          description: 'ODS field NM_TM_OL_CYC, Length 2, Format 99. '
+        automaticReageTotalNumberOf:
+          type: string
+          description: 'ODS field NM_TOTAL_REAGED, Length 3, Format 999. '
+        totalReturnedChecks:
+          type: string
+          description: 'ODS field NM_TOTAL_RTRN_CKS, Length 3, Format 999. '
+        lastMonetaryType:
+          type: string
+          description: 'ODS field NM_TYPE_LAST_MON, Length 1. '
+        noMailFlag:
+          type: string
+          description: 'ODS field NO_MAIL_FLG, Length 1. '
+        numberOfPlasticsIssued:
+          type: string
+          description: 'ODS field NUM_PLASTICS, Length 3, Format 999. '
+        openDate:
+          type: string
+          description: 'ODS field OPEN_DATE, Length 4, Format MMYY. '
+        openDayDate:
+          type: string
+          description: 'ODS field OPEN_DAY_DT, Length 2, Format DD. '
+        paymentHistory13to24:
+          type: string
+          description: 'ODS field PAY_HIST_13_24, Length 12. '
+        penaltyPricingCureCode:
+          type: string
+          description: 'ODS field PNLT_PRCN_CURE_CD, Length 1. '
+        penaltyPricingDelinquencyCode:
+          type: string
+          description: 'ODS field PNLT_PRCN_DLNQ_CD, Length 1. '
+        penaltyPricingDelinquencyLevel1Date:
+          type: string
+          description: 'ODS field PNLT_PRCN_DLNQ_FRST_LEVL_DT, Length 6, Format YYMMDD. '
+        penaltyPricingDelinquencyLevel2Date:
+          type: string
+          description: 'ODS field PNLT_PRCN_DLNQ_SCND_LEVL_DT, Length 6, Format YYMMDD. '
+        penaltyPricingDelinquencyLevel3Date:
+          type: string
+          description: 'ODS field PNLT_PRCN_DLNQ_THRD_LEVL_DT, Length 6, Format YYMMDD. '
+        penaltyPricingExcludeAddOnInterestCode:
+          type: string
+          description: 'ODS field PNLT_PRCN_EXCL_ADDN_INTR_CD, Length 2. '
+        penaltyPricingExcludeMinimumPaymentDueCode:
+          type: string
+          description: 'ODS field PNLT_PRCN_EXCL_MPD_CD, Length 2. '
+        previousCreditLineChangeDate:
+          type: string
+          description: 'ODS field PREV_CRDT_LINE_CHNG_DT, Length 8, Format YYYYMMDD. '
+        previousPaymentAmount:
+          type: string
+          description: 'ODS field PREV_PYMNT_AM, Length 18, Format 999999999999999999. '
+        reagePreviousDate:
+          type: string
+          description: 'ODS field PREV_REAG_DT, Length 8, Format YYYYMMDD. '
+        previousReturnAmount:
+          type: string
+          description: 'ODS field PREV_RETURN_AM, Length 19, Format 9999999999999999.99. '
+        previousAccountBalance:
+          type: string
+          description: 'ODS field PREV_STMT_BAL, Length 19, Format 9999999999999999.99. '
+        previousStatementBilledPaymentsDue:
+          type: string
+          description: 'ODS field PREV_STMT_BILLED_DUE, Length 19, Format 9999999999999999.99. '
+        previousStatementCash:
+          type: string
+          description: 'ODS field PREV_STMT_CASH, Length 19, Format 9999999999999999.99. '
+        previousStatementMerchandise:
+          type: string
+          description: 'ODS field PREV_STMT_MERCH, Length 19, Format 9999999999999999.99. '
+        previousTrueReageCode:
+          type: string
+          description: 'ODS field PREV_TRUE_REAG_CD, Length 1. '
+        namePrincipalCardholder:
+          type: string
+          description: 'ODS field PRIMARY_NAME, Length 26. '
+        principal:
+          type: string
+          description: 'ODS field PRIN, Length 4. '
+        principalIdentifier:
+          type: string
+          description: 'ODS field PRIN_ID, Length 4. '
+        reagePriorDate:
+          type: string
+          description: 'ODS field PRIR_REAG_DT, Length 8, Format YYYYMMDD. '
+        priorTrueReageCode:
+          type: string
+          description: 'ODS field PRIR_TRUE_REAG_CD, Length 1. '
+        priorStatementDate:
+          type: string
+          description: 'ODS field PRI_STMT_DATE, Length 6, Format YYMMDD. '
+        previousCreditLineAmount:
+          type: string
+          description: 'ODS field PRVS_TMPR_CRDT_LINE_AM, Length 18, Format 999999999999999999. '
+        recourseCode:
+          type: string
+          description: 'ODS field RCRS_CD, Length 1. '
+        recoverMoneyRate:
+          type: string
+          description: 'ODS field RCVR_FCTR_RT, Length 6, Format 9.9999. '
+        reageConsecutivePaymentNumber:
+          type: string
+          description: 'ODS field REAG_CNSC_PYMN_NR, Length 3, Format 999. '
+        reageGoodUntilDate:
+          type: string
+          description: 'ODS field REAG_GOOD_UNTL_DT, Length 8, Format YYYYMMDD. '
+        reagePaymentAmount:
+          type: string
+          description: 'ODS field REAG_PYMN_AM, Length 19, Format 9999999999999999.99. '
+        salutationCode:
+          type: string
+          description: 'ODS field SALUTATION_CODE, Length 1. '
+        secondPreviousReturnAmount:
+          type: string
+          description: 'ODS field SCND_PREV_RETURN_AM, Length 19, Format 9999999999999999.99. '
+        secondaryName:
+          type: string
+          description: 'ODS field SECONDARY_NAME, Length 26. '
+        secondTelephoneNumber:
+          type: string
+          description: 'ODS field SECOND_PHONE, Length 10. '
+        skipPaymentHistoryMonths:
+          type: string
+          description: 'ODS field SKIP_PAY_HIST_MNTHS_CD, Length 12. '
+        specialFlags58:
+          type: string
+          description: 'ODS field SPC_FLAGS_5_8, Length 4. '
+        primaryCustomerSocialSecurityNumber:
+          type: string
+          description: 'ODS field SSN, Length 9. '
+        heldStatementDestinationCode:
+          type: string
+          description: 'ODS field STATEMENT_HOLD_CD, Length 1. '
+        stateOrCountryPrincipalCustomer:
+          type: string
+          description: 'ODS field STATE_COUNTRY, Length 2. '
+        availableCreditRemaining:
+          type: string
+          description: 'ODS field STMT_AVAIL_CREDIT, Length 16, Format 9999999999999999. '
+        creditLineAmount:
+          type: string
+          description: 'ODS field STMT_CRD_LINE_AMT, Length 16, Format 9999999999999999. '
+        daysInBillingCycle:
+          type: string
+          description: 'ODS field STMT_DAYS_BILL_CYC, Length 3, Format 999. '
+        statementDelinquentAmount:
+          type: string
+          description: 'ODS field STMT_DLQ_AMT, Length 19, Format 9999999999999999.99. '
+        statementDate:
+          type: string
+          description: 'ODS field STMT_DT, Length 8, Format YYYYMMDD. '
+        statementExternalStatusCode:
+          type: string
+          description: 'ODS field STMT_EXT_STAT_CD, Length 1. '
+        internalStatusCode:
+          type: string
+          description: 'ODS field STMT_INT_STATUS_CD, Length 1. '
+        minimumPaymentAmount:
+          type: string
+          description: 'ODS field STMT_MIN_PAY, Length 19, Format 9999999999999999.99. '
+        paymentDueDate:
+          type: string
+          description: 'ODS field STMT_PAY_DUE_DATE, Length 4, Format MMDD. '
+        portfolioIdentification:
+          type: string
+          description: 'ODS field STMT_PORTFOLIO_ID, Length 4. '
+        pricingStrategy:
+          type: string
+          description: 'ODS field STMT_PRICING_STRATEGY, Length 8. '
+        skipPaymentFlag:
+          type: string
+          description: 'ODS field STMT_SKIP_PAY_FLG, Length 1. '
+        statementType:
+          type: string
+          description: 'ODS field STMT_TYPE, Length 2. '
+        startDelinquentOverrideDate:
+          type: string
+          description: 'ODS field STRT_DLNQ_OVRR_DT, Length 8, Format YYYYMMDD. '
+        systemNumber:
+          type: string
+          description: 'ODS field SYSTEM, Length 4. '
+        systemIdentifier:
+          type: string
+          description: 'ODS field SYS_ID, Length 4. '
+        temporaryPlasticIndicatorCode:
+          type: string
+          description: 'ODS field TEMP_PLASTIC_ID, Length 1. '
+        thirdPreviousReturnAmount:
+          type: string
+          description: 'ODS field THRD_PREV_RETURN_AM, Length 19, Format 9999999999999999.99. '
+        thirdPreviousReturnDate:
+          type: string
+          description: 'ODS field THRD_PREV_RETURN_DT, Length 3, Format JJJ. '
+        thirdSpecialControlCode:
+          type: string
+          description: 'ODS field THRD_SPCL_CD, Length 1. '
+        temporaryCreditLineAmount:
+          type: string
+          description: 'ODS field TMPR_CRDT_LINE_AM, Length 18, Format 999999999999999999. '
+        temporaryCreditLineReasonCode:
+          type: string
+          description: 'ODS field TMPR_CRDT_LINE_CD, Length 3. '
+        temporaryCreditLineEndDate:
+          type: string
+          description: 'ODS field TMPR_CRDT_LINE_END_DT, Length 8, Format YYYYMMDD. '
+        temporaryCreditLineFlag:
+          type: string
+          description: 'ODS field TMPR_CRDT_LINE_FLAG_CD, Length 1. '
+        temporaryCreditLineStartDate:
+          type: string
+          description: 'ODS field TMPR_CRDR_LINE_STRT_DT, Length 8, Format YYYYMMDD. '
+        userFlags14:
+          type: string
+          description: 'ODS field USER_FLAGS_1_4, Length 4. '
+        warningBulletinPurgeDate:
+          type: string
+          description: 'ODS field WB_PURGE_DATE, Length 6, Format YYMMDD. '
+        warningBulletinTransactionType:
+          type: string
+          description: 'ODS field WB_TRAN_TYP, Length 1. '
+        yearToDateNetCash:
+          type: string
+          description: 'ODS field YTD_NET_AMT_CASH, Length 19, Format 9999999999999999.99. '
+        yearToDateNetNumberCash:
+          type: string
+          description: 'ODS field YTD_NET_NO_CASH, Length 3, Format 999. '
+        zipAndPostalCodesPrincipalCardholder:
+          type: string
+          description: 'ODS field ZIP_POSTAL_CODE, Length 10. '
+        teaserQualificationCode:
+          type: string
+          description: 'ODS field TEASER_QUALIFICATION_CD, Length 1. '
+        upc10:
+          type: string
+          description: 'ODS field UPC_10, Length 3, Format 999. '
+        upc9:
+          type: string
+          description: 'ODS field UPC_9, Length 3, Format 999. '
+        usavGroupIdentifier:
+          type: string
+          description: 'ODS field USAV_GROP_ID, Length 1. '
+        usavGroupIdentifierLastChangeDate:
+          type: string
+          description: 'ODS field USAV_GROP_ID_LAST_CHNG_DT, Length 8, Format YYYYMMDD. '
+        usavOptOutCode:
+          type: string
+          description: 'ODS field USAV_OPT_OUT_CD, Length 1. '
+        usavPreviousGroupIdentifier:
+          type: string
+          description: 'ODS field USAV_PREV_GROP_ID, Length 1. '
+        behaviorScoreTypeCode:
+          type: string
+          description: 'ODS field BHVR_SCOR_TYPE_CD, Length 1. Possible options: 1
+            - FICO, 2 - Vantage, 3 - EDS Score, Length: 1 character. '
+        behaviorScoreVersionIdentifier:
+          type: string
+          description: ODS field BHVR_SCOR_VRSN_NR, Length 3
+    CollectionsUpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: List of response messages from server.
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+        messageMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: Map of messages to ods responses from server.
+          example: {}
+    DeleteIrs21099cFormRequest:
+      required:
+      - taxYearDate
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        taxYearDate:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: ODS field TAX_YEAR_DT, Length 4
+          example: 5Gks
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: '"T"'
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '"4201"'
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:03Z'
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    PromiseToPayHistoryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        promiseToPayTakenDate:
+          type: string
+          description: 'ODS Field PTP_TAKN_DT, Length 8, Format: CCYYMMDD. '
+        promiseToPayStatusCode:
+          type: string
+          description: 'ODS Field PTP_STTS_IN, Length 1. '
+        promiseToPayEndDate:
+          type: string
+          description: "ODS Field PTP_END_DT, Length 8 , format \u2013 CCYYMMDD. "
+    PromiseToPayHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collectionPromiseToPayFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionPromiseToPayFields'
+    QManagerRequest:
+      required:
+      - jmsIds
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jmsIds:
+          type: array
+          description: List of jms Ids to be verified.
+          items:
+            type: string
+    QManagerResponse:
+      type: object
+      properties:
+        jmsIds:
+          type: object
+          additionalProperties:
+            type: boolean
+          example: {}
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+x-original-swagger-version: '2.0'

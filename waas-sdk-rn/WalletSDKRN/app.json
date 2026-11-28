@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "WalletSDKRN",
+    "slug": "WalletSDKRN",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "infoPlist": {
+        "NSCameraUsageDescription": "We need access to your camera"
+      },
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.WalletSDKRN",
+      "deploymentTarget": "17"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.anonymous.WalletSDKRN"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "bc425793-af4c-450c-a8be-bafb0840925c"
+      }
+    }
+  }
+}

@@ -1,0 +1,2338 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /ocs/v1/automatedAdjustmentProfile:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - JFS
+      summary: Access JFSA View to retrieve Field-Level Security Information
+      description: "The JFSA view allows you to view the field-level security information\
+        \ that occurs only once per\nshell name and group identification.Required\
+        \ Fields: shellName<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>JFSA View, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: automatedAdjustmentProfile_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutomatedAdjustmentProfileRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomatedAdjustmentProfileResponse'
+      deprecated: false
+      x-proxy-name: automatedAdjustmentProfile
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellAdd:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SHELL_ADD RPC
+      description: "The CREDIT_LIMT_CNTR_SHELL_ADD RPC emulates the ES1 screen PF2\
+        \ Add functionality.  This is used to add a credit limit control shell with\
+        \ 1 or more associated control profiles.Required Fields: creditLimitControlShellId,\
+        \ creditLimitControlProfileId<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SHELL_ADD RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellAdd_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellAdd
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellCopy:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SHELL_COPY
+      description: "This RPC emulates the ES1 or ES2 screen PF5 Copy functionality.\
+        \  This will allow the user to copy the control profiles assiociated with\
+        \ an existing credit limit control shell to a new credit limit control shell.\
+        \ Required Fields: creditLimitControlShellIdOld & creditLimitControlShellIdNew.<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>CREDIT_LIMT_CNTR_SHELL_COPY RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellCopy_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellCopyRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellCopy
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellDelete:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SHELL_DELETE
+      description: "This RPC emulates the ES1 screen PF4 Delete functionality.  This\
+        \ will allow the user to delete a credit limit contoll shell. Required Fields:\
+        \ creditLimitControlShellId.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SHELL_DELETE RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellDelete_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellDelete
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellDetail:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      - ES2
+      summary: CREDIT_LIMT_CNTR_SHELL_DETAIL View
+      description: "The CREDIT_LIMT_CNTR_SHELL_DETAIL view will return the fields\
+        \ that are displayed on the ES2 screen.  The data returned is based on the\
+        \ OCS group that the user terminal is assigned to, along with the entered\
+        \ CRDT_LIMT_CNTL_SHLL_ID. Required Fields: creditLimitControlShellId & selectFields\
+        \ . <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>CREDIT_LIMT_CNTR_SHELL_DETAIL View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellDetail_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellDetailRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditLimitControlShellDetailResponse'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellDetail
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellList:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      - ES1
+      summary: CREDIT_LIMT_CNTR_SHELL_LIST View
+      description: "The CREDIT_LIMT_CNTR_SHELL_LIST view will return the fields that\
+        \ are displayed on the ES1 screen.  Note: Just as with the ES1 transaction\
+        \ there are no keywords required for the CREDIT_LIMT_CNTR_SHELL_LIST for external\
+        \ users. The data returned is based on the OCS group that the user terminal\
+        \ is assigned to.  The GROP_ID is can not be used in the where clause for\
+        \ external users.Required Fields: selectFields<br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SHELL_LIST\
+        \ View, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"\
+        https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"> click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellList_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellListRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditLimitControlShellListResponse'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellList
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellProfileAdd:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SH_PR_ADD RPC
+      description: "This RPC will emulate the ES2 screen PF2 Add functionality.This\
+        \ will allow the user to add from one to fifty credit limit control profile(s)\
+        \ to an existing credit limit control shell.Required Fields: creditLimitControlShellId,\
+        \ creditLimitControlProfileId.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SH_PR_ADD RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellProfileAdd_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellProfileAdd
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellProfileDelete:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SH_PR_DELETE RPC
+      description: "This RPC will emulate the ES2 screen PF4 delete functionality.\
+        \  This will allow the user to delete a credit limit control shell profile\
+        \ from a credit limit controll shell.Required Fields: creditLimitControlShellId,\
+        \ creditLimitControlProfileId.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SH_PR_DELETE RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellProfileDelete_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellProfileDelete
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditLimitControlShellProfileUpdate:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: CREDIT_LIMT_CNTR_SH_PR_UPDATE RPC
+      description: "This RPC will emulate the ES2 transaction PF3 change functionality.\
+        \ This will allow the user to change 1 to 50 existing credit limit profile\
+        \ ids to different cretit limit profile ids.\nSimilar to the ES2 screen this\
+        \ functionality will not allow a credit limit profile ID to be changed to\
+        \ spaces (deleted), and this will also not allow a credit limit profile identifier\
+        \ to be changed from spaces to a new credit limit profile identifier (added).\n\
+        Required Fields: creditLimitControlShellId , creditLimitControlProfileIdOld\
+        \ and creditLimitControlProfileIdNew<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREDIT_LIMT_CNTR_SH_PR_UPDATE RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditLimitControlShellProfileUpdate_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditLimitControlShellProfileUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: creditLimitControlShellProfileUpdate
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/creditOperatorCodeDisplay:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - CREP
+      summary: CREP_OPERATOR_CODE_DISPLAY View
+      description: "The CREP_OPERATOR_CODE_DISPLAY allows verify whether an Operator\
+        \ Code is in use or obtain a list of all of the op id's currently active.Required\
+        \ Fields: selectFields .<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>CREP_OPERATOR_CODE_DISPLAY View, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: creditOperatorCodeDisplay_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditOperatorCodeDisplayRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditOperatorCodeDisplayResponse'
+      deprecated: false
+      x-proxy-name: creditOperatorCodeDisplay
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/getTranCodes:
+    post:
+      tags:
+      - OCS Shell
+      summary: OCSWS Call For Tran Codes
+      description: 'This service calls the OCSWS Service AuthenticateMultiTranTargetUser
+        with the values you pass in. It will search the entitlements map located in
+        secureconfig, and return back a list of all trancodes that the ocs shell passed
+        in has. You must also pass in a master ocs shell account, with its password
+        and x500id to use to make the call. This master ocs shell must be configured
+        correctly in order to make the call.
+
+        Required Fields: common.x500id, ocsShell, masterOcsShell, masterPassword,
+        and masterX500Id. '
+      operationId: getTranCodes_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranCodesRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranCodesResponse'
+      deprecated: false
+      x-proxy-name: getTranCodes
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+  /ocs/v1/prinProfile:
+    post:
+      tags:
+      - OCS Shell
+      summary: 'This function allows you to pull the OCS Prin Profile for your associated
+        OCS User ID. '
+      operationId: prinProfile_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsPrinProfileRetrieveRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcsPrinProfileRetrieveResponse'
+      deprecated: false
+      x-proxy-name: prinProfile
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+  /ocs/v1/rsaKeyInfo:
+    post:
+      tags:
+      - OCS Shell
+      summary: OcsAuthentication
+      description: This function returns the modulus and exponent values of the RSA
+        Encyrption key used by OCS Web Services.
+      operationId: rsaKeyInfo_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RsaKeyInfoRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RsaKeyInfoResponse'
+      deprecated: false
+      x-proxy-name: rsaKeyInfo
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+  /ocs/v1/shellAdd:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL_ADD RPC
+      description: "This function allows you add new operator shells to OCS. This\
+        \ function is only accessible by security administrators. This remote procedural\
+        \ call utilizes the OCS_SHELL_ADD function. This function emulates option\
+        \ A of the FDSA transaction.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL_ADD RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellAdd_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellAddRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: shellAdd
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/shellDelete:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL_DELETE RPC
+      description: "This function allows you to remove operator shells from OCS. Security\
+        \ administrators are the only ones that can use this execution. This function\
+        \ emulates option G of the FDSA transaction. This remote procedural call utilizes\
+        \ the OCS_SHELL_DELETE function.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL_DELETE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellDelete_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellParent'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: shellDelete
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/shellEnable:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL_ENABLE RPC
+      description: "This function executes allows you to enable an operator shell\
+        \ that was disabled because of invalid sign-on attempts. This function emulates\
+        \ option A of the FDSA transaction. This remote procedural call utilizes the\
+        \ OCS_SHELL_ENABLE function.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL_ENABLE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellEnable_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellParent'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: shellEnable
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/shellPasswordReset:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL_PASSWORD_RESET RPC
+      description: "This function allows you to reset an operator's password. The\
+        \ RPC is controlled by the Current System Options screen in OCS. If the require\
+        \ initial password field on that screen is set to Y, indicating that the System\
+        \ requires an initial password, then the call requires a password. A password\
+        \ can be provided via the PSSW_TX element. A password can be reset to null\
+        \ by leaving the PSSW_TX element blank. This remote procedural call utilizes\
+        \ the OCS_SHELL_PASSWORD_RESET function. This function emulates option G of\
+        \ the FDSA transaction.<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL_PASSWORD_RESET RPC, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellPasswordReset_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellPasswordResetRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: shellPasswordReset
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/shellUpdate:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL_UPDATE RPC
+      description: "This function allows you update operator shells in OCS. This function\
+        \ is only accessible by security administrators. This remote procedural call\
+        \ utilizes the OCS_SHELL_UPDATE function. This function emulates option A\
+        \ of the FDSA transaction.<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL_UPDATE RPC, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellUpdate_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellUpdateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: shellUpdate
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/shellView:
+    post:
+      tags:
+      - OCS Shell
+      - Data Management
+      - Business Support
+      - Security
+      - User
+      - Users
+      - User IDs
+      - OCS
+      - Online Control System
+      summary: OCS_SHELL ODS View
+      description: "The OCS_SHELL view allows you to view an employee's access controls\
+        \ to the First Data System.<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>OCS_SHELL View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: shellView_v1_ocs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcsShellViewRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcsShellViewResponse'
+      deprecated: false
+      x-proxy-name: shellView
+      x-region:
+      - North America
+      x-display: OCS Shell
+      x-codegen-request-body-name: body
+      x-group-name: Data Management
+      x-child-product-name: Business Support
+  /ocs/v1/validate:
+    post:
+      tags:
+      - OCS Shell
+      summary: OCS Validate Service
+      description: 'This method will take in a username, password, x500id, and optionally
+        an applicationId, and will return a list of all transaction codes that the
+        specified credentials have access to.
+
+        If you do not provide an applicationId in the request, it will default the
+        value to ''default''.
+
+        The list of possibleTranCodes is retrieved from Secure Config, under the qualifier
+        ''com.firstdata.fs.entitlements'' with key set to ''entitlementsMap''. If
+        the transaction code is not provided in the Secure Config record returned
+        with the above qualifier / key, it will not be validated and returned in the
+        response. '
+      operationId: validate_v1_ocs
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidateResponse'
+      deprecated: false
+      x-proxy-name: validate
+      x-region:
+      - North America
+      x-display: OCS Shell
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+    AutomatedAdjustmentProfileRequest:
+      required:
+      - endSequence
+      - selectFields
+      - shellName
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        shellName:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Name. Shell name of the control shell for which you want
+            to view field level security information; Length 8.
+          example: FHTMixVG
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROUP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added. Identifier of the\
+            \ terminal group. fixed-length, 4-position,  edited for a valid group\
+            \ identifier."
+          example: ''
+    AutomatedAdjustmentProfileResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        departmentCode:
+          type: string
+          description: JFSA field JFS_DEPT_CODE, Length 8
+        managerIdentifier:
+          type: string
+          description: JFSA field JFS_MNGR_ID, Length 3
+        operatorCode:
+          type: string
+          description: JFSA field JFS_OPER_ID, Length 3
+        profile:
+          type: string
+          description: JFSA field JFS_PROFILE, Length 8
+        supervisorIdentifier:
+          type: string
+          description: JFSA field JFS_SUPV_ID, Length 3
+    CreditLimitControlShellAddRequest:
+      required:
+      - creditLimitControlProfileId
+      - creditLimitControlShellId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added; Identifier of the\
+            \ terminal group; fixed-length, 4-position,  edited for a valid group\
+            \ identifier"
+          example: 3Re5
+        creditLimitControlShellId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell Identifier. Identifier of the control
+            shell for which you want to view control profiles; Length 8.
+          example: l0jAoSUI
+        creditLimitControlProfileId:
+          type: array
+          description: Credit Limit Control Profile Identifier. Headings for the control
+            profiles you want to assign to the user shell; Length 8.
+          items:
+            type: string
+    CreditLimitControlShellCopyRequest:
+      required:
+      - creditLimitControlShellIdNew
+      - creditLimitControlShellIdOld
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        creditLimitControlShellIdOld:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell ID Old. The shell identifier of
+            the old copy; Length 8.
+          example: 7zr63yqy
+        creditLimitControlShellIdNew:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell ID New. The shell identifier of
+            the new copy; Length 8.
+          example: NZAxTijp
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: ODS Field GROP_ID Optional; Reserved for internal use only;
+            Identifier of the terminal group. Fixed Length; 4 position; alpha-numeric
+            field..
+          example: 7voR
+    CreditLimitControlShellDetail:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        groupIdentifier:
+          type: string
+          description: Group Identifier. Reserved for internal use only. Identifier
+            of the terminal group. Length 4.
+        creditLimitControlShellId:
+          type: string
+          description: Credit Limit Control Shell Identifier. Identifier of the control
+            shell for which you want to view control profiles; Length 8.
+        creditLimitControlShellLastChangeDt:
+          type: string
+          description: Credit Limit Control Shell Last Change Date. Date on which
+            the selected control shell was most recently updated; Length 8.
+        creditLimitControlShellLastChangeTime:
+          type: string
+          description: Credit Limit Control Shell Last Change Time. Time at which
+            the selected control shell was most recently updated; Length 6.
+        lastChangeTerminalId:
+          type: string
+          description: Last Change Terminal Identifier. Identifier of the terminal
+            at which the selected control profile was added or most recently changed;
+            Length 4.
+        lastChangeOperatorId:
+          type: string
+          description: Last Change Operator Identifier. Identifier of the operator
+            who added or most recently changed the selected control profile; Length
+            3.
+        tableEntriesCount:
+          type: string
+          description: Table Entries Count. The number of entries in the table of
+            Credit Limit Control User IDs; Length 4.
+        controlShellProfileId:
+          type: string
+          description: Control Shell Profile identifier. The OCS Transaction Profile
+            Name for the list of transactions eligible to be issued by of the Control
+            User ID; Length 8.
+    CreditLimitControlShellDetailRequest:
+      required:
+      - creditLimitControlShellId
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        creditLimitControlShellId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell Identifier. Identifier of the control
+            shell for which you want to view control profiles; Length 8.
+          example: YUpCsPR7
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added. Identifier of the\
+            \ terminal group. fixed-length, 4-position,  edited for a valid group\
+            \ identifier."
+          example: ''
+    CreditLimitControlShellDetailResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        creditLimitControlShellDetailList:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditLimitControlShellDetail'
+    CreditLimitControlShellList:
+      type: object
+      properties:
+        groupIdentifier:
+          type: string
+          description: 'Group Identifier. Identifier of the terminal group; Length
+            4.
+
+            Note: This field is restricted for entry by external users, but is Required
+            for internal users. For external users this field is derived from the
+            users OCS profile.'
+        creditLimitControlShellId:
+          type: string
+          description: Credit Limit Control Shell Identifier. ODS Field CRDT_LIMT_CNTL_SHLL_ID;
+            Identifier of the control shell for which you want to view control profiles;
+            Variable-length; 8 position; numeric field
+        creditLimitControlShellLastChangeDt:
+          type: string
+          description: Credit Limit Control Shell Last Change Date. Date on which
+            the selected control shell was most recently updated; Length 8.
+    CreditLimitControlShellListRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        creditLimitControlShellId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell Identifier. Identifier of the control
+            shell for which you want to view control profiles; Length 8.
+          example: apJXEMpO
+        creditLimitControlShellLastChangeDt:
+          type: string
+          description: Credit Limit Control Shell Last Change Date. Date on which
+            the selected control shell was most recently updated; Length 8.
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added; Identifier of the\
+            \ terminal group; fixed-length, 4-position,  edited for a valid group\
+            \ identifier."
+          example: EcPS
+    CreditLimitControlShellListResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        creditLimitControlShellList:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditLimitControlShellList'
+    CreditLimitControlShellProfileUpdateRequest:
+      required:
+      - creditLimitControlProfileIdNew
+      - creditLimitControlProfileIdOld
+      - creditLimitControlShellId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        creditLimitControlShellId:
+          maxLength: 8
+          minLength: 1
+          type: string
+          description: Credit Limit Control Shell Id. Identifier of the control shell
+            for which you want to view control profiles; Length 8.
+          example: T3U0s0Fa
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added; Identifier of the\
+            \ terminal group; fixed-length, 4-position,  edited for a valid group\
+            \ identifier"
+          example: 8z1V
+        creditLimitControlProfileIdOld:
+          type: array
+          description: Credit Limit Control Profile Id Old. The control profile identifier
+            of the old copy; Length 8
+          items:
+            type: string
+        creditLimitControlProfileIdNew:
+          type: array
+          description: Credit Limit Controle Profile Id New. The control profile identifier
+            of the new copy; Length 8
+          items:
+            type: string
+    CreditLimitControlShellRequest:
+      required:
+      - creditLimitControlShellId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        groupIdentifier:
+          pattern: ^[a-zA-Z0-9]{4}$|
+          type: string
+          description: "ODS Field GROP_ID Optional parameter; Identifier of the group\
+            \ to which a\\n\" +\n            \"shell was added; Identifier of the\
+            \ terminal group; fixed-length, 4-position,  edited for a valid group\
+            \ identifier"
+          example: ''
+        creditLimitControlShellId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Credit Limit Control Shell Identifier. Identifier of the control
+            shell for which you want to view control profiles; Length 8.
+          example: Qmrh6zgH
+    CreditOperatorCodeDisplay:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        groupIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Identifier of the group to which a shell was added. Identifier
+            of the terminal group; Length 4.
+          example: H5Zj
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the shell. Identifier of the control shell for
+            which you want to view control profiles; Length 8.
+          example: sd2kGKgh
+        operatorCode:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Operator Code. Identifier of the operator who added or most
+            recently changed the selected control profile; Length 3.
+          example: HVa
+        shellDescriptionText:
+          maxLength: 40
+          minLength: 0
+          type: string
+          description: Shell Description Text. A description for the user assigned
+            to the User ID in OCS; Length 40.
+          example: tNRRzuLrEvyVCbBjF1FUCmfE5UNINWmB72mWjQKi
+        shellProfileId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Profile Identifier. The OCS Transaction Profile Name
+            for the list of transactions eligible to be issued by user; Length 8.
+          example: sO2IqyvJ
+    CreditOperatorCodeDisplayRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: Fields to select from ODS view.
+          example:
+          - anyvalidfieldname1
+          - anyvalidfieldname2
+          - anyvalidfieldname3
+          - "anyvalidfieldname\u2026"
+          - "anyvalidfieldname\u2026n"
+          items:
+            type: string
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '1'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '25'
+        groupIdentifier:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Group Identifier. Identifier of the terminal group; Length
+            4.
+          example: kv59
+        operatorCode:
+          maxLength: 3
+          minLength: 0
+          type: string
+          description: Operator Code. Identifier of the operator who added or most
+            recently changed the selected control profile; Length 3
+          example: nk3
+        shellId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Id. Identifier of the control shell for which you want
+            to view control profiles; Length 8
+          example: hbQVdtOh
+        shellDescriptionText:
+          maxLength: 7
+          minLength: 0
+          type: string
+          description: Shell Description. A description for the user assigned to the
+            User ID in OCS; Length 7
+          example: 8IcErVY
+        shellProfileId:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Profiel Id. The OCS Transaction Profile Name for the
+            list of transactions eligible to be issued by user; Length 8
+          example: 5CPp06Kg
+    CreditOperatorCodeDisplayResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        creditOperatorCodeDisplayList:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditOperatorCodeDisplay'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+    OcsPrinProfileRetrieveRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+    OcsPrinProfileRetrieveResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        prinProfiles:
+          type: array
+          description: 'List of accessible OCS Prin Profiles. '
+          items:
+            type: string
+    OcsShellAddRequest:
+      required:
+      - groupIdentifier
+      - operatorIdentifier
+      - principalProfileIdentifier
+      - shellIdentifier
+      - transactionProfileIdentifier
+      type: object
+      properties:
+        groupIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Identifier of the group to which a shell was added.
+          example: t5bp
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the shell.
+          example: NqiyKSWS
+        operatorIdentifier:
+          pattern: (?!999).{3}
+          type: string
+          description: 'Identifier of the operator for this shell. Code 999 is reserved.
+            If there is a specified unique operator code on the System Options screen,
+            type a unique operator code. The System verifies whether the code is unique.
+            The operator code appears on most audit reports. '
+          example: k&G
+        transactionProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the transaction profile to assign to this shell.
+          example: 3LwrGIbE
+        principalProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the principal profile to assign to this shell.
+          example: xcLW5gDS
+        accountProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the account profile to assign to this shell. If this
+            value is left blank, the System will automatically set the value to *DEFAULT
+            to allow the shell to access information for the system, principal, and
+            agent. To restrict the shell to only certain accounts, enter an account
+            profile name in this field.
+          example: aKBShT8D
+        hierarchyOneCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: "Identifier of the highest level of the management hierarchy\
+            \ to which the employee belongs. The hierarchy reset option allows one\
+            \ shell to reset all the shells below its hierarchy level. If you do not\
+            \ use the hierarchy reset option, type **** in this field of the Security\
+            \ Administrator\u2019s shell. "
+          example: 5EBS
+        hierarchyTwoCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the next-to-highest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 2.
+          example: Tdpv
+        hierarchyThreeCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the next-to-lowest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 3.
+          example: YPHn
+        hierarchyFourCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the lowest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 4.
+          example: VqGV
+        fieldProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the system/principal profile to assign to this shell.
+          example: rNbcqlT2
+        description:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: Name of the operator assigned to this shell.
+          example: sLzBrZOuWXZfU90spn8hvejD0jsP4L
+        singleSessionIndicator:
+          pattern: '[YN]'
+          type: string
+          description: 'Indicator designating whether the shell can sign on to multiple
+            terminals at one time. A "Y" indicates the shell can only sign on to one
+            terminal at a time. An "N" indicates the shell can sign on to more than
+            one terminal at a time. This is set to "Y" by default if left blank. '
+          example: Y
+        employeeIdentifier:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Identifier of the employee
+          example: gDcwWzYMe
+        supervisorShellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Name of employee responsible for reviewing adjustments
+            made by the operator. If you enter 01 or 02 in the Level Code field, you
+            must use the shell name of the immediate supervisor in this field. If
+            you enter 03 in the Level Code field you may enter the department name
+            in this field if the department name has been defined as an existing shell
+            name. The department name appears on the audit reports that relate to
+            the Automated Adjustment/Approval System. This field should be left blank
+            if you are not an Automated Adjustment/Approval System client.
+          example: '0YsxA5aW'
+        reportUserIdentifier:
+          maxLength: 4
+          minLength: 1
+          type: string
+          description: Identifier of the Online Reports Management System operator.
+            This field is required only if you are a user of the Online Reports Management
+            System, otherwise the field is optional. The Online Reports Management
+            System requires a unique identifier for each operator.
+          example: ahhZ
+        areaIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the department to which the employee belongs.
+          example: Yk78SdZ1
+        levelCode:
+          pattern: '0[0123]'
+          type: string
+          description: 'Code representing the hierarchy level for the shell. Valid
+            codes: 00 - Undefined, 01 - Operator, 02 - Supervisor, 03 - Manager or
+            department.'
+          example: '02'
+        collectorCode:
+          type: string
+          description: This parameter is not yet active in the OCS system and is reserved
+            for future use.
+        passwordNeverExpiresIndicator:
+          pattern: '[YN]'
+          type: string
+          description: Indicator designating whether the password never expires. A
+            'Y' indicates the password NEVER expires. An 'N' indicates the password
+            DOES expire. This field allows individual shells to override options set
+            on the System Options screen. If you want to use the value set in System
+            Options, leave this field blank. If you enter 'Y', this field overrides
+            the PASSWORD LIFE field on the System Options screen. The password never
+            expires, even after the number of password life days has elapsed. You
+            must enter 'Y' if the password is for an Audio Response Unit (ARU) or
+            a Voice Response Terminal (VRT). This is set to 'N' by default if left
+            blank.
+          example: Y
+        expirationDate:
+          type: string
+          description: Date the Shell becomes invalid. This field allows individual
+            shells to override options set on the Current System Options screen. You
+            can use this field for temporary access. The System edits this field for
+            a valid future date or zeros. For example, if you wish to set the expiration
+            date to October 6, 2007, enter 10062007 in this field. If you wish to
+            use the value set on the Current System Options screen, enter all zeros
+            or leave this field blank. This is a format of YYYYMMDD.
+        neverDisableIndicator:
+          pattern: '[YN]'
+          type: string
+          description: Indicator designating whether the System disables the shell
+            after three invalid sign-on attempts. A "Y" indicates the System DOES
+            NOT disable the shell after three invalid sign-on attempts. An "N" indicates
+            the the System DOES disable the shell after three invalid sign-on attempts.
+            This field allows individual shells to override options set on the System
+            Options screen. If you want to use the value set on the System Options
+            screen, leave this field blank. A Y setting overrides the DISABLE SHELL
+            field on the System Options screen. Do not use this field if you enter
+            N in the DISABLE SHELL field on the System Options screen. This is set
+            to "N" by default if left blank.
+          example: Y
+        comment:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: This field is used for entering comments.
+          example: 5dgwDcuIdk4Ver3H7Ob0I6sv41E7lp
+        dayAccessControlCode:
+          pattern: '[YN]{7}'
+          type: string
+          description: Indicator designating which days of the week the operator can
+            access the System. A "Y" indicates the System IS available this day of
+            the week. An "N" indicates the the System IS NOT available this day of
+            the week. You must enter a code for all days of the week to grant or prohibit
+            online activity for each of those days. If you leave these fields blank,
+            the System uses the settings on the Current System Options screen.
+          example: YNYNYNN
+        timeAccessControlCode:
+          pattern: '[YN]{48}'
+          type: string
+          description: Indicator designating the times on a 24-hour clock that the
+            operator can access the System. A 'Y' indicates the System IS available
+            during the half hour beginning at this time. A 'N' indicates the the System
+            IS NOT during the half hour beginning at this time. Set this field according
+            to central time. You must set half-hour increments. Fill in each space.
+            For example, if you want to start at 9 A.M. and end at 5:30 P.M., type
+            'Y' for numbers 09:00 through 17:00, and N for all other numbers.
+          example: YYNYNYNNNNYNYYNYYNNYNYYNYNNYNYYNNYYNYYNNNNYYYYNY
+        specialAccessControlCode:
+          type: string
+          description: This parameter is not yet active in the OCS system and is reserved
+            for future use.
+        externalAuthenticationIdentifier:
+          maxLength: 60
+          minLength: 1
+          type: string
+          description: 'External Authentication Identifier.Parameter is Optional.
+
+            60 Positions, Variable Length.Identifier registered with the IdP which
+            is a system entity that manages identity information for users and provides
+            authentication services to applications within a federation or distributed
+            network.This is typically an email address.'
+          example: A
+        requestToken:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: 'Optional client-defined alternate text to the password text.
+            This value cannot be the same as or start with the shell identifier value
+            and can be up to 16 characters. '
+          example: 8UXvHzx6VkbfNYnP
+        password:
+          type: string
+          description: 'Client-defined operator password used to access the FDR System.
+            This is an optional parameter that must be exactly 12 characters when
+            used. '
+    OcsShellParent:
+      required:
+      - groupIdentifier
+      - shellIdentifier
+      type: object
+      properties:
+        groupIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Identifier of the group to which a shell was added.
+          example: M4Ro
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the shell.
+          example: 73ehUKw8
+    OcsShellPasswordResetRequest:
+      required:
+      - groupIdentifier
+      - shellIdentifier
+      type: object
+      properties:
+        groupIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Identifier of the group to which a shell was added.
+          example: dMQ9
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the shell.
+          example: 7z7Jzf3z
+        requestToken:
+          maxLength: 16
+          minLength: 0
+          type: string
+          description: Optional client-defined alternate text to the password. This
+            value cannot be the same as or start with the shell identifier value.
+          example: 8mBHGMf7Iq6sM5ea
+        password:
+          type: string
+          description: Client-defined operator password used to access the FDR System.
+    OcsShellUpdateRequest:
+      required:
+      - groupIdentifier
+      - operatorIdentifier
+      - principalProfileIdentifier
+      - shellIdentifier
+      - transactionProfileIdentifier
+      type: object
+      properties:
+        groupIdentifier:
+          maxLength: 4
+          minLength: 4
+          type: string
+          description: Identifier of the group to which a shell was added.
+          example: RbfO
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the shell.
+          example: ds3FgIsO
+        operatorIdentifier:
+          pattern: (?!999).{3}
+          type: string
+          description: 'Identifier of the operator for this shell. Code 999 is reserved.
+            If there is a specified unique operator code on the System Options screen,
+            type a unique operator code. The System verifies whether the code is unique.
+            The operator code appears on most audit reports. '
+          example: qJ6
+        transactionProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the transaction profile to assign to this shell.
+          example: ktFl6XdF
+        principalProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the principal profile to assign to this shell.
+          example: JbFYFGo1
+        accountProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the account profile to assign to this shell. If this
+            value is left blank, the System will automatically set the value to *DEFAULT
+            to allow the shell to access information for the system, principal, and
+            agent. To restrict the shell to only certain accounts, enter an account
+            profile name in this field.
+          example: mqxmdTlF
+        hierarchyOneCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: "Identifier of the highest level of the management hierarchy\
+            \ to which the employee belongs. The hierarchy reset option allows one\
+            \ shell to reset all the shells below its hierarchy level. If you do not\
+            \ use the hierarchy reset option, type **** in this field of the Security\
+            \ Administrator\u2019s shell. "
+          example: cfFS
+        hierarchyTwoCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the next-to-highest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 2.
+          example: ZH2b
+        hierarchyThreeCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the next-to-lowest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 3.
+          example: pU71
+        hierarchyFourCode:
+          maxLength: 4
+          minLength: 0
+          type: string
+          description: Identifier of the lowest level of the management hierarchy
+            to which the employee belongs. The hierarchy reset option allows one shell
+            to reset all the shells below its hierarchy level. If you do not use the
+            hierarchy reset option, type **** in this field of all shells above hierarchy
+            level 4.
+          example: xh5Y
+        fieldProfileIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Name of the system/principal profile to assign to this shell.
+          example: jwqZS7tp
+        description:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: Name of the operator assigned to this shell.
+          example: wed9vuGBQ2xIUwCLsDMTWyZbOmp7ke
+        singleSessionIndicator:
+          pattern: '[YN]'
+          type: string
+          description: 'Indicator designating whether the shell can sign on to multiple
+            terminals at one time. A "Y" indicates the shell can only sign on to one
+            terminal at a time. An "N" indicates the shell can sign on to more than
+            one terminal at a time. This is set to "Y" by default if left blank. '
+          example: Y
+        employeeIdentifier:
+          maxLength: 9
+          minLength: 0
+          type: string
+          description: Identifier of the employee
+          example: auPldJ2F6
+        supervisorShellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Shell Name of employee responsible for reviewing adjustments
+            made by the operator. If you enter 01 or 02 in the Level Code field, you
+            must use the shell name of the immediate supervisor in this field. If
+            you enter 03 in the Level Code field you may enter the department name
+            in this field if the department name has been defined as an existing shell
+            name. The department name appears on the audit reports that relate to
+            the Automated Adjustment/Approval System. This field should be left blank
+            if you are not an Automated Adjustment/Approval System client.
+          example: IyaGrZVa
+        reportUserIdentifier:
+          maxLength: 4
+          minLength: 1
+          type: string
+          description: Identifier of the Online Reports Management System operator.
+            This field is required only if you are a user of the Online Reports Management
+            System, otherwise the field is optional. The Online Reports Management
+            System requires a unique identifier for each operator.
+          example: hb8O
+        areaIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: Identifier of the department to which the employee belongs.
+          example: DJPtm2R6
+        levelCode:
+          pattern: '0[0123]'
+          type: string
+          description: 'Code representing the hierarchy level for the shell. Valid
+            codes: 00 - Undefined, 01 - Operator, 02 - Supervisor, 03 - Manager or
+            department.'
+          example: '00'
+        collectorCode:
+          type: string
+          description: This parameter is not yet active in the OCS system and is reserved
+            for future use.
+        passwordNeverExpiresIndicator:
+          pattern: '[YN]'
+          type: string
+          description: Indicator designating whether the password never expires. A
+            'Y' indicates the password NEVER expires. An 'N' indicates the password
+            DOES expire. This field allows individual shells to override options set
+            on the System Options screen. If you want to use the value set in System
+            Options, leave this field blank. If you enter 'Y', this field overrides
+            the PASSWORD LIFE field on the System Options screen. The password never
+            expires, even after the number of password life days has elapsed. You
+            must enter 'Y' if the password is for an Audio Response Unit (ARU) or
+            a Voice Response Terminal (VRT). This is set to 'N' by default if left
+            blank.
+          example: Y
+        expirationDate:
+          type: string
+          description: Date the Shell becomes invalid. This field allows individual
+            shells to override options set on the Current System Options screen. You
+            can use this field for temporary access. The System edits this field for
+            a valid future date or zeros. For example, if you wish to set the expiration
+            date to October 6, 2007, enter 10062007 in this field. If you wish to
+            use the value set on the Current System Options screen, enter all zeros
+            or leave this field blank. This is a format of YYYYMMDD.
+        neverDisableIndicator:
+          pattern: '[YN]'
+          type: string
+          description: Indicator designating whether the System disables the shell
+            after three invalid sign-on attempts. A "Y" indicates the System DOES
+            NOT disable the shell after three invalid sign-on attempts. An "N" indicates
+            the the System DOES disable the shell after three invalid sign-on attempts.
+            This field allows individual shells to override options set on the System
+            Options screen. If you want to use the value set on the System Options
+            screen, leave this field blank. A Y setting overrides the DISABLE SHELL
+            field on the System Options screen. Do not use this field if you enter
+            N in the DISABLE SHELL field on the System Options screen. This is set
+            to "N" by default if left blank.
+          example: Y
+        comment:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: This field is used for entering comments.
+          example: M92cp5pCF4JKK1hmpYHv6vQxNxEN8K
+        dayAccessControlCode:
+          pattern: '[YN]{7}'
+          type: string
+          description: Indicator designating which days of the week the operator can
+            access the System. A "Y" indicates the System IS available this day of
+            the week. An "N" indicates the the System IS NOT available this day of
+            the week. You must enter a code for all days of the week to grant or prohibit
+            online activity for each of those days. If you leave these fields blank,
+            the System uses the settings on the Current System Options screen.
+          example: NYYNYNN
+        timeAccessControlCode:
+          pattern: '[YN]{48}'
+          type: string
+          description: Indicator designating the times on a 24-hour clock that the
+            operator can access the System. A 'Y' indicates the System IS available
+            during the half hour beginning at this time. A 'N' indicates the the System
+            IS NOT during the half hour beginning at this time. Set this field according
+            to central time. You must set half-hour increments. Fill in each space.
+            For example, if you want to start at 9 A.M. and end at 5:30 P.M., type
+            'Y' for numbers 09:00 through 17:00, and N for all other numbers.
+          example: NNYYYNNNNNNNYNYYYYNYNYYYNNNYNYYYYNNNYYYYYNYYNNYN
+        specialAccessControlCode:
+          type: string
+          description: This parameter is not yet active in the OCS system and is reserved
+            for future use.
+        externalAuthenticationIdentifier:
+          maxLength: 60
+          minLength: 1
+          type: string
+          description: 'External Authentication Identifier.Parameter is Optional.
+
+            60 Positions, Variable Length.Identifier registered with the IdP which
+            is a system entity that manages identity information for users and provides
+            authentication services to applications within a federation or distributed
+            network.This is typically an email address.'
+          example: M
+        statusCode:
+          pattern: '[ED]'
+          type: string
+          description: 'Text describing whether the shell has access to the FDR System.
+            This is an optional parameter with the following valid values: E(ENABLED):
+            The shell has access to the FDR System. D(DISABLED): The shell does not
+            have access to the FDR System. Shells in this status can be re-enabled
+            using any existing reset methods.'
+          example: E
+    OcsShellViewRequest:
+      required:
+      - selectFields
+      - shellIdentifier
+      type: object
+      properties:
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - iQIKmmpVvm
+          - SAptGa38mD
+          - No5k4YcBNP
+          - Sm7N6n9Zps
+          - QWmdcVSiDc
+          - PzfIh7Le6Z
+          - H4pDHkCHTv
+          - aslAvzHbGB
+          - zrGhzxqe7o
+          - uG6y9B1Fz5
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        shellIdentifier:
+          maxLength: 8
+          minLength: 0
+          type: string
+          description: 'Identifier of the shell. '
+          example: kXKJ10TT
+    OcsShellViewResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountProfileIdentifier:
+          type: string
+          description: ODS field ACCT_PRFL_ID, Length 8
+        addedDate:
+          type: string
+          description: ODS field ADD_DT, Length 8, Format YYYYMMDD
+        areaIdentifier:
+          type: string
+          description: ODS field AREA_ID, Length 8
+        collectorCode:
+          type: string
+          description: ODS field CLLC_CD, Length 3
+        comment:
+          type: string
+          description: ODS field CMMN_TX, Length 30
+        dayAccessControlCode:
+          type: string
+          description: ODS field DAY_ACCS_CNTL_CD, Length 7
+        description:
+          type: string
+          description: ODS field DSCR_TX, Length 30
+        employeeIdentifier:
+          type: string
+          description: ODS field EMPL_ID, Length 9
+        expirationDate:
+          type: string
+          description: ODS field EXPR_DT, Length 8, Format YYYYMMDD
+        fieldProfileIdentifier:
+          type: string
+          description: ODS field FILD_PRFL_ID, Length 8
+        groupIdentifier:
+          type: string
+          description: ODS field GROP_ID, Length 4
+        hierarchyFourCode:
+          type: string
+          description: ODS field HRRC_FOUR_CD, Length 4
+        hierarchyOneCode:
+          type: string
+          description: ODS field HRRC_ONE_CD, Length 4
+        hierarchyThreeCode:
+          type: string
+          description: ODS field HRRC_THRE_CD, Length 4
+        hierarchyTwoCode:
+          type: string
+          description: ODS field HRRC_TWO_CD, Length 4
+        lastUpdateDate:
+          type: string
+          description: ODS field LAST_UPDT_DT, Length 8, Format YYYYMMDD
+        lastUsedDate:
+          type: string
+          description: ODS field LAST_USED_DT, Length 8, Format YYYYMMDD
+        levelCode:
+          type: string
+          description: ODS field LEVL_CD, Length 2
+        neverDisableIndicator:
+          type: string
+          description: ODS field NEVR_DSBL_IN, Length 1
+        operatorIdentifier:
+          type: string
+          description: ODS field OPRT_ID, Length 3
+        passwordChangeDate:
+          type: string
+          description: ODS field PSSW_CHNG_DT, Length 8, Format YYYYMMDD
+        passwordNeverExpiresIndicator:
+          type: string
+          description: ODS field PSSW_NEVR_EXPR_IN, Length 1
+        principalProfileIdentifier:
+          type: string
+          description: ODS field PRIN_PRFL_ID, Length 8
+        reportUserIdentifier:
+          type: string
+          description: ODS field RPRT_USER_ID, Length 4
+        shellIdentifier:
+          type: string
+          description: ODS field SHLL_ID, Length 8
+        singleSessionIndicator:
+          type: string
+          description: ODS field SNGL_SSSN_IN, Length 1
+        specialAccessControlCode:
+          type: string
+          description: ODS field SPCL_ACCS_CNTL_CD, Length 64
+        statusCode:
+          type: string
+          description: ODS field STTS_TX, Length 9
+        subMasterIndicator:
+          type: string
+          description: ODS field SUB_MSTR_IN, Length 1
+        supervisorShellIdentifier:
+          type: string
+          description: ODS field SPRV_SHLL_ID, Length 8
+        timeAccessControlCode:
+          type: string
+          description: ODS field TIME_ACCS_CNTL_CD, Length 48
+        transactionProfileIdentifier:
+          type: string
+          description: ODS field TRAN_PRFL_ID, Length 8
+        externalAuthenticationIdentifier:
+          type: string
+          description: externalAuthenticationIdentifier
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    QManagerRequest:
+      required:
+      - jmsIds
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jmsIds:
+          type: array
+          description: List of jms Ids to be verified.
+          items:
+            type: string
+    QManagerResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jmsIds:
+          type: object
+          additionalProperties:
+            type: boolean
+          example: {}
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    RsaKeyInfoRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+    RsaKeyInfoResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        modulus:
+          type: string
+        exponent:
+          type: string
+    TranCodesRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        ocsShell:
+          type: string
+          description: 'The ocs shell that you want to retrieve the list of tran codes
+            from. '
+        masterOcsShell:
+          type: string
+          description: 'The ocs shell you want to use to call the OCSWS Service. Must
+            have proper access. '
+        masterPassword:
+          type: string
+          description: 'The password you want to use to call the OCSWS Service. Must
+            have proper access. '
+        masterX500Id:
+          type: string
+          description: 'The x500id you want to use to call the OCSWS Service. Must
+            have proper access. '
+    TranCodesResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        tranCodes:
+          type: array
+          description: 'The list of trancodes found for the ocs shell provided. '
+          items:
+            type: string
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+    ValidateResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        tranCodes:
+          type: array
+          items:
+            type: string
+        ocsPrinProfiles:
+          type: array
+          items:
+            type: string
+x-original-swagger-version: '2.0'

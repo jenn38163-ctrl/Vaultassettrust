@@ -1,0 +1,3856 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /lending/v1/locCollateral:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      - '@COL 01'
+      - '@COL 02'
+      - '@COL 03'
+      - '@COL 04'
+      summary: LOC_COLLATERAL ODS View
+      description: "The LOC_COLLATERAL view provides access to the collateral information\
+        \ on an account.\n**Required Fields:** enteredIdentifier(Either common.accountId\
+        \ or common.presentationId), selectFields.\n**Optional Fields:** startSequence,\
+        \ endSequence, odsNaming. <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>LOC_COLLATERAL View, <a target=\"_blank\" title=\"\
+        Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateral_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocCollateralResponse'
+      deprecated: false
+      x-proxy-name: locCollateral
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralAddOther:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_ADD (OTH) RPC
+      description: "The LOC_COLLATERAL_ADD (OTH) function allows you to create a record\
+        \ of an asset other than real estate or a vehicle as collateral.\nThis function\
+        \ emulates the @COL 03 transaction.\n**Required Fields:** enteredIdentifier(Either\
+        \ common.accountId or common.presentationId), collateralIdentifier.\n**Optional\
+        \ Fields:** clientCollateralOneText, clientCollateralTwoText, collateralAppraisalTypeCode,\
+        \ collateralStatusCode, collateralCommentOneText, collateralCommentTwoText,\
+        \ appraisedOriginalValueAmount, appraisedCurrentValueAmount, collateralLoanToValuePercentRate,\
+        \ collateralNextReviewDate, collateralAppraisalDate, collateralRepossessionDate,\
+        \ lienReleaseSentDate, lienReleaseDate, loanPayoffDate, lienFileDate, lienAmount,\
+        \ lienPositionNumber, lienNumberIdentifier, lienFileByName, lienLocationDescriptionText,\
+        \ lienAgencyLocationText, lienCommentLineOneText, lienCommentLineTwoText,\
+        \ lienReleaseMethodText, lienReleaseSentName, extraLienOnePositionNumber,\
+        \ extraLienOneAmount, extraLienOneCurrentOutstandingAmount, extraLienOneHolderName,\
+        \ extraLienTwoPositionNumber, extraLienTwoAmount, extraLienTwoCurrentOutstandingAmount,\
+        \ extraLienTwoHolderName, lienContactReleaseIndividualName, lienContactReleaseOrganizationName,\
+        \ lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText, lienContactSecondaryPhoneTypeCode,\
+        \ lienContactSecondaryPhoneText, lienContactBusinessEmailText, lienContactAddressValidationCode,\
+        \ lienContactCountryCode, lienContactPostalCode, lienContactSubdivisionText,\
+        \ lienContactCityName, lienContactAddressLineOneText, lienContactAddressLineTwoText,\
+        \ otherCollateralDescriptionOneText, otherCollateralDescriptionTwoText, otherLocationDescriptionOneText,\
+        \ otherLocationDescriptionTwoText, otherAssetIssueIdentifier, otherAssetIssueDate,\
+        \ otherAssetExpirationDate, otherContactIndividualName, otherContactOrganizationName,\
+        \ otherContactPrimaryPhoneTypeCode, otherContactPrimaryPhoneText, otherContactSecondaryPhoneTypeCode,\
+        \ otherContactSecondaryPhoneText, otherContactBusinessEmailText, otherContactAddressValidationCode,\
+        \ otherContactCountryCode, otherContactPostalCode, otherContactSubdivisionText,\
+        \ otherContactCityName, otherContactAddressLineOneText, otherContactAddressLineTwoText.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>LOC_COLLATERAL_ADD (OTH) RPC, <a target=\"_blank\" title=\"Click to\
+        \ open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralAddOther_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralOtherRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralAddOther
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralAddRealEstate:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_ADD (REA) RPC
+      description: "The LOC_COLLATERAL_ADD (REA) function allows you to create a record\
+        \ of real estate as collateral.\nThis function emulates the @COL 01 transaction.\n\
+        **Required Fields:** enteredIdentifier(Either common.accountId or common.presentationId),\
+        \ collateralIdentifier.\n**Optional Fields:** clientCollateralOneText, clientCollateralTwoText,\
+        \ collateralAppraisalTypeCode, collateralStatusCode, collateralCommentOneText,\
+        \ collateralCommentTwoText, appraisedOriginalValueAmount, appraisedCurrentValueAmount,\
+        \ collateralLoanToValuePercentRate, collateralNextReviewDate, collateralAppraisalDate,\
+        \ collateralRepossessionDate, lienReleaseSentDate, lienReleaseDate, loanPayoffDate,\
+        \ lienFileDate, lienAmount, lienPositionNumber, lienNumberIdentifier, lienFileByName,\
+        \ lienLocationDescriptionText, lienAgencyLocationText, lienCommentLineOneText,\
+        \ lienCommentLineTwoText, lienReleaseMethodText, lienReleaseSentName, extraLienOnePositionNumber,\
+        \ extraLienOneAmount, extraLienOneCurrentOutstandingAmount, extraLienOneHolderName,\
+        \ extraLienTwoPositionNumber, extraLienTwoAmount, extraLienTwoCurrentOutstandingAmount,\
+        \ extraLienTwoHolderName, lienContactReleaseIndividualName, lienContactReleaseOrganizationName,\
+        \ lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText, lienContactSecondaryPhoneTypeCode,\
+        \ lienContactSecondaryPhoneText, lienContactBusinessEmailText, lienContactAddressValidationCode,\
+        \ lienContactCountryCode, lienContactPostalCode, lienContactSubdivisionText,\
+        \ lienContactCityName, lienContactAddressLineOneText, lienContactAddressLineTwoText,\
+        \ realEstateCountyParishName, realEstateLegalDescriptionOneText, realEstateLegalDescriptionTwoText,\
+        \ realEstateLegalDescriptionThreeText, realEstateOwnerOccupiedIndicator, realEstateAddressLineOneText,\
+        \ realEstateAddressLineTwoText, realEstateCityName, realEstateSubdivisionCode,\
+        \ realEstateFipsCountyStateCode, realEstateCountryCode, realEstatePostalCode,\
+        \ realEstateCensusTrackCode, realEstateTaxMapKeyIdentifier, realEstateFloodInsuranceRequirementIndicator,\
+        \ realEstateFloodInsuranceIndicator<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>LOC_COLLATERAL_ADD (REA) RPC, <a target=\"_blank\"\
+        \ title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralAddRealEstate_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralRealEstateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralAddRealEstate
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralAddVehicle:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_ADD (VEH) RPC
+      description: "The LOC_COLLATERAL_ADD (VEH) function allows you to create a record\
+        \ of a vehicle as collateral.\nThis function emulates the @COL 02 transaction.\n\
+        **Required Fields:** enteredIdentifier(Either common.accountId or common.presentationId),\
+        \ collateralIdentifier.\n**Optional Fields:** clientCollateralOneText, clientCollateralTwoText,\
+        \ collateralAppraisalTypeCode, collateralStatusCode, collateralCommentOneText,\
+        \ collateralCommentTwoText, appraisedOriginalValueAmount, appraisedCurrentValueAmount,\
+        \ collateralLoanToValuePercentRate, collateralNextReviewDate, collateralAppraisalDate,\
+        \ collateralRepossessionDate, lienReleaseSentDate, lienReleaseDate, loanPayoffDate,\
+        \ lienFileDate, lienAmount, lienPositionNumber, lienNumberIdentifier, lienFileByName,\
+        \ lienLocationDescriptionText, lienAgencyLocationText, lienCommentLineOneText,\
+        \ lienCommentLineTwoText, lienReleaseMethodText, lienReleaseSentName, extraLienOnePositionNumber,\
+        \ extraLienOneAmount, extraLienOneCurrentOutstandingAmount, extraLienOneHolderName,\
+        \ extraLienTwoPositionNumber, extraLienTwoAmount, extraLienTwoCurrentOutstandingAmount,\
+        \ extraLienTwoHolderName, lienContactReleaseIndividualName, lienContactReleaseOrganizationName,\
+        \ lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText, lienContactSecondaryPhoneTypeCode,\
+        \ lienContactSecondaryPhoneText, lienContactBusinessEmailText, lienContactAddressValidationCode,\
+        \ lienContactCountryCode, lienContactPostalCode, lienContactSubdivisionText,\
+        \ lienContactCityName, lienContactAddressLineOneText, lienContactAddressLineTwoText,\
+        \ vehicleTypeText, vehicleBodyTypeText, vehicleMakeDescriptionText, vehicleModelDescriptionText,\
+        \ vehicleColorDescriptionText, vehicleIdentifier, vehicleNewUsedCode, vehicleIgnitionKeyIdentifier,\
+        \ vehicleYearNumber, vehicleOdometerReadingCount. <br><br> <b>Relates to:</b>\n\
+        \  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>LOC_COLLATERAL_ADD (VEH)\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralAddVehicle_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralVehicleRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralAddVehicle
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralDelete:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_DELETE RPC
+      description: "The LOC_COLLATERAL_DELETE function allows you to delete a collateral\
+        \ record, including all insurance and insurance claim records.\nThis function\
+        \ emulates the COL transaction.\n**Required Fields:** enteredIdentifier(Either\
+        \ common.accountId or common.presentationId), collateralIdentifier.\n<br><br>\
+        \ <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid\
+        \ #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>LOC_COLLATERAL_DELETE RPC, <a target=\"_blank\" title=\"Click to open\
+        \ in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralDelete_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralDeleteRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralDelete
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralUpdateOther:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_UPDATE (OTH) RPC
+      description: "The LOC_COLLATERAL_UPDATE (OTH) function allows you to maintain\
+        \ a record of an asset other than real estate or a vehicle as collateral.\n\
+        This function emulates the @COL 03 transaction.\n**Required Fields:** enteredIdentifier(Either\
+        \ common.accountId or common.presentationId), collateralIdentifier.\n**Optional\
+        \ Fields:** clientCollateralOneText, clientCollateralTwoText, collateralAppraisalTypeCode,\
+        \ collateralStatusCode, collateralCommentOneText, collateralCommentTwoText,\
+        \ appraisedOriginalValueAmount, appraisedCurrentValueAmount, collateralLoanToValuePercentRate,\
+        \ collateralNextReviewDate, collateralAppraisalDate, collateralRepossessionDate,\
+        \ lienReleaseSentDate, lienReleaseDate, loanPayoffDate, lienFileDate, lienAmount,\
+        \ lienPositionNumber, lienNumberIdentifier, lienFileByName, lienLocationDescriptionText,\
+        \ lienAgencyLocationText, lienCommentLineOneText, lienCommentLineTwoText,\
+        \ lienReleaseMethodText, lienReleaseSentName, extraLienOnePositionNumber,\
+        \ extraLienOneAmount, extraLienOneCurrentOutstandingAmount, extraLienOneHolderName,\
+        \ extraLienTwoPositionNumber, extraLienTwoAmount, extraLienTwoCurrentOutstandingAmount,\
+        \ extraLienTwoHolderName, lienContactReleaseIndividualName, lienContactReleaseOrganizationName,\
+        \ lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText, lienContactSecondaryPhoneTypeCode,\
+        \ lienContactSecondaryPhoneText, lienContactBusinessEmailText, lienContactAddressValidationCode,\
+        \ lienContactCountryCode, lienContactPostalCode, lienContactSubdivisionText,\
+        \ lienContactCityName, lienContactAddressLineOneText, lienContactAddressLineTwoText,\
+        \ otherCollateralDescriptionOneText, otherCollateralDescriptionTwoText, otherLocationDescriptionOneText,\
+        \ otherLocationDescriptionTwoText, otherAssetIssueIdentifier, otherAssetIssueDate,\
+        \ otherAssetExpirationDate, otherContactIndividualName, otherContactOrganizationName,\
+        \ otherContactPrimaryPhoneTypeCode, otherContactPrimaryPhoneText, otherContactSecondaryPhoneTypeCode,\
+        \ otherContactSecondaryPhoneText, otherContactBusinessEmailText, otherContactAddressValidationCode,\
+        \ otherContactCountryCode, otherContactPostalCode, otherContactSubdivisionText,\
+        \ otherContactCityName, otherContactAddressLineOneText, otherContactAddressLineTwoText.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>LOC_COLLATERAL_UPDATE (OTH) RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralUpdateOther_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralOtherRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralUpdateOther
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralUpdateRealEstate:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_UPDATE (REA) RPC
+      description: "The LOC_COLLATERAL_UPDATE (REA) function allows you to maintain\
+        \ a record of real estate as collateral.\nThis function emulates the @COL\
+        \ 01 transaction.\n**Required Fields:** enteredIdentifier(Either common.accountId\
+        \ or common.presentationId), collateralIdentifier.\n**Optional Fields:** clientCollateralOneText,\
+        \ clientCollateralTwoText, collateralAppraisalTypeCode, collateralStatusCode,\
+        \ collateralCommentOneText, collateralCommentTwoText, appraisedOriginalValueAmount,\
+        \ appraisedCurrentValueAmount, collateralLoanToValuePercentRate, collateralNextReviewDate,\
+        \ collateralAppraisalDate, collateralRepossessionDate, lienReleaseSentDate,\
+        \ lienReleaseDate, loanPayoffDate, lienFileDate, lienAmount, lienPositionNumber,\
+        \ lienNumberIdentifier, lienFileByName, lienLocationDescriptionText, lienAgencyLocationText,\
+        \ lienCommentLineOneText, lienCommentLineTwoText, lienReleaseMethodText, lienReleaseSentName,\
+        \ extraLienOnePositionNumber, extraLienOneAmount, extraLienOneCurrentOutstandingAmount,\
+        \ extraLienOneHolderName, extraLienTwoPositionNumber, extraLienTwoAmount,\
+        \ extraLienTwoCurrentOutstandingAmount, extraLienTwoHolderName, lienContactReleaseIndividualName,\
+        \ lienContactReleaseOrganizationName, lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText,\
+        \ lienContactSecondaryPhoneTypeCode, lienContactSecondaryPhoneText, lienContactBusinessEmailText,\
+        \ lienContactAddressValidationCode, lienContactCountryCode, lienContactPostalCode,\
+        \ lienContactSubdivisionText, lienContactCityName, lienContactAddressLineOneText,\
+        \ lienContactAddressLineTwoText, realEstateCountyParishName, realEstateLegalDescriptionOneText,\
+        \ realEstateLegalDescriptionTwoText, realEstateLegalDescriptionThreeText,\
+        \ realEstateOwnerOccupiedIndicator, realEstateAddressLineOneText, realEstateAddressLineTwoText,\
+        \ realEstateCityName, realEstateSubdivisionCode, realEstateFipsCountyStateCode,\
+        \ realEstateCountryCode, realEstatePostalCode, realEstateCensusTrackCode,\
+        \ realEstateTaxMapKeyIdentifier, realEstateFloodInsuranceRequirementIndicator,\
+        \ realEstateFloodInsuranceIndicator<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>LOC_COLLATERAL_UPDATE (REA) RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralUpdateRealEstate_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralRealEstateRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralUpdateRealEstate
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/locCollateralUpdateVehicle:
+    post:
+      tags:
+      - Lending
+      - Servicing
+      - Operations & Execution
+      - Line of Credit
+      - LOC
+      summary: LOC_COLLATERAL_UPDATE (VEH) RPC
+      description: "The LOC_COLLATERAL_UPDATE (VEH) function allows you to create\
+        \ a record of a vehicle as collateral.\nThis function emulates the @COL 02\
+        \ transaction.\n**Required Fields:** enteredIdentifier(Either common.accountId\
+        \ or common.presentationId), collateralIdentifier.\n**Optional Fields:** clientCollateralOneText,\
+        \ clientCollateralTwoText, collateralAppraisalTypeCode, collateralStatusCode,\
+        \ collateralCommentOneText, collateralCommentTwoText, appraisedOriginalValueAmount,\
+        \ appraisedCurrentValueAmount, collateralLoanToValuePercentRate, collateralNextReviewDate,\
+        \ collateralAppraisalDate, collateralRepossessionDate, lienReleaseSentDate,\
+        \ lienReleaseDate, loanPayoffDate, lienFileDate, lienAmount, lienPositionNumber,\
+        \ lienNumberIdentifier, lienFileByName, lienLocationDescriptionText, lienAgencyLocationText,\
+        \ lienCommentLineOneText, lienCommentLineTwoText, lienReleaseMethodText, lienReleaseSentName,\
+        \ extraLienOnePositionNumber, extraLienOneAmount, extraLienOneCurrentOutstandingAmount,\
+        \ extraLienOneHolderName, extraLienTwoPositionNumber, extraLienTwoAmount,\
+        \ extraLienTwoCurrentOutstandingAmount, extraLienTwoHolderName, lienContactReleaseIndividualName,\
+        \ lienContactReleaseOrganizationName, lienContactPrimaryPhoneTypeCode, lienContactPrimaryPhoneText,\
+        \ lienContactSecondaryPhoneTypeCode, lienContactSecondaryPhoneText, lienContactBusinessEmailText,\
+        \ lienContactAddressValidationCode, lienContactCountryCode, lienContactPostalCode,\
+        \ lienContactSubdivisionText, lienContactCityName, lienContactAddressLineOneText,\
+        \ lienContactAddressLineTwoText, vehicleTypeText, vehicleBodyTypeText, vehicleMakeDescriptionText,\
+        \ vehicleModelDescriptionText, vehicleColorDescriptionText, vehicleIdentifier,\
+        \ vehicleNewUsedCode, vehicleIgnitionKeyIdentifier, vehicleYearNumber, vehicleOdometerReadingCount.\
+        \ <br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"border-left: 0.375em\
+        \ solid #40a9ff; background-color: #e6f7ff; border-radius: 3px; padding: 1em;\"\
+        \ ><div>LOC_COLLATERAL_UPDATE (VEH) RPC, <a target=\"_blank\" title=\"Click\
+        \ to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: locCollateralUpdateVehicle_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocCollateralVehicleRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: locCollateralUpdateVehicle
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+      x-group-name: Servicing
+      x-child-product-name: Operations & Execution
+  /lending/v1/studentLoanRetroAdd:
+    post:
+      tags:
+      - Lending
+      - Loan
+      - Loans
+      - Education
+      - Student
+      - Students
+      summary: STUDENT_LOAN_RETRO_ADD ODS RPC,
+      description: "The STUDENT_LOAN_RETRO_ADD function allows users to enter deferment\
+        \ and forbearance\nactions on student loan accounts.\nRequired fields: common.accountId\
+        \ or common.presentationId and retroactiveEventTypeCode<br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>STUDENT_LOAN_RETRO_ADD\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: studentLoanRetroAdd_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentLoanRetroRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentLoanRetroAddResponse'
+      deprecated: false
+      x-proxy-name: studentLoanRetroAdd
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+  /lending/v1/studentLoanRetroHistory:
+    post:
+      tags:
+      - Lending
+      - Loan
+      - Loans
+      - Education
+      - Student
+      - Students
+      - EDH and ED2
+      summary: STUDENT_LOAN_RETRO_HISTORY ODS View,
+      description: "The STUDENT_LOAN_RETRO_HISTORY function allows users to get retro\
+        \ history\nbased on student loan accounts.\nRequired fields: common.accountId\
+        \ or common.presentationId<br><br> <b>Relates to:</b>\n  \n  <blockquote style=\"\
+        border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>STUDENT_LOAN_RETRO_HISTORY View, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: studentLoanRetroHistory_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentLoanRetroHistoryRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentLoanRetroHistoryResponse'
+      deprecated: false
+      x-proxy-name: studentLoanRetroHistory
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+  /lending/v1/studentLoanRetroUndo:
+    post:
+      tags:
+      - Lending
+      - Loan
+      - Loans
+      - Education
+      - Student
+      - Students
+      summary: STUDENT_LOAN_RETRO_UNDO ODS RPC,
+      description: "The STUDENT_LOAN_RETRO_UNDO function allows users to remove deferment\
+        \ and forbearance\nactions on student loan accounts. This function emulates\
+        \ the EDH transaction.\nRequired fields: common.accountId or common.presentationId,\
+        \ retroactiveTypeCode, retroactiveEventStartDate \nretroactiveEventEndDate,\
+        \ retroactiveEventRemovalDate and retroactiveEventAddTimestamp <br><br> <b>Relates\
+        \ to:</b>\n  \n  <blockquote style=\"border-left: 0.375em solid #40a9ff; background-color:\
+        \ #e6f7ff; border-radius: 3px; padding: 1em;\" ><div>STUDENT_LOAN_RETRO_UNDO\
+        \ RPC, <a target=\"_blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: studentLoanRetroUndo_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentLoanRetroUndoRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateResult'
+      deprecated: false
+      x-proxy-name: studentLoanRetroUndo
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+  /lending/v1/studentLoanRetroValidate:
+    post:
+      tags:
+      - Lending
+      - Loan
+      - Loans
+      - Education
+      - Student
+      - Students
+      summary: STUDENT_LOAN_RETRO_VALIDATE function
+      description: "The STUDENT_LOAN_RETRO_VALIDATE function allows you to enter deferment\
+        \ and forbearance actions on student loan accounts.\nThis function emulates\
+        \ the EDF transaction.\nRequired fields: common.accountId or common.presentationId\
+        \ and retroactiveEventTypeCode<br><br> <b>Relates to:</b>\n  \n  <blockquote\
+        \ style=\"border-left: 0.375em solid #40a9ff; background-color: #e6f7ff; border-radius:\
+        \ 3px; padding: 1em;\" ><div>STUDENT_LOAN_RETRO_VALIDATE RPC, <a target=\"\
+        _blank\" title=\"Click to open in a new tab\" href=\"https://documentation.fiserv.com/bundle/ODS/resource/ODS.pdf\"\
+        > click here</a>.</div></blockquote>"
+      operationId: studentLoanRetroValidate_v1_lending
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentLoanRetroRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentLoanRetroValidateResponse'
+      deprecated: false
+      x-proxy-name: studentLoanRetroValidate
+      x-region:
+      - North America
+      x-display: Lending
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        queryParamsMap:
+          type: object
+          additionalProperties:
+            type: string
+          description: This list will be used to read the query parameters that are
+            sent in a request to our RESTful API
+          example: {}
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:28Z'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: '"T"'
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '"4201"'
+        rts:
+          type: string
+          format: date-time
+          example: '2026-02-26T11:30:28Z'
+    LocCollateralDeleteRequest:
+      required:
+      - collateralIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        collateralIdentifier:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: 'Identifier of the collateral detail record. ODS Field: CLLT_ID. '
+          example: 7Tu5zViM98J4
+    LocCollateralFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'Account Identifier.
+
+            ODS Field: ACCT_ID. '
+        appraisedCurrentValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the current appraised value of the
+            collateral.
+
+            ODS Field: APPR_CRRN_VALU_AM. '
+        appraisedOriginalValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the original appraised value of the
+            collateral.
+
+            ODS Field: APPR_ORGN_VALU_AM. '
+        assetTypeCode:
+          type: string
+          description: 'Text describing the type of collateral.
+
+            ODS Field: ASST_TYPE_CD.
+
+            #### Valid Codes:
+
+            **OTHR** - The collateral is an asset other than real estate or a vehicle.
+
+            **REAL** - The collateral is real estate.
+
+            **VHCL** - The collateral is a vehicle. '
+        collateralAddDate:
+          type: string
+          description: 'Date the collateral was added.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: CLLT_ADD_DT. '
+        collateralAppraisalDate:
+          type: string
+          description: 'Date the value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM)
+            field was determined.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: CLLT_APPR_DT. '
+        collateralAppraisalTypeCode:
+          type: string
+          description: 'Text describing the type of appraisal that determined the
+            value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM) field.
+
+            ODS Field: CLLT_APPR_TYPE_CD.
+
+            #### Valid Codes:
+
+            **AVM** - Automated Valuation Model, which is computer generated based
+            on advanced modeling.
+
+            **BPO** - Broker Price Opinion, which is the estimate of a licensed real
+            estate agent.
+
+            **COMPARE** - Valuation based on values of comparable assets.
+
+            **DRIVE BY** - Appraisal based on external inspection only.
+
+            **FULL** - Valuation of a licensed appraiser based on a thorough physical
+            inspection of the asset.
+
+            **NONE** - No valuation attempted.
+
+            **OTHER** - Another type of valuation used. '
+        collateralCommentOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_ONE_TX. '
+        collateralCommentTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_TWO_TX. '
+        collateralIdentifier:
+          type: string
+          description: 'Identifier of the collateral detail record. This field is
+            required if you enter a value in the assetTypeCode(ASST_TYPE_CD) field.
+
+            ODS Field: CLLT_ID. '
+        collateralLoanToValuePercentRate:
+          type: string
+          description: 'Percent that is the result of dividing the value of the collateral
+            by the value of the loan.
+
+            ODS Field: CLLT_LTV_PCT_RT. '
+        collateralNextReviewDate:
+          type: string
+          description: 'Date this collateral is scheduled for its next review.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: CLLT_NEXT_REVW_DT. '
+        collateralRepossessionDate:
+          type: string
+          description: 'Date when the collateral was repossessed.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: CLLT_RPSS_DT. '
+        collateralStatusChangeDate:
+          type: string
+          description: 'Date when the collateral status was changed.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: CLLT_STTS_CHNG_DT. '
+        collateralStatusCode:
+          type: string
+          description: 'Text describing the status of the collateral.
+
+            ODS Field: CLLT_STTS_CD.
+
+            #### Valid Codes:
+
+            **ACTIVE** - The collateral is active.
+
+            **INACTIVE** - The collateral is inactive.
+
+            **QUALRELS** - The collateral is qualified for release.
+
+            **RELEASED** - The collateral has been released. '
+        clientCollateralOneText:
+          type: string
+          description: 'First user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_ONE_TX. '
+        clientCollateralTwoText:
+          type: string
+          description: 'Second user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_TWO_TX. '
+        enteredIdentifier:
+          type: string
+          description: 'Entered Identifier.
+
+            ODS Field: ENTR_ID. '
+        extraLienOneAmount:
+          type: string
+          description: 'Whole-dollar amount of the first lien other than the one represented
+            by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_AM. '
+        extraLienOneCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the first lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_CRRN_AM. '
+        extraLienOneHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_ONE_HLDR_NM. '
+        extraLienOnePositionNumber:
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_ONE_PSTN_NR. '
+        extraLienTwoAmount:
+          type: string
+          description: 'Whole-dollar amount of the second lien other than the one
+            represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_AM. '
+        extraLienTwoCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the second lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_TWO_CRRN_AM. '
+        extraLienTwoHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_HLDR_NM. '
+        extraLienTwoPositionNumber:
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_TWO_PSTN_NR. '
+        lastCollateralNonMonetaryCode:
+          type: string
+          description: 'Code representing the last collateral, insurance or claim,
+            or contact non-monetary transaction posted to the account.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LAST_CLLT_NMN_CD. '
+        lastCollateralNonMonetaryDate:
+          type: string
+          description: 'Date when the last collateral, insurance or claim, or contact
+            non-monetary transaction posted to the account.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LAST_CLLT_NMN_DT. '
+        lastCollateralNonMonetaryTime:
+          type: string
+          description: 'Time when the last collateral, insurance or claim, or contact
+            non-monetary transaction posted to the account.
+
+            ODS Field: LAST_CLLT_NMN_TM. '
+        lastCollateralSourceText:
+          type: string
+          description: 'Identifiers of the terminal where the information was added
+            or changed and the operator who entered the addition or change.
+
+            ODS Field: LAST_CLLT_SORC_TX. '
+        lienAgencyLocationText:
+          type: string
+          description: 'Text containing the name, location, or description of the
+            agency holding the lien.
+
+            ODS Field: LIEN_AGNC_LCTN_TX. '
+        lienAmount:
+          type: string
+          description: 'Whole-dollar amount of the lien.
+
+            ODS Field: LIEN_AM. '
+        lienCommentLineOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_ONE_TX. '
+        lienCommentLineTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_TWO_TX. '
+        lienContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_ONE_TX. '
+        lienContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_TWO_TX. '
+        lienContactAddressValidationCode:
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: LIEN_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+        lienContactBusinessEmailText:
+          type: string
+          description: 'Address where the person who released the lien receives email
+            messages.
+
+            ODS Field: LIEN_CNTC_BSNS_EMAL_TX. '
+        lienContactCityName:
+          type: string
+          description: 'City where the person who released the lien is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the lienContactAddressLineTwoText(LIEN_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: LIEN_CNTC_CITY_NM. '
+        lienContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_CTRY_CD. '
+        lienContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the person who released the
+            lien is located.
+
+            ODS Field: LIEN_CNTC_PSTL_CD. '
+        lienContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TX. '
+        lienContactPrimaryPhoneTypeCode:
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactPrimaryPhoneText(LIEN_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+        lienContactReleaseIndividualName:
+          type: string
+          description: 'Name of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_RELS_INDV_NM. '
+        lienContactReleaseOrganizationName:
+          type: string
+          description: 'Name of the organization to which the person who released
+            the lien belongs.
+
+            ODS Field: LIEN_CNTC_RELS_ORG_NM. '
+        lienContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the person who released the
+            lien.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TX. '
+        lienContactSecondaryPhoneTypeCode:
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactSecondaryPhoneText(LIEN_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+        lienContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the lien contact is located
+            or subdivision where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_SBDV_TX. '
+        lienFileByName:
+          type: string
+          description: 'Name of the person who filed the lien.
+
+            ODS Field: LIEN_FILE_BY_NM. '
+        lienFileDate:
+          type: string
+          description: 'Date the lien was filed.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LIEN_FILE_DT. '
+        lienLocationDescriptionText:
+          type: string
+          description: 'Text describing the location of the lien, which could be an
+            agency address or a physical place.
+
+            ODS Field: LIEN_LCTN_DSCR_TX. '
+        lienNumberIdentifier:
+          type: string
+          description: 'Identifier of the title or lien.
+
+            ODS Field: LIEN_NMBR_ID. '
+        lienPositionNumber:
+          type: string
+          description: 'Number representing your financial institution''s repayment
+            position among other liens in case the customer defaults.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: LIEN_PSTN_NR. '
+        lienReleaseDate:
+          type: string
+          description: 'Date of release of the lien.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LIEN_RELS_DT. '
+        lienReleaseMethodText:
+          type: string
+          description: 'Text describing the method used to communicate the release
+            of the lien to the customer.
+
+            ODS Field: LIEN_RELS_MTHD_TX. '
+        lienReleaseSentDate:
+          type: string
+          description: 'Date notification of the release of the lien was sent to the
+            customer.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LIEN_RELS_SENT_DT. '
+        lienReleaseSentName:
+          type: string
+          description: 'Name of the person who sent the release of the lien to the
+            customer.
+
+            ODS Field: LIEN_RELS_SENT_NM. '
+        loanPayoffDate:
+          type: string
+          description: 'Date of payoff of the loan.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: LOAN_PYFF_DT. '
+        otherAssetExpirationDate:
+          type: string
+          description: 'Date the collateral expires.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: OTHR_ASST_EXPR_DT. '
+        otherAssetIssueDate:
+          type: string
+          description: 'Date of issuance of the collateral.
+
+            Date Format: YYYY-MM-DD.
+
+            ODS Field: OTHR_ASST_ISSU_DT. '
+        otherAssetIssueIdentifier:
+          type: string
+          description: 'Identifier of the issue of the collateral.
+
+            ODS Field: OTHR_ASST_ISSU_ID. '
+        otherCollateralDescriptionOneText:
+          type: string
+          description: 'First line of user-defined text describing the collateral.
+
+            ODS Field: OTHR_CLLT_DSCR_ONE_TX. '
+        otherCollateralDescriptionTwoText:
+          type: string
+          description: 'Second line of user-defined text describing the collateral.
+
+            ODS Field: OTHR_CLLT_DSCR_TWO_TX. '
+        otherContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the contact is located.
+
+            ODS Field: OTHR_CNTC_ADDR_LINE_ONE_TX. '
+        otherContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the contact is located.
+
+            ODS Field: OTHR_CNTC_ADDR_LINE_TWO_TX. '
+        otherContactAddressValidationCode:
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: OTHR_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+        otherContactBusinessEmailText:
+          type: string
+          description: 'Address where the contact receives email messages.
+
+            ODS Field: OTHR_CNTC_BSNS_EMAL_TX. '
+        otherContactCityName:
+          type: string
+          description: 'City where the contact is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the otherContactAddressLineTwoText(OTHR_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: OTHR_CNTC_CITY_NM. '
+        otherContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the contact is located.
+
+            ODS Field: OTHR_CNTC_CTRY_CD. '
+        otherContactIndividualName:
+          type: string
+          description: 'Name of the contact for the collateral.
+
+            ODS Field: OTHR_CNTC_INDV_NM. '
+        otherContactOrganizationName:
+          type: string
+          description: 'Name of the organization to which the contact belongs.
+
+            ODS Field: OTHR_CNTC_ORG_NM. '
+        otherContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the contact is located.
+
+            ODS Field: OTHR_CNTC_PSTL_CD. '
+        otherContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the contact.
+
+            ODS Field: OTHR_CNTC_PRMR_PHON_TX. '
+        otherContactPrimaryPhoneTypeCode:
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the otherContactPrimaryPhoneText(OTHR_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: OTHR_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+        otherContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the contact.
+
+            ODS Field: OTHR_CNTC_SCND_PHON_TX. '
+        otherContactSecondaryPhoneTypeCode:
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the otherContactSecondaryPhoneText(OTHR_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: OTHR_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+        otherContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the contact is located or
+            subdivision where the contact is located.
+
+            ODS Field: OTHR_CNTC_SBDV_TX. '
+        otherLocationDescriptionOneText:
+          type: string
+          description: 'First line of user-defined text describing the location of
+            the collateral.
+
+            ODS Field: OTHR_LCTN_DSCR_ONE_TX. '
+        otherLocationDescriptionTwoText:
+          type: string
+          description: 'Second line of user-defined text describing the location of
+            the collateral.
+
+            ODS Field: OTHR_LCTN_DSCR_TWO_TX. '
+        realEstateAddressLineOneText:
+          type: string
+          description: 'First line of the address where the real estate is located.
+
+            ODS Field: REAL_ADDR_LINE_ONE_TX. '
+        realEstateAddressLineTwoText:
+          type: string
+          description: 'Second line of the address where the real estate is located.
+
+            ODS Field: REAL_ADDR_LINE_TWO_TX. '
+        realEstateCensusTrackCode:
+          type: string
+          description: 'Code representing the location of the real estate based on
+            census information.
+
+            ODS Field: REAL_CNSS_TRCK_CD. '
+        realEstateCityName:
+          type: string
+          description: 'City where the real estate is located.
+
+            ODS Field: REAL_CITY_NM. '
+        realEstateCountryCode:
+          type: string
+          description: 'Code representing the country where the real estate is located.
+
+            ODS Field: REAL_CTRY_CD. '
+        realEstateCountyParishName:
+          type: string
+          description: 'Name of the county or parish where the real estate is located.
+
+            ODS Field: REAL_CNTY_PRSH_NM. '
+        realEstateFipsCountyStateCode:
+          type: string
+          description: 'Federal Information Processing Standard (FIPS) state/county
+            code of the address where the real estate is located.
+
+            ODS Field: REAL_FIPS_CNTY_ST_CD. '
+        realEstateFloodInsuranceIndicator:
+          type: string
+          description: 'Indicator designating whether the real estate has flood insurance.
+
+            ODS Field: REAL_FLOD_INSR_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate does not have flood insurance.
+
+            **Y** - Yes, the real estate has flood insurance. '
+        realEstateFloodInsuranceRequirementIndicator:
+          type: string
+          description: 'Indicator designating whether the real estate requires flood
+            insurance.
+
+            ODS Field: REAL_FLOD_INSR_RQRM_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate does not require flood insurance.
+
+            **Y** - Yes, the real estate requires flood insurance. '
+        realEstateLegalDescriptionOneText:
+          type: string
+          description: 'First line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_ONE_TX. '
+        realEstateLegalDescriptionTwoText:
+          type: string
+          description: 'Second line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_TWO_TX. '
+        realEstateLegalDescriptionThreeText:
+          type: string
+          description: 'Third line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_THRE_TX. '
+        realEstateOwnerOccupiedIndicator:
+          type: string
+          description: 'Indicator designating whether the real estate is occupied
+            by its owner.
+
+            ODS Field: REAL_OWNR_OCCP_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate is not occupied by its owner.
+
+            **Y** - Yes, the real estate is occupied by its owner. '
+        realEstatePostalCode:
+          type: string
+          description: 'ZIP code or postal code where the real estate is located.
+
+            ODS Field: REAL_PSTL_CD. '
+        realEstateSubdivisionCode:
+          type: string
+          description: 'Code representing the state of subdivision where the real
+            estate is located.
+
+            ODS Field: REAL_SBDV_CD. '
+        realEstateTaxMapKeyIdentifier:
+          type: string
+          description: 'Identifier of the location of the real estate if it is in
+            Hawaii.
+
+            ODS Field: REAL_TAX_MAP_KEY_ID. '
+        vehicleBodyTypeText:
+          type: string
+          description: 'User-defined text describing the body type of the vehicle.
+
+            ODS Field: VHCL_BODY_TYPE_TX. '
+        vehicleColorDescriptionText:
+          type: string
+          description: 'Text describing the color of the vehicle.
+
+            ODS Field: VHCL_COLR_DSCR_TX. '
+        vehicleIdentifier:
+          type: string
+          description: 'Identifier of the vehicle.
+
+            ODS Field: VHCL_ID. '
+        vehicleIgnitionKeyIdentifier:
+          type: string
+          description: 'Identifier of the ignition key.
+
+            ODS Field: VHCL_IGNT_KEY_ID. '
+        vehicleMakeDescriptionText:
+          type: string
+          description: 'User-defined text describing the make of the vehicle.
+
+            ODS Field: VHCL_MAKE_DSCR_TX. '
+        vehicleModelDescriptionText:
+          type: string
+          description: 'User-defined text describing the model of the vehicle.
+
+            ODS Field: VHCL_MODL_DSCR_TX. '
+        vehicleNewUsedCode:
+          type: string
+          description: 'Code representing whether the vehicle is new or used.
+
+            ODS Field: VHCL_NEW_USED_CD.
+
+            #### Valid Codes:
+
+            **N** - The vehicle is new.
+
+            **U** - The vehicle is used. '
+        vehicleOdometerReadingCount:
+          type: string
+          description: 'Odometer reading of the vehicle.
+
+            ODS Field: VHCL_ODMT_RDNG_CT. '
+        vehicleTypeText:
+          type: string
+          description: 'User-defined text describing the type of vehicle.
+
+            ODS Field: VHCL_TYPE_TX. '
+        vehicleYearNumber:
+          type: string
+          description: 'Year the vehicle was produced.
+
+            ODS Field: VHCL_YEAR_NR. '
+    LocCollateralOtherRequest:
+      required:
+      - collateralIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        collateralIdentifier:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: 'Identifier of the collateral detail record. This field is
+            required if you enter a value in the assetTypeCode(ASST_TYPE_CD) field.
+
+            ODS Field: CLLT_ID. '
+          example: McUUYedXPdUf
+        clientCollateralOneText:
+          type: string
+          description: 'First user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_ONE_TX. '
+        clientCollateralTwoText:
+          type: string
+          description: 'Second user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_TWO_TX. '
+        collateralAppraisalTypeCode:
+          pattern: AVM|BPO|COMPARE|DRIVE BY|FULL|NONE|OTHER
+          type: string
+          description: 'Text describing the type of appraisal that determined the
+            value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM) field.
+
+            ODS Field: CLLT_APPR_TYPE_CD.
+
+            #### Valid Codes:
+
+            **AVM** - Automated Valuation Model, which is computer generated based
+            on advanced modeling.
+
+            **BPO** - Broker Price Opinion, which is the estimate of a licensed real
+            estate agent.
+
+            **COMPARE** - Valuation based on values of comparable assets.
+
+            **DRIVE BY** - Appraisal based on external inspection only.
+
+            **FULL** - Valuation of a licensed appraiser based on a thorough physical
+            inspection of the asset.
+
+            **NONE** - No valuation attempted.
+
+            **OTHER** - Another type of valuation used. '
+          example: AVM
+        collateralStatusCode:
+          pattern: ACTIVE|INACTIVE|QUALRELS|RELEASED
+          type: string
+          description: 'Text describing the status of the collateral.
+
+            ODS Field: CLLT_STTS_CD.
+
+            #### Valid Codes:
+
+            **ACTIVE** - The collateral is active.
+
+            **INACTIVE** - The collateral is inactive.
+
+            **QUALRELS** - The collateral is qualified for release.
+
+            **RELEASED** - The collateral has been released. '
+          example: ACTIVE
+        collateralCommentOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_ONE_TX. '
+        collateralCommentTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_TWO_TX. '
+        appraisedOriginalValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the original appraised value of the
+            collateral.
+
+            ODS Field: APPR_ORGN_VALU_AM. '
+        appraisedCurrentValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the current appraised value of the
+            collateral.
+
+            ODS Field: APPR_CRRN_VALU_AM. '
+        collateralLoanToValuePercentRate:
+          type: string
+          description: 'Percent that is the result of dividing the value of the collateral
+            by the value of the loan.
+
+            ODS Field: CLLT_LTV_PCT_RT. '
+        collateralNextReviewDate:
+          type: string
+          description: 'Date this collateral is scheduled for its next review.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_NEXT_REVW_DT. '
+        collateralAppraisalDate:
+          type: string
+          description: 'Date the value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM)
+            field was determined.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_APPR_DT. '
+        collateralRepossessionDate:
+          type: string
+          description: 'Date when the collateral was repossessed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_RPSS_DT. '
+        lienReleaseSentDate:
+          type: string
+          description: 'Date notification of the release of the lien was sent to the
+            customer.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_SENT_DT. '
+        lienReleaseDate:
+          type: string
+          description: 'Date of release of the lien.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_DT. '
+        loanPayoffDate:
+          type: string
+          description: 'Date of payoff of the loan.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LOAN_PYFF_DT. '
+        lienFileDate:
+          type: string
+          description: 'Date the lien was filed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_FILE_DT. '
+        lienAmount:
+          type: string
+          description: 'Whole-dollar amount of the lien.
+
+            ODS Field: LIEN_AM. '
+        lienPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Number representing your financial institution''s repayment
+            position among other liens in case the customer defaults.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: LIEN_PSTN_NR. '
+          example: '1'
+        lienNumberIdentifier:
+          type: string
+          description: 'Identifier of the title or lien.
+
+            ODS Field: LIEN_NMBR_ID. '
+        lienFileByName:
+          type: string
+          description: 'Name of the person who filed the lien.
+
+            ODS Field: LIEN_FILE_BY_NM. '
+        lienLocationDescriptionText:
+          type: string
+          description: 'Text describing the location of the lien, which could be an
+            agency address or a physical place.
+
+            ODS Field: LIEN_LCTN_DSCR_TX. '
+        lienAgencyLocationText:
+          type: string
+          description: 'Text containing the name, location, or description of the
+            agency holding the lien.
+
+            ODS Field: LIEN_AGNC_LCTN_TX. '
+        lienCommentLineOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_ONE_TX. '
+        lienCommentLineTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_TWO_TX. '
+        lienReleaseMethodText:
+          type: string
+          description: 'Text describing the method used to communicate the release
+            of the lien to the customer.
+
+            ODS Field: LIEN_RELS_MTHD_TX. '
+        lienReleaseSentName:
+          type: string
+          description: 'Name of the person who sent the release of the lien to the
+            customer.
+
+            ODS Field: LIEN_RELS_SENT_NM. '
+        extraLienOnePositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_ONE_PSTN_NR. '
+          example: '2'
+        extraLienOneAmount:
+          type: string
+          description: 'Whole-dollar amount of the first lien other than the one represented
+            by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_AM. '
+        extraLienOneCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the first lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_CRRN_AM. '
+        extraLienOneHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_ONE_HLDR_NM. '
+        extraLienTwoPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_TWO_PSTN_NR. '
+          example: '1'
+        extraLienTwoAmount:
+          type: string
+          description: 'Whole-dollar amount of the second lien other than the one
+            represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_AM. '
+        extraLienTwoCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the second lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_TWO_CRRN_AM. '
+        extraLienTwoHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_HLDR_NM. '
+        lienContactReleaseIndividualName:
+          type: string
+          description: 'Name of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_RELS_INDV_NM. '
+        lienContactReleaseOrganizationName:
+          type: string
+          description: 'Name of the organization to which the person who released
+            the lien belongs.
+
+            ODS Field: LIEN_CNTC_RELS_ORG_NM. '
+        lienContactPrimaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactPrimaryPhoneText(LIEN_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: MB
+        lienContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TX. '
+        lienContactSecondaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactSecondaryPhoneText(LIEN_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: MB
+        lienContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the person who released the
+            lien.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TX. '
+        lienContactBusinessEmailText:
+          type: string
+          description: 'Address where the person who released the lien receives email
+            messages.
+
+            ODS Field: LIEN_CNTC_BSNS_EMAL_TX. '
+        lienContactAddressValidationCode:
+          pattern: '[BCXY]'
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: LIEN_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+          example: B
+        lienContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_CTRY_CD. '
+        lienContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the person who released the
+            lien is located.
+
+            ODS Field: LIEN_CNTC_PSTL_CD. '
+        lienContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the lien contact is located
+            or subdivision where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_SBDV_TX. '
+        lienContactCityName:
+          type: string
+          description: 'City where the person who released the lien is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the lienContactAddressLineTwoText(LIEN_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: LIEN_CNTC_CITY_NM. '
+        lienContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_ONE_TX. '
+        lienContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_TWO_TX. '
+        assetTypeCode:
+          type: string
+          description: 'Text describing the type of collateral.
+
+            ODS Field: ASST_TYPE_CD.
+
+            #### Valid Codes:
+
+            **OTHR** - The collateral is an asset other than real estate or a vehicle.
+
+            **REAL** - The collateral is real estate.
+
+            **VHCL** - The collateral is a vehicle. '
+        otherCollateralDescriptionOneText:
+          type: string
+          description: 'First line of user-defined text describing the collateral.
+
+            ODS Field: OTHR_CLLT_DSCR_ONE_TX. '
+        otherCollateralDescriptionTwoText:
+          type: string
+          description: 'Second line of user-defined text describing the collateral.
+
+            ODS Field: OTHR_CLLT_DSCR_TWO_TX. '
+        otherLocationDescriptionOneText:
+          type: string
+          description: 'First line of user-defined text describing the location of
+            the collateral.
+
+            ODS Field: OTHR_LCTN_DSCR_ONE_TX. '
+        otherLocationDescriptionTwoText:
+          type: string
+          description: 'Second line of user-defined text describing the location of
+            the collateral.
+
+            ODS Field: OTHR_LCTN_DSCR_TWO_TX. '
+        otherAssetIssueIdentifier:
+          type: string
+          description: 'Identifier of the issue of the collateral.
+
+            ODS Field: OTHR_ASST_ISSU_ID. '
+        otherAssetIssueDate:
+          type: string
+          description: 'Date of issuance of the collateral.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: OTHR_ASST_ISSU_DT. '
+        otherAssetExpirationDate:
+          type: string
+          description: 'Date the collateral expires.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: OTHR_ASST_EXPR_DT. '
+        otherContactIndividualName:
+          type: string
+          description: 'Name of the contact for the collateral.
+
+            ODS Field: OTHR_CNTC_INDV_NM. '
+        otherContactOrganizationName:
+          type: string
+          description: 'Name of the organization to which the contact belongs.
+
+            ODS Field: OTHR_CNTC_ORG_NM. '
+        otherContactPrimaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the otherContactPrimaryPhoneText(OTHR_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: OTHR_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: CC
+        otherContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the contact.
+
+            ODS Field: OTHR_CNTC_PRMR_PHON_TX. '
+        otherContactSecondaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the otherContactSecondaryPhoneText(OTHR_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: OTHR_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: PG
+        otherContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the contact.
+
+            ODS Field: OTHR_CNTC_SCND_PHON_TX. '
+        otherContactBusinessEmailText:
+          type: string
+          description: 'Address where the contact receives email messages.
+
+            ODS Field: OTHR_CNTC_BSNS_EMAL_TX. '
+        otherContactAddressValidationCode:
+          pattern: '[BCXY]'
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: OTHR_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+          example: Y
+        otherContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the contact is located.
+
+            ODS Field: OTHR_CNTC_CTRY_CD. '
+        otherContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the contact is located.
+
+            ODS Field: OTHR_CNTC_PSTL_CD. '
+        otherContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the contact is located or
+            subdivision where the contact is located.
+
+            ODS Field: OTHR_CNTC_SBDV_TX. '
+        otherContactCityName:
+          type: string
+          description: 'City where the contact is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the otherContactAddressLineTwoText(OTHR_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: OTHR_CNTC_CITY_NM. '
+        otherContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the contact is located.
+
+            ODS Field: OTHR_CNTC_ADDR_LINE_ONE_TX. '
+        otherContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the contact is located.
+
+            ODS Field: OTHR_CNTC_ADDR_LINE_TWO_TX. '
+    LocCollateralRealEstateRequest:
+      required:
+      - collateralIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        collateralIdentifier:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: 'Identifier of the collateral detail record. This field is
+            required if you enter a value in the assetTypeCode(ASST_TYPE_CD) field.
+
+            ODS Field: CLLT_ID. '
+          example: '0bsYtcmz0REt'
+        clientCollateralOneText:
+          type: string
+          description: 'First user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_ONE_TX. '
+        clientCollateralTwoText:
+          type: string
+          description: 'Second user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_TWO_TX. '
+        collateralAppraisalTypeCode:
+          pattern: AVM|BPO|COMPARE|DRIVE BY|FULL|NONE|OTHER
+          type: string
+          description: 'Text describing the type of appraisal that determined the
+            value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM) field.
+
+            ODS Field: CLLT_APPR_TYPE_CD.
+
+            #### Valid Codes:
+
+            **AVM** - Automated Valuation Model, which is computer generated based
+            on advanced modeling.
+
+            **BPO** - Broker Price Opinion, which is the estimate of a licensed real
+            estate agent.
+
+            **COMPARE** - Valuation based on values of comparable assets.
+
+            **DRIVE BY** - Appraisal based on external inspection only.
+
+            **FULL** - Valuation of a licensed appraiser based on a thorough physical
+            inspection of the asset.
+
+            **NONE** - No valuation attempted.
+
+            **OTHER** - Another type of valuation used. '
+          example: FULL
+        collateralStatusCode:
+          pattern: ACTIVE|INACTIVE|QUALRELS|RELEASED
+          type: string
+          description: 'Text describing the status of the collateral.
+
+            ODS Field: CLLT_STTS_CD.
+
+            #### Valid Codes:
+
+            **ACTIVE** - The collateral is active.
+
+            **INACTIVE** - The collateral is inactive.
+
+            **QUALRELS** - The collateral is qualified for release.
+
+            **RELEASED** - The collateral has been released. '
+          example: QUALRELS
+        collateralCommentOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_ONE_TX. '
+        collateralCommentTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_TWO_TX. '
+        appraisedOriginalValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the original appraised value of the
+            collateral.
+
+            ODS Field: APPR_ORGN_VALU_AM. '
+        appraisedCurrentValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the current appraised value of the
+            collateral.
+
+            ODS Field: APPR_CRRN_VALU_AM. '
+        collateralLoanToValuePercentRate:
+          type: string
+          description: 'Percent that is the result of dividing the value of the collateral
+            by the value of the loan.
+
+            ODS Field: CLLT_LTV_PCT_RT. '
+        collateralNextReviewDate:
+          type: string
+          description: 'Date this collateral is scheduled for its next review.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_NEXT_REVW_DT. '
+        collateralAppraisalDate:
+          type: string
+          description: 'Date the value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM)
+            field was determined.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_APPR_DT. '
+        collateralRepossessionDate:
+          type: string
+          description: 'Date when the collateral was repossessed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_RPSS_DT. '
+        lienReleaseSentDate:
+          type: string
+          description: 'Date notification of the release of the lien was sent to the
+            customer.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_SENT_DT. '
+        lienReleaseDate:
+          type: string
+          description: 'Date of release of the lien.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_DT. '
+        loanPayoffDate:
+          type: string
+          description: 'Date of payoff of the loan.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LOAN_PYFF_DT. '
+        lienFileDate:
+          type: string
+          description: 'Date the lien was filed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_FILE_DT. '
+        lienAmount:
+          type: string
+          description: 'Whole-dollar amount of the lien.
+
+            ODS Field: LIEN_AM. '
+        lienPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Number representing your financial institution''s repayment
+            position among other liens in case the customer defaults.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: LIEN_PSTN_NR. '
+          example: '0'
+        lienNumberIdentifier:
+          type: string
+          description: 'Identifier of the title or lien.
+
+            ODS Field: LIEN_NMBR_ID. '
+        lienFileByName:
+          type: string
+          description: 'Name of the person who filed the lien.
+
+            ODS Field: LIEN_FILE_BY_NM. '
+        lienLocationDescriptionText:
+          type: string
+          description: 'Text describing the location of the lien, which could be an
+            agency address or a physical place.
+
+            ODS Field: LIEN_LCTN_DSCR_TX. '
+        lienAgencyLocationText:
+          type: string
+          description: 'Text containing the name, location, or description of the
+            agency holding the lien.
+
+            ODS Field: LIEN_AGNC_LCTN_TX. '
+        lienCommentLineOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_ONE_TX. '
+        lienCommentLineTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_TWO_TX. '
+        lienReleaseMethodText:
+          type: string
+          description: 'Text describing the method used to communicate the release
+            of the lien to the customer.
+
+            ODS Field: LIEN_RELS_MTHD_TX. '
+        lienReleaseSentName:
+          type: string
+          description: 'Name of the person who sent the release of the lien to the
+            customer.
+
+            ODS Field: LIEN_RELS_SENT_NM. '
+        extraLienOnePositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_ONE_PSTN_NR. '
+          example: '2'
+        extraLienOneAmount:
+          type: string
+          description: 'Whole-dollar amount of the first lien other than the one represented
+            by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_AM. '
+        extraLienOneCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the first lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_CRRN_AM. '
+        extraLienOneHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_ONE_HLDR_NM. '
+        extraLienTwoPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_TWO_PSTN_NR. '
+          example: '2'
+        extraLienTwoAmount:
+          type: string
+          description: 'Whole-dollar amount of the second lien other than the one
+            represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_AM. '
+        extraLienTwoCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the second lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_TWO_CRRN_AM. '
+        extraLienTwoHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_HLDR_NM. '
+        lienContactReleaseIndividualName:
+          type: string
+          description: 'Name of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_RELS_INDV_NM. '
+        lienContactReleaseOrganizationName:
+          type: string
+          description: 'Name of the organization to which the person who released
+            the lien belongs.
+
+            ODS Field: LIEN_CNTC_RELS_ORG_NM. '
+        lienContactPrimaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactPrimaryPhoneText(LIEN_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: CC
+        lienContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TX. '
+        lienContactSecondaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactSecondaryPhoneText(LIEN_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: MB
+        lienContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the person who released the
+            lien.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TX. '
+        lienContactBusinessEmailText:
+          type: string
+          description: 'Address where the person who released the lien receives email
+            messages.
+
+            ODS Field: LIEN_CNTC_BSNS_EMAL_TX. '
+        lienContactAddressValidationCode:
+          pattern: '[BCXY]'
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: LIEN_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+          example: Y
+        lienContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_CTRY_CD. '
+        lienContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the person who released the
+            lien is located.
+
+            ODS Field: LIEN_CNTC_PSTL_CD. '
+        lienContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the lien contact is located
+            or subdivision where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_SBDV_TX. '
+        lienContactCityName:
+          type: string
+          description: 'City where the person who released the lien is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the lienContactAddressLineTwoText(LIEN_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: LIEN_CNTC_CITY_NM. '
+        lienContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_ONE_TX. '
+        lienContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_TWO_TX. '
+        assetTypeCode:
+          type: string
+          description: 'Text describing the type of collateral.
+
+            ODS Field: ASST_TYPE_CD.
+
+            #### Valid Codes:
+
+            **OTHR** - The collateral is an asset other than real estate or a vehicle.
+
+            **REAL** - The collateral is real estate.
+
+            **VHCL** - The collateral is a vehicle. '
+        realEstateCountyParishName:
+          type: string
+          description: 'Name of the county or parish where the real estate is located.
+
+            ODS Field: REAL_CNTY_PRSH_NM. '
+        realEstateLegalDescriptionOneText:
+          type: string
+          description: 'First line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_ONE_TX. '
+        realEstateLegalDescriptionTwoText:
+          type: string
+          description: 'Second line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_TWO_TX. '
+        realEstateLegalDescriptionThreeText:
+          type: string
+          description: 'Third line of the description of the real estate from legal
+            documents.
+
+            ODS Field: REAL_LEGL_DSCR_THRE_TX. '
+        realEstateOwnerOccupiedIndicator:
+          pattern: '[NY]'
+          type: string
+          description: 'Indicator designating whether the real estate is occupied
+            by its owner.
+
+            ODS Field: REAL_OWNR_OCCP_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate is not occupied by its owner.
+
+            **Y** - Yes, the real estate is occupied by its owner. '
+          example: Y
+        realEstateAddressLineOneText:
+          type: string
+          description: 'First line of the address where the real estate is located.
+
+            ODS Field: REAL_ADDR_LINE_ONE_TX. '
+        realEstateAddressLineTwoText:
+          type: string
+          description: 'Second line of the address where the real estate is located.
+
+            ODS Field: REAL_ADDR_LINE_TWO_TX. '
+        realEstateCityName:
+          type: string
+          description: 'City where the real estate is located.
+
+            ODS Field: REAL_CITY_NM. '
+        realEstateSubdivisionCode:
+          type: string
+          description: 'Code representing the state of subdivision where the real
+            estate is located.
+
+            ODS Field: REAL_SBDV_CD. '
+        realEstateFipsCountyStateCode:
+          type: string
+          description: 'Federal Information Processing Standard (FIPS) state/county
+            code of the address where the real estate is located.
+
+            ODS Field: REAL_FIPS_CNTY_ST_CD. '
+        realEstateCountryCode:
+          type: string
+          description: 'Code representing the country where the real estate is located.
+
+            ODS Field: REAL_CTRY_CD. '
+        realEstatePostalCode:
+          type: string
+          description: 'ZIP code or postal code where the real estate is located.
+
+            ODS Field: REAL_PSTL_CD. '
+        realEstateCensusTrackCode:
+          type: string
+          description: 'Code representing the location of the real estate based on
+            census information.
+
+            ODS Field: REAL_CNSS_TRCK_CD. '
+        realEstateTaxMapKeyIdentifier:
+          type: string
+          description: 'Identifier of the location of the real estate if it is in
+            Hawaii.
+
+            ODS Field: REAL_TAX_MAP_KEY_ID. '
+        realEstateFloodInsuranceRequirementIndicator:
+          pattern: '[NY]'
+          type: string
+          description: 'Indicator designating whether the real estate requires flood
+            insurance.
+
+            ODS Field: REAL_FLOD_INSR_RQRM_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate does not require flood insurance.
+
+            **Y** - Yes, the real estate requires flood insurance. '
+          example: N
+        realEstateFloodInsuranceIndicator:
+          pattern: '[NY]'
+          type: string
+          description: 'Indicator designating whether the real estate has flood insurance.
+
+            ODS Field: REAL_FLOD_INSR_IN.
+
+            #### Valid Codes:
+
+            **N** - No, the real estate does not have flood insurance.
+
+            **Y** - Yes, the real estate has flood insurance. '
+          example: Y
+    LocCollateralRequest:
+      required:
+      - collateralIdentifier
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - pLC13k5noH
+          - XPbd1l6yL5
+          - 7HE1B9jcsA
+          - qrjiUbiWBe
+          - XleldSWDhv
+          - 3RSAQNp7Ck
+          - ItA0LfURoq
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '6369348850550531445453876912312885351371404376005130986146047235739173102'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '3469662578606863352482028308200778860736483579284656102967930820'
+        collateralIdentifier:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: 'Identifier of the collateral detail record. This field is
+            required if you enter a value in the assetTypeCode(ASST_TYPE_CD) field.
+
+            ODS Field: CLLT_ID. '
+          example: d2lTKrtg4tIY
+        assetTypeCode:
+          pattern: OTHR|REAL|VHCL
+          type: string
+          description: 'Text describing the type of collateral.
+
+            ODS Field: ASST_TYPE_CD.
+
+            #### Valid Codes:
+
+            **OTHR** - The collateral is an asset other than real estate or a vehicle.
+
+            **REAL** - The collateral is real estate.
+
+            **VHCL** - The collateral is a vehicle. '
+          example: OTHR
+    LocCollateralResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        collaterals:
+          type: array
+          description: List of found LOC Collaterals
+          items:
+            $ref: '#/components/schemas/LocCollateralFields'
+    LocCollateralVehicleRequest:
+      required:
+      - collateralIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        collateralIdentifier:
+          maxLength: 12
+          minLength: 0
+          type: string
+          description: 'Identifier of the collateral detail record. This field is
+            required if you enter a value in the assetTypeCode(ASST_TYPE_CD) field.
+
+            ODS Field: CLLT_ID. '
+          example: l37tQLd7iBpN
+        clientCollateralOneText:
+          type: string
+          description: 'First user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_ONE_TX. '
+        clientCollateralTwoText:
+          type: string
+          description: 'Second user-defined identifier or other value.
+
+            ODS Field: CLNT_CLLT_TWO_TX. '
+        collateralAppraisalTypeCode:
+          pattern: AVM|BPO|COMPARE|DRIVE BY|FULL|NONE|OTHER
+          type: string
+          description: 'Text describing the type of appraisal that determined the
+            value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM) field.
+
+            ODS Field: CLLT_APPR_TYPE_CD.
+
+            #### Valid Codes:
+
+            **AVM** - Automated Valuation Model, which is computer generated based
+            on advanced modeling.
+
+            **BPO** - Broker Price Opinion, which is the estimate of a licensed real
+            estate agent.
+
+            **COMPARE** - Valuation based on values of comparable assets.
+
+            **DRIVE BY** - Appraisal based on external inspection only.
+
+            **FULL** - Valuation of a licensed appraiser based on a thorough physical
+            inspection of the asset.
+
+            **NONE** - No valuation attempted.
+
+            **OTHER** - Another type of valuation used. '
+          example: OTHER
+        collateralStatusCode:
+          pattern: ACTIVE|INACTIVE|QUALRELS|RELEASED
+          type: string
+          description: 'Text describing the status of the collateral.
+
+            ODS Field: CLLT_STTS_CD.
+
+            #### Valid Codes:
+
+            **ACTIVE** - The collateral is active.
+
+            **INACTIVE** - The collateral is inactive.
+
+            **QUALRELS** - The collateral is qualified for release.
+
+            **RELEASED** - The collateral has been released. '
+          example: ACTIVE
+        collateralCommentOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_ONE_TX. '
+        collateralCommentTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: CLLT_CMMN_TWO_TX. '
+        appraisedOriginalValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the original appraised value of the
+            collateral.
+
+            ODS Field: APPR_ORGN_VALU_AM. '
+        appraisedCurrentValueAmount:
+          type: string
+          description: 'Whole-dollar amount of the current appraised value of the
+            collateral.
+
+            ODS Field: APPR_CRRN_VALU_AM. '
+        collateralLoanToValuePercentRate:
+          type: string
+          description: 'Percent that is the result of dividing the value of the collateral
+            by the value of the loan.
+
+            ODS Field: CLLT_LTV_PCT_RT. '
+        collateralNextReviewDate:
+          type: string
+          description: 'Date this collateral is scheduled for its next review.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_NEXT_REVW_DT. '
+        collateralAppraisalDate:
+          type: string
+          description: 'Date the value in the appraisedCurrentValueAmount(APPR_CRRN_VALU_AM)
+            field was determined.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_APPR_DT. '
+        collateralRepossessionDate:
+          type: string
+          description: 'Date when the collateral was repossessed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: CLLT_RPSS_DT. '
+        lienReleaseSentDate:
+          type: string
+          description: 'Date notification of the release of the lien was sent to the
+            customer.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_SENT_DT. '
+        lienReleaseDate:
+          type: string
+          description: 'Date of release of the lien.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_RELS_DT. '
+        loanPayoffDate:
+          type: string
+          description: 'Date of payoff of the loan.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LOAN_PYFF_DT. '
+        lienFileDate:
+          type: string
+          description: 'Date the lien was filed.
+
+            Date Format: YYYYMMDD.
+
+            ODS Field: LIEN_FILE_DT. '
+        lienAmount:
+          type: string
+          description: 'Whole-dollar amount of the lien.
+
+            ODS Field: LIEN_AM. '
+        lienPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Number representing your financial institution''s repayment
+            position among other liens in case the customer defaults.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: LIEN_PSTN_NR. '
+          example: '0'
+        lienNumberIdentifier:
+          type: string
+          description: 'Identifier of the title or lien.
+
+            ODS Field: LIEN_NMBR_ID. '
+        lienFileByName:
+          type: string
+          description: 'Name of the person who filed the lien.
+
+            ODS Field: LIEN_FILE_BY_NM. '
+        lienLocationDescriptionText:
+          type: string
+          description: 'Text describing the location of the lien, which could be an
+            agency address or a physical place.
+
+            ODS Field: LIEN_LCTN_DSCR_TX. '
+        lienAgencyLocationText:
+          type: string
+          description: 'Text containing the name, location, or description of the
+            agency holding the lien.
+
+            ODS Field: LIEN_AGNC_LCTN_TX. '
+        lienCommentLineOneText:
+          type: string
+          description: 'First line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_ONE_TX. '
+        lienCommentLineTwoText:
+          type: string
+          description: 'Second line of a user-defined comment.
+
+            ODS Field: LIEN_CMMN_TWO_TX. '
+        lienReleaseMethodText:
+          type: string
+          description: 'Text describing the method used to communicate the release
+            of the lien to the customer.
+
+            ODS Field: LIEN_RELS_MTHD_TX. '
+        lienReleaseSentName:
+          type: string
+          description: 'Name of the person who sent the release of the lien to the
+            customer.
+
+            ODS Field: LIEN_RELS_SENT_NM. '
+        extraLienOnePositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_ONE_PSTN_NR. '
+          example: '0'
+        extraLienOneAmount:
+          type: string
+          description: 'Whole-dollar amount of the first lien other than the one represented
+            by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_AM. '
+        extraLienOneCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the first lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_ONE_CRRN_AM. '
+        extraLienOneHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the first lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_ONE_HLDR_NM. '
+        extraLienTwoPositionNumber:
+          pattern: '[0-3]'
+          type: string
+          description: 'Single number representing the creditor''s repayment position
+            among other liens in case the customer defaults for the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            Must be set to values: 0, 1, 2, or 3.
+
+            ODS Field: EXTR_LIEN_TWO_PSTN_NR. '
+          example: '1'
+        extraLienTwoAmount:
+          type: string
+          description: 'Whole-dollar amount of the second lien other than the one
+            represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_AM. '
+        extraLienTwoCurrentOutstandingAmount:
+          type: string
+          description: 'Whole-dollar amount known to be the most recent balance outstanding
+            for the second lien other than the one represented by the identifier in
+            the lienNumberIdentifier(LIEN_NMBR_ID) field.
+
+            ODS Field: EXTR_LIEN_TWO_CRRN_AM. '
+        extraLienTwoHolderName:
+          type: string
+          description: 'Name of the person or entity who holds the second lien other
+            than the one represented by the identifier in the lienNumberIdentifier(LIEN_NMBR_ID)
+            field.
+
+            ODS Field: EXTR_LIEN_TWO_HLDR_NM. '
+        lienContactReleaseIndividualName:
+          type: string
+          description: 'Name of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_RELS_INDV_NM. '
+        lienContactReleaseOrganizationName:
+          type: string
+          description: 'Name of the organization to which the person who released
+            the lien belongs.
+
+            ODS Field: LIEN_CNTC_RELS_ORG_NM. '
+        lienContactPrimaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactPrimaryPhoneText(LIEN_CNTC_PRMR_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: MB
+        lienContactPrimaryPhoneText:
+          type: string
+          description: 'Primary telephone number of the person who released the lien.
+
+            ODS Field: LIEN_CNTC_PRMR_PHON_TX. '
+        lienContactSecondaryPhoneTypeCode:
+          pattern: BS|CC|FX|HM|MB|PG
+          type: string
+          description: 'Code representing the type of telephone for the telephone
+            number in the lienContactSecondaryPhoneText(LIEN_CNTC_SCND_PHON_TX) field.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TYPE_CD.
+
+            #### Valid Codes:
+
+            **BS** - Business.
+
+            **CC** - Client Controlled.
+
+            **FX** - Fax.
+
+            **HM** - Home.
+
+            **MB** - Mobile.
+
+            **PG** - Pager. '
+          example: CC
+        lienContactSecondaryPhoneText:
+          type: string
+          description: 'Secondary telephone number of the person who released the
+            lien.
+
+            ODS Field: LIEN_CNTC_SCND_PHON_TX. '
+        lienContactBusinessEmailText:
+          type: string
+          description: 'Address where the person who released the lien receives email
+            messages.
+
+            ODS Field: LIEN_CNTC_BSNS_EMAL_TX. '
+        lienContactAddressValidationCode:
+          pattern: '[BCXY]'
+          type: string
+          description: 'This field is known by its business name, which is Automatic
+            Address Correction Bypass Code, in 3270 user manuals.
+
+            ODS Field: LIEN_CNTC_ADDR_VLDT_CD.
+
+            Code determining whether the System bypasses the address during the automatic
+            address correction phase of address validation.
+
+            #### Valid Codes:
+
+            **B** - Bypass the address during the automatic address correction phase
+            of the United States or Canadian address validation process. Refer to
+            one of the following process-specific resources for information about
+            the impact and timing of using this code.
+
+            United States process: the Bypassing Address Validation heading in the
+            Monitoring Customer Address Details chapter of the Cardholder Account
+            Maintenance manual.
+
+            Canadian process: the Bypassing Address Validation at the Account Level
+            heading in the Canadian Address Validation Process chapter of the Cardholder
+            System Features manual.
+
+            The B changes to Y automatically when you make any changes to the address.
+
+            **C** - Bypass the address during the automatic address correction phase
+            of the following United States address validation processes.
+
+            The automatic address validation process
+
+            The National Change of Address (NCOA) process through First Data if the
+            automatic address correction feature of this process is in use according
+            to the control card involved.
+
+            The C changes to Y automatically when you make any changes to the address.
+
+            **X** - No forwarding address is available for a customer who does not
+            live at the address on file according to the most recently completed NCOA
+            process through First Data. Consequently, the System generates the X to
+            bypass the address during the address correction phase of both this process
+            and the United States address validation process. Leaving the X unchanged
+            helps your financial institution meet specific United States Postal Service
+            requirements.
+
+            The X changes to Y automatically when you make any changes to the address.
+
+            **Y** - Do not bypass the address during the automatic address correction
+            phase of either the United States or Canadian address validation process
+            or the NCOA process through First Data if this process is in use. '
+          example: Y
+        lienContactCountryCode:
+          type: string
+          description: 'International Standards Organization (ISO) code representing
+            the country where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_CTRY_CD. '
+        lienContactPostalCode:
+          type: string
+          description: 'ZIP code or postal code where the person who released the
+            lien is located.
+
+            ODS Field: LIEN_CNTC_PSTL_CD. '
+        lienContactSubdivisionText:
+          type: string
+          description: 'Code representing the state where the lien contact is located
+            or subdivision where the person who released the lien is located.
+
+            ODS Field: LIEN_CNTC_SBDV_TX. '
+        lienContactCityName:
+          type: string
+          description: 'City where the person who released the lien is located.
+
+            For a non-U.S. address, the country code may be in this field and the
+            city in the lienContactAddressLineTwoText(LIEN_CNTC_ADDR_LINE_TWO_TX)
+            field.
+
+            ODS Field: LIEN_CNTC_CITY_NM. '
+        lienContactAddressLineOneText:
+          type: string
+          description: 'First line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_ONE_TX. '
+        lienContactAddressLineTwoText:
+          type: string
+          description: 'Second line of the street address where the person who released
+            the lien is located.
+
+            ODS Field: LIEN_CNTC_ADDR_LINE_TWO_TX. '
+        assetTypeCode:
+          type: string
+          description: 'Text describing the type of collateral.
+
+            ODS Field: ASST_TYPE_CD.
+
+            #### Valid Codes:
+
+            **OTHR** - The collateral is an asset other than real estate or a vehicle.
+
+            **REAL** - The collateral is real estate.
+
+            **VHCL** - The collateral is a vehicle. '
+        vehicleTypeText:
+          type: string
+          description: 'User-defined text describing the type of vehicle.
+
+            ODS Field: VHCL_TYPE_TX. '
+        vehicleBodyTypeText:
+          type: string
+          description: 'User-defined text describing the body type of the vehicle.
+
+            ODS Field: VHCL_BODY_TYPE_TX. '
+        vehicleMakeDescriptionText:
+          type: string
+          description: 'User-defined text describing the make of the vehicle.
+
+            ODS Field: VHCL_MAKE_DSCR_TX. '
+        vehicleModelDescriptionText:
+          type: string
+          description: 'User-defined text describing the model of the vehicle.
+
+            ODS Field: VHCL_MODL_DSCR_TX. '
+        vehicleColorDescriptionText:
+          type: string
+          description: 'Text describing the color of the vehicle.
+
+            ODS Field: VHCL_COLR_DSCR_TX. '
+        vehicleIdentifier:
+          type: string
+          description: 'Identifier of the vehicle.
+
+            ODS Field: VHCL_ID. '
+        vehicleNewUsedCode:
+          pattern: '[NU]'
+          type: string
+          description: 'Code representing whether the vehicle is new or used.
+
+            ODS Field: VHCL_NEW_USED_CD.
+
+            #### Valid Codes:
+
+            **N** - The vehicle is new.
+
+            **U** - The vehicle is used. '
+          example: U
+        vehicleIgnitionKeyIdentifier:
+          type: string
+          description: 'Identifier of the ignition key.
+
+            ODS Field: VHCL_IGNT_KEY_ID. '
+        vehicleYearNumber:
+          type: string
+          description: 'Year the vehicle was produced.
+
+            ODS Field: VHCL_YEAR_NR. '
+        vehicleOdometerReadingCount:
+          type: string
+          description: 'Odometer reading of the vehicle.
+
+            ODS Field: VHCL_ODMT_RDNG_CT. '
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    QManagerRequest:
+      required:
+      - jmsIds
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        jmsIds:
+          type: array
+          description: List of jms Ids to be verified.
+          items:
+            type: string
+    QManagerResponse:
+      type: object
+      properties:
+        jmsIds:
+          type: object
+          additionalProperties:
+            type: boolean
+          example: {}
+    ResponseMessage:
+      type: object
+      properties:
+        resultCode:
+          type: string
+        messageText:
+          type: string
+        transactionStatus:
+          type: string
+    StudentLoanRetroAddResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        adjustedMaturityDate:
+          type: string
+          description: Adjusted Maturity Date
+        endingBilledPaymentDueAmount:
+          type: string
+          description: Ending Billed Payment Due Amount
+        retroactiveEventCycleNumber:
+          type: string
+          description: Retroactive Event Cycle Number
+        startingBilledPaymentDueAmount:
+          type: string
+          description: Starting Billed Payment Due Amount
+        totalBilledInterestAdjustedAmount:
+          type: string
+          description: Total Billed Interest Adjusted Amount
+        totalLateFeesAdjustedAmount:
+          type: string
+          description: Total Late Fees Adjusted Amount
+    StudentLoanRetroHistoryFields:
+      type: object
+      properties:
+        selectedFields:
+          type: object
+          additionalProperties:
+            type: string
+          example: {}
+        accountIdentifier:
+          type: string
+          description: 'ODS field ACCT_ID, Length 16. '
+        currentLoanGraduationSeparationDate:
+          type: string
+          description: CRRN_LOAN_GRDT_SPRT_DT Current Loan Graduation Separation Date
+        currentLoanRepaymentBeginDate:
+          type: string
+          description: CRRN_LOAN_RPYM_BEGN_DT Current Loan rePayment Begin Date
+        currentLoanMaturityDate:
+          type: string
+          description: CRRN_LOAN_MTRT_DT Current Loan Maturity Date
+        currentLoanStatusCode:
+          type: string
+          description: CRRN_LOAN_STTS_CD Current Loan Status Code
+        currentLoanPhaseCode:
+          type: string
+          description: CRRN_LOAN_PHAS_CD Current Loan phase Code
+        retroactiveTypeCode:
+          type: string
+          description: RTRO_TYPE_CD Retro Active type Code
+        retroactiveEventStartDate:
+          type: string
+          description: RTRO_EVNT_STRT_DT Retro Active Event start Date
+        retroactiveEventEndDate:
+          type: string
+          description: RTRO_EVNT_END_DT Retro Active Event end Date
+        retroactiveEventAddTimestamp:
+          type: string
+          description: RTRO_EVNT_ADD_TS Retro Active Event add timestamp
+        statementCycleDate:
+          type: string
+          description: STMT_CYCL_DT statement Cycle Date
+        itemStatusCode:
+          type: string
+          description: ITEM_STTS_CD item Status Code
+        itemInterestRate:
+          type: string
+          description: ITEM_INTR_RT item Interest Rate
+        statementCycleCapitalizeInterestCode:
+          type: string
+          description: STMT_CYCL_CPTL_INTR_CD statement Cycle Capitalize Interest
+            Code
+        itemMinimumPaymentDueAmount:
+          type: string
+          description: ITEM_MPD_AM item Minimum Payment Due Amount
+        statementCycleTotalPaymentAmount:
+          type: string
+          description: STMT_CYCL_TOTL_PYMT_AM statement Cycle Total Payment Amount
+        statementCycleOriginalGraduationSeparationDate:
+          type: string
+          description: STMT_CYCL_ORGN_GRDT_SPRT_DT statement Cycle Original Graduation
+            Separation Date
+        statementCycleOriginalRepaymentBeginDate:
+          type: string
+          description: STMT_CYCL_ORGN_RPYM_BEGN_DT statement Cycle Original rePayment
+            Begin Date
+        statementCycleOriginalMaturityDate:
+          type: string
+          description: STMT_CYCL_ORGN_MTRT_DT statement Cycle Original Maturity Date
+        statementBalanceAmount:
+          type: string
+          description: STMT_BAL_AM statement Balance Amount
+        statementCycleOriginalStatusCode:
+          type: string
+          description: STMT_CYCL_ORGN_STTS_CD statement Cycle Original Status Code
+        lastRetroactiveActionDate:
+          type: string
+          description: LAST_RTRO_ACTN_DT last retro Active action Date
+        lastRetroactiveStatusCode:
+          type: string
+          description: LAST_RTRO_STTS_CD last retro Active Status Code
+        statementCycleOriginalInterestRateOne:
+          type: string
+          description: STMT_CYCL_ORGN_INTR_1_RT statement Cycle Original Interest
+            Rate One
+        statementCycleOriginalInterestOneDayNumber:
+          type: string
+          description: STMT_CYCL_ORGN_INTR_1_DAY_NR statement Cycle Original Interest
+            One day number
+        statementCycleOriginalInterestRateTwo:
+          type: string
+          description: STMT_CYCL_ORGN_INTR_2_RT statement Cycle Original Interest
+            Rate Two
+        statementCycleOriginalInterestTwoDayNumber:
+          type: string
+          description: STMT_CYCL_ORGN_INTR_2_DAY_NR statement Cycle Original Interest  Two
+            day  number
+        statementCycleOriginalBilledInterestAmount:
+          type: string
+          description: STMT_CYCL_ORGN_BLLD_INTR_AM statement Cycle Original billed
+            Interest Amount
+        statementCycleOriginalLateFeeAmount:
+          type: string
+          description: STMT_CYCL_ORGN_LATE_FEE_AM statement Cycle Original Late Fee
+            Amount
+        statementCycleOriginalRepaymentFeeAmount:
+          type: string
+          description: STMT_CYCL_ORGN_RPYM_FEE_AM statement Cycle Original rePayment
+            Fee Amount
+        statementCycleOriginalCapitalizeInterestAmount:
+          type: string
+          description: STMT_CYCL_ORGN_CPTL_INTR_AM statement Cycle Original Capitalize
+            Interest Amount
+        statementCycleOriginalMinimumPaymentDueAmount:
+          type: string
+          description: STMT_CYCL_ORGN_MPD_AM statement Cycle Original Minimum Payment
+            Due Amount
+        statementCycleOriginalDelinquentAmount:
+          type: string
+          description: STMT_CYCL_ORGN_DLNQ_AM statement Cycle Original Delinquent
+            Amount
+        retroactiveAdjustedBilledInterestAmount:
+          type: string
+          description: RTRO_ADJ_BLLD_INTR_AM Retro Active Adjusted Billed Interest
+            Amount
+        retroactiveAdjustedLateFeeAmount:
+          type: string
+          description: RTRO_ADJ_LATE_FEE_AM RetroActive Adjusted Late Fee Amount
+        retroactiveAdjustedRepaymentFeeAmount:
+          type: string
+          description: RTRO_ADJ_RPYM_FEE_AM RetroActive Adjusted rePayment Fee Amount
+        retroactiveAdjustedCapitalizedInterestAmount:
+          type: string
+          description: RTRO_ADJ_CPTL_INTR_AM RetroActive Adjusted Capitalized Interest
+            Amount
+        retroactiveAdjustedMinimumPaymentDueAmount:
+          type: string
+          description: RTRO_ADJ_MPD_AM RetroActive Adjusted Minimum Payment Due Amount
+        retroactiveAdjustedDelinquencyAmount:
+          type: string
+          description: RTRO_ADJ_DLNQ_AM RetroActive Adjusted Delinquency Amount
+        firstPeriodCashAdb:
+          type: string
+          description: RTRO_STMT_CASH_ADB_1_AM First Period Cash Adb
+        secondPeriodCashAdb:
+          type: string
+          description: RTRO_STMT_CASH_ADB_2_AM Second Period Cash Adb
+        firstPeriodMerchandiseAdb:
+          type: string
+          description: RTRO_STMT_MRCH_ADB_1_AM First Period Merchandise Adb
+        secondPeriodMerchandiseAdb:
+          type: string
+          description: RTRO_STMT_MRCH_ADB_2_AM Second Period Merchandise Adb
+        retroEventRemovalDate:
+          type: string
+          description: RTRO_EVNT_RMVL_DT retro Event Removal Date
+        retroActiveAdjustedInterestRate:
+          type: string
+    StudentLoanRetroHistoryRequest:
+      required:
+      - endSequence
+      - selectFields
+      - startSequence
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        selectFields:
+          maxItems: 2147483647
+          minItems: 1
+          type: array
+          description: 'Fields to select from ODS view. '
+          items:
+            type: string
+          example:
+          - FOxyu0Zdxg
+          - 7t1RpmToni
+          - o8i3Hp7ztp
+          - 99CZKKOjlI
+          - 4WZnRlmoNm
+          - ZJqmnO16vF
+        odsNaming:
+          type: boolean
+          description: 'Use ODS or human readable names.  Default is false. '
+        startSequence:
+          pattern: \d+
+          type: string
+          description: 'Start sequence number. Default value is 1. '
+          example: '700785658812'
+        endSequence:
+          pattern: \d+
+          type: string
+          description: 'End sequence number. Default value is 25. '
+          example: '9031455288240046424675792997041714441234410'
+    StudentLoanRetroHistoryResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        studentLoanRetroHistoryFieldsList:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentLoanRetroHistoryFields'
+    StudentLoanRetroRequest:
+      required:
+      - retroactiveEventTypeCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        retroactiveEventTypeCode:
+          pattern: DF|FB|SC
+          type: string
+          description: ODS Field RTRO_EVNT_TYPE_CD, Length 2
+          example: DF
+        retroactiveStartDate:
+          type: string
+          description: ODS field RTRO_STRT_DT, Length 10
+        retroactiveEndDate:
+          type: string
+          description: ODS field RTRO_END_DT, Length 10
+        retroactiveEventInterestRate:
+          type: string
+          description: ODS field RTRO_INTR_RT, Length 6
+        capitalizedInterestIndicator:
+          pattern: 'Y|N| '
+          type: string
+          description: ODS field CPTL_INTR_IN, Length 1
+          example: N
+        removeLateFeesIndicator:
+          pattern: 'Y|N| '
+          type: string
+          description: ODS Field REMV_LATE_FEE_IN, Length 1
+          example: Y
+        updateCreditBureauPaymentHistoryIndicator:
+          pattern: 'Y|N| '
+          type: string
+          description: ODS Field UPDT_CRDT_BUR_PYMT_HSTR_IN, Length 1
+          example: N
+        cppormMethodOverrideIdentifier:
+          type: string
+          description: 'ODS Field: CPPORM_MTHD_ID. Length 6'
+        cpicidMethodOverrideIdentifier:
+          type: string
+          description: 'ODS Field: CPICID_MTHD_ID. Length 8'
+        nonDelinquentMinimumPaymentDueAmount:
+          type: string
+          description: 'ODS Field: NON_DLQN_MPD_AM. Length 17'
+        retroactiveReasonCode:
+          type: string
+          description: 'ODS Field: RETR_RESN_CD. Length 2'
+    StudentLoanRetroUndoRequest:
+      required:
+      - retroactiveEventAddTimestamp
+      - retroactiveEventEndDate
+      - retroactiveEventRemovalDate
+      - retroactiveEventStartDate
+      - retroactiveTypeCode
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        retroactiveTypeCode:
+          pattern: DF|FB|SC
+          type: string
+          description: ODS Field RTRO_EVNT_TYPE_CD, Length 2
+          example: SC
+        retroactiveEventStartDate:
+          type: string
+          description: 'ODS field RTRO_EVNT_STRT_DT, Length 10. Format: MM/DD/YYYY'
+        retroactiveEventEndDate:
+          type: string
+          description: 'ODS field RTRO_EVNT_END_DT, Length 10. Format: MM/DD/YYYY'
+        retroactiveEventRemovalDate:
+          type: string
+          description: 'ODS field RTRO_EVNT_RMVL_DT , Length 10. Format: MM/DD/YYYY'
+        retroactiveEventAddTimestamp:
+          type: string
+          description: 'ODS field RTRO_EVNT_ADD_TS, Length 26. Format: YYYY-MM-DD-HH.MM.SS.FFFFFF'
+    StudentLoanRetroValidateResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        cpicidCurrentMethodId:
+          type: string
+          description: CP IC ID Current Method Identifier
+        cppormCurrentMethodId:
+          type: string
+          description: CP PO RM Current Method Identifier
+        cpicidLockIndicator:
+          type: string
+          description: CP IC ID Lock Indicator
+        cppormLockIndicator:
+          type: string
+          description: CP PO RM Lock Indicator
+        cpicidNextIndicator:
+          type: string
+          description: CP IC ID Next Indicator
+        cppormNextIndicator:
+          type: string
+          description: CP PO RM Next Indicator
+        cpicidUnlockDate:
+          type: string
+          description: CP IC ID Unlock Date
+        cppormUnlockDate:
+          type: string
+          description: CP PO RM Unlock Date
+        retroactiveEventCycleNumber:
+          type: string
+          description: Retroactive Event Cycle Number
+    UpdateResult:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        messages:
+          type: array
+          description: 'List of response messages from server. '
+          items:
+            $ref: '#/components/schemas/ResponseMessage'
+x-original-swagger-version: '2.0'

@@ -1,0 +1,1489 @@
+openapi: 3.0.1
+info:
+  title: fs-devportal-services-1
+  description: Welcome to the Financial Services API documentation
+  version: '1'
+servers:
+- url: https://cat-api.firstdata.com/fs
+paths:
+  /digitalWalletPwp/v1/balance:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Get balance.
+      description: 'Get Balance prior to performing Pay with Points redemption.
+
+        Required Fields: fpanId.
+
+        '
+      operationId: balance_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BalanceRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceResponse'
+      deprecated: false
+      x-proxy-name: balance
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/credit:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Credit
+      description: 'Allow Pay with Points redemption process flow only for Engage
+        vendor.
+
+        Required Fields: x_client_request_id, instrument_reference_id, credit_transaction_id,
+        debit_transaction_id, points_amount,
+
+        points_rate, currency_amount, currency_code, partner, fee, fee.type,
+
+        fee.amount, x_random_uuid.'
+      operationId: credit_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditResponse'
+      deprecated: false
+      x-proxy-name: credit
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/debit:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Debit
+      description: 'Allow Pay with Points redemption process flow only for Engage
+        vendor.
+
+        Required Fields: x_client_request_id, instrument_reference_id, debit_transaction_id,
+        points_amount,
+
+        points_rate, currency_amount, currency_code, partner, fee, fee.type,
+
+        fee.amount, x_random_uuid.'
+      operationId: debit_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DebitRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DebitResponse'
+      deprecated: false
+      x-proxy-name: debit
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/digitalWalletPwpAHandler:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: 'Digital Wallet PwpA handler '
+      description: 'Get data based on the transaction type and fpanId.
+
+        Required Fields: transaction and corresponding objects with fpanId.
+
+        '
+      operationId: digitalWalletPwpAHandler_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandlerRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HandlerResponse'
+      deprecated: false
+      x-proxy-name: digitalWalletPwpAHandler
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/digitalWalletPwpEHandler:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: 'Digital Wallet PwpE handler '
+      description: 'This service will receive requests from multiple Engage specific
+        services and perform the common functions and facilitate the integration with
+        redemption services..
+
+        Required Fields: transactionCode and corresponding objects with account.
+
+        '
+      operationId: digitalWalletPwpEHandler_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EngageHandlerRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PwpEHandlerResponse'
+      deprecated: false
+      x-proxy-name: digitalWalletPwpEHandler
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/enroll:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Enroll
+      description: 'Enroll an account into a specific merchant''s use of Pay with
+        Points.
+
+        Required Fields: x-client-request-id, registration-id, partner, program.id,account.account_number,
+        .
+
+        '
+      operationId: enroll_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollResponse'
+      deprecated: false
+      x-proxy-name: enroll
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/getCardCapabilities:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Get card capabilities.
+      description: 'Get card information and capabilities for the cards setup for
+        Apple Pay.
+
+        Required fields: accountIdentifier'
+      operationId: getCardCapabilities_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetCardCapabilitiesRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardCapabilitiesResponse'
+      deprecated: false
+      x-proxy-name: getCardCapabilities
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/getRewardsBalance:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Get reward balance.
+      description: 'Get Rewards Balance prior to performing Pay with Points redemption.
+
+        Required Fields: fpanId.
+
+        '
+      operationId: getRewardsBalance_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RewardsListRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RewardsBalancesResponse'
+      deprecated: false
+      x-proxy-name: getRewardsBalance
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/getRewardsRedemptions:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Get rewards redemptions.
+      description: 'Retrieve Pay with Points redemption(s) only for Apple vendor.
+
+        Required Fields: fpanId.'
+      operationId: getRewardsRedemptions_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetRedemptionsRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RewardsTransactionResponse'
+      deprecated: false
+      x-proxy-name: getRewardsRedemptions
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/pwpAppleHandler:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: 'Apple handler '
+      description: 'Get Rewards Balance prior to performing Pay with Points redemption.
+
+        Required Headers: x-request-id, x-conversation-id.Required Query Params: version,
+        fpanId, sessionId.Required Fields: purchaseMetadata.amount, purchaseMetadata.currency
+        , purchaseMetadata.merchantIdentifier.
+
+        '
+      operationId: pwpAppleHandler_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandlerRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HandlerResponse'
+      deprecated: false
+      x-proxy-name: pwpAppleHandler
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/redeem:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Redeem Points
+      description: 'Redeem points for an account.
+
+        Required Fields: balanceIdentifier, type, monetaryValue, paymentHash.'
+      operationId: redeem_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RedeemResponse'
+      deprecated: false
+      x-proxy-name: redeem
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+  /digitalWalletPwp/v1/updateCardCapabilities:
+    post:
+      tags:
+      - digitalWalletPwp
+      summary: Update card capabilities.
+      description: "Update the cached card capabilities information that are supported\
+        \ or offered on the card on vendors like Apple. \nThis can include updating\
+        \ state of card capabilities and or its information. \nRequired Fields: common.accountId\n"
+      operationId: updateCardCapabilities_v1_digitalWalletPwp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCardCapabilitiesRequest'
+        required: false
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasicFsResponse'
+      deprecated: false
+      x-proxy-name: updateCardCapabilities
+      x-region:
+      - North America
+      x-display: digitalWalletPwp
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    Account:
+      required:
+      - account_number
+      type: object
+      properties:
+        account_number:
+          type: string
+          description: Credit-card number.
+        expiry_date:
+          type: string
+          description: 'Expiry-date associated with the credit card: Format YYYY-MM.'
+        billing_postal_code:
+          type: string
+          description: The postal-code/zip-code of the billing address associated
+            with the credit card.
+    AccountHeader:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+        externalCustomerId:
+          type: string
+          description: Client specific, external to FiServ, customer identifier.
+        accountId:
+          type: string
+          description: Account identifier on the system of record.
+          example: '8888888888888888'
+        presentationId:
+          type: string
+          description: Presentment account identifier, also can be referred to as
+            a card number.
+    Balance:
+      type: object
+      properties:
+        identifier:
+          type: string
+          description: Unique reward balance identifier, to be used when redeeming
+            this value for a purchase
+        type:
+          type: string
+          description: Type of reward balance as points or cashback
+        value:
+          type: string
+          description: Value of the reward balance for type points
+        monetaryValue:
+          $ref: '#/components/schemas/CurrencyAmount'
+        program:
+          $ref: '#/components/schemas/Program'
+        lastUpdatedAt:
+          type: string
+          description: Date when the rewards balance was last updated
+        eligibility:
+          type: string
+          description: eligibility
+        roundingStrategy:
+          type: string
+          description: roundingStrategy
+        conversionRate:
+          type: string
+          description: conversionRate
+    BalanceRequest:
+      required:
+      - instrument_reference_id
+      - partner
+      - x_client_request_id
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        x_client_request_id:
+          type: string
+          description: Unique identifier for each request.
+        instrument_reference_id:
+          type: string
+          description: PLP's unique identifier for the account returned to Engage
+            in the registration request.
+        currency_code:
+          type: string
+          description: Three character ISO-4217 currency-code. If the client is controlling
+            the currency-per-point rate, the client will provide the rate based on
+            this currency-code.
+        partner:
+          type: string
+          description: Name of the partner the request originated from (e.g., Amazon,
+            etc.)
+        store_front_identifier:
+          type: string
+          description: Partner identifier referencing the merchant/group of merchants.
+        x_random_uuid:
+          type: string
+          description: A random field and random value are generated as UUIDs for
+            every request Access+ sends.
+    BalanceResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        meta:
+          $ref: '#/components/schemas/Meta'
+        points_balance:
+          type: number
+          description: Rewards balance
+          format: double
+        points_rate:
+          type: number
+          description: A decimal designating the conversion rate between points and
+            ISO currency as currency-per-point. This is to only be used in programs
+            where the customer defines the rate on-the-fly.
+          format: double
+        sub_program_id:
+          type: string
+          description: Agreed upon string identifying the specific program in a  program
+            group.
+        custom_data:
+          $ref: '#/components/schemas/CustomData'
+    BaseRewardsUiRequest:
+      required:
+      - fpanId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        version:
+          type: string
+          description: The version of the API
+        fpanId:
+          type: string
+          description: Funding primary account, 15-18 digit number.
+        sessionId:
+          type: string
+          description: Enrollment session identifier provided by Wallet from the device
+        skipBurnCheck:
+          type: boolean
+        xrequestId:
+          type: string
+        xconversationId:
+          type: string
+        redeemGiftPoint:
+          type: boolean
+    BasicFsResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+    Capability:
+      required:
+      - capabilityProgramName
+      - state
+      type: object
+      properties:
+        capability:
+          type: string
+          description: 'The type of capability, predefined by Apple.
+
+            default to be set to ''REWARDS'''
+        capabilityProgramName:
+          type: string
+          description: 'Partner specific identifier for the program associated with
+            the capability.
+
+            This should match the programName in the Partner Onboarding Data'
+        state:
+          type: string
+          description: 'State of the capability, predefined by Apple.
+
+            Valid values - AVAILABLE, UNAVAILABLE'
+        reason:
+          type: string
+          description: 'Descriptive reason.
+
+            Required only when state is other than AVAILABLE'
+    CardCapabilitiesRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        capabilities:
+          type: array
+          description: An array of capability objects
+          items:
+            $ref: '#/components/schemas/Capability'
+        capabilitiesCacheTtl:
+          type: string
+          description: 'TTL in seconds the capabilities response is valid.
+
+            Post expiration Apple will invoke the the API on partner to get the current
+            list of the card capabilities.
+
+            -1 = cache forever
+
+            0 = invalidate/reset cache'
+        redeemGiftPoint:
+          type: boolean
+    CardCapabilitiesResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        capabilities:
+          type: array
+          description: An array of capability objects
+          items:
+            $ref: '#/components/schemas/Capability'
+        cardInformation:
+          $ref: '#/components/schemas/CardInformation'
+        capabilitiesCacheTTL:
+          type: string
+          description: 'TTL in seconds the capabilities response is valid.
+
+            Post expiration Apple will invoke the the API on partner to get the current
+            list of the card capabilities.
+
+            -1 = cache forever
+
+            0 = invalidate/reset cache'
+    CardInformation:
+      required:
+      - cardType
+      - cobranded
+      - network
+      - programName
+      type: object
+      properties:
+        programName:
+          type: string
+          description: Name of the card program identifying the card
+        network:
+          type: string
+          description: 'Network used by the card. For example
+
+            Visa or MasterCard'
+        cardType:
+          type: string
+          description: The type of card
+        cobranded:
+          type: boolean
+          description: true if the card is cobranded, false otherwise
+    CreditRequest:
+      required:
+      - credit_transaction_id
+      - currency_amount
+      - currency_code
+      - debit_transaction_id
+      - instrument_reference_id
+      - partner
+      - points_amount
+      - points_rate
+      - x_client_request_id
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        x_client_request_id:
+          type: string
+          description: Unique identifier for each request.
+        instrument_reference_id:
+          type: string
+          description: PLP's unique identifier for the account returned to Engage
+            in the registration request.
+        credit_transaction_id:
+          type: string
+          description: Engage's unique credit transaction ID referencing the credit
+            operation. This must behave idempotently.
+        debit_transaction_id:
+          type: string
+          description: Engage unique debit transaction id referencing the debit operation.
+            This must behave idempotently.
+        points_amount:
+          type: number
+          description: Reward amount to redeem.
+          format: double
+        points_rate:
+          type: number
+          description: Decimal formatted conversion rate.
+          format: double
+        currency_amount:
+          type: number
+          description: Dollar amount of redemption. Decimal formatted currency amount.
+          format: double
+        currency_code:
+          type: string
+          description: Three character ISO-4217 currency-code. If the client is controlling
+            the currency-per-point rate, the client will provide the rate based on
+            this currency-code.
+        partner_order_id:
+          type: string
+          description: Partner's order ID, if it's provided.
+        partner:
+          type: string
+          description: Name of the partner the request originated from (e.g., Amazon,
+            etc.)
+        store_front_identifier:
+          type: string
+          description: Partner identifier referencing the merchant/group of merchants.
+        partner_order_details_url:
+          type: string
+          description: URL to the partner's order-details page for the order. Null
+            when the partner does not send an order ID or does not have a URL where
+            the order can be viewed on their site.
+        fee:
+          $ref: '#/components/schemas/Fee'
+        x_random_uuid:
+          type: string
+          description: A random field and random value are generated as UUIDs for
+            every request Access+ sends.
+    CreditResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        meta:
+          $ref: '#/components/schemas/Meta'
+        custom_data:
+          $ref: '#/components/schemas/CustomData'
+        sub_program_id:
+          type: string
+          description: Agreed upon string identifying the specific program in a program
+            group.
+    CurrencyAmount:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: The currency value of rewards
+        currency:
+          type: string
+          description: Currency associated with the rewards amount
+    CustomData:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Data'
+        version_number:
+          type: string
+          description: version_number
+    Data:
+      type: object
+      properties:
+        order_id:
+          type: string
+          description: "\t\nPLP order identifier - this should be the debit_transaction_id\
+            \ received on the request."
+        confirmation_id:
+          type: string
+          description: PLP order confirmation identifier.
+        points_balance:
+          type: number
+          description: Account's updated balance
+          format: double
+    DebitRequest:
+      required:
+      - currency_amount
+      - currency_code
+      - debit_transaction_id
+      - instrument_reference_id
+      - partner
+      - points_amount
+      - points_rate
+      - x_client_request_id
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        x_client_request_id:
+          type: string
+          description: Unique identifier for each request.
+        instrument_reference_id:
+          type: string
+          description: PLP's unique identifier for the account returned to Engage
+            in the registration request.
+        debit_transaction_id:
+          type: string
+          description: Engage unique debit transaction id referencing the debit operation.
+            This must behave idempotently.
+        points_amount:
+          type: number
+          description: Reward amount to redeem.
+          format: double
+        points_rate:
+          type: number
+          description: Decimal formatted conversion rate.
+          format: double
+        currency_amount:
+          type: number
+          description: Dollar amount of redemption. Decimal formatted currency amount.
+          format: double
+        currency_code:
+          type: string
+          description: Three character ISO-4217 currency-code. If the client is controlling
+            the currency-per-point rate, the client will provide the rate based on
+            this currency-code.
+        partner_order_id:
+          type: string
+          description: Partner's order ID, if it's provided. This is the ID shown
+            to the user by the partner when an order is placed.
+        partner:
+          type: string
+          description: Name of the partner the request originated from (e.g., Amazon,
+            etc.)
+        store_front_identifier:
+          type: string
+          description: Partner identifier referencing the merchant/group of merchants.
+        partner_order_details_url:
+          type: string
+          description: URL to the partner's order-details page for the order. Null
+            when the partner does not send an order ID or does not have a URL where
+            the order can be viewed on their site.
+        fee:
+          $ref: '#/components/schemas/Fee'
+        x_random_uuid:
+          type: string
+          description: A random field and random value are generated as UUIDs for
+            every request Access+ sends.
+    DebitResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        meta:
+          $ref: '#/components/schemas/Meta'
+        sub_program_id:
+          type: string
+          description: Agreed upon string identifying the specific program in a program
+            group.
+        custom_data:
+          $ref: '#/components/schemas/CustomData'
+    Encryption:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          description: "Identifies the algorithm used to encrypt the account.account_number\
+            \ field. The value can be set an ENUM of the customer\u2019s choosing.\
+            \ If encryption is disabled, null is  sent. If no value is set and encryption\
+            \ is enabled, null is sent."
+        key_identifier:
+          type: string
+          description: 'ID referencing the public-key used by AccessPlus to encrypt
+            the
+
+            account.account_number field.'
+    EngageHandlerRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        transactionCode:
+          type: string
+          description: Transaction code that defines the steps to create the response
+        enrollRequest:
+          $ref: '#/components/schemas/EnrollRequest'
+        balanceRequest:
+          $ref: '#/components/schemas/BalanceRequest'
+        debitRequest:
+          $ref: '#/components/schemas/DebitRequest'
+        creditRequest:
+          $ref: '#/components/schemas/CreditRequest'
+    EnrollProgram:
+      required:
+      - id
+      type: object
+      properties:
+        id:
+          type: string
+          description: Agreed upon string identifying the customer-partner integration.
+        encryption:
+          $ref: '#/components/schemas/Encryption'
+        is_expiry_date_validated:
+          type: boolean
+          description: Whether the customer's system should validate the provided
+            expiry date.
+        is_postal_code_validated:
+          type: boolean
+          description: Whether the customer's system should validate the provided
+            postal-code.
+        is_account_number_encrypted:
+          type: boolean
+          description: Whether the account.account_number field is encrypted according
+            to the Message-Level (Field-Level) Encryption.
+    EnrollRequest:
+      required:
+      - account
+      - partner
+      - program
+      - registration_id
+      - x_client_request_id
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        program:
+          $ref: '#/components/schemas/EnrollProgram'
+        account:
+          $ref: '#/components/schemas/Account'
+        x_client_request_id:
+          type: string
+          description: Unique identifier for each request.
+        registration_id:
+          type: string
+          description: Unique identifier referencing the registration operation in
+            Access+. The identifier must behave idempotently.
+        currency_code:
+          type: string
+          description: Three character ISO-4217 currency-code. If the client is controlling
+            the currency-per-point rate, the client will provide the rate based on
+            this currency-code.
+        partner:
+          type: string
+          description: Name of the partner the request originated from (e.g., Amazon,
+            etc.)
+        store_front_identifier:
+          type: string
+          description: Partner identifier referencing the merchant/group of merchants.
+        x_random_uuid:
+          type: string
+          description: A random field and random value are generated as UUIDs for
+            every request Access+ sends.
+    EnrollResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        meta:
+          $ref: '#/components/schemas/Meta'
+        instrument_reference_id:
+          type: string
+          description: PLP Unique identifier referencing the current account's registration.  Must
+            be unique across all enrollments.
+        points_balance:
+          type: number
+          description: Rewards balance
+          format: double
+        points_rate:
+          type: number
+          description: A decimal designating the conversion rate between points and
+            ISO currency as currency-per-point. This is to only be used in programs
+            where the customer defines the rate on-the-fly.
+          format: double
+        sub_program_id:
+          type: string
+          description: Agreed upon string identifying the specific program in a program
+            group.
+        custom_data:
+          $ref: '#/components/schemas/CustomData'
+    Fee:
+      required:
+      - amount
+      - type
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'States which type of fee is charged to or refunded.  Values:
+
+            PERCENTAGE_FEE
+
+            FLAT_FEE'
+        percentage:
+          type: number
+          description: The percentage the client is charged.
+          format: double
+        amount:
+          type: number
+          description: The fee amount, in ISO-currency, charged or refunded.
+          format: double
+    GetCardCapabilitiesRequest:
+      required:
+      - accountIdentifier
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        accountIdentifier:
+          type: string
+          description: The primary account identifier (Apple FPAN identifier format)
+            for an Apple Pay provisioned card assigned by the payment network
+    GetRedemptionsRequest:
+      required:
+      - fpanId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        version:
+          type: string
+          description: The version of the API
+        fpanId:
+          type: string
+          description: Funding primary account, 15-18 digit number.
+        sessionId:
+          type: string
+          description: Enrollment session identifier provided by Wallet from the device
+        lastUpdated:
+          type: string
+          description: "The lastUpdated supplied in the last redemptions notifications\
+            \ request. This tag can be used \nfor filtering of redemptions to only\
+            \ the subset that has not been delivered to the device. \nThe value of\
+            \ the lastUpdated is at the provider\u2019s discretion. If the parameter\
+            \ is absent all redemptions should be returned"
+        limit:
+          type: string
+          description: The total number of redemptions that must be returned
+        xrequestId:
+          type: string
+        xconversationId:
+          type: string
+    HandlerRequest:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        transactionCode:
+          type: string
+          description: Transaction code that defines the steps to create the response
+        rewardsListRequest:
+          $ref: '#/components/schemas/RewardsListRequest'
+        redeemRequest:
+          $ref: '#/components/schemas/RedeemRequest'
+        getRedemptionsRequest:
+          $ref: '#/components/schemas/GetRedemptionsRequest'
+        getCardCapabilitiesRequest:
+          $ref: '#/components/schemas/GetCardCapabilitiesRequest'
+    HandlerResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        rewardsBalanceResponse:
+          $ref: '#/components/schemas/RewardsBalancesResponse'
+        redeemResponse:
+          $ref: '#/components/schemas/RedeemResponse'
+        rewardsTransactionResponse:
+          $ref: '#/components/schemas/RewardsTransactionResponse'
+        cardCapabilitiesResponse:
+          $ref: '#/components/schemas/CardCapabilitiesResponse'
+    Header:
+      type: object
+      properties:
+        user:
+          type: string
+          description: Setting this value will assign OCS user id for internal ODS
+            Calls for auditing.
+        agent:
+          type: string
+          description: Agent, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-ACCT-LVL-3",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-AGENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.AGENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-AGENT-NUM",
+            length:"4", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '4000'
+        cycle:
+          type: string
+          description: Setting this value will assign cycle destination for backend
+            system, copyBookList = [{copybook:"MCATDSHB", fields:[{name:"&T.CYCLE",
+            length:"1", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CENTER",
+            length:"1", eventTypes:["TRAN"]}]}], eventTypeList:["TRAN"]
+          example: T
+        clientNumber:
+          type: string
+          description: Client Number, copyBookList = [{copybook:"CCNDPUBS", fields:[{name:"'PMXDS'-RI-CLIENT-ID",
+            length:"4", eventTypes:[""]}]}, {copybook:"CCTOKNWS", fields:[{name:"'XXX'-CLIENT-NR",
+            length:"4", eventTypes:["TOKEN"]}]}, {copybook:"MCATDSHB", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"MCPIPDAT", fields:[{name:"&T.CLIENT",
+            length:"4", eventTypes:["TRAN"]}]}, {copybook:"FRFALLOG", fields:[{name:"FFSL-CLIENT-NUMBER",
+            length:"5", eventTypes:["FRFAD"]}]}], eventTypeList:["ALL"]
+          example: '1000'
+        system:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.System, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-1", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-SYSTEM-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.SYS", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-SYSTEM-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '2000'
+        prin:
+          type: string
+          description: A client often has more than one Billing System/Prin.  A client
+            uses Billing System/Prins to segregate their expenses on their General
+            Ledger for accounting purposes.Principal, copyBookList = [{copybook:"CCNDPUBS",
+            fields:[{name:"'PMXDS'-RI-ACCT-LVL-2", length:"4", eventTypes:[""]}]},
+            {copybook:"CCTOKNWS", fields:[{name:"'XXX'-PRIN-NR", length:"4", eventTypes:["TOKEN"]}]},
+            {copybook:"MCATDSHB", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"MCPIPDAT", fields:[{name:"&T.PRIN", length:"4", eventTypes:["TRAN"]}]},
+            {copybook:"FRFALLOG", fields:[{name:"FFSL-PRIN-NUM", length:"4", eventTypes:["FRFAD"]}]}],
+            eventTypeList:["ALL"]
+          example: '3000'
+        debug:
+          type: boolean
+          description: Setting this value to false will disable additional error details
+            from backend calls.
+        org:
+          type: string
+          description: Setting this value will assign to the organization identifier.
+        processor:
+          type: boolean
+          description: Setting this value to true will return processor information
+            on the response. Defaults to false
+        contentType:
+          type: string
+        retry:
+          type: integer
+          description: Transactions on the Fiserv system that do not complete within
+            the "timeout" interval can be retried the number of times specified in
+            this parameter.The default value is "0", meaning a transaction will not
+            be retried. If an application calling the API does not wish to have the
+            Fiserv system retry the transaction, they must specify a "0" in this parameter.
+          format: int64
+          example: 0
+        timeout:
+          type: integer
+          description: This parameter dictates the duration by which the REST layer
+            will wait for a transaction to complete before attempting a retry. The
+            default value for this parameter is 45000 milliseconds.
+          format: int64
+          example: 45000
+        siteId:
+          type: string
+          description: 'This field will be used by the service to determine the First
+            Track, First Dispute, Fraud Detection Work Center destination. Site Id
+            will be provided by these applications to the calling applications '
+          example: '4201'
+        internalOrigin:
+          type: boolean
+          description: Flag to indicate whether it is an event originated internally
+        uuid:
+          maxLength: 36
+          minLength: 0
+          type: string
+          description: UUID. Universally Unique Identifier. A client-defined, client-supplied
+            value thatthe client may use to uniquely identify a specific API request
+            they have made. Can be used to identifyretries of the same request to
+            complete fulfillment.
+          example: a5eac27d-cd89-4096-a331-306480bfee76
+    Meta:
+      type: object
+      properties:
+        status:
+          type: boolean
+          description: false when failure, true when success
+        code:
+          type: string
+          description: ENUM
+        msg:
+          type: string
+          description: msg
+    ProcessorInfo:
+      type: object
+      properties:
+        system:
+          type: string
+          description: System where the Processing took Place.
+        cycle:
+          type: string
+          description: Cycle where the Processing took Place.
+        tor:
+          type: string
+          description: Terminal Owning Region in CICS where the transaction was initially
+            received.
+        mode:
+          type: string
+          description: Capabilities of the processing environment. READ/WRITE or  READ
+            ONLY.
+    Program:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Rewards Program Name to be presented to the user associated
+            with the balance
+        url:
+          type: string
+          description: Rewards Program URL to be presented to the user associated
+            with the balance
+    PurchaseMetadata:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: The purchase amount.
+        currency:
+          type: string
+          description: The unit of currency for the purchase amount.
+        merchantIdentifier:
+          type: string
+          description: The Apple Pay identifier for the merchant.
+        originUrl:
+          type: string
+          description: Web origin URL for a transaction.
+        merchantName:
+          type: string
+          description: The name of the merchant requesting in-app payment.
+        webMerchantName:
+          type: string
+          description: The merchant name of the merchant requesting payment on the
+            web.
+        adamIdentifier:
+          type: string
+          description: Merchant app identifier requesting in-app payment.
+    PwpEHandlerResponse:
+      type: object
+      properties:
+        processorInfo:
+          $ref: '#/components/schemas/ProcessorInfo'
+        balanceResponse:
+          $ref: '#/components/schemas/BalanceResponse'
+        enrollResponse:
+          $ref: '#/components/schemas/EnrollResponse'
+        debitResponse:
+          $ref: '#/components/schemas/DebitResponse'
+        creditResponse:
+          $ref: '#/components/schemas/CreditResponse'
+    RedeemRequest:
+      required:
+      - balanceIdentifier
+      - fpanId
+      - monetaryValue
+      - paymentHash
+      - type
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        version:
+          type: string
+          description: The version of the API
+        fpanId:
+          type: string
+          description: Funding primary account, 15-18 digit number.
+        sessionId:
+          type: string
+          description: Enrollment session identifier provided by Wallet from the device
+        balanceIdentifier:
+          type: string
+          description: Unique reward balance identifier, to be used when redeeming
+            this value for a purchase
+        type:
+          type: string
+          description: Type of reward balance as points or cashback
+        value:
+          type: string
+          description: Value of the reward balance for type points
+        monetaryValue:
+          $ref: '#/components/schemas/CurrencyAmount'
+        paymentHash:
+          type: string
+          description: Payment Hash (Transaction Identifier) used to match redemption
+            against a charge
+        displayedBalanceValue:
+          type: string
+          description: "optional, information only value that represent what rewards\
+            \ balance in points user has seen before transaction, \nthat could be\
+            \ ignored or could be used as a guide"
+        displayedBalanceAmount:
+          type: string
+          description: "optional, information only value that represent what rewards\
+            \ balance in base currency of cashback user has seen before transaction,\
+            \ \nthat could be ignored or could be used as a guide"
+        xrequestId:
+          type: string
+        xconversationId:
+          type: string
+    RedeemResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        redemption:
+          $ref: '#/components/schemas/Redemption'
+    Redemption:
+      type: object
+      properties:
+        identifier:
+          type: string
+          description: identifier
+        status:
+          type: string
+          description: status
+        statusLink:
+          type: string
+          description: statusLink
+        balanceIdentifier:
+          type: string
+          description: balanceIdentifier
+    RedemptionDetails:
+      type: object
+      properties:
+        type:
+          type: string
+          description: type
+        value:
+          type: string
+          description: value
+        monetaryValue:
+          $ref: '#/components/schemas/CurrencyAmount'
+    RedemptionRequest:
+      type: object
+      properties:
+        identifier:
+          type: string
+          description: identifier
+        value:
+          type: string
+          description: value
+        type:
+          type: string
+          description: type
+        monetaryValue:
+          $ref: '#/components/schemas/CurrencyAmount'
+    RewardRedemption:
+      type: object
+      properties:
+        identifier:
+          type: string
+          description: identifier
+        balanceIdentifier:
+          type: string
+          description: balanceIdentifier
+        status:
+          type: string
+          description: status
+        statusLink:
+          type: string
+          description: statusLink
+        paymentHash:
+          type: string
+          description: paymentHash
+        lastUpdatedAt:
+          type: string
+          description: lastUpdatedAt
+        redemptionRequest:
+          $ref: '#/components/schemas/RedemptionRequest'
+        redemptionDetails:
+          $ref: '#/components/schemas/RedemptionDetails'
+        moreComing:
+          type: string
+          description: moreComing
+    RewardsBalancesResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        balances:
+          type: array
+          description: A list of balances for the account
+          items:
+            $ref: '#/components/schemas/Balance'
+    RewardsListRequest:
+      required:
+      - fpanId
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        version:
+          type: string
+          description: The version of the API
+        fpanId:
+          type: string
+          description: Funding primary account, 15-18 digit number.
+        sessionId:
+          type: string
+          description: Enrollment session identifier provided by Wallet from the device
+        purchaseMetadata:
+          $ref: '#/components/schemas/PurchaseMetadata'
+        xrequestId:
+          type: string
+        xconversationId:
+          type: string
+    RewardsTransactionResponse:
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/Header'
+        lastUpdated:
+          type: string
+          description: "Last updated date. ISO-8601 timestamp e.g. \u201C2020-10-31T12:34:56-08:00\u201D"
+        moreComing:
+          type: boolean
+          description: 'More transactions can be returned. This indicates that
+
+            server should make more requests if more transactions need to be displayed.'
+        rewardRedemptions:
+          type: array
+          description: The list of reward redemptions.
+          items:
+            $ref: '#/components/schemas/RewardRedemption'
+    UpdateCardCapabilitiesRequest:
+      required:
+      - capabilitiesCacheTTL
+      type: object
+      properties:
+        common:
+          $ref: '#/components/schemas/AccountHeader'
+        capabilities:
+          type: array
+          description: An array of capability objects
+          items:
+            $ref: '#/components/schemas/Capability'
+        capabilitiesCacheTTL:
+          type: string
+          description: 'TTL in seconds the capabilities response is valid.
+
+            Post expiration Apple will invoke the the API on partner to get the current
+            list of the card capabilities.
+
+            -1 = cache forever
+
+            0 = invalidate/reset cache'
+x-original-swagger-version: '2.0'
