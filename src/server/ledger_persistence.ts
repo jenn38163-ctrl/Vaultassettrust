@@ -379,6 +379,28 @@ export class PostgresLedgerEngine {
   private rowLocks = new Map<string, Array<() => void>>();
   private idempotencyLocks = new Map<string, Array<() => void>>();
 
+  public projectionHook?: (event: {
+    journal: JournalEntryRecord;
+    updatedAccounts: FinancialAccountRecord[];
+    tenantId: string;
+    committedAt: string;
+  }) => Promise<void>;
+
+  public setProjectionHook(
+    hook?: (event: {
+      journal: JournalEntryRecord;
+      updatedAccounts: FinancialAccountRecord[];
+      tenantId: string;
+      committedAt: string;
+    }) => Promise<void>
+  ): void {
+    this.projectionHook = hook;
+  }
+
+  public get pool(): PgPoolLike | null {
+    return this.pgPool;
+  }
+
   constructor(customPool?: PgPoolLike) {
     if (customPool) {
       this.pgPool = customPool;
@@ -1089,6 +1111,30 @@ export class PostgresLedgerEngine {
       await client.query('COMMIT');
       txActive = false;
 
+      // Controlled Non-Authoritative Projection Hook (Firestore / UI cache)
+      // Guaranteed Isolation: Projection failure cannot roll back or modify committed PostgreSQL state
+      if (this.projectionHook) {
+        const updatedAccountsList: FinancialAccountRecord[] = [];
+        for (const [code, newBalance] of runningBalances.entries()) {
+          const acc = accountMap.get(code)!;
+          updatedAccountsList.push({
+            ...acc,
+            balanceCents: newBalance,
+            updatedAt: new Date().toISOString()
+          });
+        }
+        try {
+          await this.projectionHook({
+            journal: journalEntry,
+            updatedAccounts: updatedAccountsList,
+            tenantId,
+            committedAt: createdAt
+          });
+        } catch (projErr) {
+          console.warn('[PROJECTION_ISOLATED_FAIL_SAFE] Non-authoritative projection hook failed:', projErr);
+        }
+      }
+
       return {
         status: 200,
         success: true,
@@ -1374,6 +1420,27 @@ export class PostgresLedgerEngine {
           lockedAt: new Date().toISOString(),
           createdAt: new Date().toISOString()
         });
+      }
+
+      // Non-authoritative in-memory projection hook
+      if (this.projectionHook) {
+        const updatedAccountsList: FinancialAccountRecord[] = [];
+        for (const [key, newBal] of runningBalances.entries()) {
+          const acc = this.accountsTable.get(key);
+          if (acc) {
+            updatedAccountsList.push(JSON.parse(JSON.stringify(acc)));
+          }
+        }
+        try {
+          await this.projectionHook({
+            journal: journalEntry,
+            updatedAccounts: updatedAccountsList,
+            tenantId,
+            committedAt: new Date().toISOString()
+          });
+        } catch (projErr) {
+          console.warn('[PROJECTION_ISOLATED_FAIL_SAFE] Non-authoritative in-memory projection hook failed:', projErr);
+        }
       }
 
       return {
@@ -1739,6 +1806,12 @@ export class PostgresLedgerEngine {
       );
     }
     throw new Error('IMMUTABLE_RECORD_VIOLATION: Committed financial journals and lines cannot be updated or deleted. Issue a reversing/adjusting journal entry instead.');
+  }
+
+  public async createAccount(
+    acc: Omit<FinancialAccountRecord, 'createdAt' | 'updatedAt'> & { createdAt?: string; updatedAt?: string }
+  ): Promise<void> {
+    return this.seedAccountAsync(acc);
   }
 
   public async seedAccountAsync(

@@ -173,6 +173,39 @@ export const tenantLedgerSequences = pgTable(
   }
 );
 
+/**
+ * Table: `ledger_projection_outbox`
+ * Tracks non-authoritative projection state to Firestore and guarantees isolation.
+ */
+export const ledgerProjectionOutbox = pgTable(
+  'ledger_projection_outbox',
+  {
+    id: varchar('id', { length: 64 }).primaryKey(),
+    tenantId: varchar('tenant_id', { length: 64 }).notNull(),
+    journalId: varchar('journal_id', { length: 64 }).notNull(),
+    sequenceNum: bigint('sequence_num', { mode: 'number' }).notNull(),
+    projectionTarget: varchar('projection_target', { length: 64 }).notNull().default('FIRESTORE_DOCUMENT_STORE'),
+    status: varchar('status', { length: 32 }).notNull(),
+    payload: jsonb('payload').notNull(),
+    retryCount: integer('retry_count').notNull().default(0),
+    lastError: text('last_error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    projectedAt: timestamp('projected_at', { withTimezone: true })
+  },
+  (table) => [
+    index('idx_projection_outbox_tenant_status').on(table.tenantId, table.status),
+    index('idx_projection_outbox_journal').on(table.journalId)
+  ]
+);
+
+export const DATABASE_AUTHORITY_MATRIX = {
+  FINANCIAL_SYSTEM_OF_RECORD: 'POSTGRESQL',
+  APPLICATION_DOCUMENT_LAYER: 'FIRESTORE',
+  AUTH_IDENTITY_PROVIDER: 'SERVER_AUTHORITATIVE_JWT',
+  AUDIT_EVIDENCE_LAYER: 'CRYPTOGRAPHIC_HASH_CHAIN',
+  IS_FIRESTORE_AUTHORITATIVE_FOR_BALANCES: false
+} as const;
+
 // ============================================================================
 // 3. RELATIONS DEFINITIONS
 // ============================================================================
@@ -378,6 +411,25 @@ CREATE OR REPLACE VIEW financial_journal_lines AS SELECT * FROM journal_lines;
 CREATE OR REPLACE VIEW durable_idempotency AS SELECT * FROM idempotency_keys;
 `;
 
+export const PROJECTION_OUTBOX_TABLE_DDL = `
+CREATE TABLE IF NOT EXISTS ledger_projection_outbox (
+  id VARCHAR(64) PRIMARY KEY,
+  tenant_id VARCHAR(64) NOT NULL,
+  journal_id VARCHAR(64) NOT NULL REFERENCES journal_entries(id) ON DELETE CASCADE,
+  sequence_num BIGINT NOT NULL,
+  projection_target VARCHAR(64) NOT NULL DEFAULT 'FIRESTORE_DOCUMENT_STORE',
+  status VARCHAR(32) NOT NULL CHECK (status IN ('PENDING', 'PROJECTED', 'FAILED')),
+  payload JSONB NOT NULL,
+  retry_count INT NOT NULL DEFAULT 0,
+  last_error TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  projected_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS idx_projection_outbox_tenant_status ON ledger_projection_outbox(tenant_id, status);
+CREATE INDEX IF NOT EXISTS idx_projection_outbox_journal ON ledger_projection_outbox(journal_id);
+`;
+
 export const LEDGER_SCHEMA_DDL = `
 -- PostgreSQL DDL for Authoritative Double-Entry Financial Ledger
 ${ACCOUNTS_TABLE_DDL}
@@ -385,6 +437,7 @@ ${JOURNAL_ENTRIES_TABLE_DDL}
 ${JOURNAL_LINES_TABLE_DDL}
 ${IDEMPOTENCY_KEYS_TABLE_DDL}
 ${TENANT_SEQUENCES_TABLE_DDL}
+${PROJECTION_OUTBOX_TABLE_DDL}
 ${IMMUTABILITY_TRIGGERS_DDL}
 ${COMPATIBILITY_VIEWS_DDL}
 `;
