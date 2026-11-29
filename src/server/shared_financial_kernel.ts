@@ -45,7 +45,7 @@ export const SHARED_CHART_OF_ACCOUNTS = [
  */
 export function ensureTenantSharedAccounts(tenantId: string, initialBalances?: Record<string, number>): void {
   for (const acc of SHARED_CHART_OF_ACCOUNTS) {
-    const defaultBalance = initialBalances?.[acc.code] ?? 1000000000; // $10,000,000.00 default initial seed across all accounts
+    const defaultBalance = initialBalances?.[acc.code] ?? 0; // Zero default balance; synthetic test suites provide explicit fixtures
     const existing = postgresLedger.getAccount(tenantId, acc.code);
     if (!existing) {
       postgresLedger.seedAccount({
@@ -324,7 +324,17 @@ export class CAFLoanFacilityAdapter {
 export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: string = 'tenant-default-01'): Promise<SharedKernelSuiteReport> {
   const assertions: SharedKernelAssertionResult[] = [];
   const testTenantId = `${tenantIdPrefix}-gate-${crypto.randomBytes(4).toString('hex')}`;
-  ensureTenantSharedAccounts(testTenantId);
+  ensureTenantSharedAccounts(testTenantId, {
+    '1000': 1000000000,
+    '1010': 1000000000,
+    '1020': 1000000000,
+    '1030': 1000000000,
+    '2000': 1000000000,
+    '2010': 1000000000,
+    '2020': 1000000000,
+    '3000': 1000000000,
+    '4000': 1000000000
+  });
 
   // Assertion 1: Vault does not maintain a second authoritative balance
   const initialVaultPos = VaultLedgerAdapter.getVaultFinancialPosition(testTenantId);

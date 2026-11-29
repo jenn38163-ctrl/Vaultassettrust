@@ -1,0 +1,135 @@
+{
+  "projectId": "gen-lang-client-0823405736",
+  "databaseId": "ai-studio-remixvaultassett-032ff56e-38fa-4580-a42f-5ac20982a1b1",
+  "auth": {
+    "providers": ["google.com", "password"],
+    "requireEmailVerified": true,
+    "bootstrapAdminEmail": "jenn38163@gmail.com"
+  },
+  "entities": {
+    "UserProfile": {
+      "collection": "users",
+      "access": "owner_or_admin",
+      "fields": {
+        "uid": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "email": { "type": "string", "min": 3, "max": 254 },
+        "displayName": { "type": "string", "min": 1, "max": 120 },
+        "tenantId": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "role": { "type": "string", "enum": ["Operator", "Auditor", "TREASURY_ADMIN", "Administrator"] },
+        "createdAt": { "type": "timestamp_or_iso", "immutable": true }
+      }
+    },
+    "AdminRegistry": {
+      "collection": "admins",
+      "access": "admin_only",
+      "fields": {
+        "uid": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "email": { "type": "string", "min": 3, "max": 254 },
+        "grantedBy": { "type": "string", "min": 1, "max": 128 },
+        "createdAt": { "type": "timestamp_or_iso", "immutable": true }
+      }
+    },
+    "TenantScopedOperationalRecord": {
+      "collections": [
+        "cards",
+        "card_transactions",
+        "vouchers",
+        "orders",
+        "assets",
+        "clients",
+        "client_accounts",
+        "trusts",
+        "outstanding_invoices",
+        "corporate_resolutions",
+        "authorized_devices",
+        "authorized_hardware_ids",
+        "approval_requests",
+        "approval_policies",
+        "compliance_scans",
+        "compliance_scheduler",
+        "anomalies",
+        "healing_suggestions",
+        "system_state",
+        "incidents",
+        "remediation_history",
+        "asset_funding_flow",
+        "treasury_accounts",
+        "treasury_transfers",
+        "mdes_tokens",
+        "mdes_token_events",
+        "mtls_connection_history",
+        "geofencing_zones",
+        "governance_entities",
+        "governance_roles",
+        "governance_assets",
+        "governance_workflows",
+        "ip_assets",
+        "legal_documents"
+      ],
+      "access": "owner_tenant_or_admin",
+      "fields": {
+        "ownerId": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "tenantId": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "status": { "type": "string", "min": 1, "max": 64 },
+        "createdAt": { "type": "timestamp_or_iso", "immutable": true },
+        "updatedAt": { "type": "timestamp_or_iso" }
+      }
+    },
+    "AppendOnlyAuditLog": {
+      "collections": [
+        "audit_logs",
+        "compliance_audit_logs",
+        "security_audit_logs",
+        "security_audit_reports",
+        "manual_audit_logs",
+        "biometric_audit_logs",
+        "vault_activity",
+        "vault_note_history"
+      ],
+      "access": "append_only_owner_or_admin",
+      "fields": {
+        "ownerId": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "tenantId": { "type": "string", "min": 1, "max": 128, "immutable": true },
+        "action": { "type": "string", "min": 1, "max": 128 },
+        "createdAt": { "type": "timestamp_or_iso", "immutable": true }
+      }
+    },
+    "ServerAuthoritativeRestrictedCollection": {
+      "collections": [
+        "vault_ledgers",
+        "financial_transactions",
+        "ledger_entries",
+        "cardpointe_records",
+        "issuersolutions_records",
+        "hsm_config",
+        "zendit_keys",
+        "zendit_webhooks",
+        "zendit_purchases",
+        "paytm_wallet",
+        "paytm_mandates",
+        "paytm_ledger",
+        "intercepted_webhooks",
+        "billing_webhook_logs",
+        "cloudflare_blocked_ips",
+        "login_attempts",
+        "access_attempts",
+        "pos_transactions",
+        "moov_transfers",
+        "purchased_giftcards",
+        "audit_logs_cold_storage",
+        "archival_job_history",
+        "identity_audit_logs",
+        "treasury_sync_logs",
+        "tango_deposits",
+        "tango_invoices",
+        "tango_orders",
+        "compliance_transfers",
+        "domain_disputes",
+        "registrar_lookups",
+        "rewards_transactions",
+        "rewards_audit_logs"
+      ],
+      "access": "server_only_deny_client"
+    }
+  }
+}

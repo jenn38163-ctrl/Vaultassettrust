@@ -9,12 +9,23 @@ import {
   TargetWallet 
 } from '../types';
 
+import { authenticateToken, requireRole } from '../middleware/auth';
+
 export interface VerifiedRequest extends Request {
   rawBody?: Buffer;
 }
 
 const router = express.Router();
-export const VTS_SECRET_KEY = process.env.VTS_WEBHOOK_SECRET || 'sec_vts_live_998822001144aabbcc';
+let ephemeralVtsSecret: string | null = null;
+export function getVtsWebhookSecret(): string {
+  const configured = process.env.VTS_WEBHOOK_SECRET?.trim();
+  if (configured && configured.length > 0) return configured;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[FATAL_CONFIG_ERROR] VTS_WEBHOOK_SECRET environment variable must be configured in production.');
+  }
+  if (!ephemeralVtsSecret) ephemeralVtsSecret = crypto.randomBytes(32).toString('hex');
+  return ephemeralVtsSecret;
+}
 
 // --- In-Memory State for Instant Interactive Functionality ---
 let cardTokensStore: CardToken[] = [
@@ -141,13 +152,13 @@ export function computeVtsHmac(secretKey: string, timestamp: number | string, ra
 /**
  * Validates HMAC SHA-256 signature from webhook provider headers
  */
-export const verifyVtsSignature = (secretKey: string) => {
+export const verifyVtsSignature = (getSecretKey: () => string) => {
   return (req: Request, res: Response, next: NextFunction) => {
     const signature = (req.headers['x-vts-signature'] || req.headers['x-signature']) as string;
     const timestamp = (req.headers['x-vts-timestamp'] || req.headers['x-timestamp']) as string;
 
-    // Allow internal simulator bypass if explicitly flagged
-    if (req.headers['x-simulate-vts'] === 'true' && !signature) {
+    // Only allow internal simulator bypass in non-production environments
+    if (process.env.NODE_ENV !== 'production' && req.headers['x-simulate-vts'] === 'true' && !signature) {
       return next();
     }
 
@@ -161,13 +172,13 @@ export const verifyVtsSignature = (secretKey: string) => {
     // Reject stale requests older than 5 minutes to prevent replay attacks
     const requestTime = parseInt(timestamp, 10);
     const currentTime = Math.floor(Date.now() / 1000);
-    if (Math.abs(currentTime - requestTime) > 300) {
+    if (isNaN(requestTime) || Math.abs(currentTime - requestTime) > 300) {
       return res.status(401).json({ error: 'Webhook timestamp outside allowed window (5 minutes)' });
     }
 
     // Construct signature string: timestamp + raw payload
     const rawPayload = JSON.stringify(req.body);
-    const expectedSignature = computeVtsHmac(secretKey, timestamp, rawPayload);
+    const expectedSignature = computeVtsHmac(getSecretKey(), timestamp, rawPayload);
 
     try {
       const sigBuffer = Buffer.from(signature, 'hex');
@@ -176,9 +187,7 @@ export const verifyVtsSignature = (secretKey: string) => {
       if (sigBuffer.length !== expectedBuffer.length || !crypto.timingSafeEqual(sigBuffer, expectedBuffer)) {
         console.error('[Security] Invalid webhook signature detected');
         return res.status(403).json({ 
-          error: 'Invalid HMAC signature',
-          received: signature,
-          computed: expectedSignature
+          error: 'Invalid HMAC signature'
         });
       }
     } catch {
@@ -190,7 +199,7 @@ export const verifyVtsSignature = (secretKey: string) => {
 };
 
 // --- Webhook Endpoint: Fast-ACK + Ingestion ---
-router.post('/webhooks/vts/provisioning', verifyVtsSignature(VTS_SECRET_KEY), async (req: Request, res: Response) => {
+router.post('/webhooks/vts/provisioning', verifyVtsSignature(getVtsWebhookSecret), async (req: Request, res: Response) => {
   try {
     const { action, status, responseStatus, timestamp, vtsTraceId } = req.body;
 
@@ -286,6 +295,7 @@ router.post('/webhooks/vts/provisioning', verifyVtsSignature(VTS_SECRET_KEY), as
 });
 
 // --- REST APIs for Admin, Inspection, & UI Control ---
+router.use('/api/vts', authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']));
 
 // GET: All active Card Tokens
 router.get('/api/vts/tokens', (req: Request, res: Response) => {
@@ -449,10 +459,10 @@ router.post('/api/vts/dlq/replay/:jobId', (req: Request, res: Response) => {
 });
 
 // Helper route to get pre-calculated signature for any payload
-router.post('/api/vts/sign-payload', (req: Request, res: Response) => {
+router.post('/api/vts/sign-payload', requireRole(['Administrator', 'TREASURY_ADMIN']), (req: Request, res: Response) => {
   const { payload, timestamp, secretKey } = req.body;
   const ts = timestamp || Math.floor(Date.now() / 1000);
-  const secret = secretKey || VTS_SECRET_KEY;
+  const secret = secretKey || getVtsWebhookSecret();
   const rawPayloadStr = typeof payload === 'string' ? payload : JSON.stringify(payload);
   const signature = computeVtsHmac(secret, ts, rawPayloadStr);
 

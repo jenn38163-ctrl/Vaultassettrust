@@ -53,20 +53,18 @@ export class OAuthManager {
     return token;
   }
 
-  getTokenState(product: string): { status: string; expiresIn: number; timeLeft: number; issuedAt: string | null; expiresAt: string | null; partialToken: string | null } {
+  getTokenState(product: string): { status: string; expiresIn: number; timeLeft: number; issuedAt: string | null; expiresAt: string | null; hasToken: boolean } {
     const currentState = this.tokens.get(product);
     const isConfigured = this.credentialManager.isConfigured(product);
     
-    if (!isConfigured) return { status: 'UNCONFIGURED', expiresIn: 0, timeLeft: 0, issuedAt: null, expiresAt: null, partialToken: null };
+    if (!isConfigured) return { status: 'UNCONFIGURED', expiresIn: 0, timeLeft: 0, issuedAt: null, expiresAt: null, hasToken: false };
     
-    if (!currentState) return { status: 'EXPIRED', expiresIn: 0, timeLeft: 0, issuedAt: null, expiresAt: null, partialToken: null };
+    if (!currentState) return { status: 'EXPIRED', expiresIn: 0, timeLeft: 0, issuedAt: null, expiresAt: null, hasToken: false };
 
     const timeLeft = Math.max(0, Math.floor((currentState.expiresAt - Date.now()) / 1000));
     let status = 'ACTIVE';
     if (timeLeft === 0) status = 'EXPIRED';
     else if (timeLeft < 300) status = 'EXPIRING_SOON';
-
-    const token = currentState.accessToken;
 
     return {
       status,
@@ -74,7 +72,7 @@ export class OAuthManager {
       timeLeft,
       issuedAt: new Date(currentState.expiresAt - 3600 * 1000).toISOString(),
       expiresAt: new Date(currentState.expiresAt).toISOString(),
-      partialToken: token ? token.substring(0, 10) + '...' + token.substring(token.length - 10) : null
+      hasToken: Boolean(currentState.accessToken)
     };
   }
   

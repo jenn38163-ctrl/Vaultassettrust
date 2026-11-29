@@ -263,26 +263,44 @@ FOR EACH ROW EXECUTE FUNCTION fn_prevent_financial_mutation();
  * PostgreSQL Authoritative Ledger Engine
  * Handles live PG connections and high-fidelity embedded transactional engine with strict row locking
  */
+let ephemeralReleaseSigningSecret: string | null = null;
+const ephemeralLedgerSigningSecrets: Record<'v1' | 'v2', string | null> = { v1: null, v2: null };
+
 /**
  * Retrieve the release signing secret.
+ * Fails closed in production if RELEASE_SIGNING_SECRET is missing.
  */
 export function getReleaseSigningSecret(): string {
-  if (process.env.RELEASE_SIGNING_SECRET && process.env.RELEASE_SIGNING_SECRET.trim() !== '') {
-    return process.env.RELEASE_SIGNING_SECRET;
+  const configured = process.env.RELEASE_SIGNING_SECRET?.trim();
+  if (configured && configured.length > 0) {
+    return configured;
   }
-  return 'sovereign_release_signing_key_production_vault';
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[FATAL_CONFIG_ERROR] RELEASE_SIGNING_SECRET environment variable must be configured in production.');
+  }
+  if (!ephemeralReleaseSigningSecret) {
+    ephemeralReleaseSigningSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return ephemeralReleaseSigningSecret;
 }
 
 /**
  * Retrieve the ledger signing secret with segregated versioning.
+ * Fails closed in production if LEDGER_SIGNING_SECRET_V1/V2 is missing.
  */
 export function getLedgerSigningSecret(version: 'v1' | 'v2' = 'v1'): string {
   const secKey = version === 'v2' ? 'LEDGER_SIGNING_SECRET_V2' : 'LEDGER_SIGNING_SECRET_V1';
-  const val = process.env[secKey];
-  if (val && val.trim() !== '') {
-    return val;
+  const configured = process.env[secKey]?.trim();
+  if (configured && configured.length > 0) {
+    return configured;
   }
-  return version === 'v2' ? 'sovereign_ledger_v2_signing_key_prod' : 'sovereign_ledger_v1_signing_key_prod';
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(`[FATAL_CONFIG_ERROR] ${secKey} environment variable must be configured in production.`);
+  }
+  if (!ephemeralLedgerSigningSecrets[version]) {
+    ephemeralLedgerSigningSecrets[version] = crypto.randomBytes(32).toString('hex');
+  }
+  return ephemeralLedgerSigningSecrets[version]!;
 }
 
 export class PostgresLedgerEngine {
@@ -307,7 +325,9 @@ export class PostgresLedgerEngine {
 
   constructor() {
     this.initPool();
-    this.seedInitialAccounts();
+    if (process.env.NODE_ENV !== 'production') {
+      this.seedInitialAccounts();
+    }
   }
 
   private initPool() {
@@ -566,7 +586,11 @@ export class PostgresLedgerEngine {
     if (crashPoint === 'AFTER_IDEMPOTENCY_CLAIM') {
       if (idempotencyKey) this.idempotencyTable.delete(`${tenantId}:${idempotencyKey}`);
       if (releaseIdempLock) releaseIdempLock();
-      throw new Error('[CRASH SIMULATION] Simulated failure after idempotency claim (Rollback complete)');
+      return {
+        status: 500,
+        success: false,
+        error: 'Transaction Rollback: [CRASH SIMULATION] Simulated failure after idempotency claim (Rollback complete)'
+      };
     }
 
     // 2. Validate Lines & Integer-Cent Arithmetic

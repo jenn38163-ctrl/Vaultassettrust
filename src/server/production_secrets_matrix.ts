@@ -264,10 +264,10 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
     ]
   });
 
-  // Second duplicate execution with same idempotency key
+  // Second duplicate execution with same idempotency key and identical payload
   const post2 = await postgresLedger.executeAtomicPosting({
     tenantId,
-    memo: 'E2E Treasury Disbursement to Escrow (DUPLICATE)',
+    memo: 'E2E Treasury Disbursement to Escrow',
     idempotencyKey,
     lines: [
       { code: '2000', debitCents: postingAmountCents, creditCents: 0 },

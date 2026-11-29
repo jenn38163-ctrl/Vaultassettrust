@@ -1,15 +1,63 @@
-import { Router, Request, Response } from 'express';
-import { v4 as uuidv4 } from 'uuid';
-import { getDb, collection, addDoc, getDocs, query, orderBy, limit } from '../services/FirestoreService';
-import { authenticateToken } from '../middleware/auth';
+import { Router, Request, Response, NextFunction } from 'express';
+import crypto from 'crypto';
+import { getDb, collection, addDoc, getDocs, query, where, orderBy, limit } from '../services/FirestoreService';
+import { authenticateToken, requireRole } from '../middleware/auth';
 
 export const cardpointeRouter = Router();
 
 // Apply authentication middleware across all CardPointe routes
 cardpointeRouter.use(authenticateToken);
 
+const CARDPOINTE_READ_ROLES = ['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor'];
+const CARDPOINTE_WRITE_ROLES = ['Administrator', 'TREASURY_ADMIN'];
+
 // In-memory record log fallback if Firestore is unreachable
 const inMemoryCardPointeRecords: any[] = [];
+// Scoped durable idempotency registry for CardPointe financial mutations
+const cardpointeIdempotencyCache = new Map<string, { requestHash: string; status: number; payload: any }>();
+
+function isCardPointeLiveConfigured(): boolean {
+  return Boolean(process.env.CARDPOINTE_API_URL && process.env.CARDPOINTE_AUTH_HEADER);
+}
+
+function failClosedIfProductionUnconfigured(req: Request, res: Response, next: NextFunction) {
+  if (process.env.NODE_ENV === 'production' && !isCardPointeLiveConfigured()) {
+    return res.status(503).json({
+      respstat: 'C',
+      respcode: '503',
+      resptext: 'Live CardPointe Settlement Gateway credentials are not configured in production environment.'
+    });
+  }
+  return next();
+}
+
+cardpointeRouter.use(failClosedIfProductionUnconfigured);
+
+type IdempotencyCheckResult =
+  | { kind: 'hit'; status: number; payload: any }
+  | { kind: 'conflict'; error: string }
+  | { kind: 'miss'; cacheKey?: string; requestHash?: string };
+
+function checkIdempotencyReplay(
+  tenantId: string,
+  endpoint: string,
+  idempotencyKey: string | undefined,
+  body: any
+): IdempotencyCheckResult {
+  if (!idempotencyKey || typeof idempotencyKey !== 'string' || idempotencyKey.trim() === '') {
+    return { kind: 'miss' };
+  }
+  const cacheKey = `${tenantId}:${endpoint}:${idempotencyKey.trim()}`;
+  const requestHash = crypto.createHash('sha256').update(JSON.stringify(body || {})).digest('hex');
+  const existing = cardpointeIdempotencyCache.get(cacheKey);
+  if (existing) {
+    if (existing.requestHash !== requestHash) {
+      return { kind: 'conflict', error: `Idempotency Conflict: Key '${idempotencyKey}' was already used with a different payload.` };
+    }
+    return { kind: 'hit', status: existing.status, payload: { ...existing.payload, isReplay: true } };
+  }
+  return { kind: 'miss', cacheKey, requestHash };
+}
 
 /**
  * Sanitizes request and response bodies to ensure strict PCI-DSS compliance.
@@ -35,6 +83,7 @@ function sanitizePciPayload(payload: any): any {
 
 // Helper to record CardPointe API transactions securely
 async function logCardPointeTransaction(
+  tenantId: string,
   endpoint: string,
   method: string,
   reqBody: any,
@@ -46,6 +95,7 @@ async function logCardPointeTransaction(
   const sanitizedRes = sanitizePciPayload(resBody);
 
   const record = {
+    tenantId,
     provider: 'CARDPOINTE',
     endpoint,
     method,
@@ -55,7 +105,7 @@ async function logCardPointeTransaction(
     timestamp: new Date().toISOString(),
     requestPayload: sanitizedReq,
     responsePayload: sanitizedRes,
-    executionMode: process.env.CARDPOINTE_API_URL ? 'LIVE_GATEWAY' : 'SANDBOX_ISOLATED'
+    executionMode: isCardPointeLiveConfigured() ? 'LIVE_GATEWAY' : 'SANDBOX_SIMULATION'
   };
 
   const db = getDb();
@@ -71,13 +121,19 @@ async function logCardPointeTransaction(
   }
 }
 
-// GET /cardconnect/rest/records - Fetch all CardPointe transaction logs
-cardpointeRouter.get('/records', async (req: Request, res: Response) => {
+// GET /cardconnect/rest/records - Fetch tenant-scoped CardPointe transaction logs
+cardpointeRouter.get('/records', requireRole(CARDPOINTE_READ_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
     const db = getDb();
     if (db) {
       try {
-        const q = query(collection(db, 'cardpointe_records'), orderBy('timestamp', 'desc'), limit(100));
+        const q = query(
+          collection(db, 'cardpointe_records'),
+          where('tenantId', '==', tenantId),
+          orderBy('timestamp', 'desc'),
+          limit(100)
+        );
         const snapshot = await getDocs(q);
         const records: any[] = [];
         snapshot.forEach((docSnap) => {
@@ -88,40 +144,51 @@ cardpointeRouter.get('/records', async (req: Request, res: Response) => {
         console.warn('Firestore lookup failed for cardpointe_records, falling back:', err);
       }
     }
-    return res.json({ success: true, records: inMemoryCardPointeRecords });
+    return res.json({
+      success: true,
+      records: inMemoryCardPointeRecords.filter(r => r.tenantId === tenantId)
+    });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }
 });
 
 // 1. POST /auth - Authorize Transaction
-cardpointeRouter.post('/auth', async (req: Request, res: Response) => {
+cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
-    const { merchid, account, expiry, amount, currency, name, cvv, orderid } = req.body;
+    const tenantId = req.user?.tenantId;
+    const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
+    const replay = checkIdempotencyReplay(tenantId, '/auth', idempKey, req.body);
+    if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
+    if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
+
+    const { merchid, account, expiry, amount, currency, name, orderid } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID;
     
     if (!effectiveMerchId || !account || !expiry || !amount) {
       return res.status(400).json({
-        respstat: "A",
+        respstat: "C",
         respcode: "100",
         resptext: "Missing required auth fields: merchid, account, expiry, amount",
         respproc: "FNOR"
       });
     }
 
-    // Check if live upstream CardPointe endpoint is configured
-    if (process.env.CARDPOINTE_API_URL && process.env.CARDPOINTE_AUTH_HEADER) {
+    if (isCardPointeLiveConfigured()) {
       try {
         const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/auth`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': process.env.CARDPOINTE_AUTH_HEADER
+            'Authorization': process.env.CARDPOINTE_AUTH_HEADER!
           },
           body: JSON.stringify(req.body)
         });
         const liveData = await upstreamResp.json();
-        await logCardPointeTransaction('/auth', 'POST', req.body, liveData, effectiveMerchId, liveData.respstat === 'A' ? 'APPROVED' : 'DECLINED');
+        await logCardPointeTransaction(tenantId, '/auth', 'POST', req.body, liveData, effectiveMerchId, liveData.respstat === 'A' ? 'APPROVED' : 'DECLINED');
+        if (replay.cacheKey && replay.requestHash) {
+          cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+        }
         return res.status(upstreamResp.status).json(liveData);
       } catch (upstreamErr: any) {
         console.error('[CARDPOINTE GATEWAY ERROR]:', upstreamErr);
@@ -129,16 +196,7 @@ cardpointeRouter.post('/auth', async (req: Request, res: Response) => {
       }
     }
 
-    // Fail closed in strict production mode if live connector not configured
-    if (process.env.NODE_ENV === 'production' && process.env.CARDPOINTE_MOCK_MODE !== 'true') {
-      return res.status(503).json({
-        respstat: "C",
-        respcode: "503",
-        resptext: "Live CardPointe Settlement Gateway credentials not configured in production environment."
-      });
-    }
-
-    // Explicit Sandbox Simulation
+    // Explicit Sandbox Simulation (non-production only)
     const retref = `CP-${Math.floor(100000000000 + Math.random() * 900000000000)}`;
     const authcode = `A${Math.floor(100000 + Math.random() * 900000)}`;
 
@@ -150,7 +208,7 @@ cardpointeRouter.post('/auth', async (req: Request, res: Response) => {
       currency: currency || "USD",
       respstat: "A",
       respcode: "00",
-      resptext: "Approval (Sandbox Environment)",
+      resptext: "Approval (Sandbox Simulation Only)",
       respproc: "FNOR",
       authcode,
       avsresp: "Y",
@@ -160,10 +218,14 @@ cardpointeRouter.post('/auth', async (req: Request, res: Response) => {
       orderid: orderid || `ORD-${Math.floor(100000 + Math.random() * 900000)}`,
       token: account.startsWith("9") ? account : `94${Math.floor(10000000000000 + Math.random() * 90000000000000)}`,
       user: name || "SOVEREIGN OS",
-      sandboxSimulation: true
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction('/auth', 'POST', req.body, responsePayload, effectiveMerchId, 'APPROVED');
+    await logCardPointeTransaction(tenantId, '/auth', 'POST', req.body, responsePayload, effectiveMerchId, 'APPROVED');
+    if (replay.cacheKey && replay.requestHash) {
+      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    }
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message, respproc: "FNOR" });
@@ -171,44 +233,45 @@ cardpointeRouter.post('/auth', async (req: Request, res: Response) => {
 });
 
 // 2. PUT /capture - Capture Pre-Authorized Transaction
-cardpointeRouter.put('/capture', async (req: Request, res: Response) => {
+cardpointeRouter.put('/capture', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
+    const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
+    const replay = checkIdempotencyReplay(tenantId, '/capture', idempKey, req.body);
+    if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
+    if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
+
     const { merchid, retref, amount } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID;
 
     if (!effectiveMerchId || !retref) {
       return res.status(400).json({
-        respstat: "A",
+        respstat: "C",
         respcode: "101",
         resptext: "Missing merchid or retref for capture",
         respproc: "FNOR"
       });
     }
 
-    if (process.env.CARDPOINTE_API_URL && process.env.CARDPOINTE_AUTH_HEADER) {
+    if (isCardPointeLiveConfigured()) {
       try {
         const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/capture`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': process.env.CARDPOINTE_AUTH_HEADER
+            'Authorization': process.env.CARDPOINTE_AUTH_HEADER!
           },
           body: JSON.stringify(req.body)
         });
         const liveData = await upstreamResp.json();
-        await logCardPointeTransaction('/capture', 'PUT', req.body, liveData, effectiveMerchId, 'CAPTURED');
+        await logCardPointeTransaction(tenantId, '/capture', 'PUT', req.body, liveData, effectiveMerchId, 'CAPTURED');
+        if (replay.cacheKey && replay.requestHash) {
+          cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+        }
         return res.status(upstreamResp.status).json(liveData);
       } catch (upstreamErr: any) {
         return res.status(502).json({ respstat: "C", respcode: "502", resptext: "CardPointe Gateway Error" });
       }
-    }
-
-    if (process.env.NODE_ENV === 'production' && process.env.CARDPOINTE_MOCK_MODE !== 'true') {
-      return res.status(503).json({
-        respstat: "C",
-        respcode: "503",
-        resptext: "Live CardPointe Capture Gateway credentials not configured."
-      });
     }
 
     const responsePayload = {
@@ -217,12 +280,16 @@ cardpointeRouter.put('/capture', async (req: Request, res: Response) => {
       amount: amount ? String(amount) : "100.00",
       respstat: "A",
       respcode: "00",
-      resptext: "Approved and Queued for Settlement (Sandbox)",
+      resptext: "Approved and Queued for Settlement (Sandbox Simulation Only)",
       respproc: "FNOR",
-      sandboxSimulation: true
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction('/capture', 'PUT', req.body, responsePayload, effectiveMerchId, 'CAPTURED');
+    await logCardPointeTransaction(tenantId, '/capture', 'PUT', req.body, responsePayload, effectiveMerchId, 'CAPTURED');
+    if (replay.cacheKey && replay.requestHash) {
+      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    }
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message });
@@ -230,8 +297,14 @@ cardpointeRouter.put('/capture', async (req: Request, res: Response) => {
 });
 
 // 3. PUT /void - Void Transaction
-cardpointeRouter.put('/void', async (req: Request, res: Response) => {
+cardpointeRouter.put('/void', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
+    const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
+    const replay = checkIdempotencyReplay(tenantId, '/void', idempKey, req.body);
+    if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
+    if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
+
     const { merchid, retref } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID;
 
@@ -239,17 +312,38 @@ cardpointeRouter.put('/void', async (req: Request, res: Response) => {
       return res.status(400).json({ respstat: "C", respcode: "101", resptext: "Missing retref for void" });
     }
 
+    if (isCardPointeLiveConfigured()) {
+      const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/void`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': process.env.CARDPOINTE_AUTH_HEADER!
+        },
+        body: JSON.stringify(req.body)
+      });
+      const liveData = await upstreamResp.json();
+      await logCardPointeTransaction(tenantId, '/void', 'PUT', req.body, liveData, effectiveMerchId, 'VOIDED');
+      if (replay.cacheKey && replay.requestHash) {
+        cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+      }
+      return res.status(upstreamResp.status).json(liveData);
+    }
+
     const responsePayload = {
       merchid: effectiveMerchId || "UNCONFIGURED_MERCHANT",
       retref,
       respstat: "A",
       respcode: "00",
-      resptext: "Void Successful",
+      resptext: "Void Successful (Sandbox Simulation Only)",
       respproc: "FNOR",
-      sandboxSimulation: true
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction('/void', 'PUT', req.body, responsePayload, effectiveMerchId, 'VOIDED');
+    await logCardPointeTransaction(tenantId, '/void', 'PUT', req.body, responsePayload, effectiveMerchId, 'VOIDED');
+    if (replay.cacheKey && replay.requestHash) {
+      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    }
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message });
@@ -257,13 +351,36 @@ cardpointeRouter.put('/void', async (req: Request, res: Response) => {
 });
 
 // 4. PUT /refund - Refund Transaction
-cardpointeRouter.put('/refund', async (req: Request, res: Response) => {
+cardpointeRouter.put('/refund', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
+    const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
+    const replay = checkIdempotencyReplay(tenantId, '/refund', idempKey, req.body);
+    if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
+    if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
+
     const { merchid, retref, amount } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID;
 
     if (!retref) {
       return res.status(400).json({ respstat: "C", respcode: "101", resptext: "Missing retref for refund" });
+    }
+
+    if (isCardPointeLiveConfigured()) {
+      const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/refund`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': process.env.CARDPOINTE_AUTH_HEADER!
+        },
+        body: JSON.stringify(req.body)
+      });
+      const liveData = await upstreamResp.json();
+      await logCardPointeTransaction(tenantId, '/refund', 'PUT', req.body, liveData, effectiveMerchId, 'REFUNDED');
+      if (replay.cacheKey && replay.requestHash) {
+        cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+      }
+      return res.status(upstreamResp.status).json(liveData);
     }
 
     const responsePayload = {
@@ -272,12 +389,16 @@ cardpointeRouter.put('/refund', async (req: Request, res: Response) => {
       amount: amount ? String(amount) : "50.00",
       respstat: "A",
       respcode: "00",
-      resptext: "Refund Approved",
+      resptext: "Refund Approved (Sandbox Simulation Only)",
       respproc: "FNOR",
-      sandboxSimulation: true
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction('/refund', 'PUT', req.body, responsePayload, effectiveMerchId, 'REFUNDED');
+    await logCardPointeTransaction(tenantId, '/refund', 'PUT', req.body, responsePayload, effectiveMerchId, 'REFUNDED');
+    if (replay.cacheKey && replay.requestHash) {
+      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    }
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message });
@@ -285,9 +406,20 @@ cardpointeRouter.put('/refund', async (req: Request, res: Response) => {
 });
 
 // 5. GET /inquire/{retref}/{merchid} - Transaction Status Inquiry
-cardpointeRouter.get('/inquire/:retref/:merchid', async (req: Request, res: Response) => {
+cardpointeRouter.get('/inquire/:retref/:merchid', requireRole(CARDPOINTE_READ_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
     const { retref, merchid } = req.params;
+
+    if (isCardPointeLiveConfigured()) {
+      const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/inquire/${encodeURIComponent(retref)}/${encodeURIComponent(merchid)}`, {
+        method: 'GET',
+        headers: { 'Authorization': process.env.CARDPOINTE_AUTH_HEADER! }
+      });
+      const liveData = await upstreamResp.json();
+      await logCardPointeTransaction(tenantId, `/inquire/${retref}/${merchid}`, 'GET', req.params, liveData, merchid, 'INQUIRED');
+      return res.status(upstreamResp.status).json(liveData);
+    }
 
     const responsePayload = {
       merchid,
@@ -296,15 +428,16 @@ cardpointeRouter.get('/inquire/:retref/:merchid', async (req: Request, res: Resp
       currency: "USD",
       respstat: "A",
       respcode: "00",
-      resptext: "Approval",
+      resptext: "Approval (Sandbox Simulation Only)",
       respproc: "FNOR",
       authcode: "A83921",
       settlestatus: "SND",
       token: "9483920192039201",
-      sandboxSimulation: true
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction(`/inquire/${retref}/${merchid}`, 'GET', req.params, responsePayload, merchid, 'INQUIRED');
+    await logCardPointeTransaction(tenantId, `/inquire/${retref}/${merchid}`, 'GET', req.params, responsePayload, merchid, 'INQUIRED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message });
@@ -312,8 +445,9 @@ cardpointeRouter.get('/inquire/:retref/:merchid', async (req: Request, res: Resp
 });
 
 // 6. PUT /tokenize - Card Tokenization
-cardpointeRouter.put('/tokenize', async (req: Request, res: Response) => {
+cardpointeRouter.put('/tokenize', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
     const { account } = req.body;
     if (!account) {
       return res.status(400).json({ respstat: "C", respcode: "102", resptext: "Missing account for tokenization" });
@@ -326,11 +460,12 @@ cardpointeRouter.put('/tokenize', async (req: Request, res: Response) => {
       account: account.length >= 4 ? `xxxxxxxxxxxx${account.slice(-4)}` : account,
       respstat: "A",
       respcode: "00",
-      resptext: "Tokenized Successfully",
-      sandboxSimulation: true
+      resptext: "Tokenized Successfully (Sandbox Simulation Only)",
+      sandboxSimulation: true,
+      executionMode: "SANDBOX_SIMULATION"
     };
 
-    await logCardPointeTransaction('/tokenize', 'PUT', req.body, responsePayload, 'GLOBAL', 'TOKENIZED');
+    await logCardPointeTransaction(tenantId, '/tokenize', 'PUT', req.body, responsePayload, 'GLOBAL', 'TOKENIZED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ respstat: "C", respcode: "500", resptext: error.message });
@@ -338,7 +473,7 @@ cardpointeRouter.put('/tokenize', async (req: Request, res: Response) => {
 });
 
 // 7. GET /bin/{merchid}/{bin} - BIN Table Lookup
-cardpointeRouter.get('/bin/:merchid/:bin', async (req: Request, res: Response) => {
+cardpointeRouter.get('/bin/:merchid/:bin', requireRole(CARDPOINTE_READ_ROLES), async (req: Request, res: Response) => {
   try {
     const { merchid, bin } = req.params;
 
@@ -349,7 +484,8 @@ cardpointeRouter.get('/bin/:merchid/:bin', async (req: Request, res: Response) =
       cardtype: "CREDIT",
       prepaid: "N",
       country: "USA",
-      issuer: "JPMorgan Chase Bank, N.A."
+      issuer: "JPMorgan Chase Bank, N.A.",
+      sandboxSimulation: true
     };
 
     return res.json(responsePayload);
@@ -359,12 +495,13 @@ cardpointeRouter.get('/bin/:merchid/:bin', async (req: Request, res: Response) =
 });
 
 // 8. GET /equipmentCatalog/{merchid} - Equipment Catalog Listing
-cardpointeRouter.get('/equipmentCatalog/:merchid', async (req: Request, res: Response) => {
+cardpointeRouter.get('/equipmentCatalog/:merchid', requireRole(CARDPOINTE_READ_ROLES), async (req: Request, res: Response) => {
   try {
     const { merchid } = req.params;
 
     return res.json({
       merchid,
+      sandboxSimulation: true,
       equipment: [
         { id: "EQ-CLOVER-FLEX", name: "Clover Flex 3", type: "SMART_TERMINAL", status: "AVAILABLE", price: 499.00 },
         { id: "EQ-INGENICO-LANE3000", name: "Ingenico Lane/3000 Bolt", type: "PIN_PAD", status: "AVAILABLE", price: 299.00 },
@@ -377,12 +514,13 @@ cardpointeRouter.get('/equipmentCatalog/:merchid', async (req: Request, res: Res
 });
 
 // 9. GET /listTerminals/{merchid} - Active Terminals List
-cardpointeRouter.get('/listTerminals/:merchid', async (req: Request, res: Response) => {
+cardpointeRouter.get('/listTerminals/:merchid', requireRole(CARDPOINTE_READ_ROLES), async (req: Request, res: Response) => {
   try {
     const { merchid } = req.params;
 
     return res.json({
       merchid,
+      sandboxSimulation: true,
       terminals: [
         { hsn: "BOLT-8823901", name: "Front Counter Lane 1", status: "CONNECTED", ip: "192.168.1.101" },
         { hsn: "BOLT-8823902", name: "Executive Desk Terminal", status: "CONNECTED", ip: "192.168.1.102" }
@@ -394,10 +532,11 @@ cardpointeRouter.get('/listTerminals/:merchid', async (req: Request, res: Respon
 });
 
 // 10. Bolt Terminal Commands (readCard, readManual, readSignature, display, clearDisplay, ping)
-cardpointeRouter.post('/bolt/:action', async (req: Request, res: Response) => {
+cardpointeRouter.post('/bolt/:action', requireRole(CARDPOINTE_WRITE_ROLES), async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
     const { action } = req.params;
-    const { hsn, merchid, text } = req.body;
+    const { hsn, merchid } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID || 'UNCONFIGURED_MERCHANT';
 
     const responsePayload = {
@@ -405,13 +544,15 @@ cardpointeRouter.post('/bolt/:action', async (req: Request, res: Response) => {
       merchid: effectiveMerchId,
       action: action.toUpperCase(),
       status: "SUCCESS",
-      message: `Bolt Terminal Command '${action}' processed successfully.`,
+      message: `Bolt Terminal Command '${action}' processed in sandbox simulation.`,
+      sandboxSimulation: true,
       timestamp: new Date().toISOString()
     };
 
-    await logCardPointeTransaction(`/bolt/${action}`, 'POST', req.body, responsePayload, effectiveMerchId, 'BOLT_EXEC');
+    await logCardPointeTransaction(tenantId, `/bolt/${action}`, 'POST', req.body, responsePayload, effectiveMerchId, 'BOLT_EXEC');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
   }
 });
+

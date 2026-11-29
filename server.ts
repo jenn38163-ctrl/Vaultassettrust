@@ -65,7 +65,7 @@ import { autonomousEngineRouter } from "./src/server/v5_autonomous_engine";
 import { sovereignWalletRouter } from "./src/server/v6_sovereign_wallet";
 import { shieldwallRouter } from "./src/server/shieldwall";
 import { registerSprint16FirebaseRoutes } from "./src/server/sprint16_firebase";
-import { authenticateToken, getJwtSecret } from "./src/middleware/auth";
+import { authenticateToken, getJwtSecret, requireRole } from "./src/middleware/auth";
 import { registerRewardsCertRoutes } from "./src/server/v3_rewards_certification";
 import { postgresLedger, getReleaseSigningSecret, getLedgerSigningSecret } from "./src/server/postgres_ledger";
 import { runProductionSecretsMatrixTests, runSharedKernelE2EVerification } from "./src/server/production_secrets_matrix";
@@ -91,12 +91,11 @@ export function validateProductionSecrets(): { valid: boolean; missing: string[]
   ];
   const missing = requiredSecrets.filter(k => !process.env[k] || process.env[k]?.trim() === '');
   if (missing.length > 0) {
-    console.warn(`[SECURITY_AUDIT] Production secrets check: [${missing.join(', ')}] not explicitly set in environment. Running with secure internal runtime keystore.`);
+    console.warn(`[SECURITY_AUDIT] Secrets check: [${missing.join(', ')}] not set in environment.`);
     return { valid: false, missing };
-  } else {
-    console.log(`[SECURITY_AUDIT] Production secrets check: All ${requiredSecrets.length} cryptographic keys verified.`);
-    return { valid: true, missing: [] };
   }
+  console.log(`[SECURITY_AUDIT] Secrets check: All ${requiredSecrets.length} cryptographic keys verified.`);
+  return { valid: true, missing: [] };
 }
 
 const safeStringify = (obj: unknown, replacer: ((this: any, key: string, value: any) => any) | null = null, indent: number | string | undefined = undefined) => {
@@ -176,7 +175,12 @@ async function retryAiCall<T>(fn: () => Promise<T>, maxRetries = 3, initialDelay
 
 async function startServer() {
   // Fail-closed verification of production cryptographic secrets
-  validateProductionSecrets();
+  const secretsAudit = validateProductionSecrets();
+  if (process.env.NODE_ENV === 'production' && !secretsAudit.valid) {
+    throw new Error(
+      `[FATAL_CONFIG_ERROR] Startup halted in production: missing required secrets [${secretsAudit.missing.join(', ')}].`
+    );
+  }
 
   const app = express();
   
@@ -945,8 +949,8 @@ async function startServer() {
       const user = userStore.find(u => u.id === req.params.id);
       if (!user) return res.status(404).json({ error: "User not found" });
 
-      // Enforce multi-tenant boundary!
-      if (user.tenantId !== tokenUser.tenantId && tokenUser.role !== 'Administrator') {
+      // Enforce strict multi-tenant boundary without cross-tenant override
+      if (user.tenantId !== tokenUser.tenantId) {
         return res.status(403).json({ error: "Access Denied: Tenant boundary breach blocked." });
       }
 
@@ -2208,69 +2212,154 @@ async function startServer() {
   });
 
   // Vault Subsystem Posting: POST /api/v1/shared-kernel/vault/record-asset
-  app.post("/api/v1/shared-kernel/vault/record-asset", authenticateToken, async (req: Request, res) => {
-    try {
-      const tenantId = req.user?.tenantId || req.body.tenantId || 'tenant-default-01';
-      const { assetId, assetName, amountCents, idempotencyKey } = req.body;
-      const key = idempotencyKey || `vlt_post_${crypto.randomBytes(8).toString('hex')}`;
-      
-      const result = await VaultLedgerAdapter.recordAssetPurchase({
-        tenantId,
-        assetId: assetId || 'AST-DEFAULT',
-        assetName: assetName || 'Perfected Collateral Asset',
-        amountCents: Number(amountCents) || 1000000,
-        idempotencyKey: key,
-        operatorId: req.user?.email || 'operator@vault.trust'
-      });
+  app.post(
+    "/api/v1/shared-kernel/vault/record-asset",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    async (req: Request, res) => {
+      try {
+        const tenantId = req.user?.tenantId;
+        if (!tenantId) {
+          return res.status(403).json({ error: "Authenticated tenantId is required." });
+        }
+        if (req.body?.tenantId && req.body.tenantId !== tenantId) {
+          return res.status(403).json({ error: "Cross-tenant asset recording is forbidden." });
+        }
 
-      res.json(result);
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+        const { assetId, assetName, amountCents, idempotencyKey } = req.body || {};
+        if (typeof assetId !== 'string' || !assetId.trim()) {
+          return res.status(400).json({ error: "assetId is required." });
+        }
+        if (typeof assetName !== 'string' || !assetName.trim()) {
+          return res.status(400).json({ error: "assetName is required." });
+        }
+        if (typeof amountCents !== 'number' || !Number.isSafeInteger(amountCents) || amountCents <= 0 || amountCents > 100_000_000_00) {
+          return res.status(400).json({ error: "amountCents must be a positive safe integer within limits." });
+        }
+        if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.trim().length > 128) {
+          return res.status(400).json({ error: "Durable idempotencyKey (8-128 chars) is required." });
+        }
+
+        const result = await VaultLedgerAdapter.recordAssetPurchase({
+          tenantId,
+          assetId: assetId.trim(),
+          assetName: assetName.trim(),
+          amountCents,
+          idempotencyKey: idempotencyKey.trim(),
+          operatorId: req.user?.email || req.user?.userId || 'unknown'
+        });
+
+        res.json(result);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const statusCode = msg.toLowerCase().includes('idempoten') ? 409 : 400;
+        res.status(statusCode).json({ error: msg });
+      }
     }
-  });
+  );
 
   // Agent Wallet Subsystem Posting: POST /api/v1/shared-kernel/agent-wallet/transfer
-  app.post("/api/v1/shared-kernel/agent-wallet/transfer", authenticateToken, async (req: Request, res) => {
-    try {
-      const tenantId = req.user?.tenantId || req.body.tenantId || 'tenant-default-01';
-      const { senderUserId, recipientAgentId, amountCents, feeCents, idempotencyKey } = req.body;
-      const key = idempotencyKey || `wal_post_${crypto.randomBytes(8).toString('hex')}`;
+  app.post(
+    "/api/v1/shared-kernel/agent-wallet/transfer",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    async (req: Request, res) => {
+      try {
+        const tenantId = req.user?.tenantId;
+        if (!tenantId) {
+          return res.status(403).json({ error: "Authenticated tenantId is required." });
+        }
+        if (req.body?.tenantId && req.body.tenantId !== tenantId) {
+          return res.status(403).json({ error: "Cross-tenant transfer is forbidden." });
+        }
 
-      const result = await AgentWalletLedgerAdapter.executeAutonomousAgentPayment({
-        tenantId,
-        senderUserId: senderUserId || req.user?.userId || 'usr_jennifer_garcia',
-        recipientAgentId: recipientAgentId || 'agent_sentinel_01',
-        amountCents: Number(amountCents) || 50000,
-        feeCents: Number(feeCents) || 100,
-        idempotencyKey: key
-      });
+        const { senderUserId, recipientAgentId, amountCents, feeCents, idempotencyKey } = req.body || {};
+        const authenticatedUserId = req.user?.userId || req.user?.email;
+        if (!authenticatedUserId) {
+          return res.status(403).json({ error: "Authenticated user identity is required." });
+        }
 
-      res.json(result);
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+        const canDelegate = req.user?.role === 'Administrator' || req.user?.role === 'TREASURY_ADMIN';
+        if (senderUserId && senderUserId !== authenticatedUserId && !canDelegate) {
+          return res.status(403).json({ error: "Sender delegation requires Administrator or TREASURY_ADMIN role." });
+        }
+
+        if (typeof recipientAgentId !== 'string' || !recipientAgentId.trim()) {
+          return res.status(400).json({ error: "recipientAgentId is required." });
+        }
+        if (typeof amountCents !== 'number' || !Number.isSafeInteger(amountCents) || amountCents <= 0 || amountCents > 100_000_000_00) {
+          return res.status(400).json({ error: "amountCents must be a positive safe integer within limits." });
+        }
+        if (typeof feeCents !== 'number' || !Number.isSafeInteger(feeCents) || feeCents < 0 || feeCents > amountCents) {
+          return res.status(400).json({ error: "feeCents must be a non-negative integer not exceeding amountCents." });
+        }
+        if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.trim().length > 128) {
+          return res.status(400).json({ error: "Durable idempotencyKey (8-128 chars) is required." });
+        }
+
+        const result = await AgentWalletLedgerAdapter.executeAutonomousAgentPayment({
+          tenantId,
+          senderUserId: (typeof senderUserId === 'string' && senderUserId.trim()) ? senderUserId.trim() : authenticatedUserId,
+          recipientAgentId: recipientAgentId.trim(),
+          amountCents,
+          feeCents,
+          idempotencyKey: idempotencyKey.trim()
+        });
+
+        res.json(result);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const statusCode = msg.toLowerCase().includes('idempoten') ? 409 : 400;
+        res.status(statusCode).json({ error: msg });
+      }
     }
-  });
+  );
 
   // CAF Loan Facility Subsystem Posting: POST /api/v1/shared-kernel/caf/facility-draw
-  app.post("/api/v1/shared-kernel/caf/facility-draw", authenticateToken, async (req: Request, res) => {
-    try {
-      const tenantId = req.user?.tenantId || req.body.tenantId || 'tenant-default-01';
-      const { facilityId, drawAmountCents, cafAgentNumber, idempotencyKey } = req.body;
-      const key = idempotencyKey || `caf_post_${crypto.randomBytes(8).toString('hex')}`;
+  app.post(
+    "/api/v1/shared-kernel/caf/facility-draw",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    async (req: Request, res) => {
+      try {
+        const tenantId = req.user?.tenantId;
+        if (!tenantId) {
+          return res.status(403).json({ error: "Authenticated tenantId is required." });
+        }
+        if (req.body?.tenantId && req.body.tenantId !== tenantId) {
+          return res.status(403).json({ error: "Cross-tenant CAF facility draw is forbidden." });
+        }
 
-      const result = await CAFLoanFacilityAdapter.executeFacilityDraw({
-        tenantId,
-        facilityId: facilityId || 'FAC-DEFAULT-01',
-        drawAmountCents: Number(drawAmountCents) || 2500000,
-        idempotencyKey: key,
-        cafAgentNumber: cafAgentNumber || '031663709'
-      });
+        const { facilityId, drawAmountCents, cafAgentNumber, idempotencyKey } = req.body || {};
+        if (typeof facilityId !== 'string' || !facilityId.trim()) {
+          return res.status(400).json({ error: "facilityId is required." });
+        }
+        if (typeof drawAmountCents !== 'number' || !Number.isSafeInteger(drawAmountCents) || drawAmountCents <= 0 || drawAmountCents > 500_000_000_00) {
+          return res.status(400).json({ error: "drawAmountCents must be a positive safe integer within limits." });
+        }
+        if (typeof cafAgentNumber !== 'string' || !cafAgentNumber.trim()) {
+          return res.status(400).json({ error: "cafAgentNumber is required." });
+        }
+        if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.trim().length > 128) {
+          return res.status(400).json({ error: "Durable idempotencyKey (8-128 chars) is required." });
+        }
 
-      res.json(result);
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+        const result = await CAFLoanFacilityAdapter.executeFacilityDraw({
+          tenantId,
+          facilityId: facilityId.trim(),
+          drawAmountCents,
+          idempotencyKey: idempotencyKey.trim(),
+          cafAgentNumber: cafAgentNumber.trim()
+        });
+
+        res.json(result);
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const statusCode = msg.toLowerCase().includes('idempoten') ? 409 : 400;
+        res.status(statusCode).json({ error: msg });
+      }
     }
-  });
+  );
 
   // Provider Settlement Reconciliation: POST /api/v1/ledger/provider-reconcile
   app.post("/api/v1/ledger/provider-reconcile", authenticateToken, async (req: Request, res) => {
@@ -6313,79 +6402,72 @@ You MUST return a JSON object with the exact keys:
   // Sprint 7: Security Hardening & GA Readiness
   registerSprint7Routes(app, db);
 
-  // Fiserv Core APIs
+  // Fiserv Core APIs (mounted exclusively under /api/v1/fiserv so GET / serves the SPA)
   app.use('/api/v1/fiserv', fiservRouter);
-  app.use('/', fiservRouter);
-  app.post(['/api/emfi/baas/users/:userId/cards/:cardId/reissue-card', '/api/emfi/baas/users/pf-user-992103/cards/crd-emfi-8801/reissue-card'], (req, res) => {
-    const userId = req.params.userId || "pf-user-992103";
-    const cardId = req.params.cardId || "crd-emfi-8801";
-    res.json({
-      success: true,
-      newCard: {
-        card_id: cardId,
-        payfare_id: userId,
-        last4: req.body?.last4 || "9955",
-        status: "ACTIVE",
-        embossed_name: req.body?.embossed_name || "JENNIFER M GARCIA",
-        expiry: req.body?.expiry || "08/28",
-        balance: req.body?.balance ?? 2450000,
-        currency: req.body?.currency || "USD",
-        shipping_address: req.body?.shipping_address || {
-          address_line1: "100 Sovereign Way",
-          city: "Reno",
-          region: "NV",
-          postal_code: "89501",
-          country_code: "US"
-        }
-      },
-      reissuedAt: new Date().toISOString()
-    });
-  });
 
-  const sendEmfiTransactionsResponse = (req: any, res: any) => {
-    const cardId = req.params.cardId || "crd-emfi-8801";
+  const requireEmfiConfiguredOrSandbox = (_req: Request, res: Response, next: NextFunction) => {
+    const isSandboxEnabled = process.env.NODE_ENV !== 'production' && process.env.EMFI_ALLOW_SANDBOX === 'true';
+    const hasLiveConfig = Boolean(process.env.EMFI_API_BASE_URL && process.env.FISERV_EF_API_KEY);
+    if (!hasLiveConfig && !isSandboxEnabled) {
+      return res.status(503).json({
+        error: 'EMFI BaaS provider is not configured for live settlement in this environment.',
+      });
+    }
+    next();
+  };
+
+  app.post(
+    '/api/emfi/baas/users/:userId/cards/:cardId/reissue-card',
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    requireEmfiConfiguredOrSandbox,
+    (req: Request, res: Response) => {
+      const { userId, cardId } = req.params;
+      if (!userId || !cardId) {
+        return res.status(400).json({ error: 'userId and cardId are required.' });
+      }
+      res.json({
+        success: true,
+        tenantId: req.user?.tenantId,
+        newCard: {
+          card_id: cardId,
+          payfare_id: userId,
+          last4: req.body?.last4 || '0000',
+          status: 'ACTIVE',
+          currency: req.body?.currency || 'USD',
+        },
+        reissuedAt: new Date().toISOString()
+      });
+    }
+  );
+
+  const sendEmfiTransactionsResponse = (req: Request, res: Response) => {
+    const { cardId } = req.params;
+    if (!cardId) {
+      return res.status(400).json({ error: 'cardId is required.' });
+    }
     res.json({
       success: true,
-      transactions: [
-        {
-          transaction_id: "tx-emfi-001",
-          card_id: cardId,
-          amount: 15000,
-          currency: "USD",
-          merchant_name: "Engelhard Bullion Vault",
-          merchant_category: "Precious Metals Custody",
-          status: "SETTLED",
-          timestamp: "2026-08-01T04:00:51.769Z",
-          type: "DEBIT"
-        },
-        {
-          transaction_id: "tx-emfi-002",
-          card_id: cardId,
-          amount: 4500,
-          currency: "USD",
-          merchant_name: "Fiserv Gateway Clearing",
-          merchant_category: "Banking Services",
-          status: "SETTLED",
-          timestamp: "2026-07-31T18:00:51.769Z",
-          type: "CREDIT"
-        },
-        {
-          transaction_id: "tx-emfi-003",
-          card_id: cardId,
-          amount: 250000,
-          currency: "USD",
-          merchant_name: "Fedwire Reserve Sweep",
-          merchant_category: "Institutional Liquidity",
-          status: "SETTLED",
-          timestamp: "2026-07-30T06:00:51.769Z",
-          type: "ACH"
-        }
-      ]
+      tenantId: req.user?.tenantId,
+      cardId,
+      transactions: []
     });
   };
 
-  app.get(['/api/emfi/baas/users/:userId/cards/:cardId/transactions', '/api/emfi/baas/users/pf-user-992103/cards/crd-emfi-8801/transactions'], sendEmfiTransactionsResponse);
-  app.post(['/api/emfi/baas/users/:userId/cards/:cardId/transactions', '/api/emfi/baas/users/pf-user-992103/cards/crd-emfi-8801/transactions'], sendEmfiTransactionsResponse);
+  app.get(
+    '/api/emfi/baas/users/:userId/cards/:cardId/transactions',
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']),
+    requireEmfiConfiguredOrSandbox,
+    sendEmfiTransactionsResponse
+  );
+  app.post(
+    '/api/emfi/baas/users/:userId/cards/:cardId/transactions',
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    requireEmfiConfiguredOrSandbox,
+    sendEmfiTransactionsResponse
+  );
   app.use('/cardconnect/rest', cardpointeRouter);
   app.use('/api/cardpointe', cardpointeRouter);
   app.use('/api/v1/issuersolutions', issuerSolutionsRouter);

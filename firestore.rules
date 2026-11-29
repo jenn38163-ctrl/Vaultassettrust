@@ -1,242 +1,295 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Helper function to check if caller is authenticated
-    function isAuthenticated() {
+
+    // --- Core Identity & Authorization Helpers ---
+    function isSignedIn() {
       return request.auth != null;
     }
 
-    // Helper to check user ID ownership
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    // Audit logs & compliance: Append-only for authenticated services
-    match /security_audit_reports/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
+    function isValidId(docId) {
+      return docId is string
+        && docId.size() >= 1
+        && docId.size() <= 128
+        && docId != '.'
+        && docId != '..'
+        && !docId.matches('.*[/\\\\].*');
     }
-    match /security_audit_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'jenn38163@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
     }
-    match /audit_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
+
+    function isOwnerOrTenant(data) {
+      return isVerifiedUser() && (
+        ('ownerId' in data && data.ownerId == request.auth.uid)
+        || ('userId' in data && data.userId == request.auth.uid)
+        || ('tenantId' in request.auth.token && 'tenantId' in data && data.tenantId == request.auth.token.tenantId)
+      );
     }
-    match /manual_audit_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
+
+    function isAuthorizedTenantWrite(data) {
+      return isAdmin()
+        || !('tenantId' in data)
+        || ('tenantId' in request.auth.token && data.tenantId == request.auth.token.tenantId);
     }
-    match /compliance_scans/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
+
+    function isValidTimestampOrIso(val) {
+      return val is timestamp || (val is string && val.size() >= 10 && val.size() <= 64);
     }
-    match /anomalies/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
+
+    function hasBoundedStringIfPresent(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() >= 1 && data[field].size() <= maxLen);
     }
-    match /healing_suggestions/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
+
+    function hasImmutableCoreFields() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'ownerId',
+        'userId',
+        'tenantId',
+        'createdAt',
+        'role',
+        'isAdmin',
+        'balanceCents',
+        'amountCents'
+      ]);
     }
-    match /system_state/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
+
+    function isValidUserProfile(data) {
+      return data.keys().size() <= 20
+        && data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && hasBoundedStringIfPresent(data, 'displayName', 120)
+        && hasBoundedStringIfPresent(data, 'tenantId', 128)
+        && isAuthorizedTenantWrite(data)
+        && (!('role' in data) || (data.role in ['Operator', 'Auditor']))
+        && isValidTimestampOrIso(data.createdAt);
+    }
+
+    function isValidOperationalCreate(data) {
+      return data.keys().size() <= 40
+        && (('ownerId' in data && data.ownerId == request.auth.uid) || ('userId' in data && data.userId == request.auth.uid) || isAdmin())
+        && isAuthorizedTenantWrite(data)
+        && hasBoundedStringIfPresent(data, 'ownerId', 128)
+        && hasBoundedStringIfPresent(data, 'userId', 128)
+        && hasBoundedStringIfPresent(data, 'tenantId', 128)
+        && hasBoundedStringIfPresent(data, 'status', 64)
+        && hasBoundedStringIfPresent(data, 'title', 200)
+        && hasBoundedStringIfPresent(data, 'name', 200)
+        && hasBoundedStringIfPresent(data, 'giai', 160)
+        && (!('createdAt' in data) || isValidTimestampOrIso(data.createdAt));
+    }
+
+    function isValidOperationalUpdate(data) {
+      return data.keys().size() <= 40
+        && hasImmutableCoreFields()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'title',
+          'name',
+          'giai',
+          'notes',
+          'description',
+          'metadata',
+          'updatedAt',
+          'resolvedAt',
+          'lastActiveAt'
+        ])
+        && hasBoundedStringIfPresent(data, 'status', 64)
+        && hasBoundedStringIfPresent(data, 'title', 200)
+        && hasBoundedStringIfPresent(data, 'name', 200)
+        && hasBoundedStringIfPresent(data, 'giai', 160)
+        && hasBoundedStringIfPresent(data, 'notes', 1000)
+        && hasBoundedStringIfPresent(data, 'description', 1000)
+        && (!('updatedAt' in data) || isValidTimestampOrIso(data.updatedAt))
+        && (!('lastActiveAt' in data) || isValidTimestampOrIso(data.lastActiveAt));
+    }
+
+    function isValidAppendAuditCreate(data) {
+      return data.keys().size() <= 35
+        && (('ownerId' in data && data.ownerId == request.auth.uid) || ('userId' in data && data.userId == request.auth.uid) || isAdmin())
+        && isAuthorizedTenantWrite(data)
+        && hasBoundedStringIfPresent(data, 'ownerId', 128)
+        && hasBoundedStringIfPresent(data, 'userId', 128)
+        && hasBoundedStringIfPresent(data, 'tenantId', 128)
+        && hasBoundedStringIfPresent(data, 'action', 128)
+        && hasBoundedStringIfPresent(data, 'eventType', 128)
+        && hasBoundedStringIfPresent(data, 'message', 1000)
+        && (!('createdAt' in data) || isValidTimestampOrIso(data.createdAt));
+    }
+
+    function isServerAuthoritativeCollection(col) {
+      return col in [
+        'vault_ledgers',
+        'financial_transactions',
+        'ledger_entries',
+        'cardpointe_records',
+        'issuersolutions_records',
+        'hsm_config',
+        'zendit_keys',
+        'zendit_webhooks',
+        'zendit_purchases',
+        'paytm_wallet',
+        'paytm_mandates',
+        'paytm_ledger',
+        'intercepted_webhooks',
+        'billing_webhook_logs',
+        'cloudflare_blocked_ips',
+        'login_attempts',
+        'access_attempts',
+        'pos_transactions',
+        'moov_transfers',
+        'purchased_giftcards',
+        'audit_logs_cold_storage',
+        'archival_job_history',
+        'identity_audit_logs',
+        'treasury_sync_logs',
+        'tango_deposits',
+        'tango_invoices',
+        'tango_orders',
+        'compliance_transfers',
+        'domain_disputes',
+        'registrar_lookups',
+        'rewards_transactions',
+        'rewards_audit_logs'
+      ];
+    }
+
+    function isAdminPolicyCollection(col) {
+      return col in [
+        'approval_policies',
+        'compliance_scheduler',
+        'geofencing_zones',
+        'governance_entities',
+        'governance_roles',
+        'governance_assets',
+        'governance_workflows',
+        'system_state',
+        'authorized_devices',
+        'authorized_hardware_ids',
+        'mtls_connection_history'
+      ];
+    }
+
+    function isAppendAuditCollection(col) {
+      return col in [
+        'audit_logs',
+        'compliance_audit_logs',
+        'security_audit_logs',
+        'security_audit_reports',
+        'manual_audit_logs',
+        'biometric_audit_logs',
+        'vault_activity',
+        'vault_note_history'
+      ];
+    }
+
+    function isTenantOperationalCollection(col) {
+      return col in [
+        'cards',
+        'card_transactions',
+        'vouchers',
+        'orders',
+        'assets',
+        'clients',
+        'client_accounts',
+        'trusts',
+        'outstanding_invoices',
+        'corporate_resolutions',
+        'approval_requests',
+        'compliance_scans',
+        'anomalies',
+        'healing_suggestions',
+        'incidents',
+        'remediation_history',
+        'asset_funding_flow',
+        'treasury_accounts',
+        'treasury_transfers',
+        'mdes_tokens',
+        'mdes_token_events',
+        'ip_assets',
+        'legal_documents'
+      ];
+    }
+
+    // --- User & Admin Registry ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isAdmin() || (isVerifiedUser() && request.auth.uid == userId));
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerifiedUser()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && isValidUserProfile(request.resource.data);
+      allow update: if isValidId(userId) && (
+        isAdmin()
+        || (
+          isVerifiedUser()
+          && request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+          && hasBoundedStringIfPresent(request.resource.data, 'displayName', 120)
+          && hasBoundedStringIfPresent(request.resource.data, 'email', 254)
+          && (!('updatedAt' in request.resource.data) || isValidTimestampOrIso(request.resource.data.updatedAt))
+        )
+      );
       allow delete: if false;
     }
 
-    // Financial Ledgers & Assets: Strict RBAC & Tenant Scoping
-    match /vault_ledgers/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
+    match /admins/{adminUid} {
+      allow get, list: if isAdmin();
+      allow create, update: if isValidId(adminUid) && isAdmin()
+        && request.resource.data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && request.resource.data.uid == adminUid
+        && request.resource.data.email is string
+        && isValidTimestampOrIso(request.resource.data.createdAt);
       allow delete: if false;
-    }
-    match /financial_transactions/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /card_transactions/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /cards/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /hsm_config/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /vouchers/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /outstanding_invoices/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /mdes_tokens/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /mdes_token_events/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /intercepted_webhooks/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /treasury_sync_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /cloudflare_blocked_ips/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /pos_transactions/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /moov_transfers/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /mtls_connection_history/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /incidents/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /remediation_history/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /asset_funding_flow/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /access_attempts/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /geofencing_zones/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /biometric_audit_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /compliance_audit_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /approval_policies/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /compliance_scheduler/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /corporate_resolutions/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /paytm_wallet/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /paytm_mandates/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /paytm_ledger/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /login_attempts/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /zendit_webhooks/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /zendit_keys/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /zendit_purchases/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /authorized_devices/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /authorized_hardware_ids/{docId} {
-      allow read: if isAuthenticated();
-      allow create, update: if isAuthenticated();
-      allow delete: if false;
-    }
-    match /cardpointe_records/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
-    }
-    match /billing_webhook_logs/{docId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if false;
     }
 
-    // Default deny-all fallback for any unmapped paths
+    // --- Unified Top-Level Collection Enforcement ---
+    match /{collectionName}/{docId} {
+      allow get: if isValidId(docId) && (
+        isServerAuthoritativeCollection(collectionName) ? false
+        : isAdminPolicyCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : isAppendAuditCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : isTenantOperationalCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : false
+      );
+
+      allow list: if (
+        isServerAuthoritativeCollection(collectionName) ? false
+        : isAdminPolicyCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : isAppendAuditCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : isTenantOperationalCollection(collectionName) ? (isAdmin() || isOwnerOrTenant(resource.data))
+        : false
+      );
+
+      allow create: if isValidId(docId) && isVerifiedUser() && (
+        isServerAuthoritativeCollection(collectionName) ? false
+        : isAdminPolicyCollection(collectionName) ? (isAdmin() && isValidOperationalCreate(request.resource.data))
+        : isAppendAuditCollection(collectionName) ? isValidAppendAuditCreate(request.resource.data)
+        : isTenantOperationalCollection(collectionName) ? isValidOperationalCreate(request.resource.data)
+        : false
+      );
+
+      allow update: if isValidId(docId) && isVerifiedUser() && (
+        isServerAuthoritativeCollection(collectionName) ? false
+        : isAdminPolicyCollection(collectionName) ? (isAdmin() && isValidOperationalUpdate(request.resource.data))
+        : isAppendAuditCollection(collectionName) ? false
+        : isTenantOperationalCollection(collectionName) ? ((isAdmin() || isOwnerOrTenant(resource.data)) && isValidOperationalUpdate(request.resource.data))
+        : false
+      );
+
+      allow delete: if false;
+    }
+
+    // --- Default Deny-All Fallback for All Nested/Unmapped Paths ---
     match /{document=**} {
       allow read, write: if false;
     }

@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import { getJwtSecret } from "./auth";
 
 // Augment express request type
 declare global {
@@ -15,9 +16,14 @@ export function verifyJWT(req: Request, res: Response, next: NextFunction) {
   if (!token) return res.status(401).json({ error: "Missing token" });
 
   try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET || "default_secret");
+    const decoded = jwt.verify(token, getJwtSecret(), { algorithms: ["HS256"] }) as any;
+    if (!decoded || typeof decoded !== "object" || typeof decoded.tenantId !== "string" || decoded.tenantId.trim() === "") {
+      return res.status(403).json({ error: "Access Denied: Missing tenantId claim" });
+    }
+    req.user = decoded;
     next();
   } catch {
     res.status(401).json({ error: "Invalid token" });
   }
 }
+

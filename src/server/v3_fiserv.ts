@@ -2,12 +2,31 @@ import { Router, Request, Response } from 'express';
 import { getDb, collection, addDoc } from '../services/FirestoreService';
 import { v4 as uuidv4 } from 'uuid';
 import { fiservIntegrationHub } from '../services/FiservIntegrationHub';
-import { authenticateToken } from '../middleware/auth';
+import { authenticateToken, requireRole } from '../middleware/auth';
 
 export const fiservRouter = Router();
 
 // Enforce authentication across all Fiserv integration and configuration endpoints
 fiservRouter.use(authenticateToken);
+
+const FISERV_ADMIN_ROLES = ['Administrator', 'TREASURY_ADMIN', 'SECURITY_OFFICER'];
+const ALLOWED_FISERV_HOSTS = ['fiservapps.com', 'fiservapis.com', 'fiserv.com'];
+
+function isAllowedFiservUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    return ALLOWED_FISERV_HOSTS.some(domain => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
+  } catch {
+    return false;
+  }
+}
+
+function maskIdentifier(val?: string): string {
+  if (!val) return '';
+  if (val.length <= 4) return '****';
+  return `****${val.slice(-4)}`;
+}
 
 // Track OAuth logs in memory for the UI dashboard
 const oauthLogs: any[] = [];
@@ -23,26 +42,27 @@ function logFiservOauth(event: string, details: string, status: 'SUCCESS' | 'ERR
 }
 
 // 0. GET /api/v1/fiserv/oauth/status - Fiserv Gateway Connection Status & Config
-fiservRouter.get('/oauth/status', async (req: Request, res: Response) => {
+fiservRouter.get('/oauth/status', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   try {
     const product = req.query.product?.toString() || 'BANKING_HUB';
     const statusInfo = await fiservIntegrationHub.getProductStatus(product);
-    // Reconstruct the token state for the frontend
     const isConfigured = fiservIntegrationHub.credentialManager.isConfigured(product);
     const tokenStateData = fiservIntegrationHub.oauthManager.getTokenState(product);
+    const cfg = fiservIntegrationHub.credentialManager.getConfig(product);
 
     res.json({
       success: true,
       config: {
         environment: statusInfo.environment.toLowerCase() === 'certification' ? 'sandbox' : 'production',
         isActive: isConfigured,
-        clientId: fiservIntegrationHub.credentialManager.getConfig(product).clientId || '',
-        clientSecret: fiservIntegrationHub.credentialManager.getConfig(product).clientSecret ? '********' : '',
-        tokenUrl: fiservIntegrationHub.credentialManager.getConfig(product).tokenUrl || ''
+        clientIdConfigured: Boolean(cfg.clientId),
+        clientIdMasked: maskIdentifier(cfg.clientId),
+        clientSecretConfigured: Boolean(cfg.clientSecret),
+        tokenUrl: cfg.tokenUrl || ''
       },
       tokenState: {
         status: tokenStateData.status,
-        accessToken: tokenStateData.partialToken,
+        hasActiveToken: tokenStateData.status === 'ACTIVE' || tokenStateData.status === 'EXPIRING_SOON',
         expiresIn: tokenStateData.expiresIn,
         timeLeft: tokenStateData.timeLeft,
         issuedAt: tokenStateData.issuedAt,
@@ -55,27 +75,44 @@ fiservRouter.get('/oauth/status', async (req: Request, res: Response) => {
 });
 
 // GET /api/v1/fiserv/oauth/logs
-fiservRouter.get('/oauth/logs', async (req: Request, res: Response) => {
+fiservRouter.get('/oauth/logs', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   res.json({ success: true, logs: oauthLogs });
 });
 
 // POST /api/v1/fiserv/oauth/configure
-fiservRouter.post('/oauth/configure', async (req: Request, res: Response) => {
+fiservRouter.post('/oauth/configure', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   try {
-    const { product = 'BANKING_HUB', clientId, clientSecret, tokenUrl, environment, isActive } = req.body;
-    
-    // In a real system, we'd update process.env or Secret Manager.
-    // Here we'll just update the instance for the session.
+    const { product = 'BANKING_HUB', clientId, clientSecret, tokenUrl, environment } = req.body || {};
+
+    if (tokenUrl && !isAllowedFiservUrl(String(tokenUrl))) {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation Error: tokenUrl must be a valid HTTPS Fiserv endpoint.'
+      });
+    }
+
+    if (environment && environment !== 'sandbox' && environment !== 'production') {
+      return res.status(400).json({
+        success: false,
+        error: 'Validation Error: environment must be "sandbox" or "production".'
+      });
+    }
+
     const updates: any = {};
-    if (clientId) updates.clientId = clientId;
-    if (clientSecret && clientSecret !== '********') updates.clientSecret = clientSecret;
-    if (tokenUrl) updates.tokenUrl = tokenUrl;
-    if (environment === 'sandbox') updates.baseUrl = 'https://cert.api.fiservapps.com';
-    else if (environment === 'production') updates.baseUrl = 'https://prod.api.fiservapps.com';
-    
+    if (clientId && typeof clientId === 'string') updates.clientId = clientId.trim();
+    if (clientSecret && typeof clientSecret === 'string' && clientSecret !== '********') updates.clientSecret = clientSecret.trim();
+    if (tokenUrl) updates.tokenUrl = String(tokenUrl).trim();
+    if (environment === 'sandbox') {
+      updates.environment = 'CERTIFICATION';
+      updates.baseUrl = 'https://cert.api.fiservapps.com';
+    } else if (environment === 'production') {
+      updates.environment = 'PRODUCTION';
+      updates.baseUrl = 'https://prod.api.fiservapps.com';
+    }
+
     fiservIntegrationHub.credentialManager.updateConfig(product, updates);
 
-    logFiservOauth('CONFIG_UPDATED', `OAuth configuration updated for environment: ${environment}`, 'SUCCESS');
+    logFiservOauth('CONFIG_UPDATED', `OAuth configuration updated by ${req.user?.email || req.user?.userId} for environment: ${environment || 'unchanged'}`, 'SUCCESS');
     
     res.json({ success: true });
   } catch (err: any) {
@@ -85,23 +122,21 @@ fiservRouter.post('/oauth/configure', async (req: Request, res: Response) => {
 });
 
 // POST /api/v1/fiserv/oauth/refresh
-fiservRouter.post('/oauth/refresh', async (req: Request, res: Response) => {
+fiservRouter.post('/oauth/refresh', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   try {
     logFiservOauth('TOKEN_REQUESTED', 'Initiating manual OAuth2 Client Credentials flow', 'INFO');
-    // Force refresh by expiring current token
-    const product = req.body.product || 'BANKING_HUB';
+    const product = req.body?.product || 'BANKING_HUB';
     fiservIntegrationHub.oauthManager.forceExpireToken(product);
     await fiservIntegrationHub.oauthManager.getAccessToken(product);
     logFiservOauth('TOKEN_ACQUIRED', 'Successfully acquired new access token from Fiserv', 'SUCCESS');
     
-    // Call status to return the new state
     const tokenStateData = fiservIntegrationHub.oauthManager.getTokenState(product);
     
     res.json({ 
       success: true,
       tokenState: {
         status: tokenStateData.status,
-        accessToken: tokenStateData.partialToken,
+        hasActiveToken: tokenStateData.status === 'ACTIVE' || tokenStateData.status === 'EXPIRING_SOON',
         expiresIn: tokenStateData.expiresIn,
         timeLeft: tokenStateData.timeLeft,
         issuedAt: tokenStateData.issuedAt,
@@ -264,7 +299,7 @@ let activeDiscrepancies = [
 const resolvedDiscrepanciesHistory: any[] = [];
 
 // 1. GET /api/v1/fiserv/discrepancies - Fetch all discrepancies
-fiservRouter.get('/discrepancies', async (req: Request, res: Response) => {
+fiservRouter.get('/discrepancies', requireRole([...FISERV_ADMIN_ROLES, 'Operator', 'Auditor']), async (req: Request, res: Response) => {
   try {
     const systemSummary = {
       totalDiscrepancyCount: activeDiscrepancies.filter(d => d.status === 'OPEN').length,
@@ -287,8 +322,11 @@ fiservRouter.get('/discrepancies', async (req: Request, res: Response) => {
 });
 
 // 2. POST /api/v1/fiserv/fix-discrepancy - One-click resolution
-fiservRouter.post('/fix-discrepancy', async (req: Request, res: Response) => {
+fiservRouter.post('/fix-discrepancy', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   try {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(403).json({ success: false, error: 'Sandbox discrepancy auto-resolution is disabled in production.' });
+    }
     const { discrepancyId, overrideAdjustment } = req.body;
     if (!discrepancyId) {
       return res.status(400).json({ success: false, error: 'discrepancyId is required' });
@@ -365,8 +403,11 @@ fiservRouter.post('/fix-discrepancy', async (req: Request, res: Response) => {
 });
 
 // 3. POST /api/v1/fiserv/reset - Reset discrepancies for review/sandbox demo
-fiservRouter.post('/reset', async (req: Request, res: Response) => {
+fiservRouter.post('/reset', requireRole(FISERV_ADMIN_ROLES), async (req: Request, res: Response) => {
   try {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(403).json({ success: false, error: 'Sandbox reset is disabled in production.' });
+    }
     // Repopulate active discrepancies
     activeDiscrepancies = [
       {

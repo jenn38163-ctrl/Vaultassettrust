@@ -1,13 +1,51 @@
-import { Router, Request, Response } from 'express';
-import { getDb, collection, addDoc, getDocs, query, orderBy, limit } from '../services/FirestoreService';
+import { Router, Request, Response, NextFunction } from 'express';
+import { getDb, collection, addDoc, getDocs, query, where, orderBy, limit } from '../services/FirestoreService';
+import { authenticateToken, requireRole } from '../middleware/auth';
 
 export const issuerSolutionsRouter = Router();
+
+// Enforce authentication across ALL Issuer Solutions endpoints
+issuerSolutionsRouter.use(authenticateToken);
+
+const ISSUER_READ_ROLES = ['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor'];
+const ISSUER_WRITE_ROLES = ['Administrator', 'TREASURY_ADMIN'];
+
+function isLiveIssuerSolutionsConfigured(): boolean {
+  return Boolean(
+    process.env.FISERV_IS_CLIENT_ID &&
+    process.env.FISERV_IS_CLIENT_SECRET &&
+    process.env.FISERV_IS_API_KEY &&
+    process.env.FISERV_IS_BASE_URL
+  );
+}
+
+// Fail closed in production or when live connector is missing and sandbox mode is not explicitly enabled
+issuerSolutionsRouter.use((req: Request, res: Response, next: NextFunction) => {
+  // Always enforce read/write role gating at router entry
+  const isReadMethod = req.method === 'GET' || req.method === 'HEAD';
+  const roleGuard = requireRole(isReadMethod ? ISSUER_READ_ROLES : ISSUER_WRITE_ROLES);
+  roleGuard(req, res, () => {
+    if (req.path === '/records') {
+      return next();
+    }
+    if (!isLiveIssuerSolutionsConfigured()) {
+      if (process.env.NODE_ENV === 'production' || process.env.ISSUER_SOLUTIONS_ALLOW_SANDBOX !== 'true') {
+        return res.status(503).json({
+          status: 'UNAVAILABLE',
+          error: 'Live Fiserv Issuer Solutions provider credentials are not configured. Simulated responses are disabled.'
+        });
+      }
+    }
+    return next();
+  });
+});
 
 // In-memory fallback
 const inMemoryIssuerRecords: any[] = [];
 
 // Helper to record Issuer Solutions API transactions
 async function logIssuerTransaction(
+  tenantId: string,
   endpoint: string,
   method: string,
   reqBody: any,
@@ -15,7 +53,12 @@ async function logIssuerTransaction(
   clientOrAccId?: string,
   status: string = 'SUCCESS'
 ) {
+  const sanitizedReq = { ...(reqBody || {}) };
+  if (sanitizedReq.clientSecret) sanitizedReq.clientSecret = '[REDACTED]';
+  if (sanitizedReq.cvv) sanitizedReq.cvv = '[REDACTED]';
+
   const record = {
+    tenantId,
     provider: 'FISERV_ISSUER_SOLUTIONS',
     endpoint,
     method,
@@ -23,8 +66,9 @@ async function logIssuerTransaction(
     transactionId: resBody?.transactionId || `IS-${Math.floor(100000000 + Math.random() * 900000000)}`,
     status,
     timestamp: new Date().toISOString(),
-    requestPayload: reqBody || {},
-    responsePayload: resBody || {}
+    requestPayload: sanitizedReq,
+    responsePayload: resBody || {},
+    executionMode: isLiveIssuerSolutionsConfigured() ? 'LIVE_GATEWAY' : 'SANDBOX_SIMULATION'
   };
 
   const db = getDb();
@@ -40,13 +84,19 @@ async function logIssuerTransaction(
   }
 }
 
-// 1. GET /records - Fetch all Issuer Solutions execution logs
+// 1. GET /records - Fetch tenant-scoped Issuer Solutions execution logs
 issuerSolutionsRouter.get('/records', async (req: Request, res: Response) => {
   try {
+    const tenantId = req.user?.tenantId;
     const db = getDb();
     if (db) {
       try {
-        const q = query(collection(db, 'issuersolutions_records'), orderBy('timestamp', 'desc'), limit(100));
+        const q = query(
+          collection(db, 'issuersolutions_records'),
+          where('tenantId', '==', tenantId),
+          orderBy('timestamp', 'desc'),
+          limit(100)
+        );
         const snapshot = await getDocs(q);
         const records: any[] = [];
         snapshot.forEach((docSnap) => {
@@ -57,7 +107,10 @@ issuerSolutionsRouter.get('/records', async (req: Request, res: Response) => {
         console.warn('Firestore lookup failed for issuersolutions_records, falling back:', err);
       }
     }
-    return res.json({ success: true, records: inMemoryIssuerRecords });
+    return res.json({
+      success: true,
+      records: inMemoryIssuerRecords.filter(r => r.tenantId === tenantId)
+    });
   } catch (error: any) {
     return res.status(500).json({ success: false, error: error.message });
   }
@@ -79,7 +132,7 @@ issuerSolutionsRouter.post('/session/create', async (req: Request, res: Response
       issuedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/session/create', 'POST', req.body, responsePayload, clientId, 'AUTHENTICATED');
+    await logIssuerTransaction(req.user?.tenantId, '/session/create', 'POST', req.body, responsePayload, clientId, 'AUTHENTICATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -104,7 +157,7 @@ issuerSolutionsRouter.post('/commercialCard/create', async (req: Request, res: R
       createdAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/commercialCard/create', 'POST', req.body, responsePayload, accountId, 'CREATED');
+    await logIssuerTransaction(req.user?.tenantId, '/commercialCard/create', 'POST', req.body, responsePayload, accountId, 'CREATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -129,7 +182,7 @@ issuerSolutionsRouter.get('/banking/get/:accountId', async (req: Request, res: R
       status: "ACTIVE"
     };
 
-    await logIssuerTransaction(`/banking/get/${accountId}`, 'GET', req.params, responsePayload, accountId, 'FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, `/banking/get/${accountId}`, 'GET', req.params, responsePayload, accountId, 'FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -150,7 +203,7 @@ issuerSolutionsRouter.post('/banking/update', async (req: Request, res: Response
       updatedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/banking/update', 'POST', req.body, responsePayload, accountId, 'UPDATED');
+    await logIssuerTransaction(req.user?.tenantId, '/banking/update', 'POST', req.body, responsePayload, accountId, 'UPDATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -171,7 +224,7 @@ issuerSolutionsRouter.get('/subaccounts/view/:parentAccountId', async (req: Requ
       ]
     };
 
-    await logIssuerTransaction(`/subaccounts/view/${parentAccountId}`, 'GET', req.params, responsePayload, parentAccountId, 'FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, `/subaccounts/view/${parentAccountId}`, 'GET', req.params, responsePayload, parentAccountId, 'FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -192,7 +245,7 @@ issuerSolutionsRouter.post('/subaccounts/manage', async (req: Request, res: Resp
       modifiedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/subaccounts/manage', 'POST', req.body, responsePayload, subAccountId, 'MANAGED');
+    await logIssuerTransaction(req.user?.tenantId, '/subaccounts/manage', 'POST', req.body, responsePayload, subAccountId, 'MANAGED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -214,7 +267,7 @@ issuerSolutionsRouter.get('/transactions/history/:accountId', async (req: Reques
       ]
     };
 
-    await logIssuerTransaction(`/transactions/history/${accountId}`, 'GET', req.params, responsePayload, accountId, 'FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, `/transactions/history/${accountId}`, 'GET', req.params, responsePayload, accountId, 'FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -236,7 +289,7 @@ issuerSolutionsRouter.post('/offers/bundle', async (req: Request, res: Response)
       acceptedAt: action === "ACCEPT" ? new Date().toISOString() : null
     };
 
-    await logIssuerTransaction('/offers/bundle', 'POST', req.body, responsePayload, bundleId, 'PROCESSED');
+    await logIssuerTransaction(req.user?.tenantId, '/offers/bundle', 'POST', req.body, responsePayload, bundleId, 'PROCESSED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -260,7 +313,7 @@ issuerSolutionsRouter.post('/security/tokens', async (req: Request, res: Respons
       expiresAt: new Date(Date.now() + 86400000).toISOString()
     };
 
-    await logIssuerTransaction('/security/tokens', 'POST', req.body, responsePayload, 'SECURITY_MODULE', 'TOKENIZED');
+    await logIssuerTransaction(req.user?.tenantId, '/security/tokens', 'POST', req.body, responsePayload, 'SECURITY_MODULE', 'TOKENIZED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -283,7 +336,7 @@ issuerSolutionsRouter.post('/maintenance/v2/generateLetter', async (req: Request
       estimatedDispatch: new Date(Date.now() + 3600000).toISOString()
     };
 
-    await logIssuerTransaction('/maintenance/v2/generateLetter', 'POST', req.body, responsePayload, accountId, 'LETTER_GENERATED');
+    await logIssuerTransaction(req.user?.tenantId, '/maintenance/v2/generateLetter', 'POST', req.body, responsePayload, accountId, 'LETTER_GENERATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -306,7 +359,7 @@ issuerSolutionsRouter.post('/ocs/v1/shellAdd', async (req: Request, res: Respons
       createdAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/ocs/v1/shellAdd', 'POST', req.body, responsePayload, shellId, 'SHELL_ADDED');
+    await logIssuerTransaction(req.user?.tenantId, '/ocs/v1/shellAdd', 'POST', req.body, responsePayload, shellId, 'SHELL_ADDED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -328,7 +381,7 @@ issuerSolutionsRouter.post('/maintenance/v2/reviewFraudulentTransaction', async 
       updatedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/maintenance/v2/reviewFraudulentTransaction', 'POST', req.body, responsePayload, accountId, 'FRAUD_FLAGGED');
+    await logIssuerTransaction(req.user?.tenantId, '/maintenance/v2/reviewFraudulentTransaction', 'POST', req.body, responsePayload, accountId, 'FRAUD_FLAGGED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -353,7 +406,7 @@ issuerSolutionsRouter.post('/nonmonetary/v1/loanActualAmount', async (req: Reque
       establishedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/nonmonetary/v1/loanActualAmount', 'POST', req.body, responsePayload, accountId, 'LOAN_ESTABLISHED');
+    await logIssuerTransaction(req.user?.tenantId, '/nonmonetary/v1/loanActualAmount', 'POST', req.body, responsePayload, accountId, 'LOAN_ESTABLISHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -376,7 +429,7 @@ issuerSolutionsRouter.get('/customer/v4/inquiry/:customerId', async (req: Reques
       serviceChannels: ["API_EDGE", "CALL_CENTER_AGENT", "DIRECT_SERVICING"]
     };
 
-    await logIssuerTransaction(`/customer/v4/inquiry/${customerId}`, 'GET', req.params, responsePayload, customerId, 'CUSTOMER_INQUIRY');
+    await logIssuerTransaction(req.user?.tenantId, `/customer/v4/inquiry/${customerId}`, 'GET', req.params, responsePayload, customerId, 'CUSTOMER_INQUIRY');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -399,7 +452,7 @@ issuerSolutionsRouter.post('/creditBureau/v1/information', async (req: Request, 
       reportDate: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/creditBureau/v1/information', 'POST', req.body, responsePayload, 'BUREAU_MODULE', 'BUREAU_FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, '/creditBureau/v1/information', 'POST', req.body, responsePayload, 'BUREAU_MODULE', 'BUREAU_FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -420,7 +473,7 @@ issuerSolutionsRouter.post('/utilities/v4/pcfControls', async (req: Request, res
       appliedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/utilities/v4/pcfControls', 'POST', req.body, responsePayload, accountId, 'PCF_ENFORCED');
+    await logIssuerTransaction(req.user?.tenantId, '/utilities/v4/pcfControls', 'POST', req.body, responsePayload, accountId, 'PCF_ENFORCED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -524,7 +577,7 @@ issuerSolutionsRouter.get('/statements/v2/transactions', async (req: Request, re
       queriedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/statements/v2/transactions', 'GET', req.query, responsePayload, accountId, 'STATEMENTS_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/statements/v2/transactions', 'GET', req.query, responsePayload, accountId, 'STATEMENTS_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -581,7 +634,7 @@ issuerSolutionsRouter.get('/adjustments/v2/approvedQueue', async (req: Request, 
       fetchedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/adjustments/v2/approvedQueue', 'GET', req.query, responsePayload, accountId, 'ADJUSTMENTS_QUEUE_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/adjustments/v2/approvedQueue', 'GET', req.query, responsePayload, accountId, 'ADJUSTMENTS_QUEUE_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -624,7 +677,7 @@ issuerSolutionsRouter.post('/reconciliation/verify', async (req: Request, res: R
       executedAt: new Date().toISOString()
     };
 
-    await logIssuerTransaction('/reconciliation/verify', 'POST', req.body, responsePayload, accountId, 'RECONCILIATION_VERIFIED');
+    await logIssuerTransaction(req.user?.tenantId, '/reconciliation/verify', 'POST', req.body, responsePayload, accountId, 'RECONCILIATION_VERIFIED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -647,7 +700,7 @@ issuerSolutionsRouter.post('/suspense/create', async (req: Request, res: Respons
       approvalStatus: "PENDING_APPROVAL",
       createdAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/suspense/create', 'POST', req.body, responsePayload, accountId, 'SUSPENSE_CREATED');
+    await logIssuerTransaction(req.user?.tenantId, '/suspense/create', 'POST', req.body, responsePayload, accountId, 'SUSPENSE_CREATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -671,7 +724,7 @@ issuerSolutionsRouter.get('/suspense/details', async (req: Request, res: Respons
       approvalHistoryCount: 2,
       lastUpdated: new Date().toISOString()
     };
-    await logIssuerTransaction('/suspense/details', 'GET', req.query, responsePayload, suspenseId, 'SUSPENSE_DETAILS_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/suspense/details', 'GET', req.query, responsePayload, suspenseId, 'SUSPENSE_DETAILS_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -692,7 +745,7 @@ issuerSolutionsRouter.post('/suspense/transferToGledger', async (req: Request, r
       overrideApproval: !!overrideApproval,
       postedTimestamp: new Date().toISOString()
     };
-    await logIssuerTransaction('/suspense/transferToGledger', 'POST', req.body, responsePayload, suspenseId, 'TRANSFERRED_TO_GL');
+    await logIssuerTransaction(req.user?.tenantId, '/suspense/transferToGledger', 'POST', req.body, responsePayload, suspenseId, 'TRANSFERRED_TO_GL');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -714,7 +767,7 @@ issuerSolutionsRouter.post('/transfers/account', async (req: Request, res: Respo
       memo: memo || "Inter-account liquidity rebalance",
       settledAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/transfers/account', 'POST', req.body, responsePayload, sourceAccountId, 'ACCOUNT_TRANSFER_EXECUTED');
+    await logIssuerTransaction(req.user?.tenantId, '/transfers/account', 'POST', req.body, responsePayload, sourceAccountId, 'ACCOUNT_TRANSFER_EXECUTED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -735,7 +788,7 @@ issuerSolutionsRouter.post('/transfers/p2p', async (req: Request, res: Response)
       instantSettlement: true,
       timestamp: new Date().toISOString()
     };
-    await logIssuerTransaction('/transfers/p2p', 'POST', req.body, responsePayload, p2pRef, 'P2P_TRANSFER_SUCCESS');
+    await logIssuerTransaction(req.user?.tenantId, '/transfers/p2p', 'POST', req.body, responsePayload, p2pRef, 'P2P_TRANSFER_SUCCESS');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -756,7 +809,7 @@ issuerSolutionsRouter.post('/transfers/cardToBank', async (req: Request, res: Re
       amount: amount || 1500.00,
       estimatedArrival: new Date(Date.now() + 86400000).toISOString()
     };
-    await logIssuerTransaction('/transfers/cardToBank', 'POST', req.body, responsePayload, cardId, 'CARD_TO_BANK_SUCCESS');
+    await logIssuerTransaction(req.user?.tenantId, '/transfers/cardToBank', 'POST', req.body, responsePayload, cardId, 'CARD_TO_BANK_SUCCESS');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -778,7 +831,7 @@ issuerSolutionsRouter.post('/writeoff/process', async (req: Request, res: Respon
       ledgerEntry: "GL-9010-BAD-DEBT-PROVISION",
       processedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/writeoff/process', 'POST', req.body, responsePayload, accountId, 'WRITEOFF_COMPLETED');
+    await logIssuerTransaction(req.user?.tenantId, '/writeoff/process', 'POST', req.body, responsePayload, accountId, 'WRITEOFF_COMPLETED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -799,7 +852,7 @@ issuerSolutionsRouter.get('/visa/screendata', async (req: Request, res: Response
       fraudRiskScore: 12,
       lastVisaClearingBatch: "BATCH-V-2026-0729-01"
     };
-    await logIssuerTransaction('/visa/screendata', 'GET', req.query, responsePayload, accountId, 'VISA_SCREEN_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/visa/screendata', 'GET', req.query, responsePayload, accountId, 'VISA_SCREEN_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -820,7 +873,7 @@ issuerSolutionsRouter.post('/reports/execute', async (req: Request, res: Respons
       format: outputFormat || "PDF",
       generatedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/reports/execute', 'POST', req.body, responsePayload, reportExecutionId, 'REPORT_EXECUTED');
+    await logIssuerTransaction(req.user?.tenantId, '/reports/execute', 'POST', req.body, responsePayload, reportExecutionId, 'REPORT_EXECUTED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -865,7 +918,7 @@ issuerSolutionsRouter.get('/transactions/mergedEnriched', async (req: Request, r
       totalRecords: enrichedTransactions.length,
       enrichedTransactions
     };
-    await logIssuerTransaction('/transactions/mergedEnriched', 'GET', req.query, responsePayload, accountId, 'ENRICHED_TX_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/transactions/mergedEnriched', 'GET', req.query, responsePayload, accountId, 'ENRICHED_TX_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -884,7 +937,7 @@ issuerSolutionsRouter.post('/card/activate', async (req: Request, res: Response)
       pinRequired: true,
       contactlessEnabled: true
     };
-    await logIssuerTransaction('/card/activate', 'POST', req.body, responsePayload, cardId, 'CARD_ACTIVATED');
+    await logIssuerTransaction(req.user?.tenantId, '/card/activate', 'POST', req.body, responsePayload, cardId, 'CARD_ACTIVATED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -904,7 +957,7 @@ issuerSolutionsRouter.get('/account/balance', async (req: Request, res: Response
       currency: "USD",
       asOf: new Date().toISOString()
     };
-    await logIssuerTransaction('/account/balance', 'GET', req.query, responsePayload, accountId, 'BALANCE_INQUIRY');
+    await logIssuerTransaction(req.user?.tenantId, '/account/balance', 'GET', req.query, responsePayload, accountId, 'BALANCE_INQUIRY');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -924,7 +977,7 @@ issuerSolutionsRouter.get('/card/pin', async (req: Request, res: Response) => {
       pinOffset: "F82A90C",
       lastChanged: new Date(Date.now() - 86400000 * 30).toISOString()
     };
-    await logIssuerTransaction('/card/pin', 'GET', req.query, responsePayload, cardId, 'PIN_STATUS_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/card/pin', 'GET', req.query, responsePayload, cardId, 'PIN_STATUS_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -948,7 +1001,7 @@ issuerSolutionsRouter.get('/transactions/pending', async (req: Request, res: Res
       pendingCount: pendingTransactions.length,
       pendingTransactions
     };
-    await logIssuerTransaction('/transactions/pending', 'GET', req.query, responsePayload, accountId, 'PENDING_TX_RETRIEVED');
+    await logIssuerTransaction(req.user?.tenantId, '/transactions/pending', 'GET', req.query, responsePayload, accountId, 'PENDING_TX_RETRIEVED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -969,7 +1022,7 @@ issuerSolutionsRouter.post('/transfers/cardToCard', async (req: Request, res: Re
       fee: 0.00,
       timestamp: new Date().toISOString()
     };
-    await logIssuerTransaction('/transfers/cardToCard', 'POST', req.body, responsePayload, transferId, 'CARD_TO_CARD_COMPLETED');
+    await logIssuerTransaction(req.user?.tenantId, '/transfers/cardToCard', 'POST', req.body, responsePayload, transferId, 'CARD_TO_CARD_COMPLETED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -991,7 +1044,7 @@ issuerSolutionsRouter.post('/checks/issuance', async (req: Request, res: Respons
       clearingStatus: "OUTSTANDING",
       issuedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/checks/issuance', 'POST', req.body, responsePayload, accountId, 'CHECK_ISSUED');
+    await logIssuerTransaction(req.user?.tenantId, '/checks/issuance', 'POST', req.body, responsePayload, accountId, 'CHECK_ISSUED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -1009,7 +1062,7 @@ issuerSolutionsRouter.post('/checks/void', async (req: Request, res: Response) =
       creditReversedToAccount: true,
       voidedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/checks/void', 'POST', req.body, responsePayload, checkNumber, 'CHECK_VOIDED');
+    await logIssuerTransaction(req.user?.tenantId, '/checks/void', 'POST', req.body, responsePayload, checkNumber, 'CHECK_VOIDED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -1029,7 +1082,7 @@ issuerSolutionsRouter.get('/reports/aging-items', async (req: Request, res: Resp
       totalAgingValue: 16150.00,
       generatedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/reports/aging-items', 'GET', req.query, responsePayload, 'REPORT_MODULE', 'AGING_REPORT_FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, '/reports/aging-items', 'GET', req.query, responsePayload, 'REPORT_MODULE', 'AGING_REPORT_FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -1055,7 +1108,7 @@ issuerSolutionsRouter.get('/reports/chargeback-summary', async (req: Request, re
       ],
       generatedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/reports/chargeback-summary', 'GET', req.query, responsePayload, 'REPORT_MODULE', 'CHARGEBACK_SUMMARY_FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, '/reports/chargeback-summary', 'GET', req.query, responsePayload, 'REPORT_MODULE', 'CHARGEBACK_SUMMARY_FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -1075,7 +1128,7 @@ issuerSolutionsRouter.get('/security/warning-bulletins', async (req: Request, re
       activeAlertCount: 3,
       fetchedAt: new Date().toISOString()
     };
-    await logIssuerTransaction('/security/warning-bulletins', 'GET', req.query, responsePayload, 'SECURITY_MODULE', 'WARNING_BULLETINS_FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, '/security/warning-bulletins', 'GET', req.query, responsePayload, 'SECURITY_MODULE', 'WARNING_BULLETINS_FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });
@@ -1095,7 +1148,7 @@ issuerSolutionsRouter.get('/checks/history/:accountId', async (req: Request, res
         { checkNumber: "CHK-581922", payee: "Admin Services LLC", amount: 150.00, status: "OUTSTANDING", date: "2026-07-29" }
       ]
     };
-    await logIssuerTransaction(`/checks/history/${accountId}`, 'GET', req.params, responsePayload, accountId, 'CHECK_HISTORY_FETCHED');
+    await logIssuerTransaction(req.user?.tenantId, `/checks/history/${accountId}`, 'GET', req.params, responsePayload, accountId, 'CHECK_HISTORY_FETCHED');
     return res.json(responsePayload);
   } catch (error: any) {
     return res.status(500).json({ status: "ERROR", message: error.message });

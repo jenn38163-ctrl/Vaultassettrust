@@ -5482,6 +5482,7 @@ export default function App() {
       {selectedGiai && <GiaiModal giai={selectedGiai} onClose={() => setSelectedGiai(null)} />}
       {isScannerOpen && (
         <QrScannerModal
+          vaultAssets={vaultAssets}
           onScan={(result, keepOpen) => {
             console.log('Scanned:', result);
             addToast(`Scanned GIAI: ${result.length > 25 ? result.substring(0, 25) + '...' : result}`);

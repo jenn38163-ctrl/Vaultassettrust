@@ -1,83 +1,143 @@
 import { Router, Request, Response } from 'express';
-import { AgentWalletLedgerAdapter, ensureTenantSharedAccounts } from './shared_financial_kernel';
-import { postgresLedger } from './postgres_ledger';
-import crypto from 'crypto';
+import { AgentWalletLedgerAdapter, VaultLedgerAdapter, ensureTenantSharedAccounts } from './shared_financial_kernel';
+import { authenticateToken, requireRole } from '../middleware/auth';
 
 export const sovereignWalletRouter = Router();
 
-// --- SOVEREIGN WALLET ---
-sovereignWalletRouter.get('/dashboard', (req: Request, res: Response) => {
-  const tenantId = (req as any).user?.tenantId || 'tenant-default-01';
-  ensureTenantSharedAccounts(tenantId);
-  const walletPos = AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId);
-  const directFloatCents = walletPos.walletFloatReserveCents;
+// Enforce authentication across all Sovereign Wallet endpoints
+sovereignWalletRouter.use(authenticateToken);
 
-  res.json([
-    {
-      owner: 'Jennifer Garcia',
-      availableBalance: Number((directFloatCents / 100).toFixed(2)),
-      currency: 'USD',
-      stablecoin: { amount: 15000, symbol: 'STC' },
-      trustAssets: 2100000,
-      todaysSpending: 243.91,
-      treasuryHealth: 'HEALTHY',
-      securityScore: 99,
-      aiAdvisor: 'Authoritative PostgreSQL ledger synchronized. No unusual activity detected.',
-      sharedLedgerLinked: true,
-      ledgerFloatCents: directFloatCents
-    },
-    {
-      owner: 'Gabriella Garcia',
-      availableBalance: 52300.50,
-      currency: 'USD',
-      stablecoin: { amount: 50000, symbol: 'STC' },
-      trustAssets: 1500000,
-      todaysSpending: 120.00,
-      treasuryHealth: 'HEALTHY',
-      securityScore: 98,
-      aiAdvisor: 'No unusual activity detected.',
-      sharedLedgerLinked: true
-    },
-    {
-      owner: 'Lillian Garcia',
-      availableBalance: 12400.00,
-      currency: 'USD',
-      stablecoin: { amount: 10000, symbol: 'STC' },
-      trustAssets: 800000,
-      todaysSpending: 50.00,
-      treasuryHealth: 'HEALTHY',
-      securityScore: 95,
-      aiAdvisor: 'No unusual activity detected.',
-      sharedLedgerLinked: true
+const MAX_WALLET_TX_CENTS = 100_000_000_00; // $100,000,000.00 upper single-tx bound
+
+// --- SOVEREIGN WALLET ---
+sovereignWalletRouter.get(
+  '/dashboard',
+  requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']),
+  (req: Request, res: Response) => {
+    const tenantId = req.user?.tenantId;
+    if (!tenantId || typeof tenantId !== 'string' || tenantId.trim() === '') {
+      return res.status(403).json({ error: 'Access Denied: Missing verified tenantId' });
     }
-  ]);
-});
+
+    ensureTenantSharedAccounts(tenantId);
+    const walletPos = AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId);
+    const vaultPos = VaultLedgerAdapter.getVaultFinancialPosition(tenantId);
+    const directFloatCents = walletPos.walletFloatReserveCents;
+
+    return res.json([
+      {
+        tenantId,
+        owner: req.user?.name || req.user?.email || 'Verified Tenant Account',
+        availableBalance: Number((directFloatCents / 100).toFixed(2)),
+        currency: 'USD',
+        userDepositLiabilities: Number((walletPos.userDepositLiabilitiesCents / 100).toFixed(2)),
+        trustAssets: Number((vaultPos.collateralAssetCents / 100).toFixed(2)),
+        totalFeeIncome: Number((walletPos.totalFeeIncomeCents / 100).toFixed(2)),
+        treasuryHealth: walletPos.solvencyRatio >= 1.0 ? 'HEALTHY' : 'REVIEW_REQUIRED',
+        sharedLedgerLinked: true,
+        ledgerFloatCents: directFloatCents
+      }
+    ]);
+  }
+);
 
 // Autonomous payment execution endpoint hooked into PostgreSQL shared ledger
-sovereignWalletRouter.post('/transact', async (req: Request, res: Response) => {
-  try {
-    const tenantId = (req as any).user?.tenantId || req.body.tenantId || 'tenant-default-01';
-    const { senderUserId, recipientAgentId, amountCents, feeCents, idempotencyKey } = req.body;
-    
-    const key = idempotencyKey || `wal_tx_${crypto.randomBytes(8).toString('hex')}`;
-    const result = await AgentWalletLedgerAdapter.executeAutonomousAgentPayment({
-      tenantId,
-      senderUserId: senderUserId || 'usr_jennifer_garcia',
-      recipientAgentId: recipientAgentId || 'agent_sentinel_01',
-      amountCents: Number(amountCents) || 10000,
-      feeCents: Number(feeCents) || 150,
-      idempotencyKey: key
-    });
+sovereignWalletRouter.post(
+  '/transact',
+  requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+  async (req: Request, res: Response) => {
+    try {
+      const tenantId = req.user?.tenantId;
+      if (!tenantId || typeof tenantId !== 'string' || tenantId.trim() === '') {
+        return res.status(403).json({ error: 'Access Denied: Missing verified tenantId' });
+      }
 
-    res.json({
-      success: result.success,
-      isReplay: result.isReplay,
-      journalId: result.journalId,
-      status: result.status,
-      timestamp: new Date().toISOString()
-    });
-  } catch (err: unknown) {
-    res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+      const body = req.body || {};
+      if (body.tenantId !== undefined && body.tenantId !== tenantId) {
+        return res.status(403).json({ error: 'Access Denied: Client-supplied tenantId does not match authenticated tenant' });
+      }
+
+      const authUserId = req.user?.userId;
+      const authRole = String(req.user?.role || '');
+      let senderUserId = authUserId;
+      if (body.senderUserId !== undefined) {
+        if (typeof body.senderUserId !== 'string' || body.senderUserId.trim() === '') {
+          return res.status(400).json({ error: 'Validation Error: senderUserId must be a non-empty string' });
+        }
+        const canDelegate = authRole === 'Administrator' || authRole === 'TREASURY_ADMIN';
+        if (body.senderUserId.trim() !== authUserId && !canDelegate) {
+          return res.status(403).json({ error: 'Access Denied: Cannot initiate payment on behalf of another user without delegation privileges' });
+        }
+        senderUserId = body.senderUserId.trim();
+      }
+
+      if (!senderUserId) {
+        return res.status(403).json({ error: 'Access Denied: Missing verified sender identity' });
+      }
+
+      const { recipientAgentId, amountCents, feeCents, idempotencyKey } = body;
+
+      if (typeof recipientAgentId !== 'string' || !/^[a-zA-Z0-9_\-:.]{3,128}$/.test(recipientAgentId.trim())) {
+        return res.status(400).json({ error: 'Validation Error: Explicit valid recipientAgentId is required' });
+      }
+
+      if (
+        typeof amountCents !== 'number' ||
+        !Number.isSafeInteger(amountCents) ||
+        amountCents <= 0 ||
+        amountCents > MAX_WALLET_TX_CENTS
+      ) {
+        return res.status(400).json({
+          error: `Validation Error: amountCents must be a positive integer between 1 and ${MAX_WALLET_TX_CENTS}`
+        });
+      }
+
+      if (
+        typeof feeCents !== 'number' ||
+        !Number.isSafeInteger(feeCents) ||
+        feeCents < 0 ||
+        feeCents > amountCents
+      ) {
+        return res.status(400).json({
+          error: 'Validation Error: feeCents must be a non-negative integer not exceeding amountCents'
+        });
+      }
+
+      if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.trim().length > 128) {
+        return res.status(400).json({
+          error: 'Validation Error: Explicit durable idempotencyKey (8-128 chars) is required for payment execution'
+        });
+      }
+
+      const result = await AgentWalletLedgerAdapter.executeAutonomousAgentPayment({
+        tenantId,
+        senderUserId,
+        recipientAgentId: recipientAgentId.trim(),
+        amountCents,
+        feeCents,
+        idempotencyKey: idempotencyKey.trim()
+      });
+
+      if (!result.success) {
+        return res.status(result.status || 400).json({
+          success: false,
+          error: result.error || 'Transaction rejected by financial ledger',
+          status: result.status
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        isReplay: result.isReplay,
+        journalId: result.journalId,
+        status: result.status,
+        tenantId,
+        timestamp: new Date().toISOString()
+      });
+    } catch (err: unknown) {
+      return res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+    }
   }
-});
+);
+
 
