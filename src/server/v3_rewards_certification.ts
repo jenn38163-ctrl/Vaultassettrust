@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { getDb, collection, addDoc, getDocs, query, orderBy, limit } from '../services/FirestoreService';
-import { authenticateToken, getJwtSecret } from '../middleware/auth';
+import { authenticateToken, getJwtSecret, requireRole, rejectClientTenantOverride, registerMembership } from '../middleware/auth';
 import { GoogleGenAI } from '@google/genai';
 
 export const rewardsCertRouter = Router();
@@ -290,30 +290,58 @@ rewardsCertRouter.post('/v1/certification/run-migrations', authenticateToken, as
   }
 });
 
-// 6. POST /api/v1/auth/generate-token - Utility to generate valid JWT with roles for playground
-rewardsCertRouter.post('/v1/auth/generate-token', (req: Request, res: Response) => {
-  const { email, role, tenantId, name } = req.body;
+// 6. POST /api/v1/auth/generate-token - Admin-restricted utility to generate valid JWT with roles for playground
+rewardsCertRouter.post(
+  '/v1/auth/generate-token',
+  authenticateToken,
+  requireRole(['Administrator']),
+  rejectClientTenantOverride,
+  (req: Request, res: Response) => {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(403).json({ success: false, error: "Playground token minting is disabled in production." });
+    }
+    const { email, role, name } = req.body || {};
 
-  if (!email || !role) {
-    return res.status(400).json({ success: false, error: "Missing email or role for JWT token generation." });
+    if (!email || !role) {
+      return res.status(400).json({ success: false, error: "Missing email or role for JWT token generation." });
+    }
+
+    const allowedRoles = ['Operator', 'Auditor'];
+    if (!allowedRoles.includes(String(role))) {
+      return res.status(403).json({
+        success: false,
+        error: "Access Denied: Only non-privileged Operator or Auditor playground tokens may be issued."
+      });
+    }
+    const assignedRole = String(role);
+    const serverTenantId = req.user.tenantId;
+    const userId = `usr-${crypto.randomBytes(4).toString('hex')}`;
+
+    registerMembership({
+      userId,
+      tenantId: serverTenantId,
+      role: assignedRole,
+      status: 'ACTIVE',
+      verified: true
+    });
+
+    const payload = {
+      userId,
+      email,
+      role: assignedRole,
+      tenantId: serverTenantId,
+      name: name || "Playground Operator"
+    };
+
+    const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '1h' });
+
+    res.json({
+      success: true,
+      token,
+      payload
+    });
   }
-
-  const payload = {
-    userId: `usr-${crypto.randomBytes(4).toString('hex')}`,
-    email,
-    role,
-    tenantId: tenantId || "tenant-default-01",
-    name: name || "Playground Operator"
-  };
-
-  const token = jwt.sign(payload, getJwtSecret(), { expiresIn: '1h' });
-
-  res.json({
-    success: true,
-    token,
-    payload
-  });
-});
+);
 
 // 7. GET /api/v1/audit/logs - Retrieve structured audit logs for the dashboard
 rewardsCertRouter.get('/v1/audit/logs', authenticateToken, async (req: Request, res: Response) => {

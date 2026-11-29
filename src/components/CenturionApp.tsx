@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { MemoryRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
+import { MemoryRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Database, 
@@ -49,6 +49,8 @@ import { CAF_AGENT_ID } from './mockData';
 import CreditProducts from './CreditProducts';
 import TrustManagement from './TrustManagement';
 import RunbookExecutor from './RunbookExecutor';
+import { VaultIndexProvider, useVaultIndex } from '../contexts/VaultIndexContext';
+import { searchVaultIndex, VAULT_CATEGORY_META, VaultAssetCategory } from '../utils/vaultSearchIndex';
 
 const CenturionAppContent: React.FC<{
   user: UserState;
@@ -56,10 +58,58 @@ const CenturionAppContent: React.FC<{
 }> = ({ user, setUser }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { searchIndex } = useVaultIndex();
+
+  const [headerQuery, setHeaderQuery] = useState('');
+  const [headerCategory, setHeaderCategory] = useState<VaultAssetCategory>('ALL');
+  const [isLookupOpen, setIsLookupOpen] = useState(false);
+  const [activeHitIndex, setActiveHitIndex] = useState(0);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const headerSearchResults = useMemo(() => {
+    return searchVaultIndex(searchIndex, {
+      query: headerQuery,
+      category: headerCategory,
+      sortBy: 'relevance',
+      limit: 10,
+    });
+  }, [searchIndex, headerQuery, headerCategory]);
+
+  // Global Cmd/Ctrl+K shortcut & click-outside dismiss
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setIsLookupOpen(true);
+      } else if (e.key === 'Escape' && isLookupOpen) {
+        setIsLookupOpen(false);
+        searchInputRef.current?.blur();
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsLookupOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleGlobalKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isLookupOpen]);
+
+  useEffect(() => {
+    setActiveHitIndex(0);
+  }, [headerQuery, headerCategory]);
 
   // Close mobile sidebar automatically on navigation
   React.useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsLookupOpen(false);
   }, [location.pathname]);
 
   // Touch gesture state for swipe-to-close (left swipe gesture on the menu)
@@ -196,13 +246,128 @@ const CenturionAppContent: React.FC<{
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-            <div className="relative hidden sm:block">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-              <input 
-                type="text" 
-                placeholder="Filter forensic ledger by hash or ID..." 
-                className="pl-10 pr-4 py-2.5 bg-slate-100/50 border border-slate-200/50 rounded-xl text-sm w-80 focus:ring-2 focus:ring-amber-500 transition-all outline-none font-bold"
+            <div ref={searchContainerRef} className="relative hidden sm:block">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={16} />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={headerQuery}
+                onFocus={() => setIsLookupOpen(true)}
+                onChange={(e) => {
+                  setHeaderQuery(e.target.value);
+                  setIsLookupOpen(true);
+                }}
+                onKeyDown={(e) => {
+                  const hits = headerSearchResults.hits;
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setIsLookupOpen(true);
+                    setActiveHitIndex((prev) => (hits.length > 0 ? (prev + 1) % hits.length : 0));
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setActiveHitIndex((prev) => (hits.length > 0 ? (prev - 1 + hits.length) % hits.length : 0));
+                  } else if (e.key === 'Enter' && isLookupOpen && hits[activeHitIndex]) {
+                    e.preventDefault();
+                    navigate(hits[activeHitIndex].item.route);
+                    setIsLookupOpen(false);
+                  } else if (e.key === 'Escape') {
+                    setIsLookupOpen(false);
+                    searchInputRef.current?.blur();
+                  }
+                }}
+                placeholder="Search vault assets, IDs, CUSIP, GIAI, or hashes..."
+                aria-label="Global CenturionApp vault search"
+                className="pl-10 pr-16 py-2.5 bg-slate-100/70 border border-slate-200 rounded-xl text-sm w-80 lg:w-96 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all outline-none font-semibold text-slate-900 placeholder:text-slate-400"
               />
+              {headerQuery ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHeaderQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              ) : (
+                <kbd className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-slate-400 pointer-events-none">
+                  ⌘K
+                </kbd>
+              )}
+
+              {isLookupOpen && (
+                <div className="absolute left-0 mt-2 w-[34rem] max-w-[90vw] bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-hidden">
+                  <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                      Vault Quick Lookup
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                      {headerSearchResults.hits.length} of {headerSearchResults.totalIndexedCount} indexed · {headerSearchResults.durationMs} ms
+                    </span>
+                  </div>
+
+                  <div className="px-3 py-2 border-b border-slate-100 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    {(['ALL', 'DEBT_NOTES', 'COLLATERAL_LOANS', 'CARDS_RESERVES', 'TRUST_HOLDINGS', 'PHYSICAL_VAULT', 'TOKENS_POSITIONS', 'AUDIT_LEDGER'] as VaultAssetCategory[]).map((cat) => {
+                      const count = headerSearchResults.categoryCounts[cat] ?? 0;
+                      if (cat !== 'ALL' && count === 0 && headerCategory !== cat) return null;
+                      const selected = headerCategory === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setHeaderCategory(cat)}
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                            selected
+                              ? 'bg-slate-900 text-white'
+                              : 'text-slate-600 hover:bg-slate-100'
+                          }`}
+                        >
+                          {VAULT_CATEGORY_META[cat].shortLabel} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                    {headerSearchResults.hits.length === 0 ? (
+                      <div className="px-4 py-8 text-center text-xs text-slate-500">
+                        No vault entries match "{headerQuery}".
+                      </div>
+                    ) : (
+                      headerSearchResults.hits.map(({ item }, idx) => {
+                        const isFocused = idx === activeHitIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onMouseEnter={() => setActiveHitIndex(idx)}
+                            onClick={() => {
+                              navigate(item.route);
+                              setIsLookupOpen(false);
+                            }}
+                            className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                              isFocused ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                            }`}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold text-slate-900 truncate">{item.title}</p>
+                              <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                                {item.categoryLabel} · <span className="font-mono">{item.identifier}</span>
+                              </p>
+                            </div>
+                            <div className="text-right shrink-0">
+                              <p className="text-xs font-mono font-bold text-slate-900 tabular-nums">{item.displayValue}</p>
+                              <p className="text-[10px] font-bold text-slate-400 uppercase">{item.status}</p>
+                            </div>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -266,7 +431,9 @@ const CenturionApp: React.FC = () => {
 
   return (
     <MemoryRouter>
-      <CenturionAppContent user={user} setUser={setUser} />
+      <VaultIndexProvider>
+        <CenturionAppContent user={user} setUser={setUser} />
+      </VaultIndexProvider>
     </MemoryRouter>
   );
 };

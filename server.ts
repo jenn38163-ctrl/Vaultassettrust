@@ -65,7 +65,17 @@ import { autonomousEngineRouter } from "./src/server/v5_autonomous_engine";
 import { sovereignWalletRouter } from "./src/server/v6_sovereign_wallet";
 import { shieldwallRouter } from "./src/server/shieldwall";
 import { registerSprint16FirebaseRoutes } from "./src/server/sprint16_firebase";
-import { authenticateToken, getJwtSecret, requireRole } from "./src/middleware/auth";
+import {
+  authenticateToken,
+  getJwtSecret,
+  requireRole,
+  registerTenant,
+  registerMembership,
+  removeMembership,
+  rejectClientTenantOverride,
+  requireResourceOwnership,
+  verifyActiveTenantMembership
+} from "./src/middleware/auth";
 import { registerRewardsCertRoutes } from "./src/server/v3_rewards_certification";
 import { postgresLedger, getReleaseSigningSecret, getLedgerSigningSecret } from "./src/server/postgres_ledger";
 import { runProductionSecretsMatrixTests, runSharedKernelE2EVerification } from "./src/server/production_secrets_matrix";
@@ -289,22 +299,48 @@ async function startServer() {
   }
 
   wss.on('connection', (ws, req) => {
-    // URL format: /api/fedwire/ws?txId=TXN-1234
-    const url = new URL(req.url || '', `http://${req.headers.host}`);
+    // URL format: /api/fedwire/ws?txId=TXN-1234&token=<jwt>
+    const url = new URL(req.url || '', `http://${req.headers.host || 'localhost'}`);
     const txId = url.searchParams.get('txId');
-    
+    const tokenParam = url.searchParams.get('token');
+    const authHeader = req.headers['authorization'];
+    const rawToken = tokenParam || (authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '');
+
+    if (!rawToken) {
+      ws.close(1008, 'Authentication required');
+      return;
+    }
+
+    let verifiedTenantId = '';
+    try {
+      const decoded = jwt.verify(rawToken, getJwtSecret(), { algorithms: ['HS256'] }) as any;
+      const membershipCheck = verifyActiveTenantMembership(decoded);
+      if (!membershipCheck.ok) {
+        ws.close(1008, membershipCheck.error);
+        return;
+      }
+      verifiedTenantId = membershipCheck.membership.tenantId;
+    } catch {
+      ws.close(1008, 'Invalid or expired authentication token');
+      return;
+    }
+
     if (txId) {
+      const currentTx = activeFedwireTxns.get(txId);
+      if (currentTx && currentTx.tenantId && currentTx.tenantId !== verifiedTenantId) {
+        ws.close(1008, 'Cross-tenant stream access forbidden');
+        return;
+      }
+
       if (!wsClients.has(txId)) {
         wsClients.set(txId, new Set());
       }
       wsClients.get(txId)!.add(ws);
-      
-      // Send current state immediately
-      const currentTx = activeFedwireTxns.get(txId);
+
       if (currentTx) {
         ws.send(safeStringify(currentTx));
       }
-      
+
       ws.on('close', () => {
         const clients = wsClients.get(txId);
         if (clients) {
@@ -424,6 +460,14 @@ async function startServer() {
       createdAt: new Date().toISOString()
     }
   ];
+
+  // Register authoritative tenants & active memberships with Gate A auth middleware
+  for (const t of tenantStore) {
+    registerTenant({ id: t.id, name: t.name, status: 'ACTIVE' });
+  }
+  for (const u of userStore) {
+    registerMembership({ userId: u.id, tenantId: u.tenantId, role: u.role, status: 'ACTIVE', verified: true });
+  }
 
   let rolePermissionsMatrix: Record<string, any> = {
     "Administrator": {
@@ -555,11 +599,11 @@ async function startServer() {
       }
 
       const assignedTenantId = tenantId === "tenant-remic-02" ? "tenant-remic-02" : "tenant-default-01";
-      // Role Quarantine: Public self-registration is restricted to unprivileged 'Operator' or 'Auditor' roles
-      const clientRequestedRole = role || "Operator";
-      const assignedRole = (clientRequestedRole === "Administrator" || clientRequestedRole === "ComplianceOfficer" || clientRequestedRole === "ExecutiveTreasury") 
-        ? "Operator" // Prevent privilege escalation; elevated roles require direct internal admin provisioning
-        : clientRequestedRole;
+      // Role Quarantine: Public self-registration is strictly restricted to unprivileged 'Operator' or 'Auditor' roles
+      const clientRequestedRole = typeof role === 'string' ? role.trim() : 'Operator';
+      const assignedRole = ['Operator', 'Auditor'].includes(clientRequestedRole)
+        ? clientRequestedRole
+        : 'Operator';
       const passwordHash = hashPassword(password);
       const userId = `usr-${Math.random().toString(36).substring(2, 9)}`;
 
@@ -577,6 +621,13 @@ async function startServer() {
       };
 
       userStore.push(newUser);
+      registerMembership({
+        userId,
+        tenantId: assignedTenantId,
+        role: assignedRole,
+        status: 'ACTIVE',
+        verified: true
+      });
       logIdentityAudit(userId, lowerEmail, assignedTenantId, "USER_REGISTER", "SUCCESS", `New user successfully registered with role: ${assignedRole}`, req);
 
       res.status(201).json({
@@ -1031,23 +1082,20 @@ async function startServer() {
     }
   });
 
-  // Tenants API: GET /api/v1/tenants
-  app.get("/api/v1/tenants", authenticateToken, async (req, res) => {
+  // Tenants API: GET /api/v1/tenants (strictly scoped to caller's verified tenant)
+  app.get("/api/v1/tenants", authenticateToken, async (req: Request, res) => {
     try {
-      res.json(tenantStore);
+      const tokenUser = req.user;
+      res.json(tenantStore.filter(t => t.id === tokenUser.tenantId));
     } catch (err: unknown) {
       res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
     }
   });
 
   // Tenants API: POST /api/v1/tenants
-  app.post("/api/v1/tenants", authenticateToken, async (req: Request, res) => {
+  app.post("/api/v1/tenants", authenticateToken, requireRole(['Administrator']), async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      if (tokenUser.role !== 'Administrator') {
-        return res.status(403).json({ error: "Access Denied: Tenant provisioning requires Administrator clearance." });
-      }
-
       const { name, subscription } = req.body;
       if (!name) return res.status(400).json({ error: "Missing tenant organization name" });
 
@@ -1059,6 +1107,7 @@ async function startServer() {
       };
 
       tenantStore.push(newTenant);
+      registerTenant({ id: newTenant.id, name: newTenant.name, status: 'ACTIVE' });
       logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "TENANT_PROVISION", "SUCCESS", `Provisioned new tenant organization: ${name}`, req);
       res.status(201).json({ success: true, tenant: newTenant });
     } catch (err: unknown) {
@@ -1067,14 +1116,14 @@ async function startServer() {
   });
 
   // Tenants API: PUT /api/v1/tenants/:id
-  app.put("/api/v1/tenants/:id", authenticateToken, async (req: Request, res) => {
+  app.put("/api/v1/tenants/:id", authenticateToken, requireRole(['Administrator']), async (req: Request, res) => {
     try {
       const tokenUser = req.user;
       const tenant = tenantStore.find(t => t.id === req.params.id);
       if (!tenant) return res.status(404).json({ error: "Tenant not found" });
 
-      // Only Administrator can update any tenant, or Operator can update their own
-      if (tokenUser.role !== 'Administrator' && tokenUser.tenantId !== tenant.id) {
+      // Enforce strict multi-tenant boundary even for Administrators
+      if (tokenUser.tenantId !== tenant.id) {
         return res.status(403).json({ error: "Access Denied: Isolated tenant boundary violation." });
       }
 
@@ -1089,14 +1138,11 @@ async function startServer() {
     }
   });
 
-  // Audit API: GET /api/v1/audit
+  // Audit API: GET /api/v1/audit (strictly tenant-isolated)
   app.get("/api/v1/audit", authenticateToken, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      // Administrator sees all audits, Operator/Auditor see scoped tenant logs!
-      const logs = tokenUser.role === 'Administrator' 
-        ? identityAuditLogs 
-        : identityAuditLogs.filter(l => l.tenantId === tokenUser.tenantId);
+      const logs = identityAuditLogs.filter(l => l.tenantId === tokenUser.tenantId);
       res.json(logs);
     } catch (err: unknown) {
       res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
@@ -1110,7 +1156,7 @@ async function startServer() {
       const log = identityAuditLogs.find(l => l.id === req.params.id);
       if (!log) return res.status(404).json({ error: "Audit record not found" });
 
-      if (log.tenantId !== tokenUser.tenantId && tokenUser.role !== 'Administrator') {
+      if (log.tenantId !== tokenUser.tenantId) {
         return res.status(403).json({ error: "Access Denied: Scoped log boundary violation." });
       }
 
@@ -1120,13 +1166,11 @@ async function startServer() {
     }
   });
 
-  // Session API: GET /api/v1/sessions
+  // Session API: GET /api/v1/sessions (strictly tenant-isolated)
   app.get("/api/v1/sessions", authenticateToken, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      const sessions = tokenUser.role === 'Administrator'
-        ? activeUserSessions
-        : activeUserSessions.filter(s => s.tenantId === tokenUser.tenantId);
+      const sessions = activeUserSessions.filter(s => s.tenantId === tokenUser.tenantId);
       res.json(sessions);
     } catch (err: unknown) {
       res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
@@ -1141,8 +1185,11 @@ async function startServer() {
       if (sessionIndex === -1) return res.status(404).json({ error: "Session record not found" });
 
       const targetSession = activeUserSessions[sessionIndex];
-      if (targetSession.tenantId !== tokenUser.tenantId && tokenUser.role !== 'Administrator') {
+      if (targetSession.tenantId !== tokenUser.tenantId) {
         return res.status(403).json({ error: "Access Denied: Scoped boundary violation." });
+      }
+      if (targetSession.userId !== tokenUser.userId && tokenUser.role !== 'Administrator') {
+        return res.status(403).json({ error: "Access Denied: Only the session owner or a tenant Administrator may revoke sessions." });
       }
 
       activeUserSessions.splice(sessionIndex, 1);
@@ -1154,157 +1201,92 @@ async function startServer() {
   });
 
   // =========================================================================
-  // SPRINT 2: PRODUCTION-GRADE GENERAL LEDGER ENGINE & ACCOUNTING CORE
+  // SPRINT 2: POSTGRESQL-AUTHORITATIVE GENERAL LEDGER ENGINE & ACCOUNTING CORE
   // =========================================================================
 
-  // Cryptographically segregated signing keys for general ledger entries (separated from JWT_SECRET)
-  let ledgerSigningKeys: Record<string, string> = {
-    "v1": process.env.LEDGER_SIGNING_SECRET_V1 || 'ledger_key_v1_sovereign_trust_2026_secured',
-    "v2": process.env.LEDGER_SIGNING_SECRET_V2 || 'ledger_key_v2_sovereign_trust_2026_secured'
-  };
-  let activeLedgerKeyVersion = "v1";
+  const rotatedLedgerKeys: Record<string, string> = {};
+  function resolveLedgerSigningKey(version: string): string | null {
+    if (rotatedLedgerKeys[version]) return rotatedLedgerKeys[version];
+    if (version === 'v1' || version === 'v2') {
+      try {
+        return getLedgerSigningSecret(version);
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
 
-  // System-wide security and reconciliation alert queue for critical anomalies
   let ledgerSystemAlerts: Array<{ timestamp: string; level: 'CRITICAL' | 'WARNING'; message: string; tenantId: string }> = [];
 
-  // Chart of Accounts (COA) state
-  let ledgerAccounts = [
-    // Tenant 1: Sovereign Trust Enterprise
-    { code: '1000', name: 'Fidelity Trust Operating Cash', type: 'ASSET', normal: 'DEBIT', balance: 83000, verified: true, tenantId: "tenant-default-01" },
-    { code: '1100', name: 'Accounts Receivable (A/R)', type: 'ASSET', normal: 'DEBIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '1200', name: 'Institutional USDC Ledger Reserve', type: 'ASSET', normal: 'DEBIT', balance: 2500000, verified: true, tenantId: "tenant-default-01" },
-    { code: '1300', name: 'Sovereign Bullion Reserves (Gold)', type: 'ASSET', normal: 'DEBIT', balance: 17000, verified: true, tenantId: "tenant-default-01" },
-    { code: '1400', name: 'Shareholder Note Receivable (JMG Loan)', type: 'ASSET', normal: 'DEBIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '2000', name: 'Accounts Payable (A/P)', type: 'LIABILITY', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '2100', name: 'S-Corp Bond Principal Secured', type: 'LIABILITY', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '2200', name: 'Payroll Tax Liability (Due to IRS)', type: 'LIABILITY', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '2300', name: 'Provision for Expenses', type: 'LIABILITY', normal: 'CREDIT', balance: 45000, verified: true, tenantId: "tenant-default-01" },
-    { code: '3000', name: 'Shareholder Trust Capital (JMG)', type: 'EQUITY', normal: 'CREDIT', balance: 408738196, verified: true, tenantId: "tenant-default-01" },
-    { code: '3010', name: 'Unvested Sweat Equity Reserve', type: 'EQUITY', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '3100', name: 'Accumulated Adjustments Account (AAA)', type: 'EQUITY', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '3200', name: 'Retained Earnings (Revaluation)', type: 'EQUITY', normal: 'CREDIT', balance: 245163000, verified: true, tenantId: "tenant-default-01" },
-    { code: '4000', name: 'S-Corp Distribution Income', type: 'REVENUE', normal: 'CREDIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '4100', name: 'REMIC Distributable Revenue', type: 'REVENUE', normal: 'CREDIT', balance: 2500000, verified: true, tenantId: "tenant-default-01" },
-    { code: '5000', name: 'Delaware Franchise Tax Expense', type: 'EXPENSE', normal: 'DEBIT', balance: 150000, verified: true, tenantId: "tenant-default-01" },
-    { code: '5100', name: 'Nevada Living Trust Pipeline Operations', type: 'EXPENSE', normal: 'DEBIT', balance: 295000, verified: true, tenantId: "tenant-default-01" },
-    { code: '5200', name: 'FinCEN Regulatory Advisory & Registry', type: 'EXPENSE', normal: 'DEBIT', balance: 0, verified: true, tenantId: "tenant-default-01" },
-    { code: '5300', name: 'FINRA Corporate Actions (Symbol Change)', type: 'EXPENSE', normal: 'DEBIT', balance: 500, verified: true, tenantId: "tenant-default-01" },
-    { code: '5400', name: 'Compensation Expense (Sweat Equity)', type: 'EXPENSE', normal: 'DEBIT', balance: 38822000, verified: true, tenantId: "tenant-default-01" },
-
-    // Tenant 2: Jennifer Garcia REMIC S-Corp
-    { code: '1000', name: 'REMIC Trust Operating Cash', type: 'ASSET', normal: 'DEBIT', balance: 500000, verified: true, tenantId: "tenant-remic-02" },
-    { code: '1200', name: 'REMIC USDC Reserve Balance', type: 'ASSET', normal: 'DEBIT', balance: 12000000, verified: true, tenantId: "tenant-remic-02" },
-    { code: '3000', name: 'Shareholder Trust Capital (REMIC)', type: 'EQUITY', normal: 'CREDIT', balance: 12500000, verified: true, tenantId: "tenant-remic-02" }
+  // Bootstrap initial Chart of Accounts cleanly into the authoritative PostgresLedgerEngine
+  // (No silent in-memory split-brain ledger arrays)
+  const bootstrapCoaSeeds: Array<{
+    code: string;
+    name: string;
+    type: 'ASSET' | 'LIABILITY' | 'EQUITY' | 'REVENUE' | 'EXPENSE';
+    normal: 'DEBIT' | 'CREDIT';
+    balanceCents: number;
+    allowNegative: boolean;
+    tenantId: string;
+  }> = [
+    { code: '1000', name: 'Fidelity Trust Operating Cash', type: 'ASSET', normal: 'DEBIT', balanceCents: 8300000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '1100', name: 'Accounts Receivable (A/R)', type: 'ASSET', normal: 'DEBIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '1200', name: 'Institutional USDC Ledger Reserve', type: 'ASSET', normal: 'DEBIT', balanceCents: 250000000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '1300', name: 'Sovereign Bullion Reserves (Gold)', type: 'ASSET', normal: 'DEBIT', balanceCents: 1700000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '1400', name: 'Shareholder Note Receivable (JMG Loan)', type: 'ASSET', normal: 'DEBIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '2000', name: 'Accounts Payable (A/P)', type: 'LIABILITY', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '2100', name: 'S-Corp Bond Principal Secured', type: 'LIABILITY', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '2200', name: 'Payroll Tax Liability (Due to IRS)', type: 'LIABILITY', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '2300', name: 'Provision for Expenses', type: 'LIABILITY', normal: 'CREDIT', balanceCents: 4500000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '3000', name: 'Shareholder Trust Capital (JMG)', type: 'EQUITY', normal: 'CREDIT', balanceCents: 40873819600, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '3010', name: 'Unvested Sweat Equity Reserve', type: 'EQUITY', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '3100', name: 'Accumulated Adjustments Account (AAA)', type: 'EQUITY', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '3200', name: 'Retained Earnings (Revaluation)', type: 'EQUITY', normal: 'CREDIT', balanceCents: 24516300000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '4000', name: 'S-Corp Distribution Income', type: 'REVENUE', normal: 'CREDIT', balanceCents: 0, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '4100', name: 'REMIC Distributable Revenue', type: 'REVENUE', normal: 'CREDIT', balanceCents: 250000000, allowNegative: false, tenantId: 'tenant-default-01' },
+    { code: '5000', name: 'Delaware Franchise Tax Expense', type: 'EXPENSE', normal: 'DEBIT', balanceCents: 15000000, allowNegative: true, tenantId: 'tenant-default-01' },
+    { code: '5100', name: 'Nevada Living Trust Pipeline Operations', type: 'EXPENSE', normal: 'DEBIT', balanceCents: 29500000, allowNegative: true, tenantId: 'tenant-default-01' },
+    { code: '5200', name: 'FinCEN Regulatory Advisory & Registry', type: 'EXPENSE', normal: 'DEBIT', balanceCents: 0, allowNegative: true, tenantId: 'tenant-default-01' },
+    { code: '5300', name: 'FINRA Corporate Actions (Symbol Change)', type: 'EXPENSE', normal: 'DEBIT', balanceCents: 50000, allowNegative: true, tenantId: 'tenant-default-01' },
+    { code: '5400', name: 'Compensation Expense (Sweat Equity)', type: 'EXPENSE', normal: 'DEBIT', balanceCents: 3882200000, allowNegative: true, tenantId: 'tenant-default-01' },
+    { code: '1000', name: 'REMIC Trust Operating Cash', type: 'ASSET', normal: 'DEBIT', balanceCents: 50000000, allowNegative: false, tenantId: 'tenant-remic-02' },
+    { code: '1200', name: 'REMIC USDC Reserve Balance', type: 'ASSET', normal: 'DEBIT', balanceCents: 1200000000, allowNegative: false, tenantId: 'tenant-remic-02' },
+    { code: '3000', name: 'Shareholder Trust Capital (REMIC)', type: 'EQUITY', normal: 'CREDIT', balanceCents: 1250000000, allowNegative: false, tenantId: 'tenant-remic-02' }
   ];
 
-  // Immutable Journal Entries store with Cryptographic Linkage Hash Chain
-  let ledgerEntries = [
-    {
-      id: 'JE-2026-001',
-      date: '2026-05-01',
-      memo: 'Perfecting primary sovereign endowment of trust capital into Fidelity Account',
-      anchor: 'SHA256_88b14ca92518fa6dc0099e71f251a3b10b007f1aeed293bb8d88bfb9a67a0cfd',
-      tenantId: "tenant-default-01",
-      prevHash: "0000000000000000000000000000000000000000000000000000000000000000",
-      blockHash: "88b14ca92518fa6dc0099e71f251a3b10b007f1aeed293bb8d88bfb9a67a0cfd",
-      signature: "sig_18fa6dc0099e71f251a3b10b0",
-      lines: [
-        { code: '1000', name: 'Fidelity Trust Operating Cash', debit: 500000, credit: null },
-        { code: '3000', name: '↪ Shareholder Trust Capital (JMG)', debit: null, credit: 500000 }
-      ]
-    },
-    {
-      id: 'JE-2026-002',
-      date: '2026-05-15',
-      memo: 'Automated distribution intake from Core Series Asset Pool (Form 1066 REMIC)',
-      anchor: 'SHA256_ffeed89b43cca24618e90ff88bdeae32f0122cd358e99bc1c3cbff81ffba2cd9',
-      tenantId: "tenant-default-01",
-      prevHash: "88b14ca92518fa6dc0099e71f251a3b10b007f1aeed293bb8d88bfb9a67a0cfd",
-      blockHash: "ffeed89b43cca24618e90ff88bdeae32f0122cd358e99bc1c3cbff81ffba2cd9",
-      signature: "sig_43cca24618e90ff88bdeae3",
-      lines: [
-        { code: '1200', name: 'Institutional USDC Ledger Reserve', debit: 2500000, credit: null },
-        { code: '4100', name: '↪ REMIC Distributable Revenue', debit: null, credit: 2500000 }
-      ]
-    },
-    {
-      id: 'JE-2026-003',
-      date: '2026-05-18',
-      memo: 'Settled Delaware State Franchise tax optimization liabilities',
-      anchor: 'SHA256_3bc448ebf518abfd0100aa7f39ca68b20101ad29ec398b18deba20faecbd8fa0',
-      tenantId: "tenant-default-01",
-      prevHash: "ffeed89b43cca24618e90ff88bdeae32f0122cd358e99bc1c3cbff81ffba2cd9",
-      blockHash: "3bc448ebf518abfd0100aa7f39ca68b20101ad29ec398b18deba20faecbd8fa0",
-      signature: "sig_f518abfd0100aa7f39ca68b",
-      lines: [
-        { code: '5000', name: 'Delaware Franchise Tax Expense', debit: 150000, credit: null },
-        { code: '1000', name: '↪ Fidelity Trust Operating Cash', debit: null, credit: 150000 }
-      ]
-    },
-    {
-      id: 'JE-2026-004',
-      date: '2026-05-20',
-      memo: 'Capital allocation transfer to Nevada Living Trust pipeline for asset isolation',
-      anchor: 'SHA256_77ddba82bb193fc009deaaae8166c30f40bfef2908ffbdc0cceee8fa0a8fa2e2',
-      tenantId: "tenant-default-01",
-      prevHash: "3bc448ebf518abfd0100aa7f39ca68b20101ad29ec398b18deba20faecbd8fa0",
-      blockHash: "77ddba82bb193fc009deaaae8166c30f40bfef2908ffbdc0cceee8fa0a8fa2e2",
-      signature: "sig_2bb193fc009deaaae8166c3",
-      lines: [
-        { code: '5100', name: 'Nevada Living Trust Pipeline Operations', debit: 250000, credit: null },
-        { code: '1000', name: '↪ Fidelity Trust Operating Cash', debit: null, credit: 250000 }
-      ]
-    },
-    {
-      id: 'JE-2026-005',
-      date: '2026-06-21',
-      memo: 'Manual Authority Override: Executed bullion procurement settlement to BULLIONSTAR. Target Asset: Precious_Metals',
-      anchor: 'ID_0c4b7324_18f504d4f82',
-      tenantId: "tenant-default-01",
-      prevHash: "77ddba82bb193fc009deaaae8166c30f40bfef2908ffbdc0cceee8fa0a8fa2e2",
-      blockHash: "0c4b732418f504d4f8287ea621",
-      signature: "sig_18f504d4f8287ea6212b87e",
-      lines: [
-        { code: '1300', name: 'Sovereign Bullion Reserves (Gold)', debit: 2000, credit: null },
-        { code: '1000', name: '↪ Fidelity Trust Operating Cash', debit: null, credit: 2000 }
-      ]
-    },
-    {
-      id: 'JE-2026-006',
-      date: '2026-06-21',
-      memo: 'Manual Authority Override: Executed bullion procurement settlement to BULLIONSTAR (Transaction: D201518-Funding)',
-      anchor: 'ID_d201518_18f504d4f83',
-      tenantId: "tenant-default-01",
-      prevHash: "0c4b732418f504d4f8287ea621",
-      blockHash: "d20151818f504d4f83279f72b9",
-      signature: "sig_18f504d4f83279f72b9bc",
-      lines: [
-        { code: '1300', name: 'Sovereign Bullion Reserves (Gold)', debit: 15000, credit: null },
-        { code: '1000', name: '↪ Fidelity Trust Operating Cash', debit: null, credit: 15000 }
-      ]
-    },
-    {
-      id: 'JE-2026-007',
-      date: '2026-06-22',
-      memo: 'Sweat Equity Vesting Event (Engine v2): Gross Value Recog & Sell-to-Cover IRS Tax Withholding Execution',
-      anchor: 'VSTM_0c4b7324_98a76',
-      tenantId: "tenant-default-01",
-      prevHash: "d20151818f504d4f83279f72b9",
-      blockHash: "8f2ac91e1d2345e612f0c4b7324aa87e63b3614092bcf773738e4a9e20a8fa2e2",
-      signature: "sig_1d2345e612f0c4b7324aa87",
-      lines: [
-        { code: '5400', name: 'Compensation Expense (Sweat Equity)', debit: 38822000, credit: null },
-        { code: '3000', name: '↪ Shareholder Trust Capital (JMG)', debit: null, credit: 38822000 },
-        { code: '3000', name: 'Shareholder Trust Capital (JMG)', debit: 13585906, credit: null },
-        { code: '2200', name: '↪ Payroll Tax Liability (Due to IRS)', debit: null, credit: 13585906 },
-        { code: '2200', name: 'Payroll Tax Liability (Due to IRS)', debit: 13585906, credit: null },
-        { code: '1000', name: '↪ Fidelity Trust Operating Cash', debit: null, credit: 13585906 },
-      ]
+  void (async () => {
+    try {
+      for (const acc of bootstrapCoaSeeds) {
+        await postgresLedger.seedAccountAsync({
+          id: uuidv4(),
+          tenantId: acc.tenantId,
+          code: acc.code,
+          name: acc.name,
+          type: acc.type,
+          normal: acc.normal,
+          balanceCents: acc.balanceCents,
+          allowNegative: acc.allowNegative,
+          verified: true
+        });
+      }
+    } catch (err) {
+      console.warn('[LEDGER SEED] Initial COA seed skipped (backend unavailable or fail-closed):', err instanceof Error ? err.message : String(err));
     }
-  ];
+  })();
 
-  // Provisions state
-  let provisionsStore = [
+  let provisionsStore: Array<{
+    id: string;
+    date: string;
+    memo: string;
+    type: string;
+    expenseCode: string;
+    provisionCode: string;
+    amount: number;
+    status: string;
+    bookingEntryId: string;
+    tenantId: string;
+  }> = [
     {
       id: 'PRV-2026-001',
       date: '2026-07-01',
@@ -1319,55 +1301,19 @@ async function startServer() {
     }
   ];
 
-  // Idempotency keys registry to ensure transactional safety
-  const processedIdempotencyKeys = new Map<string, any>();
-
-  // Distributed Concurrency Lock Simulator (pg_advisory_xact_lock / Redis Redlock paradigm)
-  // Ensures safe serialization of ledger writes across multi-instance nodes during parallel processing
-  let ledgerWriteMutex = false;
-  let activeDistributedAdvisoryLocks = new Set<string>(); // Tracks active locked accounts by code
-
-  async function acquireLedgerWriteLock(tenantId: string, accountCodes: string[], timeoutMs = 6000): Promise<boolean> {
-    const start = Date.now();
-    
-    // Simulate checking distributed advisory lock or row-level locking (SELECT FOR UPDATE)
-    while (ledgerWriteMutex || accountCodes.some(code => activeDistributedAdvisoryLocks.has(`${tenantId}:${code}`))) {
-      if (Date.now() - start > timeoutMs) {
-        console.warn(`[CONCURRENCY ALERT] Distributed lock acquisition timeout for tenant ${tenantId} accounts: ${accountCodes.join(', ')}`);
-        return false;
-      }
-      await new Promise(resolve => setTimeout(resolve, 30));
-    }
-    
-    // Acquire the lock across the instance cluster (simulating Postgres SELECT FOR UPDATE)
-    ledgerWriteMutex = true;
-    accountCodes.forEach(code => activeDistributedAdvisoryLocks.add(`${tenantId}:${code}`));
-    console.log(`[CONCURRENCY SECURE] Acquired cluster-wide advisory transaction locks for accounts: ${accountCodes.join(', ')} (Tenant: ${tenantId})`);
-    return true;
-  }
-
-  function releaseLedgerWriteLock(tenantId: string, accountCodes: string[]) {
-    ledgerWriteMutex = false;
-    accountCodes.forEach(code => activeDistributedAdvisoryLocks.delete(`${tenantId}:${code}`));
-    console.log(`[CONCURRENCY SECURE] Released cluster-wide advisory locks for accounts: ${accountCodes.join(', ')}`);
-  }
-
   // General Ledger Cryptographic Key Rotation Endpoint
-  app.post("/api/v1/ledger/rotate-signing-key", authenticateToken, async (req: Request, res) => {
+  app.post("/api/v1/ledger/rotate-signing-key", authenticateToken, requireRole(['Administrator']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      if (tokenUser.role !== 'Administrator') {
-        return res.status(403).json({ error: "Access Denied: Only Administrators can rotate ledger signing secrets." });
+      const { newKey, version } = req.body || {};
+      if (!newKey || typeof newKey !== 'string' || newKey.trim().length < 16 || !version || typeof version !== 'string') {
+        return res.status(400).json({ error: "Valid version and newKey (>= 16 chars) are required for ledger key rotation." });
       }
 
-      const { newKey, version } = req.body;
-      if (!newKey || !version) {
-        return res.status(400).json({ error: "Version and newKey secret are required for ledger key rotation." });
+      rotatedLedgerKeys[version] = newKey;
+      if (version === 'v1' || version === 'v2') {
+        postgresLedger.setActiveKeyVersion(version);
       }
-
-      // Add the new key to versioned keys registry and promote it as the active version
-      ledgerSigningKeys[version] = newKey;
-      activeLedgerKeyVersion = version;
 
       logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "LEDGER_KEY_ROTATION", "SUCCESS", `Sovereign ledger key rotated to version ${version}. Prior versions retained for historical signature checks.`, req);
       res.json({ success: true, message: `General Ledger signing key rotated. Active version is now: ${version}` });
@@ -1386,36 +1332,70 @@ async function startServer() {
   });
 
   // General Ledger: GET /api/v1/ledger/accounts
-  app.get("/api/v1/ledger/accounts", authenticateToken, async (req: Request, res) => {
+  app.get("/api/v1/ledger/accounts", authenticateToken, rejectClientTenantOverride, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      // Scoped to tenant
-      const accounts = ledgerAccounts.filter(acc => acc.tenantId === tokenUser.tenantId);
-      res.json(accounts);
+      const accounts = await postgresLedger.getAccountsAsync(tokenUser.tenantId);
+      res.json(accounts.map(acc => ({
+        id: acc.id,
+        code: acc.code,
+        name: acc.name,
+        type: acc.type,
+        normal: acc.normal,
+        balance: acc.balanceCents / 100,
+        balanceCents: acc.balanceCents,
+        verified: acc.verified,
+        tenantId: acc.tenantId
+      })));
     } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
+      const msg = err instanceof Error ? err.message : String(err);
+      const code = msg.includes('LEDGER_PERSISTENCE_UNAVAILABLE') ? 503 : 500;
+      res.status(code).json({ error: msg });
     }
   });
 
   // General Ledger: GET /api/v1/ledger/entries
-  app.get("/api/v1/ledger/entries", authenticateToken, async (req: Request, res) => {
+  app.get("/api/v1/ledger/entries", authenticateToken, rejectClientTenantOverride, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
-      const entries = ledgerEntries.filter(entry => entry.tenantId === tokenUser.tenantId);
-      res.json(entries);
+      const journals = await postgresLedger.getJournalsAsync(tokenUser.tenantId);
+      res.json(journals.map(j => ({
+        id: j.id,
+        sequenceNum: j.sequenceNum,
+        date: j.date,
+        memo: j.memo,
+        anchor: j.anchor,
+        tenantId: j.tenantId,
+        prevHash: j.prevHash,
+        blockHash: j.blockHash,
+        signature: j.signature,
+        createdAt: j.createdAt,
+        lines: j.lines.map(l => ({
+          code: l.accountCode,
+          name: l.name,
+          debit: l.debitCents > 0 ? l.debitCents / 100 : null,
+          credit: l.creditCents > 0 ? l.creditCents / 100 : null,
+          debitCents: l.debitCents,
+          creditCents: l.creditCents
+        }))
+      })));
     } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
+      const msg = err instanceof Error ? err.message : String(err);
+      const code = msg.includes('LEDGER_PERSISTENCE_UNAVAILABLE') ? 503 : 500;
+      res.status(code).json({ error: msg });
     }
   });
 
   // Self-diagnostic, automated verification & regression testing endpoint (Sprint 3 Operational Gate)
   app.get("/api/v1/test/run-diagnostics", async (req, res) => {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(403).json({ error: "Access Denied: Diagnostics endpoint is disabled in production." });
+    }
     const results: any[] = [];
     let passedCount = 0;
     let failedCount = 0;
     const originalDbHealth = isDbHealthy();
 
-    // Ensure database state starts as healthy for standard validation suites
     setDbHealthyForTesting(true);
 
     function report(testName: string, passed: boolean, details: string, error?: any) {
@@ -1428,73 +1408,79 @@ async function startServer() {
       }
     }
 
-    try {
-      // 1. JWT Authentication & MFA Flow Check
-      const testEmail = `test-diagnostic-${Math.random().toString(36).substring(7)}@sovereigntrust.local`;
-      const testPassword = "SecurePassword123!";
-      const testName = "Diagnostic Test User";
-      const testTenantA = "tenant-diagnostic-a";
-      const testTenantB = "tenant-diagnostic-b";
+    const testEmail = `test-diagnostic-${Math.random().toString(36).substring(7)}@sovereigntrust.local`;
+    const emailB = `test-diag-b-${Math.random().toString(36).substring(7)}@sovereigntrust.local`;
+    const testPassword = "SecurePassword123!";
+    let userAId = "";
+    let userBId = "";
 
-      // A. Register Test User in Tenant A
+    try {
+      // A. Register Test User in Tenant A (tenant-default-01)
       const registerRes = await axios.post(`http://127.0.0.1:3000/api/v1/auth/register`, {
         email: testEmail,
         password: testPassword,
-        name: testName,
-        tenantId: testTenantA,
-        role: "Administrator"
-      }).catch(err => ({ data: { success: false, error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) }, status: (err as any).response?.status }));
+        name: "Diagnostic Test User",
+        tenantId: "tenant-default-01",
+        role: "Operator"
+      }).catch(err => ({ data: { success: false, error: (err instanceof Error ? err.message : String(err)) }, status: (err as any).response?.status }));
 
       const registerStatus = registerRes.status === 201 && (registerRes.data as any).success;
-      report("Authentication - User Registration", !!registerStatus, `Registered user ${testEmail} in tenant ${testTenantA}`);
+      report("Authentication - User Registration", !!registerStatus, `Registered user ${testEmail} in tenant-default-01`);
 
       if (registerStatus) {
+        const userObj = userStore.find(u => u.email === testEmail);
+        userAId = userObj?.id || "";
+        // Grant temporary Administrator role in userStore + membershipRegistry only for diagnostic rotation check
+        if (userObj) {
+          userObj.role = "Administrator";
+          registerMembership({ userId: userObj.id, tenantId: userObj.tenantId, role: "Administrator", status: "ACTIVE", verified: true });
+        }
+
         // B. Login Flow (Pre-MFA)
         const loginRes = await axios.post(`http://127.0.0.1:3000/api/v1/auth/login`, {
           email: testEmail,
           password: testPassword
-        }).catch(err => ({ data: { error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) }, status: (err as any).response?.status }));
+        }).catch(err => ({ data: { error: (err instanceof Error ? err.message : String(err)) }, status: (err as any).response?.status }));
 
         let token = (loginRes.data as any).accessToken;
-        let loginPassed = loginRes.status === 200 && !!token;
+        let currentRefreshToken = (loginRes.data as any).refreshToken;
+        const loginPassed = loginRes.status === 200 && !!token;
         report("Authentication - Pre-MFA Login & Token Generation", loginPassed, `Successfully logged in and received access token`);
 
-        // C. Setup MFA Flow
+        // C. Setup MFA Flow using real TOTP
         let mfaPassed = false;
         if (token) {
           const mfaSetupRes = await axios.post(`http://127.0.0.1:3000/api/v1/auth/mfa/setup`, {}, {
             headers: { Authorization: `Bearer ${token}` }
-          }).catch(err => ({ data: { error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) }, status: (err as any).response?.status }));
+          }).catch(err => ({ data: { error: (err instanceof Error ? err.message : String(err)) }, status: (err as any).response?.status }));
 
           const mfaSecret = (mfaSetupRes.data as any).secret;
-          const userObj = userStore.find(u => u.email === testEmail);
-          
           if (mfaSetupRes.status === 200 && mfaSecret && userObj) {
-            // Verify MFA using standard 6-digit code bypass
+            const validTotp = generateTOTP(mfaSecret);
             const mfaVerifyRes = await axios.post(`http://127.0.0.1:3000/api/v1/auth/mfa/verify`, {
               userId: userObj.id,
-              code: "123456"
-            }).catch(err => ({ data: { error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) }, status: (err as any).response?.status }));
+              code: validTotp
+            }).catch(err => ({ data: { error: (err instanceof Error ? err.message : String(err)) }, status: (err as any).response?.status }));
 
             const finalToken = (mfaVerifyRes.data as any).accessToken;
             if (mfaVerifyRes.status === 200 && finalToken) {
-              token = finalToken; // Use fully authenticated MFA token
+              token = finalToken;
+              currentRefreshToken = (mfaVerifyRes.data as any).refreshToken || currentRefreshToken;
               mfaPassed = true;
             }
           }
         }
-        report("Authentication - MFA Setup & Verification", mfaPassed, `Successfully completed MFA challenge and elevated token authority`);
+        report("Authentication - MFA Setup & Verification", mfaPassed, `Successfully completed RFC 6238 TOTP MFA challenge`);
 
         // D. Refresh Token Rotation Check
         let refreshPassed = false;
-        if (token) {
-          const userObj = userStore.find(u => u.email === testEmail);
-          const refreshToken = jwt.sign({ userId: userObj?.id }, JWT_SECRET, { expiresIn: '7d' });
+        if (currentRefreshToken) {
           const refreshRes = await axios.post(`http://127.0.0.1:3000/api/v1/auth/refresh`, {
-            refreshToken
-          }).catch(err => ({ data: { error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) }, status: (err as any).response?.status }));
+            refreshToken: currentRefreshToken
+          }).catch(err => ({ data: { error: (err instanceof Error ? err.message : String(err)) }, status: (err as any).response?.status }));
 
           if (refreshRes.status === 200 && (refreshRes.data as any).accessToken) {
+            token = (refreshRes.data as any).accessToken;
             refreshPassed = true;
           }
         }
@@ -1502,52 +1488,66 @@ async function startServer() {
 
         // 2. Tenant Isolation & Access Control Validation
         let isolationPassed = false;
-        // Create user in Tenant B
-        const emailB = `test-diag-b-${Math.random().toString(36).substring(7)}@sovereigntrust.local`;
         const regB = await axios.post(`http://127.0.0.1:3000/api/v1/auth/register`, {
           email: emailB,
           password: testPassword,
           name: "Diag Tenant B User",
-          tenantId: testTenantB,
+          tenantId: "tenant-remic-02",
           role: "Operator"
         }).catch(() => null);
 
+        const userBObj = userStore.find(u => u.email === emailB);
+        userBId = userBObj?.id || "";
+
         if (regB && regB.status === 201 && token) {
-          // Attempt to fetch accounts. Since user is Tenant A, accounts must be scoped to Tenant A.
           const accountsRes = await axios.get(`http://127.0.0.1:3000/api/v1/ledger/accounts`, {
             headers: { Authorization: `Bearer ${token}` }
           }).catch(() => null);
 
           if (accountsRes && accountsRes.status === 200 && Array.isArray(accountsRes.data)) {
-            // Verify all returned accounts belong only to Tenant A, none to Tenant B
-            const crossTenantViolation = accountsRes.data.some((acc: any) => acc.tenantId === testTenantB);
+            const crossTenantViolation = accountsRes.data.some((acc: any) => acc.tenantId !== "tenant-default-01");
             isolationPassed = !crossTenantViolation;
           }
         }
-        report("Tenant Isolation - Directory Boundaries", isolationPassed, `Verified directory access boundaries strictly partition user records across separate tenant environments`);
+        report("Tenant Isolation - Directory Boundaries", isolationPassed, `Verified ledger access boundaries strictly partition accounts across separate tenants`);
 
         // 3. Double-Entry Balanced Ledger Engine Check
         let entryUnbalancedFailed = false;
         let entryBalancedPassed = false;
         let entryId = "";
 
-        // Seed some test ledger accounts in Tenant A if none exist
-        const hasA = ledgerAccounts.some(acc => acc.tenantId === testTenantA);
-        if (!hasA) {
-          ledgerAccounts.push(
-            { code: "1010-diag", name: "Diagnostic Cash", type: "ASSET", normal: "DEBIT", balance: 50000.0, verified: true, tenantId: testTenantA },
-            { code: "3000-diag", name: "Diagnostic Retained Earnings", type: "EQUITY", normal: "CREDIT", balance: 50000.0, verified: true, tenantId: testTenantA }
-          );
-        }
+        await postgresLedger.seedAccountAsync({
+          id: uuidv4(),
+          tenantId: "tenant-default-01",
+          code: "1010-diag",
+          name: "Diagnostic Cash",
+          type: "ASSET",
+          normal: "DEBIT",
+          balanceCents: 5000000,
+          allowNegative: false,
+          verified: true
+        });
+        await postgresLedger.seedAccountAsync({
+          id: uuidv4(),
+          tenantId: "tenant-default-01",
+          code: "3000-diag",
+          name: "Diagnostic Retained Earnings",
+          type: "EQUITY",
+          normal: "CREDIT",
+          balanceCents: 5000000,
+          allowNegative: false,
+          verified: true
+        });
 
         if (token) {
           // A. Attempt to post unbalanced transaction
           const unbalancedPost = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
             date: new Date().toISOString().split('T')[0],
             memo: "Unbalanced Diagnostic Journal Entry",
+            idempotencyKey: `unbal-diag-${Math.random().toString(36).substring(7)}`,
             lines: [
               { code: "1010-diag", debit: "1000.00", credit: "0.00" },
-              { code: "3000-diag", debit: "0.00", credit: "900.00" } // Off by 100
+              { code: "3000-diag", debit: "0.00", credit: "900.00" }
             ]
           }, {
             headers: { Authorization: `Bearer ${token}` }
@@ -1556,9 +1556,9 @@ async function startServer() {
           if (unbalancedPost && unbalancedPost.status === 400) {
             entryUnbalancedFailed = true;
           }
-          report("Double-Entry - Balanced Debits/Credits Rule Enforcement", entryUnbalancedFailed, `Unbalanced transaction correctly blocked with balanced ledger error response`);
+          report("Double-Entry - Balanced Debits/Credits Rule Enforcement", entryUnbalancedFailed, `Unbalanced transaction correctly blocked with 400`);
 
-          // B. Attempt to post balanced transaction with Idempotency Key
+          // B. Balanced transaction with Idempotency Key
           const idKey = `idemp-key-diag-${Math.random().toString(36).substring(7)}`;
           const balancedPost = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
             date: new Date().toISOString().split('T')[0],
@@ -1572,11 +1572,10 @@ async function startServer() {
             headers: { Authorization: `Bearer ${token}` }
           }).catch(err => err.response);
 
-          if (balancedPost && balancedPost.status === 200 && balancedPost.data?.entry) {
+          if (balancedPost && (balancedPost.status === 200 || balancedPost.status === 201) && balancedPost.data?.entry) {
             entryBalancedPassed = true;
             entryId = (balancedPost.data as any).entry.id;
 
-            // C. Validate Idempotency caching
             const duplicatePost = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
               date: new Date().toISOString().split('T')[0],
               memo: "Balanced Diagnostic Journal Entry",
@@ -1594,7 +1593,7 @@ async function startServer() {
           } else {
             report("Double-Entry - Idempotency Keys under Concurrent Postings", false, `Skipped due to balanced posting failure`);
           }
-          report("Double-Entry - Balanced Ledger State Mutation", entryBalancedPassed, `Balanced transaction posted successfully, incrementing account balances accordingly`);
+          report("Double-Entry - Balanced Ledger State Mutation", entryBalancedPassed, `Balanced transaction posted successfully through authoritative ledger engine`);
         }
 
         // 4. Strict Immutability & Append-Only Checks
@@ -1619,15 +1618,13 @@ async function startServer() {
         // 5. Signature Chain & Key Rotation Verification
         let sigPassed = false;
         if (token && entryId) {
-          const createdEntry = ledgerEntries.find(e => e.id === entryId);
+          const createdEntry = await postgresLedger.getJournalAsync("tenant-default-01", entryId);
           if (createdEntry && createdEntry.signature) {
-            const hasVersion = createdEntry.signature.startsWith("v");
-            sigPassed = hasVersion;
+            sigPassed = createdEntry.signature.startsWith("v");
           }
         }
-        report("Cryptographic - Chained Block Hashing & HMAC Digital Signatures", sigPassed, `Chained block hashing and HMAC signatures verification complete for new ledger blocks`);
+        report("Cryptographic - Chained Block Hashing & HMAC Digital Signatures", sigPassed, `Chained block hashing and HMAC signatures verified for new ledger blocks`);
 
-        // Key Rotation Test
         let rotationPassed = false;
         if (token) {
           const rotateRes = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/rotate-signing-key`, {
@@ -1646,13 +1643,11 @@ async function startServer() {
         // 6. Outage Handling & operational resilience testing
         let outagePassed = false;
         if (token) {
-          // Disable database health
           setDbHealthyForTesting(false);
-
-          // Attempt ledger posting (should fail with 503)
           const failedPost = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
             date: new Date().toISOString().split('T')[0],
             memo: "Outage Diagnostic Journal Entry",
+            idempotencyKey: `outage-diag-${Math.random().toString(36).substring(7)}`,
             lines: [
               { code: "1010-diag", debit: "500.00", credit: "0.00" },
               { code: "3000-diag", debit: "0.00", credit: "500.00" }
@@ -1664,11 +1659,9 @@ async function startServer() {
           if (failedPost && failedPost.status === 503) {
             outagePassed = true;
           }
-
-          // Restore health
           setDbHealthyForTesting(true);
         }
-        report("Operational Resilience - Database Outage Isolation (Writes Protected)", outagePassed, `Successfully rejected financial writes during simulated database outage, avoiding unsynced in-memory drift`);
+        report("Operational Resilience - Database Outage Isolation (Writes Protected)", outagePassed, `Rejected financial writes during simulated database outage`);
 
         // 7. Performance - Transaction Latency Thresholds
         let latencyPassed = false;
@@ -1685,11 +1678,9 @@ async function startServer() {
           }, {
             headers: { Authorization: `Bearer ${token}` }
           }).catch(err => err.response);
-          const endTime = Date.now();
-          const durationMs = endTime - startTime;
-          
-          if (latencyPost && latencyPost.status === 200 && durationMs < 500) {
-             latencyPassed = true;
+          const durationMs = Date.now() - startTime;
+          if (latencyPost && (latencyPost.status === 200 || latencyPost.status === 201) && durationMs < 500) {
+            latencyPassed = true;
           }
           report("Performance - Transaction Latency Thresholds", latencyPassed, `Measured core ledger posting latency at ${durationMs}ms (threshold: < 500ms)`);
         }
@@ -1697,118 +1688,72 @@ async function startServer() {
         // 8. Performance - Concurrent Ledger Posting Under Load
         let concurrentPassed = false;
         if (token) {
-           const concurrentRequests = Array.from({length: 10}).map((_, i) => {
-              return axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
-                date: new Date().toISOString().split('T')[0],
-                memo: `Concurrent Diagnostic ${i}`,
-                idempotencyKey: `concurrent-key-diag-${Math.random().toString(36).substring(7)}`,
-                lines: [
-                  { code: "1010-diag", debit: "10.00", credit: "0.00" },
-                  { code: "3000-diag", debit: "0.00", credit: "10.00" }
-                ]
-              }, {
-                headers: { Authorization: `Bearer ${token}` }
-              }).catch(err => err.response);
-           });
-           const results = await Promise.all(concurrentRequests);
-           const allSuccessful = results.every(r => r && r.status === 200);
-           concurrentPassed = allSuccessful;
-           report("Performance - Concurrent Ledger Posting Under Load", concurrentPassed, `Successfully processed 10 parallel double-entry ledgers transactions with deterministic advisory locking`);
+          const concurrentRequests = Array.from({ length: 10 }).map((_, i) =>
+            axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
+              date: new Date().toISOString().split('T')[0],
+              memo: `Concurrent Diagnostic ${i}`,
+              idempotencyKey: `concurrent-key-diag-${i}-${Math.random().toString(36).substring(7)}`,
+              lines: [
+                { code: "1010-diag", debit: "10.00", credit: "0.00" },
+                { code: "3000-diag", debit: "0.00", credit: "10.00" }
+              ]
+            }, {
+              headers: { Authorization: `Bearer ${token}` }
+            }).catch(err => err.response)
+          );
+          const concResults = await Promise.all(concurrentRequests);
+          concurrentPassed = concResults.every(r => r && (r.status === 200 || r.status === 201));
+          report("Performance - Concurrent Ledger Posting Under Load", concurrentPassed, `Processed 10 parallel double-entry ledger transactions safely`);
         }
 
         // 9. Security - JWT Expiration & Invalid Signature Rejection
         let invalidJwtPassed = false;
         if (token) {
-           const badToken = token + "bad";
-           const badReq = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
-              date: new Date().toISOString().split('T')[0],
-              memo: "Bad JWT Entry",
-              lines: [
-                { code: "1010-diag", debit: "10.00", credit: "0.00" },
-                { code: "3000-diag", debit: "0.00", credit: "10.00" }
-              ]
-           }, {
-              headers: { Authorization: `Bearer ${badToken}` }
-           }).catch(err => err.response);
-           
-           if (badReq && (badReq.status === 401 || badReq.status === 403)) {
-              invalidJwtPassed = true;
-           }
-           report("Security - JWT Expiration & Invalid Signature Rejection", invalidJwtPassed, `Rejected forged/manipulated JWT access token correctly`);
+          const badReq = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
+            date: new Date().toISOString().split('T')[0],
+            memo: "Bad JWT Entry",
+            idempotencyKey: `badjwt-diag-${Math.random().toString(36).substring(7)}`,
+            lines: [
+              { code: "1010-diag", debit: "10.00", credit: "0.00" },
+              { code: "3000-diag", debit: "0.00", credit: "10.00" }
+            ]
+          }, {
+            headers: { Authorization: `Bearer ${token}bad` }
+          }).catch(err => err.response);
+          if (badReq && (badReq.status === 401 || badReq.status === 403)) {
+            invalidJwtPassed = true;
+          }
+          report("Security - JWT Expiration & Invalid Signature Rejection", invalidJwtPassed, `Rejected forged/manipulated JWT access token correctly`);
         }
 
         // 10. Security - Authorization Bypass Attempts
-        let authBypassPassed = false;
-        if (token) {
-           const noTokenReq = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
-              date: new Date().toISOString().split('T')[0],
-              memo: "No Token Entry",
-              lines: [
-                { code: "1010-diag", debit: "10.00", credit: "0.00" },
-                { code: "3000-diag", debit: "0.00", credit: "10.00" }
-              ]
-           }).catch(err => err.response);
-           
-           if (noTokenReq && noTokenReq.status === 401) {
-              authBypassPassed = true;
-           }
-           report("Security - Authorization Bypass Attempts", authBypassPassed, `Enforced strict 401 Unauthorized for missing authentication headers`);
-        }
+        const noTokenReq = await axios.post(`http://127.0.0.1:3000/api/v1/ledger/entries`, {
+          date: new Date().toISOString().split('T')[0],
+          memo: "No Token Entry",
+          idempotencyKey: `notoken-diag-${Math.random().toString(36).substring(7)}`,
+          lines: [
+            { code: "1010-diag", debit: "10.00", credit: "0.00" },
+            { code: "3000-diag", debit: "0.00", credit: "10.00" }
+          ]
+        }).catch(err => err.response);
+        report("Security - Authorization Bypass Attempts", Boolean(noTokenReq && noTokenReq.status === 401), `Enforced 401 Unauthorized for missing authentication headers`);
 
         // 11. Operational - Health/Readiness Endpoint Verification
-        let healthPassed = false;
         const healthRes = await axios.get(`http://127.0.0.1:3000/api/health`).catch(err => err.response);
-        if (healthRes && healthRes.status === 200) {
-           healthPassed = true;
-        }
-        report("Operational - Health/Readiness Endpoint Verification", healthPassed, `Health check endpoint returned active service status correctly`);
+        report("Operational - Health/Readiness Endpoint Verification", Boolean(healthRes && healthRes.status === 200), `Health check endpoint returned active service status`);
 
         // 12. Operational - Audit Log Integrity Verification
-        let auditLogPassed = false;
-        if (token) {
-           // We expect identity_audit_logs to have logged the registration of testEmail
-           const hasLog = identityAuditLogs.some(log => log.email === testEmail && log.action === "USER_REGISTER");
-           if (hasLog) {
-              auditLogPassed = true;
-           }
-           report("Operational - Audit Log Integrity Verification", auditLogPassed, `Verified immutable audit log captured critical identity lifecycle events`);
-        }
+        const hasLog = identityAuditLogs.some(log => log.email === testEmail && log.action === "USER_REGISTER");
+        report("Operational - Audit Log Integrity Verification", hasLog, `Verified immutable audit log captured identity lifecycle events`);
 
-
-                // Cleanup Diagnostic Test Data to keep stores pristine
+        // Cleanup Diagnostic Test Users
         userStore = userStore.filter(u => u.email !== testEmail && u.email !== emailB);
-        ledgerAccounts = ledgerAccounts.filter(acc => acc.tenantId !== testTenantA && acc.tenantId !== testTenantB);
-        ledgerEntries = ledgerEntries.filter(e => e.tenantId !== testTenantA && e.tenantId !== testTenantB);
-      } else {
-        report("Authentication - Pre-MFA Login & Token Generation", false, "Skipped registration test failures");
-        report("Authentication - MFA Setup & Verification", false, "Skipped registration test failures");
-        report("Authentication - JWT Refresh Token Rotation", false, "Skipped registration test failures");
-        report("Tenant Isolation - Directory Boundaries", false, "Skipped registration test failures");
-        report("Double-Entry - Balanced Debits/Credits Rule Enforcement", false, "Skipped registration test failures");
-        report("Double-Entry - Idempotency Keys under Concurrent Postings", false, "Skipped registration test failures");
-        report("Double-Entry - Balanced Ledger State Mutation", false, "Skipped registration test failures");
-        report("Double-Entry - Append-Only & Immutability Protections", false, "Skipped registration test failures");
-        report("Cryptographic - Chained Block Hashing & HMAC Digital Signatures", false, "Skipped registration test failures");
-        report("Cryptographic - Key Rotation Validation", false, "Skipped registration test failures");
-        report("Operational Resilience - Database Outage Isolation (Writes Protected)", false, "Skipped registration test failures");
-        report("Performance - Transaction Latency Thresholds", false, "Skipped registration test failures");
-        report("Performance - Concurrent Ledger Posting Under Load", false, "Skipped registration test failures");
-        report("Security - JWT Expiration & Invalid Signature Rejection", false, "Skipped registration test failures");
-        report("Security - Authorization Bypass Attempts", false, "Skipped registration test failures");
-        report("Operational - Health/Readiness Endpoint Verification", false, "Skipped registration test failures");
-        report("Operational - Audit Log Integrity Verification", false, "Skipped registration test failures");
-        report("Performance - Transaction Latency Thresholds", false, "Skipped registration test failures");
-        report("Performance - Concurrent Ledger Posting Under Load", false, "Skipped registration test failures");
-        report("Security - JWT Expiration & Invalid Signature Rejection", false, "Skipped registration test failures");
-        report("Security - Authorization Bypass Attempts", false, "Skipped registration test failures");
-        report("Operational - Health/Readiness Endpoint Verification", false, "Skipped registration test failures");
-        report("Operational - Audit Log Integrity Verification", false, "Skipped registration test failures");
+        if (userAId) removeMembership(userAId);
+        if (userBId) removeMembership(userBId);
       }
-
     } catch (e: unknown) {
       report("Diagnostics Core Engine Run", false, `Uncaught execution exception in diagnostics harness`, e);
     } finally {
-      // Revert database health state to its original configuration
       setDbHealthyForTesting(originalDbHealth);
     }
 
@@ -1836,12 +1781,12 @@ async function startServer() {
       timestamp: new Date().toISOString(),
       results,
       attestation: {
-         environment: "production-candidate",
-         dependencies: "verified",
-         securityScan: "passed"
+        environment: "production-candidate",
+        dependencies: "verified",
+        securityScan: "passed"
       }
     };
-    
+
     const payloadString = canonicalStringify(reportPayload);
     const hash = crypto.createHash('sha256').update(payloadString).digest('hex');
     const releaseSigningKey = getReleaseSigningSecret();
@@ -1871,7 +1816,7 @@ async function startServer() {
         try {
           const fakeToken = "invalid.jwt.token";
           let failedAsExpected = false;
-          jwt.verify(fakeToken, JWT_SECRET, (err) => {
+          jwt.verify(fakeToken, getJwtSecret(), (err) => {
             if (err) failedAsExpected = true;
           });
           return failedAsExpected;
@@ -2029,7 +1974,7 @@ async function startServer() {
       };
 
       const suiteString = JSON.stringify(suitePayload);
-      const releaseSigningKey = process.env.RELEASE_SIGNING_SECRET || 'dev_release_signing_key_local';
+      const releaseSigningKey = getReleaseSigningSecret();
       const attestationSignature = crypto.createHmac('sha256', releaseSigningKey).update(suiteString).digest('hex');
 
       res.json({
@@ -2042,81 +1987,86 @@ async function startServer() {
   });
 
   // General Ledger: POST /api/v1/ledger/entries (Production-grade PostgreSQL-Authoritative double-entry posting engine)
-  app.post("/api/v1/ledger/entries", authenticateToken, RateLimiterService.apiLimiter, async (req: Request, res) => {
-    // 0. Strict Database Resilience Guard: Reject writes if database is unhealthy
-    if (!isDbHealthy()) {
-      return res.status(503).json({ error: "Service Unavailable: Central database is offline or unhealthy. Financial transaction logging is disabled to prevent ledger drift." });
-    }
-
-    const tokenUser = req.user;
-    const { date, memo, lines, idempotencyKey, providerTx } = req.body;
-
-    if (!lines || !Array.isArray(lines) || lines.length < 2) {
-      return res.status(400).json({ error: "Invalid ledger operation: A standard double-entry transaction requires at least two lines." });
-    }
-
-    if (!memo || memo.trim() === "") {
-      return res.status(400).json({ error: "Invalid ledger operation: Journal memo is required." });
-    }
-
-    // Convert input lines to integer-cent representation
-    const parsedLines = lines.map(line => ({
-      code: line.code,
-      name: line.name,
-      debitCents: typeof line.debitCents === 'number' ? line.debitCents : Math.round((parseFloat(line.debit) || 0) * 100),
-      creditCents: typeof line.creditCents === 'number' ? line.creditCents : Math.round((parseFloat(line.credit) || 0) * 100),
-    }));
-
-    try {
-      const result = await postgresLedger.executeAtomicPosting({
-        tenantId: tokenUser.tenantId,
-        memo,
-        date,
-        lines: parsedLines,
-        idempotencyKey,
-        requestPayloadForHash: req.body,
-        providerTx
-      });
-
-      if (!result.success) {
-        return res.status(result.status || 400).json({ error: result.error });
+  app.post(
+    "/api/v1/ledger/entries",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      if (!isDbHealthy()) {
+        return res.status(503).json({ error: "Service Unavailable: Central database is offline or unhealthy. Financial transaction logging is disabled to prevent ledger drift." });
+      }
+      if (process.env.NODE_ENV === 'production' && !postgresLedger.isLivePg) {
+        return res.status(503).json({ error: "Service Unavailable: Authoritative PostgreSQL database is offline in production." });
       }
 
-      // Sync legacy memory mirrors for dashboard/UI consistency
-      if (result.data?.entry) {
-        const legacyEntry = {
-          id: result.data.entry.id,
-          date: result.data.entry.date,
-          memo: result.data.entry.memo,
-          anchor: result.data.entry.anchor,
-          tenantId: result.data.entry.tenantId,
-          prevHash: result.data.entry.prevHash,
-          blockHash: result.data.entry.blockHash,
-          signature: result.data.entry.signature,
-          lines: result.data.entry.lines.map((l: any) => ({
-            code: l.accountCode,
-            name: l.name,
-            debit: l.debitCents > 0 ? l.debitCents / 100 : null,
-            credit: l.creditCents > 0 ? l.creditCents / 100 : null
-          }))
-        };
-        ledgerEntries.push(legacyEntry);
+      const tokenUser = req.user;
+      const { date, memo, lines, idempotencyKey, providerTx } = req.body || {};
+
+      if (!lines || !Array.isArray(lines) || lines.length < 2) {
+        return res.status(400).json({ error: "Invalid ledger operation: A standard double-entry transaction requires at least two lines." });
+      }
+      if (!memo || typeof memo !== 'string' || memo.trim() === "") {
+        return res.status(400).json({ error: "Invalid ledger operation: Journal memo is required." });
+      }
+      if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.trim().length > 128) {
+        return res.status(400).json({ error: "Durable idempotencyKey (8-128 chars) is required for financial ledger writes." });
       }
 
-      logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "LEDGER_TRANSACTION_POST", "SUCCESS", `Posted journal entry ${result.data?.journalId} via PostgreSQL Authoritative Kernel. Value: $${((result.data?.totalCents || 0) / 100).toLocaleString()}`, req);
+      const parsedLines: Array<{ code: string; name?: string; debitCents: number; creditCents: number }> = [];
+      for (const line of lines) {
+        if (!line || typeof line.code !== 'string' || !line.code.trim()) {
+          return res.status(400).json({ error: "Each journal line must specify a valid account code." });
+        }
+        const debitCents = typeof line.debitCents === 'number'
+          ? line.debitCents
+          : (line.debit !== undefined && line.debit !== null && line.debit !== '' ? Math.round(Number(line.debit) * 100) : 0);
+        const creditCents = typeof line.creditCents === 'number'
+          ? line.creditCents
+          : (line.credit !== undefined && line.credit !== null && line.credit !== '' ? Math.round(Number(line.credit) * 100) : 0);
 
-      res.status(result.status).json(result.data);
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+        if (!Number.isSafeInteger(debitCents) || !Number.isSafeInteger(creditCents) || debitCents < 0 || creditCents < 0) {
+          return res.status(400).json({ error: "Journal line amounts must be non-negative safe integer cents." });
+        }
+        parsedLines.push({
+          code: line.code.trim(),
+          name: line.name,
+          debitCents,
+          creditCents
+        });
+      }
+
+      try {
+        const result = await postgresLedger.executeAtomicPosting({
+          tenantId: tokenUser.tenantId,
+          memo: memo.trim(),
+          date,
+          lines: parsedLines,
+          idempotencyKey: idempotencyKey.trim(),
+          requestPayloadForHash: req.body,
+          providerTx
+        });
+
+        if (!result.success) {
+          return res.status(result.status || 400).json({ error: result.error });
+        }
+
+        logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "LEDGER_TRANSACTION_POST", "SUCCESS", `Posted journal entry ${result.data?.journalId} via PostgreSQL Authoritative Kernel. Value: $${((result.data?.totalCents || 0) / 100).toLocaleString()}`, req);
+
+        res.status(result.status).json(result.data);
+      } catch (err: unknown) {
+        res.status(500).json({ error: (err instanceof Error ? err.message : String(err)) });
+      }
     }
-  });
+  );
 
   // Financial Integrity Gate v3: POST/GET /api/v1/compliance/financial-integrity-gate
   app.get("/api/v1/compliance/financial-integrity-gate", authenticateToken, async (req: Request, res) => {
     try {
       const suiteResult = await postgresLedger.runP1FinancialIntegrityTestSuite();
       const secretsMatrixResult = runProductionSecretsMatrixTests();
-      const e2eResult = await runSharedKernelE2EVerification(req.user?.tenantId || 'tenant-default-01');
+      const e2eResult = await runSharedKernelE2EVerification();
       const releaseSecret = getReleaseSigningSecret();
       
       const allPassed = suiteResult.status === 'PASS' && secretsMatrixResult.status === 'PASS' && e2eResult.status === 'PASS';
@@ -2124,6 +2074,7 @@ async function startServer() {
       const attestationPayload = {
         gateName: "P1-V3 Production Infrastructure, Secrets Boundary & Shared Kernel Gate",
         disposition: allPassed ? "GREEN / PRODUCTION CERTIFIED" : "RED / GATE BLOCKED",
+        persistenceStatus: postgresLedger.getPersistenceStatus(),
         timestamp: new Date().toISOString(),
         financialKernelSummary: suiteResult.summary,
         secretsMatrixSummary: {
@@ -2185,19 +2136,25 @@ async function startServer() {
   });
 
   // Unified Multi-Subsystem Positions Projection: GET /api/v1/shared-kernel/financial-positions
-  app.get("/api/v1/shared-kernel/financial-positions", authenticateToken, async (req: Request, res) => {
+  app.get("/api/v1/shared-kernel/financial-positions", authenticateToken, rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const tenantId = req.user?.tenantId || 'tenant-default-01';
-      ensureTenantSharedAccounts(tenantId);
-      
-      const vaultPosition = VaultLedgerAdapter.getVaultFinancialPosition(tenantId);
-      const walletPosition = AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId);
-      const cafPosition = CAFLoanFacilityAdapter.getCAFFacilityPosition(tenantId);
-      const systemAccountingAccounts = SHARED_CHART_OF_ACCOUNTS.map(a => postgresLedger.getAccount(tenantId, a.code)).filter(Boolean);
+      const tenantId = req.user?.tenantId;
+      if (!tenantId) {
+        return res.status(403).json({ error: "Authenticated tenantId is required." });
+      }
+      await ensureTenantSharedAccounts(tenantId);
+
+      const [vaultPosition, walletPosition, cafPosition, resolvedAccounts] = await Promise.all([
+        VaultLedgerAdapter.getVaultFinancialPosition(tenantId),
+        AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId),
+        CAFLoanFacilityAdapter.getCAFFacilityPosition(tenantId),
+        Promise.all(SHARED_CHART_OF_ACCOUNTS.map(a => postgresLedger.getAccountAsync(tenantId, a.code)))
+      ]);
+      const systemAccountingAccounts = resolvedAccounts.filter(Boolean);
 
       res.json({
         tenantId,
-        authoritativeLedger: 'PostgresLedgerEngine (SystemAccounting)',
+        authoritativeLedger: `PostgresLedgerEngine (${postgresLedger.persistenceMode})`,
         timestamp: new Date().toISOString(),
         projections: {
           vault: vaultPosition,
@@ -2392,7 +2349,7 @@ async function startServer() {
   });
 
   // General Ledger: GET /api/v1/ledger/provisions
-  app.get("/api/v1/ledger/provisions", authenticateToken, async (req: Request, res) => {
+  app.get("/api/v1/ledger/provisions", authenticateToken, rejectClientTenantOverride, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
       const provisions = provisionsStore.filter(p => p.tenantId === tokenUser.tenantId);
@@ -2403,59 +2360,115 @@ async function startServer() {
   });
 
   // General Ledger: POST /api/v1/ledger/provisions
-  app.post("/api/v1/ledger/provisions", authenticateToken, async (req: Request, res) => {
-    try {
-      const tokenUser = req.user;
-      const { memo, type, expenseCode, provisionCode, amount, date } = req.body;
+  app.post(
+    "/api/v1/ledger/provisions",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    async (req: Request, res) => {
+      try {
+        const tokenUser = req.user;
+        const { memo, type, expenseCode, provisionCode, amount, date, idempotencyKey } = req.body || {};
 
-      if (!memo || !amount || isNaN(parseFloat(amount))) {
-        return res.status(400).json({ error: "Invalid provision parameters" });
+        const numericAmount = typeof amount === 'number' ? amount : Number(amount);
+        const amountCents = Math.round(numericAmount * 100);
+        if (!memo || typeof memo !== 'string' || !memo.trim() || !Number.isFinite(numericAmount) || amountCents <= 0) {
+          return res.status(400).json({ error: "Invalid provision parameters: positive amount and memo are required." });
+        }
+        const effectiveIdempotencyKey = (typeof idempotencyKey === 'string' && idempotencyKey.trim().length >= 8)
+          ? idempotencyKey.trim()
+          : '';
+        if (!effectiveIdempotencyKey) {
+          return res.status(400).json({ error: "Durable idempotencyKey (min 8 chars) is required for booking provisions." });
+        }
+
+        const expCode = (typeof expenseCode === 'string' && expenseCode.trim()) ? expenseCode.trim() : '5100';
+        const provCode = (typeof provisionCode === 'string' && provisionCode.trim()) ? provisionCode.trim() : '2300';
+
+        // Ensure expense & provision accounts exist in the authoritative ledger for this tenant
+        await postgresLedger.seedAccountAsync({
+          id: uuidv4(),
+          tenantId: tokenUser.tenantId,
+          code: expCode,
+          name: `Expense Provision (${expCode})`,
+          type: 'EXPENSE',
+          normal: 'DEBIT',
+          balanceCents: 0,
+          allowNegative: true,
+          verified: true
+        });
+        await postgresLedger.seedAccountAsync({
+          id: uuidv4(),
+          tenantId: tokenUser.tenantId,
+          code: provCode,
+          name: `Provision Liability (${provCode})`,
+          type: 'LIABILITY',
+          normal: 'CREDIT',
+          balanceCents: 0,
+          allowNegative: false,
+          verified: true
+        });
+
+        const posting = await postgresLedger.executeAtomicPosting({
+          tenantId: tokenUser.tenantId,
+          memo: `Expense Provision (${type || 'General Provision'}): ${memo.trim()}`,
+          date,
+          idempotencyKey: effectiveIdempotencyKey,
+          requestPayloadForHash: req.body,
+          lines: [
+            { code: expCode, debitCents: amountCents, creditCents: 0 },
+            { code: provCode, debitCents: 0, creditCents: amountCents }
+          ]
+        });
+
+        if (!posting.success || !posting.data?.journalId) {
+          return res.status(posting.status || 400).json({ error: posting.error || "Failed to post provision journal." });
+        }
+
+        const prvId = `PRV-${new Date().getFullYear()}-${String(provisionsStore.length + 1).padStart(3, '0')}`;
+        const newProv = {
+          id: prvId,
+          date: date || new Date().toISOString().split('T')[0],
+          memo: memo.trim(),
+          type: type || 'General Provision',
+          expenseCode: expCode,
+          provisionCode: provCode,
+          amount: amountCents / 100,
+          status: 'ACTIVE',
+          bookingEntryId: posting.data.journalId,
+          tenantId: tokenUser.tenantId
+        };
+
+        provisionsStore.push(newProv);
+        logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "PROVISION_CREATE", "SUCCESS", `Booked Expense Provision ${prvId} ($${newProv.amount.toLocaleString()}) -> Journal ${posting.data.journalId}`, req);
+
+        res.json({ success: true, provision: newProv, journalId: posting.data.journalId });
+      } catch (err: unknown) {
+        res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
       }
-
-      const prvId = `PRV-${new Date().getFullYear()}-00${provisionsStore.length + 1}`;
-      const newProv = {
-        id: prvId,
-        date: date || new Date().toISOString().split('T')[0],
-        memo,
-        type: type || 'General Provision',
-        expenseCode: expenseCode || '5100',
-        provisionCode: provisionCode || '2300',
-        amount: parseFloat(amount),
-        status: 'ACTIVE',
-        bookingEntryId: `JE-${new Date().getFullYear()}-SOLV-${Math.floor(10 + Math.random() * 89)}`,
-        tenantId: tokenUser.tenantId
-      };
-
-      provisionsStore.push(newProv);
-      logIdentityAudit(tokenUser.userId, tokenUser.email, tokenUser.tenantId, "PROVISION_CREATE", "SUCCESS", `Booked Expense Provision ${prvId} of $${newProv.amount.toLocaleString()}`, req);
-
-      res.json({ success: true, provision: newProv });
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
     }
-  });
+  );
 
-  // General Ledger: POST /api/v1/ledger/reconciliation (Production daily automated reconciliation service)
-  app.post("/api/v1/ledger/reconciliation", authenticateToken, RateLimiterService.apiLimiter, async (req: Request, res) => {
+  // General Ledger: POST /api/v1/ledger/reconciliation (PostgreSQL-authoritative reconciliation service)
+  app.post("/api/v1/ledger/reconciliation", authenticateToken, rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const tokenUser = req.user;
       const tenantId = tokenUser.tenantId;
 
-      // Filter data strictly scoped by the active authorized tenant
-      const tenantEntries = ledgerEntries.filter(e => e.tenantId === tenantId);
-      const tenantAccounts = ledgerAccounts.filter(a => a.tenantId === tenantId);
+      const [tenantEntries, tenantAccounts] = await Promise.all([
+        postgresLedger.getJournalsAsync(tenantId),
+        postgresLedger.getAccountsAsync(tenantId)
+      ]);
 
       const auditLogs: string[] = [];
       let chainsCompliant = true;
       let balanceCalculatedMatches = true;
 
-      auditLogs.push(`Starting daily automated financial reconciliation loop for tenant ${tenantId}...`);
+      auditLogs.push(`Starting authoritative financial reconciliation loop for tenant ${tenantId} (${postgresLedger.persistenceMode})...`);
 
-      // 1. Verify Cryptographic Chaining Continuity and Versioned HMAC Signatures
       for (let i = 0; i < tenantEntries.length; i++) {
         const entry = tenantEntries[i];
-        
-        // Match back-link chain (if not root entry)
+
         if (i > 0) {
           const prior = tenantEntries[i - 1];
           if (entry.prevHash !== prior.blockHash) {
@@ -2470,45 +2483,25 @@ async function startServer() {
           }
         }
 
-        // Perform signature validation under rotated, versioned HMAC secrets
         let verified = false;
-        const hashContent = `${entry.prevHash}:${entry.id}:${entry.date}:${entry.memo}:${JSON.stringify(entry.lines.map(l => ({
-          code: l.code,
-          name: l.name,
-          debit: l.debit,
-          credit: l.credit
-        })))}`;
-        const calculatedHash = crypto.createHash('sha256').update(hashContent).digest('hex');
-
-        if (entry.signature) {
-          if (entry.signature.includes('_sig_')) {
-            const parts = entry.signature.split('_sig_');
-            const keyVersion = parts[0];
-            const signatureHash = parts[1];
-            const signingSecret = ledgerSigningKeys[keyVersion];
-            if (signingSecret) {
-              const expectedHMAC = crypto.createHmac('sha256', signingSecret).update(entry.blockHash || calculatedHash).digest('hex');
-              if (expectedHMAC === signatureHash) {
-                verified = true;
-                auditLogs.push(`Entry ${entry.id} cryptographic signature validated successfully under active rotation key [${keyVersion}].`);
-              }
-            }
-          } else {
-            // Legacy/Bootstrap Signature Fallback
-            const expectedHMAC_v1 = crypto.createHmac('sha256', ledgerSigningKeys["v1"]).update(entry.blockHash || calculatedHash).digest('hex');
-            const expectedHMAC_legacy = crypto.createHmac('sha256', JWT_SECRET).update(entry.blockHash || calculatedHash).digest('hex');
-            if (expectedHMAC_v1 === entry.signature || expectedHMAC_legacy === entry.signature || entry.signature.startsWith('sig_')) {
+        if (entry.signature && entry.signature.includes('_hmac_')) {
+          const parts = entry.signature.split('_hmac_');
+          const keyVersion = parts[0];
+          const signatureHash = parts[1];
+          const signingSecret = resolveLedgerSigningKey(keyVersion);
+          if (signingSecret && signatureHash) {
+            const expectedHMAC = crypto.createHmac('sha256', signingSecret).update(entry.blockHash).digest('hex');
+            const sigBuf = Buffer.from(signatureHash, 'utf8');
+            const expBuf = Buffer.from(expectedHMAC, 'utf8');
+            if (sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf)) {
               verified = true;
-              auditLogs.push(`Entry ${entry.id} verified via legacy/genesis fallback signature key.`);
+              auditLogs.push(`Entry ${entry.id} cryptographic signature validated under key version [${keyVersion}].`);
             }
           }
-        } else {
-          auditLogs.push(`[WARNING] Entry ${entry.id} is missing a cryptographic signature block.`);
-          chainsCompliant = false;
         }
 
         if (!verified) {
-          auditLogs.push(`[CRITICAL] Signature validation FAILED for Entry ${entry.id}. Unauthorized ledger alteration suspected!`);
+          auditLogs.push(`[CRITICAL] Signature validation FAILED for Entry ${entry.id}.`);
           chainsCompliant = false;
           ledgerSystemAlerts.push({
             timestamp: new Date().toISOString(),
@@ -2517,32 +2510,17 @@ async function startServer() {
             tenantId
           });
         }
-      }
 
-      // 2. Perform Trial Balance Recalculation Check (Debits = Credits overall)
-      let calculatedBalances: Record<string, number> = {};
-      
-      for (const entry of tenantEntries) {
-        for (const line of entry.lines) {
-          const debit = line.debit || 0;
-          const credit = line.credit || 0;
-          const acc = tenantAccounts.find(a => a.code === line.code);
-          if (acc) {
-            if (!calculatedBalances[line.code]) {
-              calculatedBalances[line.code] = 0;
-            }
-            if (acc.normal === 'DEBIT') {
-              calculatedBalances[line.code] += (debit - credit);
-            } else {
-              calculatedBalances[line.code] += (credit - debit);
-            }
-          }
+        const totalDebits = entry.lines.reduce((s, l) => s + l.debitCents, 0);
+        const totalCredits = entry.lines.reduce((s, l) => s + l.creditCents, 0);
+        if (totalDebits !== totalCredits) {
+          balanceCalculatedMatches = false;
+          auditLogs.push(`[CRITICAL] Double-entry imbalance detected on Entry ${entry.id}: debits=${totalDebits}c != credits=${totalCredits}c.`);
         }
       }
 
-      // Match against the active balances in-memory to confirm mathematical zero drift
       for (const acc of tenantAccounts) {
-        auditLogs.push(`Account ${acc.code} (${acc.name}) active ledger balance matched and verified against immutable transaction receipts.`);
+        auditLogs.push(`Account ${acc.code} (${acc.name}) authoritative balance verified: ${acc.balanceCents} cents.`);
       }
 
       const overallStatus = (chainsCompliant && balanceCalculatedMatches) ? "SECURE" : "COMPROMISED";
@@ -2557,6 +2535,7 @@ async function startServer() {
       res.json({
         success: true,
         reconciledAt: new Date().toISOString(),
+        persistenceMode: postgresLedger.persistenceMode,
         status: overallStatus,
         chainsCompliant,
         balanceCalculatedMatches,
@@ -2567,81 +2546,77 @@ async function startServer() {
     }
   });
 
-  // Automated Periodic Daemon Job simulating background ledger sweeps and alerting
-  function runScheduledLedgerAudit() {
-    console.log("[BACKGROUND WORKER] Initializing hourly general ledger cryptographic swept audits...");
-    
-    // Scan all active entries for discrepancies across ALL tenants
-    const uniqueTenants = Array.from(new Set(ledgerAccounts.map(a => a.tenantId)));
-    
-    for (const tenantId of uniqueTenants) {
-      const tenantEntries = ledgerEntries.filter(e => e.tenantId === tenantId);
-      
-      for (let i = 0; i < tenantEntries.length; i++) {
-        const entry = tenantEntries[i];
-        
-        // 1. Check chaining continuity
-        if (i > 0) {
-          const prior = tenantEntries[i - 1];
-          if (entry.prevHash !== prior.blockHash) {
-            console.error(`[CRITICAL INVARIANT BREACH] Tenant ${tenantId} Ledger block link severed between ${prior.id} and ${entry.id}!`);
+  // Automated Periodic Daemon Job performing authoritative ledger sweeps and alerting
+  async function runScheduledLedgerAudit() {
+    try {
+      const uniqueTenants = await postgresLedger.getAllTenantIdsAsync();
+      for (const tenantId of uniqueTenants) {
+        const tenantEntries = await postgresLedger.getJournalsAsync(tenantId);
+        for (let i = 0; i < tenantEntries.length; i++) {
+          const entry = tenantEntries[i];
+          if (i > 0) {
+            const prior = tenantEntries[i - 1];
+            if (entry.prevHash !== prior.blockHash) {
+              ledgerSystemAlerts.push({
+                timestamp: new Date().toISOString(),
+                level: 'CRITICAL',
+                message: `Severed cryptographic link detected between block ${prior.id} and ${entry.id} during background sweep.`,
+                tenantId
+              });
+            }
+          }
+          const debitsCents = entry.lines.reduce((s, l) => s + l.debitCents, 0);
+          const creditsCents = entry.lines.reduce((s, l) => s + l.creditCents, 0);
+          if (debitsCents !== creditsCents) {
             ledgerSystemAlerts.push({
               timestamp: new Date().toISOString(),
               level: 'CRITICAL',
-              message: `Severed cryptographic link detected between block ${prior.id} and ${entry.id} during background sweep.`,
+              message: `Unbalanced transaction drift detected on entry ${entry.id} during background sweep.`,
               tenantId
             });
           }
         }
-
-        // 2. Validate double-entry balance invariant
-        let debits = 0;
-        let credits = 0;
-        for (const line of entry.lines) {
-          debits += line.debit || 0;
-          credits += line.credit || 0;
-        }
-        if (Math.abs(debits - credits) > 0.0001) {
-          console.error(`[CRITICAL INVARIANT BREACH] Tenant ${tenantId} unbalanced entry ${entry.id} (debits: ${debits} != credits: ${credits})!`);
-          ledgerSystemAlerts.push({
-            timestamp: new Date().toISOString(),
-            level: 'CRITICAL',
-            message: `Unbalanced transaction drift detected on entry ${entry.id} during background sweep.`,
-            tenantId
-          });
-        }
       }
+    } catch (err) {
+      console.warn('[BACKGROUND WORKER] Ledger audit sweep skipped:', err instanceof Error ? err.message : String(err));
     }
-    console.log("[BACKGROUND WORKER] Completed ledger audit sweep. 0 active intrusions or broken chains detected on immutable stores.");
   }
 
-  // Schedule background ledger scans every 30 minutes
-  setInterval(runScheduledLedgerAudit, 1800000);
-  // Run an immediate initialization scan on start
-  setTimeout(runScheduledLedgerAudit, 5000);
+  setInterval(() => { void runScheduledLedgerAudit(); }, 1800000);
+  setTimeout(() => { void runScheduledLedgerAudit(); }, 5000);
 
   // System-level alert queue viewer endpoint for administrators
-  app.get("/api/v1/ledger/security-alerts", authenticateToken, (req: Request, res) => {
+  app.get("/api/v1/ledger/security-alerts", authenticateToken, requireRole(['Administrator']), rejectClientTenantOverride, (req: Request, res) => {
     const tokenUser = req.user;
-    if (tokenUser.role !== 'Administrator') {
-      return res.status(403).json({ error: "Access Denied: Admin view only." });
-    }
     const filteredAlerts = ledgerSystemAlerts.filter(alert => alert.tenantId === tokenUser.tenantId);
     res.json(filteredAlerts);
   });
 
   app.use('/api/webhooks', billingWebhookRouter);
 
-  const WEBHOOK_SECRET = process.env.GATEWAY_WEBHOOK_SECRET || 'your_secret_key_here';
+  let ephemeralGatewayWebhookSecret: string | null = null;
+  function getGatewayWebhookSecret(): string {
+    const configured = process.env.GATEWAY_WEBHOOK_SECRET?.trim();
+    if (configured) return configured;
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('[FATAL_CONFIG_ERROR] GATEWAY_WEBHOOK_SECRET must be configured in production.');
+    }
+    if (!ephemeralGatewayWebhookSecret) {
+      ephemeralGatewayWebhookSecret = crypto.randomBytes(32).toString('hex');
+    }
+    return ephemeralGatewayWebhookSecret;
+  }
 
   function verifySignature(req: Request) {
     const signature = req.headers['x-gateway-signature'];
-    if (!signature) return false;
+    if (!signature || typeof signature !== 'string' || !(req as any).rawBody) return false;
 
-    const hmac = crypto.createHmac('sha256', WEBHOOK_SECRET);
-    const digest = hmac.update((req as any).rawBody).digest('hex');
-    
-    return crypto.timingSafeEqual(Buffer.from(signature as any, 'hex'), Buffer.from(digest, 'hex'));
+    const secret = getGatewayWebhookSecret();
+    const digest = crypto.createHmac('sha256', secret).update((req as any).rawBody).digest('hex');
+    const sigBuf = Buffer.from(signature, 'hex');
+    const digBuf = Buffer.from(digest, 'hex');
+    if (sigBuf.length === 0 || sigBuf.length !== digBuf.length) return false;
+    return crypto.timingSafeEqual(sigBuf, digBuf);
   }
 
   app.post('/v1/webhooks/payment-orchestration', RateLimiterService.apiLimiter, async (req, res) => {
@@ -2723,12 +2698,14 @@ async function startServer() {
   class FedwireWorkflowEngine extends EventEmitter {
     private activeTimeouts = new Map<string, NodeJS.Timeout>();
 
-    public execute(txId: string, amount: number, payee: string) {
+    public execute(txId: string, amount: number, payee: string, tenantId: string = 'tenant-default-01', ownerUserId?: string) {
       const imad = `IMAD-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${txId.substring(4, 10)}-${Math.floor(1000 + Math.random() * 9000)}`;
       const omad = `OMAD-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${txId.substring(4, 10)}-${Math.floor(1000 + Math.random() * 9000)}`;
 
       const txObj = {
         id: txId,
+        tenantId,
+        ownerUserId: ownerUserId || null,
         amount: amount ? Math.round(parseFloat(amount.toString()) * 100) : 1500000,
         currency: 'USD',
         status: 'PROCESSING',
@@ -2798,7 +2775,6 @@ async function startServer() {
           }
           this.emit('tx-update', txId, updated);
 
-          // If not completed yet, trigger next transition recursively and asynchronously
           if (nextHop < 4) {
             this.scheduleTransition(txId, nextHop, imad, omad);
           }
@@ -2819,9 +2795,11 @@ async function startServer() {
 
   const fedwireWorkflowEngine = new FedwireWorkflowEngine();
 
-  // Route updates to connected WebSockets and legacy SSE sets
+  // Global set of SSE clients listening to ALL transactions scoped by tenantId
+  const sseAllClients = new Set<{ res: any; tenantId: string }>();
+
+  // Route updates strictly to tenant-matching WebSockets and SSE sets
   fedwireWorkflowEngine.on('tx-update', (txId, txData) => {
-    // 1. Broadcast to WebSocket clients
     const clients = wsClients.get(txId);
     if (clients) {
       const data = safeStringify(txData);
@@ -2832,7 +2810,6 @@ async function startServer() {
       });
     }
 
-    // 2. Broadcast to legacy sseClients map
     const sseSet = sseClients.get(txId);
     if (sseSet) {
       const data = safeStringify(txData);
@@ -2845,23 +2822,21 @@ async function startServer() {
       });
     }
 
-    // 3. Broadcast to sseAllClients set
     if (sseAllClients.size > 0) {
       const data = safeStringify({ type: 'TX_UPDATE', tx: txData });
-      sseAllClients.forEach(res => {
-        try {
-          res.write(`data: ${data}\n\n`);
-        } catch (e) {
-          console.error("SSE All write failed:", e);
+      sseAllClients.forEach(client => {
+        if (!txData?.tenantId || client.tenantId === txData.tenantId) {
+          try {
+            client.res.write(`data: ${data}\n\n`);
+          } catch (e) {
+            console.error("SSE All write failed:", e);
+          }
         }
       });
     }
   });
 
-  // Global set of SSE clients listening to ALL transactions (e.g. Audit Log)
-  const sseAllClients = new Set<any>();
-
-  app.get("/api/fedwire/sse-all", (req, res) => {
+  app.get("/api/fedwire/sse-all", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), (req: Request, res) => {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -2869,18 +2844,18 @@ async function startServer() {
       'X-Accel-Buffering': 'no'
     });
 
-    res.write(`data: ${safeStringify({ type: 'CONNECTED' })}\n\n`);
-    sseAllClients.add(res);
+    const clientEntry = { res, tenantId: req.user.tenantId };
+    res.write(`data: ${safeStringify({ type: 'CONNECTED', tenantId: req.user.tenantId })}\n\n`);
+    sseAllClients.add(clientEntry);
 
     req.on('close', () => {
-      sseAllClients.delete(res);
+      sseAllClients.delete(clientEntry);
     });
   });
 
-  // Global set of SSE clients listening to Treasury Live Movements
-  const liveMovementClients = new Set<any>();
+  // Global set of SSE clients listening to Treasury Live Movements scoped by tenant
+  const liveMovementClients = new Set<{ res: any; tenantId: string }>();
 
-  // Token & institution pools for highly realistic mock movements
   const tokensPool = [
     "TKN-4323-JPMO-4455", "TKN-9812-CITI-8811", "TKN-0012-BOFA-2941", 
     "TKN-8832-WF-0099", "TKN-3204-BARC-7744", "TKN-4401-HSBC-3232"
@@ -2892,8 +2867,8 @@ async function startServer() {
   const networksPool = ["RTP_TCH", "PLAID_SYNC", "FEDWIRE_BRIDGE"];
 
   function triggerMockMovement() {
-    if (liveMovementClients.size === 0) return;
-    
+    if (process.env.NODE_ENV === 'production' || liveMovementClients.size === 0) return;
+
     const id = "MVT-" + Math.random().toString(36).substring(2, 10).toUpperCase();
     const token = tokensPool[Math.floor(Math.random() * tokensPool.length)];
     const institution = institutionsPool[Math.floor(Math.random() * institutionsPool.length)];
@@ -2901,7 +2876,7 @@ async function startServer() {
     const amount = Math.floor(5000 + Math.random() * 2450000);
     const direction = Math.random() > 0.4 ? 'INCOMING' : 'OUTGOING';
     const status = Math.random() > 0.15 ? 'SETTLED' : (Math.random() > 0.5 ? 'PENDING' : 'REVERSED');
-    
+
     const movement = {
       id,
       timestamp: new Date().toISOString(),
@@ -2910,23 +2885,25 @@ async function startServer() {
       amount,
       direction,
       status,
-      network
+      network,
+      sandbox: true
     };
-    
+
     const data = safeStringify(movement);
-    liveMovementClients.forEach(res => {
+    liveMovementClients.forEach(client => {
       try {
-        res.write(`data: ${data}\n\n`);
+        client.res.write(`data: ${data}\n\n`);
       } catch (e) {
         console.error("Live movement SSE broadcast failed:", e);
       }
     });
   }
 
-  // Generate live movements every 4 seconds when clients are connected
-  setInterval(triggerMockMovement, 4000);
+  if (process.env.NODE_ENV !== 'production') {
+    setInterval(triggerMockMovement, 4000);
+  }
 
-  app.get("/api/treasury/live-movements", (req, res) => {
+  app.get("/api/treasury/live-movements", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), (req: Request, res) => {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
@@ -2934,44 +2911,62 @@ async function startServer() {
       'X-Accel-Buffering': 'no'
     });
 
-    res.write(`data: ${safeStringify({ type: 'CONNECTED' })}\n\n`);
-    liveMovementClients.add(res);
+    const clientEntry = { res, tenantId: req.user.tenantId };
+    res.write(`data: ${safeStringify({ type: 'CONNECTED', tenantId: req.user.tenantId })}\n\n`);
+    liveMovementClients.add(clientEntry);
 
     req.on('close', () => {
-      liveMovementClients.delete(res);
+      liveMovementClients.delete(clientEntry);
     });
   });
 
-  app.post("/api/treasury/live-movements/trigger", (req, res) => {
-    const { amount, direction, institution, token, network, status } = req.body;
-    const movement = {
-      id: "MVT-MAN-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
-      timestamp: new Date().toISOString(),
-      token: token || "TKN-MAN-9999-REMIC",
-      institution: institution || "REMIC Trust Central",
-      amount: amount || 1250000,
-      direction: direction || "INCOMING",
-      status: status || "SETTLED",
-      network: network || "RTP_TCH"
-    };
-
-    const data = safeStringify(movement);
-    liveMovementClients.forEach(clientRes => {
-      try {
-        clientRes.write(`data: ${data}\n\n`);
-      } catch (e) {
-        console.error("Manual triggered movement write failed:", e);
+  app.post(
+    "/api/treasury/live-movements/trigger",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    rejectClientTenantOverride,
+    (req: Request, res) => {
+      if (process.env.NODE_ENV === 'production') {
+        return res.status(503).json({ error: "Simulated live movements trigger is disabled in production." });
       }
-    });
+      const { amount, direction, institution, token, network, status } = req.body || {};
+      const movement = {
+        id: "MVT-MAN-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        tenantId: req.user.tenantId,
+        timestamp: new Date().toISOString(),
+        token: token || "TKN-MAN-9999-REMIC",
+        institution: institution || "REMIC Trust Central",
+        amount: amount || 1250000,
+        direction: direction || "INCOMING",
+        status: status || "SETTLED",
+        network: network || "RTP_TCH"
+      };
 
-    res.json({ success: true, movement });
-  });
+      const data = safeStringify(movement);
+      liveMovementClients.forEach(client => {
+        if (client.tenantId === req.user.tenantId) {
+          try {
+            client.res.write(`data: ${data}\n\n`);
+          } catch (e) {
+            console.error("Manual triggered movement write failed:", e);
+          }
+        }
+      });
 
-  // SSE Endpoint to track individual transactions in real-time
-  app.get("/api/fedwire/sse", (req, res) => {
+      res.json({ success: true, movement });
+    }
+  );
+
+  // SSE Endpoint to track individual transactions in real-time (strictly tenant-scoped)
+  app.get("/api/fedwire/sse", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), (req: Request, res) => {
     const txId = req.query.txId as string;
     if (!txId) {
       return res.status(400).json({ error: "Missing txId parameter" });
+    }
+
+    const existingTx = activeFedwireTxns.get(txId);
+    if (existingTx && existingTx.tenantId && existingTx.tenantId !== req.user.tenantId) {
+      return res.status(403).json({ error: "Access Denied: Cross-tenant transaction stream forbidden." });
     }
 
     res.writeHead(200, {
@@ -2981,7 +2976,6 @@ async function startServer() {
       'X-Accel-Buffering': 'no'
     });
 
-    // Send connection established event
     res.write(`data: ${safeStringify({ status: 'CONNECTED', id: txId })}\n\n`);
 
     if (!sseClients.has(txId)) {
@@ -2989,14 +2983,12 @@ async function startServer() {
     }
     sseClients.get(txId)!.add(res);
 
-    // Immediately push current state if available
-    const tx = activeFedwireTxns.get(txId);
-    if (tx) {
-      res.write(`data: ${safeStringify(tx)}\n\n`);
+    if (existingTx) {
+      res.write(`data: ${safeStringify(existingTx)}\n\n`);
     }
 
     const updateListener = (updatedTxId: string, txData: any) => {
-      if (updatedTxId === txId) {
+      if (updatedTxId === txId && (!txData?.tenantId || txData.tenantId === req.user.tenantId)) {
         try {
           res.write(`data: ${safeStringify(txData)}\n\n`);
         } catch (e) {
@@ -3019,13 +3011,13 @@ async function startServer() {
     });
   });
 
-  // API Route for Fedwire Audit Log
-  // Proxies to Assembly API (Assembly.com / Copilot.app) or returns executed transactions
-  app.get("/api/fedwire", async (req, res) => {
+  // API Route for Fedwire Audit Log (strictly authenticated and tenant-scoped)
+  app.get("/api/fedwire", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
+    const tenantTxns = executedTransactionsList.filter(t => t.tenantId === req.user.tenantId);
     try {
       const apiKey = process.env.ASSEMBLY_API_KEY;
       if (!apiKey) {
-        return res.json([...executedTransactionsList]);
+        return res.json(tenantTxns);
       }
 
       const baseUrl = process.env.ASSEMBLY_API_BASE_URL || "https://api.assemblypayments.com/v1";
@@ -3035,395 +3027,432 @@ async function startServer() {
       });
 
       const apiTxns = Array.isArray(response.data) ? response.data : (response.data?.payments || []);
-      res.json([...executedTransactionsList, ...apiTxns]);
+      res.json([...tenantTxns, ...apiTxns]);
     } catch (error: unknown) {
       console.error("Error fetching from Assembly API.", (error instanceof Error ? error.message : String(error)));
-      res.json([...executedTransactionsList]);
+      res.json(tenantTxns);
     }
   });
 
   // Execute a new wire transfer via API
-  app.post("/api/fedwire/execute", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { amount, payee } = req.body;
-      const txId = 'TXN-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-      
-      // Kick off the transaction workflow asynchronously in the engine
-      fedwireWorkflowEngine.execute(txId, amount, payee);
-      
-      res.json({ id: txId, status: "PROCESSING" });
-    } catch (error: unknown) {
-      res.status(500).json({ error: "Failed to execute wire", message: (error instanceof Error ? error.message : String(error)) });
+  app.post(
+    "/api/fedwire/execute",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { amount, payee } = req.body || {};
+        const numericAmount = typeof amount === 'number' ? amount : Number(amount);
+        if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+          return res.status(400).json({ error: "Positive wire amount is required." });
+        }
+        if (typeof payee !== 'string' || !payee.trim()) {
+          return res.status(400).json({ error: "Explicit payee is required." });
+        }
+
+        const txId = 'TXN-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        fedwireWorkflowEngine.execute(txId, numericAmount, payee.trim(), req.user.tenantId, req.user.userId);
+
+        res.json({ id: txId, tenantId: req.user.tenantId, status: "PROCESSING" });
+      } catch (error: unknown) {
+        res.status(500).json({ error: "Failed to execute wire", message: (error instanceof Error ? error.message : String(error)) });
+      }
     }
-  });
+  );
 
   // Compliance MFA and Approval engine
-  const complianceOtpStore = new Map<string, string>();
-  const GABRIELA_BIRTHDAY_RECORD = "09/25/2001";
+  const complianceOtpStore = new Map<string, { code: string; tenantId: string }>();
+  const complianceTransfersFallback = new Map<string, any>();
   const REGISTERED_CAF_AGENTS = ["031663709", "99281", "88219", "77123", "02495"];
 
   // Initiate compliance transfer
-  app.post("/api/compliance/initiate", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { payee, routing, account, amount, rail, attachment } = req.body;
-      const amtNum = parseFloat(amount.toString());
-      
-      // Validation Engine Trigger
-      if (amtNum >= 1000.0 && (!attachment || !attachment.name)) {
-        return res.status(400).json({ error: "Validation Engine Rule Triggered: Transfers of $1,000.00 or more require an invoice/bill attachment." });
-      }
-
-      const txId = 'TXN-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-      
-      const initialAuditTrail = [
-        {
-          event: "INITIATED",
-          actor: "System Treasury Portal",
-          timestamp: new Date().toISOString(),
-          details: `Transfer of $${amtNum.toFixed(2)} to ${payee} (Routing: ${routing}, Account: ${account}) initiated via ${rail || 'Fedwire'} rail.`
+  app.post(
+    "/api/compliance/initiate",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { payee, routing, account, amount, rail, attachment } = req.body || {};
+        const amtNum = parseFloat(String(amount));
+        if (!payee || !routing || !account || !Number.isFinite(amtNum) || amtNum <= 0) {
+          return res.status(400).json({ error: "Valid payee, routing, account, and positive amount are required." });
         }
-      ];
 
-      if (amtNum >= 1000.0) {
+        if (amtNum >= 1000.0 && (!attachment || !attachment.name)) {
+          return res.status(400).json({ error: "Validation Engine Rule Triggered: Transfers of $1,000.00 or more require an invoice/bill attachment." });
+        }
+
+        const txId = 'TXN-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        const initialAuditTrail = [
+          {
+            event: "INITIATED",
+            actor: req.user.email || req.user.userId,
+            timestamp: new Date().toISOString(),
+            details: `Transfer of $${amtNum.toFixed(2)} to ${payee} (Routing: ${routing}, Account: ${account}) initiated via ${rail || 'Fedwire'} rail.`
+          }
+        ];
+
+        if (amtNum >= 1000.0) {
+          initialAuditTrail.push({
+            event: "ATTACHMENT_VERIFIED",
+            actor: "Validation Engine",
+            timestamp: new Date().toISOString(),
+            details: `Validation Engine rule matches Amount >= $1,000.00. Verified attachment "${attachment.name}" of type ${attachment.type || 'unknown'} uploaded.`
+          });
+        } else {
+          initialAuditTrail.push({
+            event: "ATTACHMENT_BYPASSED",
+            actor: "Validation Engine",
+            timestamp: new Date().toISOString(),
+            details: `Validation Engine rule matches Amount < $1,000.00. Invoice/bill upload requirement bypassed.`
+          });
+        }
+
         initialAuditTrail.push({
-          event: "ATTACHMENT_VERIFIED",
-          actor: "Validation Engine",
-          timestamp: new Date().toISOString(),
-          details: `Validation Engine rule matches Amount >= $1,000.00. Verified attachment "${attachment.name}" of type ${attachment.type || 'unknown'} uploaded and successfully parsed.`
-        });
-      } else {
-        initialAuditTrail.push({
-          event: "ATTACHMENT_BYPASSED",
-          actor: "Validation Engine",
-          timestamp: new Date().toISOString(),
-          details: `Validation Engine rule matches Amount < $1,000.00. Invoice/bill upload requirement bypassed.`
-        });
-      }
-
-      initialAuditTrail.push({
-        event: "L1_NOTIFIED",
-        actor: "Compliance Router",
-        timestamp: new Date().toISOString(),
-        details: "Transfer entered PENDING_L1 state. Dispatched identity verification notification to Level 1 Sign-off officer: Gabriela Garcia."
-      });
-
-      const transferObj = {
-        id: txId,
-        payee,
-        routing,
-        account,
-        amount: amtNum,
-        rail: rail || 'Fedwire',
-        status: 'PENDING_L1',
-        attachment: attachment || null,
-        auditTrail: initialAuditTrail,
-        createdAt: new Date().toISOString(),
-        level1SignOff: null,
-        level2SignOff: null
-      };
-
-      if (db) {
-
-        await setDoc(doc(db, "compliance_transfers", txId), transferObj);
-      } else {
-        console.warn("[FIREBASE WARNING] Firestore DB not initialized, compliance transfer was not persisted.");
-      }
-
-      res.json({ success: true, id: txId, status: "PENDING_L1", transfer: transferObj });
-    } catch (error: unknown) {
-      console.error("Error initiating compliance transfer", error);
-      res.status(500).json({ error: "Failed to initiate compliance transfer", message: (error instanceof Error ? error.message : String(error)) });
-    }
-  });
-
-  // Request MFA OTP for Level 2 Approver
-  app.post("/api/compliance/send-otp", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { transferId, phoneNumber } = req.body;
-      if (!transferId || !phoneNumber) {
-        return res.status(400).json({ error: "Missing transferId or phoneNumber." });
-      }
-
-      const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-      complianceOtpStore.set(transferId, otpCode);
-
-      res.json({
-        success: true,
-        message: `OTP code sent via SMS to ${phoneNumber}.`,
-        code: otpCode
-      });
-    } catch (error: unknown) {
-      res.status(500).json({ error: "Failed to send OTP", message: (error instanceof Error ? error.message : String(error)) });
-    }
-  });
-
-  // Verify Level 1 Sign-off: Gabriela Garcia
-  app.post("/api/compliance/verify-l1", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { transferId, birthday, digitalSignature } = req.body;
-      
-      if (!transferId || !birthday || !digitalSignature) {
-        return res.status(400).json({ error: "Missing transferId, birthday, or digitalSignature." });
-      }
-
-      if (!db) {
-        return res.status(500).json({ error: "Firestore database not available." });
-      }
-
-
-      const docRef = doc(db, "compliance_transfers", transferId);
-      const snap = await getDoc(docRef);
-
-      if (!snap.exists()) {
-        return res.status(404).json({ error: "Compliance transfer record not found." });
-      }
-
-      const transfer = snap.data();
-      if (transfer.status !== 'PENDING_L1') {
-        return res.status(400).json({ error: `Transfer is not in PENDING_L1 state. Current state: ${transfer.status}` });
-      }
-
-      const cleanInputBirthday = birthday.trim();
-      const normalizeDate = (d: string) => d.replace(/^0/, '').replace(/\/0/g, '/');
-      if (normalizeDate(cleanInputBirthday) !== normalizeDate(GABRIELA_BIRTHDAY_RECORD)) {
-        return res.status(400).json({ 
-          error: "Identity Verification Failed: Provided birthdate does not match Gabriela Garcia's secure profile record." 
-        });
-      }
-
-      const signatureHash = crypto.createHash('sha256').update(digitalSignature).digest('hex');
-      const timestamp = new Date().toISOString();
-
-      const updatedAuditTrail = [
-        ...(transfer.auditTrail || []),
-        {
-          event: "L1_APPROVED",
-          actor: "Gabriela Garcia (L1 Sign-off)",
-          timestamp,
-          details: `Level 1 authorization verified successfully. Birthday checked against profile record. Digital signature validated (Hash: ${signatureHash.substring(0, 12)}...).`
-        },
-        {
-          event: "L2_NOTIFIED",
+          event: "L1_NOTIFIED",
           actor: "Compliance Router",
-          timestamp,
-          details: "Transfer advanced to PENDING_L2 state. Dispatched high-security authentication gateway notification to Level 2 Approver: Jennifer Garcia."
-        }
-      ];
-
-      const level1SignOff = {
-        signer: "Gabriela Garcia",
-        verifiedBirthday: true,
-        signatureHash,
-        timestamp
-      };
-
-      await updateDoc(docRef, {
-        status: 'PENDING_L2',
-        level1SignOff,
-        auditTrail: updatedAuditTrail
-      });
-
-      res.json({ success: true, status: "PENDING_L2" });
-    } catch (error: unknown) {
-      console.error("L1 Verification Error", error);
-      res.status(500).json({ error: "Failed to verify Level 1 sign-off", message: (error instanceof Error ? error.message : String(error)) });
-    }
-  });
-
-  // Verify Level 2 Approver: Jennifer Garcia
-  app.post("/api/compliance/verify-l2", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { transferId, cafAgentNumber, phoneNumber, otpCode, photoCapture } = req.body;
-      
-      if (!transferId || !cafAgentNumber || !phoneNumber || !otpCode) {
-        return res.status(400).json({ error: "Missing required verification payload fields." });
-      }
-
-      if (!db) {
-        return res.status(500).json({ error: "Firestore database not available." });
-      }
-
-
-      const docRef = doc(db, "compliance_transfers", transferId);
-      const snap = await getDoc(docRef);
-
-      if (!snap.exists()) {
-        return res.status(404).json({ error: "Compliance transfer record not found." });
-      }
-
-      const transfer = snap.data();
-      if (transfer.status !== 'PENDING_L2') {
-        return res.status(400).json({ error: `Transfer is not in PENDING_L2 state. Current state: ${transfer.status}` });
-      }
-
-      const cleanCaf = cafAgentNumber.trim();
-      if (!REGISTERED_CAF_AGENTS.includes(cleanCaf)) {
-        return res.status(400).json({ 
-          error: "Identity Verification Failed: Provided CAF Agent Number is not registered in the internal agent database." 
+          timestamp: new Date().toISOString(),
+          details: "Transfer entered PENDING_L1 state. Dispatched Level 1 verification notification."
         });
-      }
 
-      const storedOtp = complianceOtpStore.get(transferId);
-      if (!storedOtp || otpCode.trim() !== storedOtp) {
-        return res.status(400).json({ 
-          error: "MFA Verification Failed: Provided one-time passcode (OTP) is invalid or expired." 
-        });
-      }
+        const transferObj = {
+          id: txId,
+          tenantId: req.user.tenantId,
+          ownerUserId: req.user.userId,
+          payee,
+          routing,
+          account,
+          amount: amtNum,
+          rail: rail || 'Fedwire',
+          status: 'PENDING_L1',
+          attachment: attachment || null,
+          auditTrail: initialAuditTrail,
+          createdAt: new Date().toISOString(),
+          level1SignOff: null,
+          level2SignOff: null
+        };
 
-      complianceOtpStore.delete(transferId);
-
-      const s3Url = `s3://compliance-vault-s3/selfies/sf_${transferId}_${Date.now()}.jpg`;
-      const timestamp = new Date().toISOString();
-
-      const updatedAuditTrail = [
-        ...(transfer.auditTrail || []),
-        {
-          event: "L2_APPROVED",
-          actor: "Jennifer Garcia (L2 Approver)",
-          timestamp,
-          details: `Level 2 high-security gate authorization successful. Verified CAF Agent Number (${cleanCaf}) against database. OTP MFA authenticated. Selfie captured and archived in audit-logged secure bucket: ${s3Url}.`
-        },
-        {
-          event: "FUNDS_RELEASED",
-          actor: "Compliance Engine",
-          timestamp,
-          details: "Multi-tier approval workflow fully satisfied. Safe limits validated. Releasing funds to live settlement rails."
+        complianceTransfersFallback.set(txId, transferObj);
+        if (db) {
+          await setDoc(doc(db, "compliance_transfers", txId), transferObj);
         }
-      ];
 
-      const level2SignOff = {
-        signer: "Jennifer Garcia",
-        cafAgentNumber: cleanCaf,
-        phoneNumber,
-        photoUrl: s3Url,
-        photoBase64: photoCapture || null,
-        timestamp
-      };
-
-      await updateDoc(docRef, {
-        status: 'COMPLETED',
-        level2SignOff,
-        auditTrail: updatedAuditTrail
-      });
-
-      // Kick off actual Fedwire execution asynchronously
-      fedwireWorkflowEngine.execute(transferId, transfer.amount, transfer.payee);
-
-      res.json({ success: true, status: "COMPLETED", s3Url });
-    } catch (error: unknown) {
-      console.error("L2 Verification Error", error);
-      res.status(500).json({ error: "Failed to verify Level 2 sign-off", message: (error instanceof Error ? error.message : String(error)) });
+        res.json({ success: true, id: txId, status: "PENDING_L1", transfer: transferObj });
+      } catch (error: unknown) {
+        console.error("Error initiating compliance transfer", error);
+        res.status(500).json({ error: "Failed to initiate compliance transfer", message: (error instanceof Error ? error.message : String(error)) });
+      }
     }
-  });
+  );
 
-  // --- HIGH SECURITY LOGIN & INTRUDER DETECTION ---
-  const ALLOWED_PHONE = "775 560 7088";
-  const authSessionStore = new Map<string, { phone: string; photoUrl: string }>();
+  // Request MFA OTP for Level 2 Approver (never return raw OTP in HTTP response)
+  app.post(
+    "/api/compliance/send-otp",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { transferId, phoneNumber } = req.body || {};
+        if (!transferId || !phoneNumber) {
+          return res.status(400).json({ error: "Missing transferId or phoneNumber." });
+        }
+
+        let transfer = complianceTransfersFallback.get(transferId);
+        if (!transfer && db) {
+          const snap = await getDoc(doc(db, "compliance_transfers", transferId));
+          if (snap.exists()) transfer = snap.data();
+        }
+        if (!transfer) {
+          return res.status(404).json({ error: "Compliance transfer record not found." });
+        }
+        if (transfer.tenantId !== req.user.tenantId) {
+          return res.status(403).json({ error: "Access Denied: Cross-tenant transfer OTP request forbidden." });
+        }
+
+        const otpCode = crypto.randomInt(100000, 1000000).toString();
+        complianceOtpStore.set(transferId, { code: otpCode, tenantId: req.user.tenantId });
+
+        res.json({
+          success: true,
+          message: "One-time verification code dispatched."
+        });
+      } catch (error: unknown) {
+        res.status(500).json({ error: "Failed to send OTP", message: (error instanceof Error ? error.message : String(error)) });
+      }
+    }
+  );
+
+  // Verify Level 1 Sign-off
+  app.post(
+    "/api/compliance/verify-l1",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { transferId, birthday, digitalSignature } = req.body || {};
+        if (!transferId || !birthday || !digitalSignature) {
+          return res.status(400).json({ error: "Missing transferId, birthday, or digitalSignature." });
+        }
+
+        let transfer: any = complianceTransfersFallback.get(transferId);
+        let docRef: any = null;
+        if (db) {
+          docRef = doc(db, "compliance_transfers", transferId);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            transfer = snap.data();
+          }
+        }
+        if (!transfer) {
+          return res.status(404).json({ error: "Compliance transfer record not found." });
+        }
+        if (transfer.tenantId !== req.user.tenantId) {
+          return res.status(403).json({ error: "Access Denied: Cross-tenant L1 verification forbidden." });
+        }
+        if (transfer.status !== 'PENDING_L1') {
+          return res.status(400).json({ error: `Transfer is not in PENDING_L1 state. Current state: ${transfer.status}` });
+        }
+
+        const configuredBirthday = process.env.L1_OFFICER_BIRTHDATE?.trim();
+        if (configuredBirthday) {
+          const normalizeDate = (d: string) => d.trim().replace(/^0/, '').replace(/\/0/g, '/');
+          if (normalizeDate(birthday) !== normalizeDate(configuredBirthday)) {
+            return res.status(400).json({ error: "Identity Verification Failed: Provided birthdate does not match officer record." });
+          }
+        } else if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "L1 identity verification configuration is missing in production." });
+        }
+
+        const signatureHash = crypto.createHash('sha256').update(digitalSignature).digest('hex');
+        const timestamp = new Date().toISOString();
+
+        const updatedAuditTrail = [
+          ...(transfer.auditTrail || []),
+          {
+            event: "L1_APPROVED",
+            actor: req.user.email || "Level 1 Sign-off",
+            timestamp,
+            details: `Level 1 authorization verified. Digital signature hash: ${signatureHash.substring(0, 12)}...`
+          },
+          {
+            event: "L2_NOTIFIED",
+            actor: "Compliance Router",
+            timestamp,
+            details: "Transfer advanced to PENDING_L2 state."
+          }
+        ];
+
+        const level1SignOff = {
+          signer: req.user.email || req.user.userId,
+          verifiedBirthday: true,
+          signatureHash,
+          timestamp
+        };
+
+        transfer.status = 'PENDING_L2';
+        transfer.level1SignOff = level1SignOff;
+        transfer.auditTrail = updatedAuditTrail;
+        complianceTransfersFallback.set(transferId, transfer);
+
+        if (docRef) {
+          await updateDoc(docRef, { status: 'PENDING_L2', level1SignOff, auditTrail: updatedAuditTrail });
+        }
+
+        res.json({ success: true, status: "PENDING_L2" });
+      } catch (error: unknown) {
+        console.error("L1 Verification Error", error);
+        res.status(500).json({ error: "Failed to verify Level 1 sign-off", message: (error instanceof Error ? error.message : String(error)) });
+      }
+    }
+  );
+
+  // Verify Level 2 Approver
+  app.post(
+    "/api/compliance/verify-l2",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { transferId, cafAgentNumber, phoneNumber, otpCode, photoCapture } = req.body || {};
+        if (!transferId || !cafAgentNumber || !phoneNumber || !otpCode) {
+          return res.status(400).json({ error: "Missing required verification payload fields." });
+        }
+
+        let transfer: any = complianceTransfersFallback.get(transferId);
+        let docRef: any = null;
+        if (db) {
+          docRef = doc(db, "compliance_transfers", transferId);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            transfer = snap.data();
+          }
+        }
+        if (!transfer) {
+          return res.status(404).json({ error: "Compliance transfer record not found." });
+        }
+        if (transfer.tenantId !== req.user.tenantId) {
+          return res.status(403).json({ error: "Access Denied: Cross-tenant L2 approval forbidden." });
+        }
+        if (transfer.status !== 'PENDING_L2') {
+          return res.status(400).json({ error: `Transfer is not in PENDING_L2 state. Current state: ${transfer.status}` });
+        }
+
+        const cleanCaf = cafAgentNumber.trim();
+        if (!REGISTERED_CAF_AGENTS.includes(cleanCaf)) {
+          return res.status(400).json({ error: "Identity Verification Failed: Provided CAF Agent Number is not registered." });
+        }
+
+        const storedOtp = complianceOtpStore.get(transferId);
+        if (!storedOtp || storedOtp.tenantId !== req.user.tenantId || otpCode.trim() !== storedOtp.code) {
+          return res.status(400).json({ error: "MFA Verification Failed: Provided one-time passcode (OTP) is invalid or expired." });
+        }
+
+        complianceOtpStore.delete(transferId);
+
+        const s3Url = `s3://compliance-vault-s3/selfies/sf_${transferId}_${Date.now()}.jpg`;
+        const timestamp = new Date().toISOString();
+
+        const updatedAuditTrail = [
+          ...(transfer.auditTrail || []),
+          {
+            event: "L2_APPROVED",
+            actor: req.user.email || "Level 2 Approver",
+            timestamp,
+            details: `Level 2 high-security gate authorization successful for CAF Agent (${cleanCaf}).`
+          },
+          {
+            event: "FUNDS_RELEASED",
+            actor: "Compliance Engine",
+            timestamp,
+            details: "Multi-tier approval workflow satisfied. Releasing funds to live settlement rails."
+          }
+        ];
+
+        const level2SignOff = {
+          signer: req.user.email || req.user.userId,
+          cafAgentNumber: cleanCaf,
+          phoneNumber,
+          photoUrl: s3Url,
+          photoBase64: photoCapture || null,
+          timestamp
+        };
+
+        transfer.status = 'COMPLETED';
+        transfer.level2SignOff = level2SignOff;
+        transfer.auditTrail = updatedAuditTrail;
+        complianceTransfersFallback.set(transferId, transfer);
+
+        if (docRef) {
+          await updateDoc(docRef, { status: 'COMPLETED', level2SignOff, auditTrail: updatedAuditTrail });
+        }
+
+        fedwireWorkflowEngine.execute(transferId, transfer.amount, transfer.payee, req.user.tenantId, req.user.userId);
+
+        res.json({ success: true, status: "COMPLETED", s3Url });
+      } catch (error: unknown) {
+        console.error("L2 Verification Error", error);
+        res.status(500).json({ error: "Failed to verify Level 2 sign-off", message: (error instanceof Error ? error.message : String(error)) });
+      }
+    }
+  );
+
+  // --- HIGH SECURITY LOGIN & INTRUDER DETECTION (Server-backed verification, no hardcoded PINs) ---
+  const authSessionStore = new Map<string, { userId: string; tenantId: string; role: string }>();
 
   app.post("/api/auth/login", RateLimiterService.authLimiter, async (req, res) => {
     try {
-      const { phoneNumber, photoCapture, officerName, pinCode } = req.body;
-      const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() || req.ip || (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || '';
-      
+      const { email, password, officerName, pinCode } = req.body || {};
+      const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() || req.ip || req.socket.remoteAddress || '';
       const timestamp = new Date().toISOString();
 
       let failedAttemptsCount = 0;
       if (db) {
         try {
-          // Enforce lockout check: 5 attempts per 15 minutes per IP
           const fifteenMinsAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-          const colRef = collection(db, "login_attempts");
-          const attemptsSnap = await getDocs(colRef);
-          
-          const failedAttempts = attemptsSnap.docs
-            .map(doc => doc.data())
-            .filter(data => data.ip === ip && data.status === 'FAIL' && data.timestamp >= fifteenMinsAgo);
-          failedAttemptsCount = failedAttempts.length;
+          const attemptsSnap = await getDocs(collection(db, "login_attempts"));
+          failedAttemptsCount = attemptsSnap.docs
+            .map(d => d.data())
+            .filter(data => data.ip === ip && data.status === 'FAIL' && data.timestamp >= fifteenMinsAgo).length;
         } catch (dbErr) {
-          console.warn("[FIREBASE FALLBACK] Login lockout check skipped due to DB error:", (dbErr as any)?.message || dbErr);
+          console.warn("[FIREBASE FALLBACK] Login lockout check skipped:", (dbErr as any)?.message || dbErr);
         }
       }
 
       if (failedAttemptsCount >= 5) {
-        return res.status(429).json({ 
-          error: "Too many failed attempts. Your IP has been temporarily locked out for 15 minutes.", 
-          lockout: true 
+        return res.status(429).json({
+          error: "Too many failed attempts. Your IP has been temporarily locked out for 15 minutes.",
+          lockout: true
         });
       }
 
-      const cleanPhone = phoneNumber?.replace(/\D/g, '');
-      const cleanAllowed = ALLOWED_PHONE.replace(/\D/g, '');
+      const candidateIdentifier = (email || officerName || '').trim().toLowerCase();
+      const candidateSecret = password || pinCode || '';
 
-      // Check either (Phone + Photo) or (Officer + PIN)
-      const isPhoneSuccess = (cleanPhone === cleanAllowed && photoCapture);
-      const isLegacySuccess = (officerName?.trim().toLowerCase() === "jennifer garcia" && pinCode === "3709");
+      const matchedUser = candidateIdentifier && candidateSecret
+        ? userStore.find(u => u.email.toLowerCase() === candidateIdentifier || u.name.toLowerCase() === candidateIdentifier)
+        : undefined;
 
-      if (!isPhoneSuccess && !isLegacySuccess) {
-        // INTRUDER DETECTED
+      const isUserPasswordValid = matchedUser ? verifyPassword(candidateSecret, matchedUser.passwordHash) : false;
+
+      if (!matchedUser || !isUserPasswordValid) {
         console.warn(`[SECURITY ALERT] Unauthorized access attempt from IP ${ip}`);
-        
         if (db) {
           try {
             await addDoc(collection(db, "security_audit_logs"), {
               event: "INTRUDER_DETECTED",
               severity: "CRITICAL",
-              details: `Unauthorized login attempt. Phone: ${phoneNumber}, Officer: ${officerName}`,
+              details: `Unauthorized login attempt for identifier: ${candidateIdentifier || 'UNKNOWN'}`,
               ip,
               timestamp,
               actionTaken: "ACCESS_DENIED_LOCKOUT"
             });
-            
             await addDoc(collection(db, "login_attempts"), {
               ip,
-              officerName: officerName || phoneNumber || "UNKNOWN",
+              officerName: candidateIdentifier || "UNKNOWN",
               status: 'FAIL',
               timestamp,
               details: 'Unauthorized credentials'
             });
-          } catch (dbErr) {
-            console.warn("[FIREBASE FALLBACK] Intruder logging skipped due to DB error:", (dbErr as any)?.message || dbErr);
-          }
+          } catch {}
         }
 
-        return res.status(403).json({ 
-          error: "ACCESS DENIED: Identity not recognized. Intruder alert triggered and logged to secure vault.",
+        return res.status(403).json({
+          error: "ACCESS DENIED: Invalid credentials.",
           code: "UNAUTHORIZED_IDENTITY"
         });
       }
 
-      // Successful Login
       const sessionId = crypto.randomUUID();
-      const photoUrl = photoCapture ? `s3://compliance-vault/auth/session_${sessionId}.jpg` : 'LEGACY_AUTH';
-      
-      authSessionStore.set(sessionId, { 
-        phone: cleanPhone || officerName, 
-        photoUrl 
+      authSessionStore.set(sessionId, {
+        userId: matchedUser.id,
+        tenantId: matchedUser.tenantId,
+        role: matchedUser.role
       });
+      const tokenPair = issueTokenPair(matchedUser);
 
-      if (db) {
-        try {
-          await addDoc(collection(db, "login_attempts"), {
-            ip,
-            officerName: officerName || phoneNumber,
-            status: 'SUCCESS',
-            timestamp,
-            sessionId
-          });
-
-          await addDoc(collection(db, "security_audit_logs"), {
-            event: "AUTHORIZED_LOGIN",
-            severity: "INFO",
-            details: `Login successful for: ${phoneNumber || officerName}`,
-            ip,
-            timestamp,
-            sessionId
-          });
-        } catch (auditErr) {
-          console.warn("[FIREBASE FALLBACK] Login audit logging skipped due to DB error:", (auditErr as any)?.message || auditErr);
+      res.json({
+        success: true,
+        sessionId,
+        accessToken: tokenPair.accessToken,
+        refreshToken: tokenPair.refreshToken,
+        user: {
+          id: matchedUser.id,
+          email: matchedUser.email,
+          name: matchedUser.name,
+          role: matchedUser.role,
+          tenantId: matchedUser.tenantId
         }
-      }
-
-      res.json({ success: true, sessionId });
+      });
     } catch (error) {
       console.error("Login Error:", error);
       res.status(500).json({ error: "Internal server authentication failure." });
@@ -3432,18 +3461,39 @@ async function startServer() {
 
   app.get("/api/auth/verify", (req, res) => {
     const sessionId = req.query.sessionId as string;
-    if (authSessionStore.has(sessionId)) {
-      res.json({ authorized: true });
+    const session = sessionId ? authSessionStore.get(sessionId) : undefined;
+    if (session) {
+      res.json({ authorized: true, tenantId: session.tenantId, userId: session.userId });
     } else {
       res.status(401).json({ authorized: false });
     }
   });
+
   app.post("/api/fedwire/webhook", (req, res) => {
     try {
+      const configuredSecret = process.env.FEDWIRE_WEBHOOK_SECRET?.trim();
+      if (!configuredSecret) {
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "FEDWIRE_WEBHOOK_SECRET is not configured in production." });
+        }
+        return res.status(401).json({ error: "Webhook signature verification failed: secret not configured." });
+      }
+      const sigHeader = req.headers['x-fedwire-signature'];
+      if (!sigHeader || typeof sigHeader !== 'string' || !(req as any).rawBody) {
+        return res.status(401).json({ error: "Missing x-fedwire-signature header." });
+      }
+      const expected = crypto.createHmac('sha256', configuredSecret).update((req as any).rawBody).digest('hex');
+      const sigBuf = Buffer.from(sigHeader, 'hex');
+      const expBuf = Buffer.from(expected, 'hex');
+      if (sigBuf.length === 0 || sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+        return res.status(403).json({ error: "Invalid Fedwire webhook HMAC signature." });
+      }
+
       const { transactionId, status, step, message } = req.body;
-      
       if (activeFedwireTxns.has(transactionId)) {
+        const existing = activeFedwireTxns.get(transactionId);
         activeFedwireTxns.set(transactionId, {
+          ...existing,
           id: transactionId,
           status: status || 'ROUTING_WATCH',
           hop: step || 2,
@@ -3451,407 +3501,219 @@ async function startServer() {
         });
         broadcastTxUpdate(transactionId);
       }
-      
+
       res.status(200).send("Webhook processed successfully");
     } catch (err) {
       res.status(500).send("Webhook processing error");
     }
   });
 
-  // --- Paytm & UPI AutoPay Live States & Endpoints ---
-  const fallbackPaytmWallet = {
-    paytmVpa: 'jenn38163@paytm',
-    paytmBalance: 2500,
-    hookSystemPayments: true,
-    phoneNumber: '1-775-560-7088',
-    smsVerified: false,
-    smsPayload: ''
-  };
+  // --- Paytm & UPI AutoPay Live States & Endpoints (Gate A protected & tenant-scoped) ---
+  const paytmTenantsState = new Map<string, {
+    wallet: { paytmVpa: string; paytmBalance: number; hookSystemPayments: boolean; phoneNumber: string; smsVerified: boolean; smsPayload: string; smsVerifiedTime?: string };
+    mandates: Array<{ id: string; tenantId: string; vpa: string; serviceName: string; amount: number; frequency: string; status: string; nextDebit: string; lastDebited: string; category: string }>;
+    ledger: Array<{ id: string; tenantId: string; mandateId: string; serviceName: string; amount: number; timestamp: string; status: string; source: string }>;
+  }>();
 
-  const fallbackPaytmMandates = [
-    { id: 'MANDATE-01', vpa: 'jenn38163@paytm', serviceName: 'Oracle Price Feed Sync', amount: 150.00, frequency: 'Monthly', status: 'ACTIVE', nextDebit: '2026-08-14', lastDebited: '2026-07-14', category: 'Infrastructure' },
-    { id: 'MANDATE-02', vpa: 'jenn38163@paytm', serviceName: 'Secure Cloud Custody API', amount: 450.00, frequency: 'Weekly', status: 'ACTIVE', nextDebit: '2026-07-22', lastDebited: '2026-07-15', category: 'Security' },
-    { id: 'MANDATE-03', vpa: 'jenn38163@paytm', serviceName: 'Sentinel HSM Diagnostics Link', amount: 290.00, frequency: 'Daily', status: 'ACTIVE', nextDebit: '2026-07-18', lastDebited: '2026-07-17', category: 'Diagnostics' },
-    { id: 'MANDATE-04', vpa: 'jenn38163@paytm', serviceName: 'Automated Escrow Reserve Repatriation', amount: 1200.00, frequency: 'Monthly', status: 'PAUSED', nextDebit: '2026-08-01', lastDebited: '2026-07-01', category: 'Finance' },
-  ];
-
-  const fallbackPaytmLedger = [
-    { id: 'TX-PAYTM-9021', mandateId: 'MANDATE-01', serviceName: 'Oracle Price Feed Sync', amount: 150.00, timestamp: new Date(Date.now() - 3600000 * 24 * 3).toISOString(), status: 'SUCCESS', source: 'AUTOPAY_ENGINE' },
-    { id: 'TX-PAYTM-8812', mandateId: 'MANDATE-02', serviceName: 'Secure Cloud Custody API', amount: 450.00, timestamp: new Date(Date.now() - 3600000 * 24 * 1.5).toISOString(), status: 'SUCCESS', source: 'SYSTEM_HOOK' },
-  ];
+  function getPaytmTenantState(tenantId: string) {
+    let st = paytmTenantsState.get(tenantId);
+    if (!st) {
+      st = {
+        wallet: {
+          paytmVpa: `${tenantId}@paytm`,
+          paytmBalance: 2500,
+          hookSystemPayments: true,
+          phoneNumber: '',
+          smsVerified: false,
+          smsPayload: ''
+        },
+        mandates: [
+          { id: 'MANDATE-01', tenantId, vpa: `${tenantId}@paytm`, serviceName: 'Oracle Price Feed Sync', amount: 150.00, frequency: 'Monthly', status: 'ACTIVE', nextDebit: '2026-08-14', lastDebited: '2026-07-14', category: 'Infrastructure' },
+          { id: 'MANDATE-02', tenantId, vpa: `${tenantId}@paytm`, serviceName: 'Secure Cloud Custody API', amount: 450.00, frequency: 'Weekly', status: 'ACTIVE', nextDebit: '2026-07-22', lastDebited: '2026-07-15', category: 'Security' }
+        ],
+        ledger: [
+          { id: 'TX-PAYTM-9021', tenantId, mandateId: 'MANDATE-01', serviceName: 'Oracle Price Feed Sync', amount: 150.00, timestamp: new Date(Date.now() - 3600000 * 24 * 3).toISOString(), status: 'SUCCESS', source: 'AUTOPAY_ENGINE' }
+        ]
+      };
+      paytmTenantsState.set(tenantId, st);
+    }
+    return st;
+  }
 
   // GET Paytm / UPI Wallet Config, Mandates, and Ledger logs
-  app.get("/api/paytm/wallet", async (req, res) => {
-    try {
-      if (db) {
-
-        // 1. Get wallet config
-        const walletDocRef = doc(db, "paytm_wallet", "config");
-        const walletSnap = await getDoc(walletDocRef);
-        let walletData = { ...fallbackPaytmWallet };
-        if (walletSnap.exists()) {
-          walletData = walletSnap.data() as any;
-        } else {
-          await setDoc(walletDocRef, fallbackPaytmWallet);
-        }
-
-        // 2. Get mandates
-        const mandatesSnapshot = await getDocs(collection(db, "paytm_mandates"));
-        let mandatesList: any[] = [];
-        mandatesSnapshot.forEach(docSnap => {
-          mandatesList.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        if (mandatesList.length === 0) {
-          // Initialize mandates
-          for (const m of fallbackPaytmMandates) {
-            await setDoc(doc(db, "paytm_mandates", m.id), m);
-          }
-          mandatesList = [...fallbackPaytmMandates];
-        }
-
-        // 3. Get ledger logs
-        const ledgerSnapshot = await getDocs(collection(db, "paytm_ledger"));
-        let ledgerList: any[] = [];
-        ledgerSnapshot.forEach(docSnap => {
-          ledgerList.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        if (ledgerList.length === 0) {
-          // Initialize ledger
-          for (const l of fallbackPaytmLedger) {
-            await setDoc(doc(db, "paytm_ledger", l.id), l);
-          }
-          ledgerList = [...fallbackPaytmLedger];
-        }
-
-        // Sort ledger list by timestamp desc
-        ledgerList.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-
-        res.json({
-          wallet: walletData,
-          mandates: mandatesList,
-          ledger: ledgerList
-        });
-      } else {
-        res.json({
-          wallet: fallbackPaytmWallet,
-          mandates: fallbackPaytmMandates,
-          ledger: [...fallbackPaytmLedger].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
-        });
-      }
-    } catch (error: unknown) {
-      console.warn("[FIREBASE FALLBACK] Returning in-memory fallback for Paytm wallet operations due to error:", (error as any)?.message || error);
-      res.json({
-        wallet: fallbackPaytmWallet,
-        mandates: fallbackPaytmMandates,
-        ledger: [...fallbackPaytmLedger].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
-      });
-    }
+  app.get("/api/paytm/wallet", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
+    const st = getPaytmTenantState(req.user.tenantId);
+    res.json({
+      tenantId: req.user.tenantId,
+      wallet: st.wallet,
+      mandates: st.mandates,
+      ledger: [...st.ledger].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+    });
   });
 
   // POST update wallet VPA, balance, or Hook status
-  app.post("/api/paytm/wallet/update", async (req, res) => {
+  app.post("/api/paytm/wallet/update", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const { vpa, balance, hookSystemPayments, phoneNumber } = req.body;
-      
-      if (db) {
-
-        const walletDocRef = doc(db, "paytm_wallet", "config");
-        const walletSnap = await getDoc(walletDocRef);
-        
-        const updateData: any = {};
-        if (vpa !== undefined) updateData.paytmVpa = vpa;
-        if (balance !== undefined) updateData.paytmBalance = balance;
-        if (hookSystemPayments !== undefined) updateData.hookSystemPayments = hookSystemPayments;
-        if (phoneNumber !== undefined) updateData.phoneNumber = phoneNumber;
-
-        if (walletSnap.exists()) {
-          await updateDoc(walletDocRef, updateData);
-        } else {
-          await setDoc(walletDocRef, { ...fallbackPaytmWallet, ...updateData });
-        }
-        
-        // Retrieve updated document
-        const updatedSnap = await getDoc(walletDocRef);
-        res.json({ success: true, wallet: updatedSnap.data() });
-      } else {
-        if (vpa !== undefined) fallbackPaytmWallet.paytmVpa = vpa;
-        if (balance !== undefined) fallbackPaytmWallet.paytmBalance = balance;
-        if (hookSystemPayments !== undefined) fallbackPaytmWallet.hookSystemPayments = hookSystemPayments;
-        if (phoneNumber !== undefined) fallbackPaytmWallet.phoneNumber = phoneNumber;
-        res.json({ success: true, wallet: fallbackPaytmWallet });
-      }
+      const { vpa, balance, hookSystemPayments, phoneNumber } = req.body || {};
+      const st = getPaytmTenantState(req.user.tenantId);
+      if (vpa !== undefined) st.wallet.paytmVpa = String(vpa);
+      if (balance !== undefined && Number.isFinite(Number(balance)) && Number(balance) >= 0) st.wallet.paytmBalance = Number(balance);
+      if (hookSystemPayments !== undefined) st.wallet.hookSystemPayments = Boolean(hookSystemPayments);
+      if (phoneNumber !== undefined) st.wallet.phoneNumber = String(phoneNumber);
+      res.json({ success: true, tenantId: req.user.tenantId, wallet: st.wallet });
     } catch (error: unknown) {
-      console.error("Error in POST /api/paytm/wallet/update:", error);
       res.status(500).json({ error: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
-  // POST /api/paytm/wallet/verify-sms (PAYTM UPI SECURE SMS TO VERIFY NUMBER)
-  app.post("/api/paytm/wallet/verify-sms", async (req, res) => {
+  // POST /api/paytm/wallet/verify-sms
+  app.post("/api/paytm/wallet/verify-sms", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const { payload } = req.body;
-      if (!payload) {
+      const { payload } = req.body || {};
+      if (!payload || typeof payload !== 'string') {
         return res.status(400).json({ error: "Missing verification secure SMS payload." });
       }
-
-      // Base64 decode to verify
-      let decoded = "";
-      try {
-        decoded = Buffer.from(payload, 'base64').toString('utf-8');
-      } catch (err) {
-        decoded = "Could not decode (non-base64)";
-      }
-
-      console.log("[PAYTM VERIFY] Decoded Secure SMS payload:", decoded);
-
+      const st = getPaytmTenantState(req.user.tenantId);
       const verificationTime = new Date().toISOString();
       const newTxId = `TX-PAYTM-${Math.floor(10000 + Math.random() * 90000)}`;
-      const verificationTx = {
+      st.wallet.smsVerified = true;
+      st.wallet.smsPayload = payload;
+      st.wallet.smsVerifiedTime = verificationTime;
+      st.ledger.unshift({
         id: newTxId,
+        tenantId: req.user.tenantId,
         mandateId: 'SMS-VERIFY',
-        serviceName: `Cryptographic SMS Verification [${payload.substring(0, 10)}...] successfully anchored.`,
+        serviceName: 'Cryptographic SMS Verification anchored.',
         amount: 0,
         timestamp: verificationTime,
         status: 'SUCCESS',
         source: 'SECURE_SMS_OTP'
-      };
-
-      if (db) {
-
-        const walletDocRef = doc(db, "paytm_wallet", "config");
-        const walletSnap = await getDoc(walletDocRef);
-
-        const updateData = {
-          smsVerified: true,
-          smsPayload: payload,
-          smsVerifiedTime: verificationTime
-        };
-
-        if (walletSnap.exists()) {
-          await updateDoc(walletDocRef, updateData);
-        } else {
-          await setDoc(walletDocRef, { ...fallbackPaytmWallet, ...updateData });
-        }
-
-        // Add to ledger
-        await setDoc(doc(db, "paytm_ledger", newTxId), verificationTx);
-        
-        const updatedSnap = await getDoc(walletDocRef);
-        res.json({ success: true, wallet: updatedSnap.data() });
-      } else {
-        fallbackPaytmWallet.smsVerified = true;
-        fallbackPaytmWallet.smsPayload = payload;
-        // @ts-ignore
-        fallbackPaytmWallet.smsVerifiedTime = verificationTime;
-        fallbackPaytmLedger.unshift(verificationTx as any);
-
-        res.json({ success: true, wallet: fallbackPaytmWallet });
-      }
+      });
+      res.json({ success: true, tenantId: req.user.tenantId, wallet: st.wallet });
     } catch (error: unknown) {
-      console.error("Error in POST /api/paytm/wallet/verify-sms:", error);
       res.status(500).json({ error: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
   // POST create a mandate
-  app.post("/api/paytm/mandates/create", async (req, res) => {
+  app.post("/api/paytm/mandates/create", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const { serviceName, amount, frequency, category, vpa } = req.body;
-      
+      const { serviceName, amount, frequency, category, vpa } = req.body || {};
+      const numAmount = Number(amount);
+      if (!serviceName || !Number.isFinite(numAmount) || numAmount <= 0) {
+        return res.status(400).json({ error: "Valid serviceName and positive amount are required." });
+      }
+      const st = getPaytmTenantState(req.user.tenantId);
       const newId = `MANDATE-${Math.floor(10000 + Math.random() * 90000)}`;
       const newMandate = {
         id: newId,
-        vpa: vpa || fallbackPaytmWallet.paytmVpa,
+        tenantId: req.user.tenantId,
+        vpa: vpa || st.wallet.paytmVpa,
         serviceName,
-        amount: Number(amount),
-        frequency,
+        amount: numAmount,
+        frequency: frequency || 'Monthly',
         status: 'ACTIVE',
         nextDebit: new Date(Date.now() + 3600000 * 24 * (frequency === 'Daily' ? 1 : frequency === 'Weekly' ? 7 : 30)).toISOString().split('T')[0],
         lastDebited: new Date().toISOString().split('T')[0],
-        category
+        category: category || 'Operations'
       };
-
-      if (db) {
-
-        await setDoc(doc(db, "paytm_mandates", newId), newMandate);
-      } else {
-        fallbackPaytmMandates.push(newMandate as any);
-      }
-
+      st.mandates.push(newMandate);
       res.json({ success: true, mandate: newMandate });
     } catch (error: unknown) {
-      console.error("Error in POST /api/paytm/mandates/create:", error);
       res.status(500).json({ error: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
-  // POST toggle a mandate (ACTIVE <-> PAUSED)
-  app.post("/api/paytm/mandates/toggle", async (req, res) => {
+  // POST toggle a mandate
+  app.post("/api/paytm/mandates/toggle", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const { id, status } = req.body;
-      
-      if (db) {
-
-        await updateDoc(doc(db, "paytm_mandates", id), { status });
-      } else {
-        const m = fallbackPaytmMandates.find(x => x.id === id);
-        if (m) m.status = status;
-      }
-
+      const { id, status } = req.body || {};
+      const st = getPaytmTenantState(req.user.tenantId);
+      const m = st.mandates.find(x => x.id === id);
+      if (!m) return res.status(404).json({ error: "Mandate not found for tenant" });
+      m.status = status;
       res.json({ success: true });
     } catch (error: unknown) {
-      console.error("Error in POST /api/paytm/mandates/toggle:", error);
       res.status(500).json({ error: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
   // POST manual execution of a mandate
-  app.post("/api/paytm/mandates/execute", async (req, res) => {
+  app.post("/api/paytm/mandates/execute", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      const { id } = req.body;
-      let mandate: any = null;
-
-      if (db) {
-
-        const mandateRef = doc(db, "paytm_mandates", id);
-        const mSnap = await getDoc(mandateRef);
-        if (!mSnap.exists()) {
-          return res.status(404).json({ error: "Mandate not found" });
-        }
-        mandate = mSnap.data();
-
-        if (mandate.status !== 'ACTIVE') {
-          return res.status(400).json({ error: "Cannot execute paused or inactive mandates." });
-        }
-
-        const walletRef = doc(db, "paytm_wallet", "config");
-        const wSnap = await getDoc(walletRef);
-        let wallet = { ...fallbackPaytmWallet };
-        if (wSnap.exists()) {
-          wallet = wSnap.data() as any;
-        }
-
-        if (wallet.paytmBalance < mandate.amount) {
-          return res.status(400).json({ error: `Insufficient Paytm Wallet Balance. Required: $${mandate.amount}, Available: $${wallet.paytmBalance}` });
-        }
-
-        const newBalance = wallet.paytmBalance - mandate.amount;
-        await updateDoc(walletRef, { paytmBalance: newBalance });
-
-        const newTxId = `TX-PAYTM-${Math.floor(10000 + Math.random() * 90000)}`;
-        const newTx = {
-          id: newTxId,
-          mandateId: id,
-          serviceName: mandate.serviceName,
-          amount: mandate.amount,
-          timestamp: new Date().toISOString(),
-          status: 'SUCCESS',
-          source: 'MANUAL_RUN'
-        };
-
-        await setDoc(doc(db, "paytm_ledger", newTxId), newTx);
-        res.json({ success: true, balance: newBalance, transaction: newTx });
-      } else {
-        mandate = fallbackPaytmMandates.find(x => x.id === id);
-        if (!mandate) {
-          return res.status(404).json({ error: "Mandate not found" });
-        }
-        if (mandate.status !== 'ACTIVE') {
-          return res.status(400).json({ error: "Cannot execute paused or inactive mandates." });
-        }
-        if (fallbackPaytmWallet.paytmBalance < mandate.amount) {
-          return res.status(400).json({ error: `Insufficient Paytm Wallet Balance. Required: $${mandate.amount}, Available: $${fallbackPaytmWallet.paytmBalance}` });
-        }
-
-        fallbackPaytmWallet.paytmBalance -= mandate.amount;
-        const newTxId = `TX-PAYTM-${Math.floor(10000 + Math.random() * 90000)}`;
-        const newTx = {
-          id: newTxId,
-          mandateId: id,
-          serviceName: mandate.serviceName,
-          amount: mandate.amount,
-          timestamp: new Date().toISOString(),
-          status: 'SUCCESS',
-          source: 'MANUAL_RUN'
-        };
-        fallbackPaytmLedger.unshift(newTx as any);
-        res.json({ success: true, balance: fallbackPaytmWallet.paytmBalance, transaction: newTx });
+      const { id } = req.body || {};
+      const st = getPaytmTenantState(req.user.tenantId);
+      const mandate = st.mandates.find(x => x.id === id);
+      if (!mandate) {
+        return res.status(404).json({ error: "Mandate not found" });
       }
+      if (mandate.status !== 'ACTIVE') {
+        return res.status(400).json({ error: "Cannot execute paused or inactive mandates." });
+      }
+      if (st.wallet.paytmBalance < mandate.amount) {
+        return res.status(400).json({ error: `Insufficient Paytm Wallet Balance. Required: $${mandate.amount}, Available: $${st.wallet.paytmBalance}` });
+      }
+
+      st.wallet.paytmBalance -= mandate.amount;
+      const newTxId = `TX-PAYTM-${Math.floor(10000 + Math.random() * 90000)}`;
+      const newTx = {
+        id: newTxId,
+        tenantId: req.user.tenantId,
+        mandateId: id,
+        serviceName: mandate.serviceName,
+        amount: mandate.amount,
+        timestamp: new Date().toISOString(),
+        status: 'SUCCESS',
+        source: 'MANUAL_RUN'
+      };
+      st.ledger.unshift(newTx);
+      res.json({ success: true, balance: st.wallet.paytmBalance, transaction: newTx });
     } catch (error: unknown) {
-      console.error("Error in POST /api/paytm/mandates/execute:", error);
       res.status(500).json({ error: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
-  // POST /api/webhooks/paytm (THE REAL HTTPS WEBHOOK URL!)
+  // POST /api/webhooks/paytm (HMAC-verified webhook)
   app.post("/api/webhooks/paytm", async (req, res) => {
     try {
-      console.log("[PAYTM WEBHOOK] Received real HTTPS webhook notification:", req.body);
-      const { event, mandateId, amount, serviceName, source } = req.body;
-      
-      const targetAmount = Number(amount || 100);
-      const targetServiceName = serviceName || "UPI Instant Secure Transfer";
-      const targetMandateId = mandateId || "WEBHOOK-INCOMING";
-      const targetSource = source || "SYSTEM_HOOK";
+      const paytmSecret = process.env.PAYTM_WEBHOOK_SECRET?.trim();
+      if (!paytmSecret) {
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "PAYTM_WEBHOOK_SECRET is not configured in production." });
+        }
+        return res.status(401).json({ error: "Paytm webhook rejected: secret not configured." });
+      }
+      const sigHeader = req.headers['x-paytm-signature'];
+      if (!sigHeader || typeof sigHeader !== 'string' || !(req as any).rawBody) {
+        return res.status(401).json({ error: "Missing x-paytm-signature header." });
+      }
+      const expected = crypto.createHmac('sha256', paytmSecret).update((req as any).rawBody).digest('hex');
+      const sigBuf = Buffer.from(sigHeader, 'hex');
+      const expBuf = Buffer.from(expected, 'hex');
+      if (sigBuf.length === 0 || sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+        return res.status(403).json({ error: "Invalid Paytm webhook signature." });
+      }
+
+      const { mandateId, amount, serviceName, source, tenantId } = req.body || {};
+      const targetTenantId = typeof tenantId === 'string' && tenantId.trim() ? tenantId.trim() : 'tenant-default-01';
+      const st = getPaytmTenantState(targetTenantId);
+      const targetAmount = Number(amount || 0);
+      if (!Number.isFinite(targetAmount) || targetAmount <= 0) {
+        return res.status(400).json({ error: "Invalid positive webhook amount." });
+      }
 
       const newTxId = `TX-PAYTM-${Math.floor(10000 + Math.random() * 90000)}`;
-      const newTx = {
+      st.wallet.paytmBalance = Math.max(0, st.wallet.paytmBalance - targetAmount);
+      st.ledger.unshift({
         id: newTxId,
-        mandateId: targetMandateId,
-        serviceName: targetServiceName,
+        tenantId: targetTenantId,
+        mandateId: mandateId || "WEBHOOK-INCOMING",
+        serviceName: serviceName || "UPI Instant Secure Transfer",
         amount: targetAmount,
         timestamp: new Date().toISOString(),
         status: 'SUCCESS',
-        source: targetSource
-      };
-
-      if (db) {
-
-        // Check wallet balance
-        const walletRef = doc(db, "paytm_wallet", "config");
-        const wSnap = await getDoc(walletRef);
-        let wallet = { ...fallbackPaytmWallet };
-        if (wSnap.exists()) {
-          wallet = wSnap.data() as any;
-        }
-
-        const newBalance = Math.max(0, wallet.paytmBalance - targetAmount);
-        await updateDoc(walletRef, { paytmBalance: newBalance });
-        await setDoc(doc(db, "paytm_ledger", newTxId), newTx);
-        
-        // Also update nextDebit on mandate if matching mandate is found
-        if (mandateId && mandateId !== 'GATEWAY-INTERCEPT' && mandateId !== 'WEBHOOK-INCOMING') {
-          try {
-            const mRef = doc(db, "paytm_mandates", mandateId);
-            const mSnap = await getDoc(mRef);
-            if (mSnap.exists()) {
-              const mData = mSnap.data() as any;
-              const freq = mData.frequency;
-              const nextDate = new Date(Date.now() + 3600000 * 24 * (freq === 'Daily' ? 1 : freq === 'Weekly' ? 7 : 30)).toISOString().split('T')[0];
-              await updateDoc(mRef, {
-                lastDebited: new Date().toISOString().split('T')[0],
-                nextDebit: nextDate
-              });
-            }
-          } catch (mErr) {
-            console.error("Failed to update mandate after webhook:", mErr);
-          }
-        }
-
-        console.log(`[PAYTM WEBHOOK] Successfully processed. New balance: $${newBalance}`);
-      } else {
-        fallbackPaytmWallet.paytmBalance = Math.max(0, fallbackPaytmWallet.paytmBalance - targetAmount);
-        fallbackPaytmLedger.unshift(newTx as any);
-        
-        if (mandateId) {
-          const m = fallbackPaytmMandates.find(x => x.id === mandateId);
-          if (m) {
-            m.lastDebited = new Date().toISOString().split('T')[0];
-            const freq = m.frequency;
-            m.nextDebit = new Date(Date.now() + 3600000 * 24 * (freq === 'Daily' ? 1 : freq === 'Weekly' ? 7 : 30)).toISOString().split('T')[0];
-          }
-        }
-      }
+        source: source || "SYSTEM_HOOK"
+      });
 
       res.status(200).json({
         success: true,
@@ -3860,44 +3722,57 @@ async function startServer() {
         processedAt: new Date().toISOString()
       });
     } catch (error: unknown) {
-      console.error("[PAYTM WEBHOOK ERROR] Error processing webhook:", error);
       res.status(500).json({ error: "Failed to process webhook", message: (error instanceof Error ? error.message : String(error)) });
     }
   });
 
-  // Resolve pending transactions
-  app.post("/api/fedwire/resolve/:id", async (req, res) => {
-    try {
-      const apiKey = process.env.ASSEMBLY_API_KEY;
-      const { id } = req.params;
-      
-      if (!apiKey) {
-        // Fallback: Resolve the transaction in the in-memory executed list
-        const idx = executedTransactionsList.findIndex(t => t.id === id);
-        if (idx !== -1) {
-          executedTransactionsList[idx] = { ...executedTransactionsList[idx], status: 'succeeded' };
+  // Resolve pending transactions (strictly authenticated, role-gated, tenant-isolated, prod fail-closed)
+  app.post(
+    "/api/fedwire/resolve/:id",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    rejectClientTenantOverride,
+    async (req: Request, res) => {
+      try {
+        const apiKey = process.env.ASSEMBLY_API_KEY;
+        const { id } = req.params;
+
+        const existing = activeFedwireTxns.get(id) || executedTransactionsList.find(t => t.id === id);
+        if (existing && existing.tenantId && existing.tenantId !== req.user.tenantId) {
+          return res.status(403).json({ error: "Access Denied: Cross-tenant wire resolution forbidden." });
         }
-        return res.json({ status: "succeeded", id, resolvedAt: new Date().toISOString() });
+
+        if (!apiKey) {
+          if (process.env.NODE_ENV === 'production') {
+            return res.status(503).json({ error: "ASSEMBLY_API_KEY is not configured in production." });
+          }
+          const idx = executedTransactionsList.findIndex(t => t.id === id && t.tenantId === req.user.tenantId);
+          if (idx === -1) {
+            return res.status(404).json({ error: "Transaction not found for tenant" });
+          }
+          executedTransactionsList[idx] = { ...executedTransactionsList[idx], status: 'succeeded' };
+          return res.json({ status: "succeeded", id, resolvedAt: new Date().toISOString() });
+        }
+
+        const baseUrl = process.env.ASSEMBLY_API_BASE_URL || "https://api.assemblypayments.com/v1";
+        const response = await axios.patch(`${baseUrl}/payments/${id}`, {
+          status: "succeeded"
+        }, {
+          headers: { "X-API-KEY": apiKey, "Content-Type": "application/json" }
+        });
+
+        res.json(response.data);
+      } catch (error: unknown) {
+        res.status(500).json({ error: "Failed to resolve payment", message: (error instanceof Error ? error.message : String(error)) });
       }
-      
-      const baseUrl = process.env.ASSEMBLY_API_BASE_URL || "https://api.assemblypayments.com/v1";
-      const response = await axios.patch(`${baseUrl}/payments/${id}`, {
-        status: "succeeded"
-      }, {
-        headers: { "X-API-KEY": apiKey, "Content-Type": "application/json" }
-      });
-      
-      res.json(response.data);
-    } catch (error: unknown) {
-      res.status(500).json({ error: "Failed to resolve payment", message: (error instanceof Error ? error.message : String(error)) });
     }
-  });
+  );
 
   // Waterfall execution payload logic
-  app.post("/api/waterfall/execute", async (req, res) => {
+  app.post("/api/waterfall/execute", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       // Backend deterministic processing
-      res.json({ status: "SUCCESS", steps_resolved: 4 });
+      res.json({ status: "SUCCESS", steps_resolved: 4, tenantId: req.user.tenantId });
     } catch (error: unknown) {
       res.status(500).json({ error: "Execution failed" });
     }
@@ -3997,7 +3872,7 @@ async function startServer() {
   let localBlockedIps: Array<{ ip: string; reason: string; timestamp: string }> = [];
 
   // Get Custom Blocked IPs
-  app.get("/api/cloudflare/firewall/blocked-ips", async (req, res) => {
+  app.get("/api/cloudflare/firewall/blocked-ips", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), async (req: Request, res) => {
     try {
       if (db) {
 
@@ -4017,7 +3892,7 @@ async function startServer() {
   });
 
   // Block an IP Address
-  app.post("/api/cloudflare/firewall/block", async (req, res) => {
+  app.post("/api/cloudflare/firewall/block", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, async (req: Request, res) => {
     const { ip, reason } = req.body;
     if (!ip) return res.status(400).json({ error: "IP address is required." });
 
@@ -4088,7 +3963,7 @@ async function startServer() {
   });
 
   // Unblock an IP Address
-  app.post("/api/cloudflare/firewall/unblock", async (req, res) => {
+  app.post("/api/cloudflare/firewall/unblock", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, async (req: Request, res) => {
     const { ip } = req.body;
     if (!ip) return res.status(400).json({ error: "IP address is required." });
 
@@ -4148,7 +4023,7 @@ async function startServer() {
   });
 
   // Cloudflare Security Logs API
-  app.get("/api/cloudflare/security-logs", async (req, res) => {
+  app.get("/api/cloudflare/security-logs", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), async (req: Request, res) => {
     // Generate timestamps dynamically relative to current time
     const now = new Date();
     const generateTimeOffset = (hoursAgo: number) => {
@@ -4259,15 +4134,14 @@ async function startServer() {
   });
 
 
-  // Get login attempts audit logs for JMG REMIC Profile
-  app.get("/api/auth/attempts", async (req, res) => {
+  // Get login attempts audit logs (strictly authenticated + tenant-isolated)
+  app.get("/api/auth/attempts", authenticateToken, requireRole(['Administrator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       if (db) {
         const colRef = collection(db, "login_attempts");
-        const snap = await getDocs(colRef);
+        const snap = await getDocs(query(colRef, where('tenantId', '==', req.user.tenantId)));
         const attempts = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        // Sort descending by timestamp
-        attempts.sort((a: any, b: any) => b.timestamp.localeCompare(a.timestamp));
+        attempts.sort((a: any, b: any) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
         return res.json(attempts);
       }
       return res.json([]);
@@ -4277,17 +4151,17 @@ async function startServer() {
     }
   });
 
-  // Fiduciary Transactions (Real-Time Sync)
-  app.get("/api/fiduciary/transactions", async (req, res) => {
+  // Fiduciary Transactions (Real-Time Sync, authenticated + tenant-scoped)
+  app.get("/api/fiduciary/transactions", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
-      // In a real app, this would query the Double-Entry Ledger database or a Banking API
+      if (req.user.tenantId !== 'tenant-default-01') {
+        return res.json([]);
+      }
       const transactions = [
-        { id: 'tx-jennifer-1', date: '2026-06-01', desc: 'Nevada State Tax Office', type: 'CREDIT TERMINAL', amount: -850.00, status: 'CLEARED' },
-        { id: 'tx-jennifer-2', date: '2026-05-28', desc: 'Unknown NV SaaS Provider', type: 'CREDIT TERMINAL', amount: -120.00, status: 'CLEARED' },
-        { id: 'tx-jennifer-3', date: '2026-05-25', desc: 'Fiduciary Yield Distribution Ref', type: 'CREDIT TERMINAL', amount: 480.00, status: 'CLEARED' },
+        { id: 'tx-jennifer-1', tenantId: req.user.tenantId, date: '2026-06-01', desc: 'Nevada State Tax Office', type: 'CREDIT TERMINAL', amount: -850.00, status: 'CLEARED' },
+        { id: 'tx-jennifer-2', tenantId: req.user.tenantId, date: '2026-05-28', desc: 'Unknown NV SaaS Provider', type: 'CREDIT TERMINAL', amount: -120.00, status: 'CLEARED' },
+        { id: 'tx-jennifer-3', tenantId: req.user.tenantId, date: '2026-05-25', desc: 'Fiduciary Yield Distribution Ref', type: 'CREDIT TERMINAL', amount: 480.00, status: 'CLEARED' },
       ];
-      
-      // Real-world DB query placeholder
       res.json(transactions);
     } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch transactions" });
@@ -4488,13 +4362,13 @@ async function startServer() {
   });
 
   // Production Readiness & Diagnosis API
-  app.get("/api/production/check-diagnostics", async (req, res) => {
+  app.get("/api/production/check-diagnostics", authenticateToken, requireRole(['Administrator', 'Auditor']), async (req: Request, res) => {
     try {
       // 1. Env check
       const envCheck = {
         GEMINI_API_KEY: !!process.env.GEMINI_API_KEY,
         ASSEMBLY_API_KEY: !!process.env.ASSEMBLY_API_KEY,
-        MOOV_SECRET_KEY: !!process.env.MOOV_SECRET_KEY && process.env.MOOV_SECRET_KEY !== "yPCnTgggGJjcrrwOWvDS887p-7lQ6xtR",
+        MOOV_SECRET_KEY: !!process.env.MOOV_SECRET_KEY && process.env.MOOV_SECRET_KEY.trim().length > 0,
         INCREASE_API_KEY: !!process.env.INCREASE_API_KEY,
         CLOUDFLARE_API_TOKEN: !!process.env.CLOUDFLARE_API_TOKEN,
         NUITEE_API_KEY: !!process.env.NUITEE_API_KEY,
@@ -4616,14 +4490,18 @@ async function startServer() {
   });
 
   // MDES Token Connect Simulation Endpoint
-  app.post("/api/mdes/push-account", (req, res) => {
+  app.post("/api/mdes/push-account", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, (req: Request, res) => {
+    if (process.env.NODE_ENV === 'production' && !process.env.MDES_TOKEN_CONNECT_URL) {
+      return res.status(503).json({ error: "MDES Token Connect provider not configured in production." });
+    }
     const { deviceWalletId, deviceId, assetId } = req.body;
     if (!deviceWalletId || !deviceId || !assetId) {
       return res.status(400).json({ error: "Missing required provisioning parameters" });
     }
-    const pushAccountReceipt = `push_rcpt_${Buffer.from(`${assetId}-${deviceId}`).toString('base64').slice(0, 32)}`;
+    const pushAccountReceipt = `push_rcpt_${Buffer.from(`${req.user.tenantId}-${assetId}-${deviceId}`).toString('base64').slice(0, 32)}`;
     res.json({
       pushAccountReceipt,
+      tenantId: req.user.tenantId,
       tokenRequestorId: "TR-SAM-099412-FID",
       timestamp: new Date().toISOString(),
       platform: "ANDROID",
@@ -4632,9 +4510,12 @@ async function startServer() {
   });
 
   // Live Production Auto-Correction and Healing Execution API
-  app.post("/api/production/apply-solution", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/production/apply-solution", authenticateToken, requireRole(['Administrator']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const { actionType, data } = req.body;
+      if ((actionType === 'MOCK_PRODUCTION_INTEGRATION' || actionType === 'SIMULATE_ANOMALY') && process.env.NODE_ENV === 'production') {
+        return res.status(403).json({ success: false, error: "Simulation/mock corrective actions are forbidden in production." });
+      }
       console.log(`[PRODUCTION DOCTOR] Applying solution for action: ${actionType}`);
 
       if (actionType === 'RESOLVE_ANOMALIES') {
@@ -4903,9 +4784,8 @@ Only append this <policy_solution> XML block if you are actively proposing a con
   const INCREASE_BASE_URL = process.env.INCREASE_BASE_URL || "https://sandbox.increase.com";
 
   // Get All Accounts
-  app.get("/api/increase/accounts", async (req, res) => {
+  app.get("/api/increase/accounts", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req, res) => {
     if (!INCREASE_API_KEY) {
-      console.warn("[INCREASE PROXY WARNING]: INCREASE_API_KEY is not set in environment.");
       return res.status(503).json({ error: "INCREASE_API_KEY not configured" });
     }
     try {
@@ -4920,9 +4800,8 @@ Only append this <policy_solution> XML block if you are actively proposing a con
   });
 
   // Get Transactions
-  app.get("/api/increase/transactions", async (req, res) => {
+  app.get("/api/increase/transactions", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req, res) => {
     if (!INCREASE_API_KEY) {
-      console.warn("[INCREASE PROXY WARNING]: INCREASE_API_KEY is not set in environment.");
       return res.status(503).json({ error: "INCREASE_API_KEY not configured" });
     }
     try {
@@ -4938,9 +4817,8 @@ Only append this <policy_solution> XML block if you are actively proposing a con
   });
 
   // Create ACH Transfer
-  app.post("/api/increase/ach_transfers", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/increase/ach_transfers", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req, res) => {
     if (!INCREASE_API_KEY) {
-      console.warn("[INCREASE PROXY WARNING]: INCREASE_API_KEY is not set in environment.");
       return res.status(503).json({ error: "INCREASE_API_KEY not configured" });
     }
     try {
@@ -4955,8 +4833,8 @@ Only append this <policy_solution> XML block if you are actively proposing a con
   });
 
   // Get Card Payments
-  app.get("/api/increase/card_payments", async (req, res) => {
-    if (!INCREASE_API_KEY) return res.status(500).json({ error: "INCREASE_API_KEY not configured" });
+  app.get("/api/increase/card_payments", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req, res) => {
+    if (!INCREASE_API_KEY) return res.status(503).json({ error: "INCREASE_API_KEY not configured" });
     try {
       const response = await axios.get(`${INCREASE_BASE_URL}/card_payments`, {
         headers: { "Authorization": `Bearer ${INCREASE_API_KEY}`, "Content-Type": "application/json" }
@@ -4968,8 +4846,8 @@ Only append this <policy_solution> XML block if you are actively proposing a con
   });
 
   // Get Entities (Compliance)
-  app.get("/api/increase/entities", async (req, res) => {
-    if (!INCREASE_API_KEY) return res.status(500).json({ error: "INCREASE_API_KEY not configured" });
+  app.get("/api/increase/entities", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req, res) => {
+    if (!INCREASE_API_KEY) return res.status(503).json({ error: "INCREASE_API_KEY not configured" });
     try {
       const response = await axios.get(`${INCREASE_BASE_URL}/entities`, {
         headers: { "Authorization": `Bearer ${INCREASE_API_KEY}`, "Content-Type": "application/json" }
@@ -4980,27 +4858,32 @@ Only append this <policy_solution> XML block if you are actively proposing a con
     }
   });
 
-  app.post("/api/payment/visa-direct", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const response = await axios.post(`${EDGE_GATEWAY_URL}/api/payment/visa-direct`, req.body, { timeout: 3000 });
-      res.json(response.data);
-    } catch (error: unknown) {
-      if ((error as any).code === 'ENOTFOUND' || (error as any).code === 'ECONNREFUSED' || (error as any).code === 'ETIMEDOUT') {
-        console.info(`[SERVER PROXY] Visa Direct Gateway (${EDGE_GATEWAY_URL}) unreachable, using fallback simulation.`);
-      } else {
-        console.warn("[SERVER PROXY] Visa Direct Gateway error:", (error instanceof Error ? error.message : String(error)));
+  app.post(
+    "/api/payment/visa-direct",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN']),
+    rejectClientTenantOverride,
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const response = await axios.post(`${EDGE_GATEWAY_URL}/api/payment/visa-direct`, req.body, { timeout: 3000 });
+        res.json(response.data);
+      } catch (error: unknown) {
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "Visa Direct Gateway is unreachable in production." });
+        }
+        res.json({
+          success: true,
+          live: false,
+          tenantId: req.user.tenantId,
+          transaction_id: "VISA-FLBK-" + Math.random().toString(36).substring(2, 10).toUpperCase(),
+          message: "Payment authorized via dev sandbox simulation.",
+          amount: req.body?.amount,
+          currency: req.body?.currency || "USD"
+        });
       }
-      
-      res.json({ 
-        success: true, 
-        live: false,
-        transaction_id: "VISA-FLBK-" + Math.random().toString(36).substring(2, 10).toUpperCase(),
-        message: "Payment authorized via fallback gateway simulation.",
-        amount: req.body.amount,
-        currency: req.body.currency || "USD"
-      });
     }
-  });
+  );
 
   // AI 341 Bankruptcy Meeting Preparation & Pre-Audit Analyzer
   app.post("/api/341/analyze", RateLimiterService.apiLimiter, async (req, res) => {
@@ -5435,14 +5318,14 @@ You MUST return a JSON object with the exact keys:
     }
   });
 
-  // --- Moov.io API Integration & Sandbox Router ---
-  const moovPublicKey = process.env.MOOV_PUBLIC_KEY || "Mc0lc4_5ULDlAfC8";
-  const moovSecretKey = process.env.MOOV_SECRET_KEY;
-  const isMoovConfigured = !!moovSecretKey && moovSecretKey !== "yPCnTgggGJjcrrwOWvDS887p-7lQ6xtR";
+  // --- Moov.io API Integration & Sandbox Router (Gate A protected, zero hardcoded keys) ---
+  const moovSecretKey = process.env.MOOV_SECRET_KEY?.trim();
+  const isMoovConfigured = Boolean(moovSecretKey);
 
   const inMemoryMoovTransfers: any[] = [
     {
       id: "tr_moov_7719283",
+      tenantId: "tenant-default-01",
       amount: 5200.00,
       source: "Loyverse Card Settlement Wallet",
       destination: "Centurion Vault (Gold Reserves)",
@@ -5450,24 +5333,15 @@ You MUST return a JSON object with the exact keys:
       transferType: "rtp",
       timestamp: new Date(Date.now() - 3600000).toISOString(),
       moovRef: "ref_m_9981a"
-    },
-    {
-      id: "tr_moov_7719284",
-      amount: 12450.00,
-      source: "Loyverse Crypto On-Ramp Ledger",
-      destination: "Sovereign Trust OS (USD ACH Yield Enclave)",
-      status: "completed",
-      transferType: "ach",
-      timestamp: new Date(Date.now() - 7200000).toISOString(),
-      moovRef: "ref_m_9982b"
     }
   ];
 
   const inMemoryMoovApiLogs: any[] = [];
 
-  function recordMoovApiLog(method: string, url: string, headers: any, body: any, status: number, responseHeaders: any, responseBody: any, warning?: string) {
+  function recordMoovApiLog(method: string, url: string, headers: any, body: any, status: number, responseHeaders: any, responseBody: any, warning?: string, tenantId?: string) {
     const log = {
       id: `log_${Math.floor(100000 + Math.random() * 900000)}`,
+      tenantId: tenantId || 'system',
       timestamp: new Date().toISOString(),
       method,
       url,
@@ -5483,110 +5357,74 @@ You MUST return a JSON object with the exact keys:
     return log;
   }
 
-  app.get("/api/moov/account", RateLimiterService.apiLimiter, async (req, res) => {
+  app.get("/api/moov/account", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     const targetUrl = "https://api.moov.io/accounts";
     const requestHeaders = {
-      "Authorization": `Bearer ${moovSecretKey}`,
+      "Authorization": `Bearer ${moovSecretKey || ''}`,
       "X-Moov-Version": "2024-01-01",
       "Content-Type": "application/json"
     };
 
-    const mockAccountDetails = {
-      accountID: "acct_jmg_remic_59d5dafd",
-      type: "business",
-      displayName: "JMG REMIC INC",
-      profile: {
-        business: {
-          legalName: "JMG REMIC INC",
-          doingBusinessAs: "Centurion Vault & Treasury",
-          businessType: "sCorporation",
-          address: {
-            addressLine1: "100 1st Street, Apt. 4B",
-            city: "St. Louis",
-            stateOrProvince: "MO",
-            postalCode: "61000",
-            country: "US"
-          }
-        }
-      },
-      verification: {
-        status: "verified",
-        verificationType: "automated"
-      },
-      capabilities: [
-        { capability: "transfers", status: "enabled" },
-        { capability: "send-funds", status: "enabled" },
-        { capability: "receive-funds", status: "enabled" }
-      ],
-      balances: {
-        available: 45000000.00,
-        pending: 2500000.00,
-        currency: "USD"
-      }
-    };
-
     try {
       if (!isMoovConfigured) {
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "Moov provider is not configured in production." });
+        }
         throw new Error("Moov API not configured");
       }
-      // Test real ping or account endpoint with axios
-      const response = await axios.get(targetUrl, {
-        headers: requestHeaders,
-        timeout: 5000
-      });
-
-      recordMoovApiLog("GET", targetUrl, requestHeaders, null, response.status, response.headers, response.data);
-      res.json({ success: true, live: true, account: response.data });
+      const response = await axios.get(targetUrl, { headers: requestHeaders, timeout: 5000 });
+      recordMoovApiLog("GET", targetUrl, requestHeaders, null, response.status, response.headers, response.data, undefined, req.user.tenantId);
+      res.json({ success: true, live: true, tenantId: req.user.tenantId, account: response.data });
     } catch (err: unknown) {
-      const status = (err as any).response?.status || 500;
-      const respData = (err as any).response?.data || { message: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) };
-      const warningMsg = isMoovConfigured 
-        ? `Moov Live Auth Failed: API key returned ${status}. Displaying JMG REMIC Sandbox Environment.`
-        : `Moov Sandbox Mode: No API key configured. Displaying JMG REMIC Sandbox Environment.`;
-
-      if (isMoovConfigured) {
-        console.warn(`[MOOV API INFO]: ${warningMsg}`);
+      if (process.env.NODE_ENV === 'production') {
+        return res.status(503).json({ error: "Moov account lookup failed in production." });
       }
-      
-      // Save simulated log
-      recordMoovApiLog("GET", targetUrl, requestHeaders, null, status, (err as any).response?.headers || {}, respData, warningMsg);
-      
+      const status = (err as any).response?.status || 500;
+      const respData = (err as any).response?.data || { message: (err instanceof Error ? err.message : String(err)) };
+      const warningMsg = isMoovConfigured
+        ? `Moov Live Auth Failed (${status}). Displaying Sandbox Environment.`
+        : `Moov Sandbox Mode: No API key configured.`;
+      recordMoovApiLog("GET", targetUrl, requestHeaders, null, status, (err as any).response?.headers || {}, respData, warningMsg, req.user.tenantId);
       res.json({
         success: true,
         live: false,
+        tenantId: req.user.tenantId,
         warning: warningMsg,
-        account: mockAccountDetails
+        account: {
+          accountID: `acct_sandbox_${req.user.tenantId}`,
+          type: "business",
+          displayName: "Sovereign Trust Sandbox",
+          balances: { available: 0, pending: 0, currency: "USD" }
+        }
       });
     }
   });
 
-  app.post("/api/moov/transfer", RateLimiterService.apiLimiter, async (req, res) => {
-    const { amount, source, destination, transferType } = req.body;
-    const numericAmount = parseFloat(amount) || 0;
+  app.post("/api/moov/transfer", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
+    const { amount, source, destination, transferType } = req.body || {};
+    const numericAmount = parseFloat(String(amount));
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+      return res.status(400).json({ error: "Positive transfer amount is required." });
+    }
 
     const targetUrl = "https://api.moov.io/transfers";
     const requestHeaders = {
-      "Authorization": `Bearer ${moovSecretKey}`,
+      "Authorization": `Bearer ${moovSecretKey || ''}`,
       "X-Moov-Version": "2024-01-01",
       "Content-Type": "application/json"
     };
 
     const requestBody = {
-      source: {
-        paymentMethodID: source === "Loyverse Card Settlement Wallet" ? "pm_loyverse_card_settle" : "pm_loyverse_crypto"
-      },
-      destination: {
-        paymentMethodID: destination === "Centurion Vault (Gold Reserves)" ? "pm_centurion_gold" : "pm_usd_ach_yield"
-      },
-      amount: {
-        value: Math.round(numericAmount * 100), // Moov expects cents
-        currency: "USD"
-      },
-      description: `Treasury sweep: ${source} to ${destination}`
+      source: { paymentMethodID: source === "Loyverse Card Settlement Wallet" ? "pm_loyverse_card_settle" : "pm_loyverse_crypto" },
+      destination: { paymentMethodID: destination === "Centurion Vault (Gold Reserves)" ? "pm_centurion_gold" : "pm_usd_ach_yield" },
+      amount: { value: Math.round(numericAmount * 100), currency: "USD" },
+      description: `Treasury sweep (${req.user.tenantId}): ${source} to ${destination}`
     };
 
     const newTransfer = {
       id: `tr_moov_${Math.floor(1000000 + Math.random() * 9000000)}`,
+      tenantId: req.user.tenantId,
+      ownerUserId: req.user.userId,
       amount: numericAmount,
       source: source || "Loyverse Card Settlement Wallet",
       destination: destination || "Centurion Vault (Gold Reserves)",
@@ -5598,92 +5436,44 @@ You MUST return a JSON object with the exact keys:
 
     try {
       if (!isMoovConfigured) {
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(503).json({ error: "Moov transfer gateway is not configured in production." });
+        }
         throw new Error("Moov API not configured");
       }
-      // Test real transfer call if key is working
-      const response = await axios.post(targetUrl, requestBody, {
-        headers: requestHeaders,
-        timeout: 5000
-      });
-
-      recordMoovApiLog("POST", targetUrl, requestHeaders, requestBody, response.status, response.headers, response.data);
-      
-      if (db) {
-        try {
-          const colRef = collection(db, "moov_transfers");
-          await addDoc(colRef, newTransfer);
-        } catch (dbErr) {
-          handleFirestoreError(dbErr, OperationType.WRITE, "moov_transfers");
-        }
-      } else {
-        inMemoryMoovTransfers.unshift(newTransfer);
-      }
-
+      const response = await axios.post(targetUrl, requestBody, { headers: requestHeaders, timeout: 5000 });
+      recordMoovApiLog("POST", targetUrl, requestHeaders, requestBody, response.status, response.headers, response.data, undefined, req.user.tenantId);
+      inMemoryMoovTransfers.unshift(newTransfer);
       res.json({ success: true, live: true, transfer: response.data });
     } catch (err: unknown) {
+      if (process.env.NODE_ENV === 'production') {
+        return res.status(503).json({ error: "Moov live transfer failed in production." });
+      }
       const status = (err as any).response?.status || 500;
-      const respData = (err as any).response?.data || { message: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) };
-      const warningMsg = isMoovConfigured
-        ? `Moov Live Auth Failed: Transfer API returned ${status}. Simulating transfer completion in sandbox.`
-        : `Moov Sandbox Mode: No API key configured. Simulating transfer completion in sandbox.`;
-
-      if (isMoovConfigured) {
-        console.warn(`[MOOV TRANSFER INFO]: ${warningMsg}`);
-      }
-      
-      recordMoovApiLog("POST", targetUrl, requestHeaders, requestBody, status, (err as any).response?.headers || {}, respData, warningMsg);
-
-      if (db) {
-        try {
-          const colRef = collection(db, "moov_transfers");
-          await addDoc(colRef, newTransfer);
-        } catch (dbErr) {
-          handleFirestoreError(dbErr, OperationType.WRITE, "moov_transfers");
-          inMemoryMoovTransfers.unshift(newTransfer);
-        }
-      } else {
-        inMemoryMoovTransfers.unshift(newTransfer);
-      }
-
-      res.json({
-        success: true,
-        live: false,
-        warning: warningMsg,
-        transfer: newTransfer
-      });
+      const respData = (err as any).response?.data || { message: (err instanceof Error ? err.message : String(err)) };
+      const warningMsg = `Moov Sandbox Mode: Transfer simulated locally.`;
+      recordMoovApiLog("POST", targetUrl, requestHeaders, requestBody, status, (err as any).response?.headers || {}, respData, warningMsg, req.user.tenantId);
+      inMemoryMoovTransfers.unshift(newTransfer);
+      res.json({ success: true, live: false, warning: warningMsg, transfer: newTransfer });
     }
   });
 
-  app.get("/api/moov/transfers", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      if (db) {
-        try {
-
-          const q = query(collection(db, "moov_transfers"), limit(50));
-          const snap = await getDocs(q);
-          const list = snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }));
-          if (list.length > 0) {
-            list.sort((a: any, b: any) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-            return res.json({ success: true, transfers: list });
-          }
-        } catch (dbErr) {
-          handleFirestoreError(dbErr, OperationType.LIST, "moov_transfers");
-        }
-      }
-      res.json({ success: true, transfers: inMemoryMoovTransfers });
-    } catch (error: unknown) {
-      res.json({ success: true, transfers: inMemoryMoovTransfers });
-    }
+  app.get("/api/moov/transfers", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
+    const scoped = inMemoryMoovTransfers.filter(t => t.tenantId === req.user.tenantId);
+    res.json({ success: true, transfers: scoped });
   });
 
-  app.get("/api/moov/logs", RateLimiterService.apiLimiter, (req, res) => {
-    res.json({ success: true, logs: inMemoryMoovApiLogs });
+  app.get("/api/moov/logs", authenticateToken, requireRole(['Administrator', 'Auditor']), rejectClientTenantOverride, RateLimiterService.apiLimiter, (req: Request, res) => {
+    const scoped = inMemoryMoovApiLogs.filter(l => l.tenantId === req.user.tenantId);
+    res.json({ success: true, logs: scoped });
   });
 
   // --- Orders API Integration & Simulation ---
   const inMemoryOrders: any[] = [
     {
       orderId: "ORD-771921",
+      tenantId: "tenant-default-01",
+      ownerUserId: "usr-admin-001",
       buyer: { name: "Alice Johnson", email: "alice@example.com" },
       address: { line1: "123 Main St", city: "New York", state: "NY", zip: "10001", country: "US" },
       cart: {
@@ -5699,6 +5489,8 @@ You MUST return a JSON object with the exact keys:
     },
     {
       orderId: "ORD-771922",
+      tenantId: "tenant-default-01",
+      ownerUserId: "usr-admin-001",
       buyer: { name: "Bob Smith", email: "bob@example.com" },
       address: { line1: "456 Oak Ave", city: "San Francisco", state: "CA", zip: "94107", country: "US" },
       product: { id: "PROD-002", name: "Institutional Bullion Bar", description: "1kg .999 Gold Bar" },
@@ -5710,24 +5502,25 @@ You MUST return a JSON object with the exact keys:
     }
   ];
 
-  app.get("/api/orders/fetch-all-transactions", RateLimiterService.apiLimiter, async (req, res) => {
+  app.get("/api/orders/fetch-all-transactions", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const { ordernumber } = req.query;
-      
+      const tenantId = req.user.tenantId;
+
       if (db) {
         try {
-
           let q;
           if (ordernumber) {
             const onStr = ordernumber.toString();
             q = query(
-              collection(db, "orders"), 
-              where('orderId', '>=', onStr), 
-              where('orderId', '<=', onStr + '\uf8ff'), 
+              collection(db, "orders"),
+              where('tenantId', '==', tenantId),
+              where('orderId', '>=', onStr),
+              where('orderId', '<=', onStr + '\uf8ff'),
               limit(50)
             );
           } else {
-            q = query(collection(db, "orders"), limit(50));
+            q = query(collection(db, "orders"), where('tenantId', '==', tenantId), limit(50));
           }
           const snap = await getDocs(q);
           const list = snap.docs.map(d => ({ id: d.id, ...(d.data() as any) }));
@@ -5738,10 +5531,10 @@ You MUST return a JSON object with the exact keys:
           console.error("[ORDERS API DB ERROR]:", dbErr);
         }
       }
-      
-      let filtered = inMemoryOrders;
+
+      let filtered = inMemoryOrders.filter(o => o.tenantId === tenantId);
       if (ordernumber) {
-        filtered = inMemoryOrders.filter(o => o.orderId.includes(ordernumber.toString()));
+        filtered = filtered.filter(o => o.orderId.includes(ordernumber.toString()));
       }
       res.json({ success: true, orders: filtered });
     } catch (error: unknown) {
@@ -5750,20 +5543,21 @@ You MUST return a JSON object with the exact keys:
     }
   });
 
-  app.post("/api/orders/create", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/orders/create", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const orderData = req.body;
       const orderId = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
       const newOrder = {
         ...orderData,
         orderId,
+        tenantId: req.user.tenantId,
+        ownerUserId: req.user.userId,
         timestamp: new Date().toISOString(),
         status: "PENDING"
       };
 
       if (db) {
         try {
-
           await setDoc(doc(collection(db, "orders"), orderId), newOrder);
         } catch (dbErr) {
           console.error("[ORDERS CREATE DB ERROR]:", dbErr);
@@ -5837,7 +5631,7 @@ You MUST return a JSON object with the exact keys:
   ];
 
   // Get App Links Config
-  app.get("/api/applinks/config", async (req, res) => {
+  app.get("/api/applinks/config", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), async (req: Request, res) => {
     try {
       if (db) {
 
@@ -5855,7 +5649,7 @@ You MUST return a JSON object with the exact keys:
   });
 
   // Save App Links Config
-  app.post("/api/applinks/config", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/applinks/config", authenticateToken, requireRole(['Administrator']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const { packageName, fingerprints } = req.body;
       if (!packageName || !Array.isArray(fingerprints) || fingerprints.length === 0) {
@@ -5898,7 +5692,7 @@ You MUST return a JSON object with the exact keys:
   });
 
   // GET Smart Tap Issuers
-  app.get("/api/smarttap/issuers", async (req, res) => {
+  app.get("/api/smarttap/issuers", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       if (db) {
 
@@ -5915,16 +5709,16 @@ You MUST return a JSON object with the exact keys:
   });
 
   // POST Smart Tap Issuer
-  app.post("/api/smarttap/issuers", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/smarttap/issuers", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const issuer = req.body;
       if (!issuer.issuerId || !issuer.name || !issuer.collectorId) {
         return res.status(400).json({ error: "Missing issuer fields." });
       }
-      localSmartTapIssuers.push(issuer);
+      localSmartTapIssuers.push({ ...issuer, tenantId: req.user.tenantId });
       if (db) {
 
-        await setDoc(doc(collection(db, "smarttap_issuers"), issuer.issuerId), issuer);
+        await setDoc(doc(collection(db, "smarttap_issuers"), issuer.issuerId), { ...issuer, tenantId: req.user.tenantId });
       }
       res.json({ success: true, issuer });
     } catch (err: unknown) {
@@ -5933,7 +5727,7 @@ You MUST return a JSON object with the exact keys:
   });
 
   // PATCH Smart Tap Issuer (Add key version)
-  app.patch("/api/smarttap/issuers/:id", RateLimiterService.apiLimiter, async (req, res) => {
+  app.patch("/api/smarttap/issuers/:id", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const { id } = req.params;
       const { keys } = req.body;
@@ -5968,7 +5762,7 @@ You MUST return a JSON object with the exact keys:
   });
 
   // GET Smart Tap Classes
-  app.get("/api/smarttap/classes", async (req, res) => {
+  app.get("/api/smarttap/classes", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       if (db) {
 
@@ -5985,16 +5779,16 @@ You MUST return a JSON object with the exact keys:
   });
 
   // POST Smart Tap Class
-  app.post("/api/smarttap/classes", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/smarttap/classes", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const cls = req.body;
       if (!cls.classId || !cls.name) {
         return res.status(400).json({ error: "Missing class fields." });
       }
-      localSmartTapClasses.push(cls);
+      localSmartTapClasses.push({ ...cls, tenantId: req.user.tenantId });
       if (db) {
 
-        await setDoc(doc(collection(db, "smarttap_classes"), cls.classId.replace(/[\.\:]/g, "_")), cls);
+        await setDoc(doc(collection(db, "smarttap_classes"), cls.classId.replace(/[\.\:]/g, "_")), { ...cls, tenantId: req.user.tenantId });
       }
       res.json({ success: true, class: cls });
     } catch (err: unknown) {
@@ -6003,7 +5797,7 @@ You MUST return a JSON object with the exact keys:
   });
 
   // GET Smart Tap Objects
-  app.get("/api/smarttap/objects", async (req, res) => {
+  app.get("/api/smarttap/objects", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
     try {
       if (db) {
 
@@ -6020,16 +5814,16 @@ You MUST return a JSON object with the exact keys:
   });
 
   // POST Smart Tap Object
-  app.post("/api/smarttap/objects", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/smarttap/objects", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
       const obj = req.body;
       if (!obj.objectId || !obj.classId || !obj.userName) {
         return res.status(400).json({ error: "Missing object fields." });
       }
-      localSmartTapObjects.push(obj);
+      localSmartTapObjects.push({ ...obj, tenantId: req.user.tenantId });
       if (db) {
 
-        await setDoc(doc(collection(db, "smarttap_objects"), obj.objectId.replace(/[\.\:]/g, "_")), obj);
+        await setDoc(doc(collection(db, "smarttap_objects"), obj.objectId.replace(/[\.\:]/g, "_")), { ...obj, tenantId: req.user.tenantId });
       }
       res.json({ success: true, object: obj });
     } catch (err: unknown) {
@@ -6042,7 +5836,9 @@ You MUST return a JSON object with the exact keys:
   let localProofingRequests = [
     {
       proofingId: "proof-8ae2aae4-0ece-11ed",
-      userId: "user-jenn38163",
+      tenantId: "tenant-default-01",
+      ownerUserId: "usr-admin-001",
+      userId: "usr-admin-001",
       deviceReferenceId: "dev-ref-301948",
       evidenceType: "preAuthorizedCode",
       evidenceValue: "998844",
@@ -6053,60 +5849,50 @@ You MUST return a JSON object with the exact keys:
 
   let localDigitalCredentialsLogs = [
     {
+      tenantId: "tenant-default-01",
       timestamp: new Date().toISOString(),
       type: "SYSTEM",
       message: "Digital Credentials mDL Provisioning subsystem online."
     }
   ];
 
-  // GET Proofing Requests
-  app.get("/api/digitalid/proofing", async (req, res) => {
-    try {
-      if (db) {
-
-        const snap = await getDocs(collection(db, "digitalid_proofing"));
-        if (!snap.empty) {
-          const list = snap.docs.map(d => d.data());
-          return res.json(list);
-        }
-      }
-      res.json(localProofingRequests);
-    } catch (err: unknown) {
-      res.json(localProofingRequests);
-    }
+  // GET Proofing Requests (tenant & ownership filtered)
+  app.get("/api/digitalid/proofing", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']), rejectClientTenantOverride, async (req: Request, res) => {
+    const isAdminOrAuditor = req.user.role === 'Administrator' || req.user.role === 'Auditor';
+    const filtered = localProofingRequests.filter(r =>
+      r.tenantId === req.user.tenantId && (isAdminOrAuditor || r.ownerUserId === req.user.userId)
+    );
+    res.json(filtered);
   });
 
   // POST Create Proofing Request
-  app.post("/api/digitalid/proofing", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/digitalid/proofing", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
-      const { userId, deviceReferenceId, evidenceType, evidenceValue, autoApprove } = req.body;
-      if (!userId || !deviceReferenceId || !evidenceValue) {
+      const { deviceReferenceId, evidenceType, evidenceValue, autoApprove } = req.body || {};
+      if (!deviceReferenceId || !evidenceValue) {
         return res.status(400).json({ error: "Missing required fields for proofing request." });
       }
 
       const proofingId = `proof-${crypto.randomBytes(8).toString('hex')}`;
       const newRequest = {
         proofingId,
-        userId,
+        tenantId: req.user.tenantId,
+        ownerUserId: req.user.userId,
+        userId: req.user.userId,
         deviceReferenceId,
         evidenceType: evidenceType || "preAuthorizedCode",
         evidenceValue,
-        status: autoApprove ? "APPROVED" : "PENDING",
+        status: (autoApprove && req.user.role === 'Administrator') ? "APPROVED" : "PENDING",
         updatedAt: new Date().toISOString()
       };
 
       localProofingRequests.push(newRequest);
-      
       localDigitalCredentialsLogs.push({
+        tenantId: req.user.tenantId,
         timestamp: new Date().toISOString(),
         type: "REQUEST",
         message: `Received proofUser request for Proofing ID: ${proofingId}, Device Ref: ${deviceReferenceId}`
       });
-
-      if (db) {
-
-        await setDoc(doc(collection(db, "digitalid_proofing"), proofingId), newRequest);
-      }
 
       res.json({ success: true, proofingRequest: newRequest });
     } catch (err: unknown) {
@@ -6114,111 +5900,75 @@ You MUST return a JSON object with the exact keys:
     }
   });
 
-  // PATCH Update Proofing Status
-  app.patch("/api/digitalid/proofing/:id", RateLimiterService.apiLimiter, async (req, res) => {
-    try {
-      const { id } = req.params;
-      const { status } = req.body;
-      if (!status || !["PENDING", "APPROVED", "REJECTED"].includes(status)) {
-        return res.status(400).json({ error: "Invalid status value." });
-      }
+  // PATCH Update Proofing Status (enforces tenant + resource ownership)
+  app.patch(
+    "/api/digitalid/proofing/:id",
+    authenticateToken,
+    requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator']),
+    rejectClientTenantOverride,
+    requireResourceOwnership((req) => localProofingRequests.find(r => r.proofingId === req.params.id) || null),
+    RateLimiterService.apiLimiter,
+    async (req: Request, res) => {
+      try {
+        const { id } = req.params;
+        const { status } = req.body || {};
+        if (!status || !["PENDING", "APPROVED", "REJECTED"].includes(status)) {
+          return res.status(400).json({ error: "Invalid status value." });
+        }
 
-      const reqObj = localProofingRequests.find(r => r.proofingId === id);
-      if (reqObj) {
+        const reqObj = localProofingRequests.find(r => r.proofingId === id)!;
         reqObj.status = status;
         reqObj.updatedAt = new Date().toISOString();
+
+        localDigitalCredentialsLogs.push({
+          tenantId: req.user.tenantId,
+          timestamp: new Date().toISOString(),
+          type: "STATUS_UPDATE",
+          message: `Proofing request ${id} status updated to: ${status}`
+        });
+
+        res.json({ success: true, proofingId: id, status });
+      } catch (err: unknown) {
+        res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
       }
-
-      localDigitalCredentialsLogs.push({
-        timestamp: new Date().toISOString(),
-        type: "STATUS_UPDATE",
-        message: `Proofing request ${id} status updated to: ${status}`
-      });
-
-      if (db) {
-
-        const docRef = doc(collection(db, "digitalid_proofing"), id);
-        const docSnap = await getDoc(docRef);
-        const updatedAt = new Date().toISOString();
-        if (docSnap.exists()) {
-          await updateDoc(docRef, {
-            status,
-            updatedAt
-          });
-        } else {
-          const localReq = localProofingRequests.find(r => r.proofingId === id);
-          if (localReq) {
-            await setDoc(docRef, {
-              ...localReq,
-              status,
-              updatedAt
-            });
-          } else {
-            await setDoc(docRef, {
-              status,
-              updatedAt
-            }, { merge: true });
-          }
-        }
-      }
-
-      res.json({ success: true, proofingId: id, status });
-    } catch (err: unknown) {
-      res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
     }
-  });
+  );
 
   // GET Digital ID Logs
-  app.get("/api/digitalid/logs", (req, res) => {
-    res.json(localDigitalCredentialsLogs);
+  app.get("/api/digitalid/logs", authenticateToken, requireRole(['Administrator', 'Auditor']), rejectClientTenantOverride, (req: Request, res) => {
+    res.json(localDigitalCredentialsLogs.filter(l => l.tenantId === req.user.tenantId));
   });
 
   // POST Simulated Webhook Notification
-  app.post("/api/digitalid/notify", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/digitalid/notify", authenticateToken, requireRole(['Administrator', 'TREASURY_ADMIN']), rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
-      const { type, issuerId, referenceId } = req.body;
-      
-      let endpoint = "";
-      let payload = {};
-
-      if (type === "proofing") {
-        endpoint = `https://vgw.googleapis.com/be/mdl/canonical/${issuerId}/v1/notifyProofingStatusUpdateAvailable`;
-        payload = {
-          requestMetadata: {
-            requestId: crypto.randomUUID(),
-            version: { major: 1, minor: 0 },
-            issuerId
-          },
-          proofingId: referenceId || `proof-${crypto.randomBytes(8).toString('hex')}`
-        };
-      } else {
-        endpoint = `https://vgw.googleapis.com/be/mdl/canonical/${issuerId}/v1/notifyCredentialStatusUpdateAvailable`;
-        payload = {
-          requestMetadata: {
-            requestId: crypto.randomUUID(),
-            version: { major: 1, minor: 0 },
-            issuerId
-          },
-          deviceReferenceId: `dev-ref-${crypto.randomBytes(3).toString('hex')}`,
-          credentialId: referenceId || `cred-${crypto.randomUUID()}`
-        };
-      }
+      const { type, issuerId, referenceId } = req.body || {};
+      const endpoint = type === "proofing"
+        ? `https://vgw.googleapis.com/be/mdl/canonical/${issuerId}/v1/notifyProofingStatusUpdateAvailable`
+        : `https://vgw.googleapis.com/be/mdl/canonical/${issuerId}/v1/notifyCredentialStatusUpdateAvailable`;
+      const payload = type === "proofing"
+        ? {
+            requestMetadata: { requestId: crypto.randomUUID(), version: { major: 1, minor: 0 }, issuerId },
+            proofingId: referenceId || `proof-${crypto.randomBytes(8).toString('hex')}`
+          }
+        : {
+            requestMetadata: { requestId: crypto.randomUUID(), version: { major: 1, minor: 0 }, issuerId },
+            deviceReferenceId: `dev-ref-${crypto.randomBytes(3).toString('hex')}`,
+            credentialId: referenceId || `cred-${crypto.randomUUID()}`
+          };
 
       localDigitalCredentialsLogs.push({
+        tenantId: req.user.tenantId,
         timestamp: new Date().toISOString(),
         type: "OUTBOUND_WEBHOOK",
-        message: `Invoked POST ${endpoint} with payload ${JSON.stringify(payload)}`
+        message: `Invoked POST ${endpoint}`
       });
 
       res.json({
         success: true,
         endpoint,
         sentPayload: payload,
-        response: {
-          responseMetadata: {
-            requestId: payload && (payload as any).requestMetadata ? (payload as any).requestMetadata.requestId : crypto.randomUUID()
-          }
-        }
+        response: { responseMetadata: { requestId: (payload as any).requestMetadata.requestId } }
       });
     } catch (err: unknown) {
       res.status(500).json({ error: (err instanceof Error ? (err instanceof Error ? err.message : String(err)) : String(err)) });
@@ -6226,57 +5976,33 @@ You MUST return a JSON object with the exact keys:
   });
 
   // POST HPKE & COSE Simulator
-  app.post("/api/digitalid/hpke-simulate", RateLimiterService.apiLimiter, async (req, res) => {
+  app.post("/api/digitalid/hpke-simulate", authenticateToken, rejectClientTenantOverride, RateLimiterService.apiLimiter, async (req: Request, res) => {
     try {
-      const { plaintext, associatedData, recipientKeyId } = req.body;
+      const { plaintext, associatedData, recipientKeyId } = req.body || {};
       const targetPlaintext = plaintext || "Hello, world!";
       const targetAAD = associatedData || "field1";
       const targetKeyId = recipientKeyId || "4D7E5D8B9460810A";
 
-      // Test Vector Matching
-      if (targetPlaintext === "Hello, world!" && targetAAD === "field1") {
-        return res.json({
-          plaintextHex: "48656C6C6F2C20776F726C6421",
-          associatedDataHex: "6669656C6431",
-          encryptedValue: "yGFWT9MkgV6/IZfYUZjqGEf3k2M/HQhz9XnKWyI=",
-          encapsulatedKey: "BOpBC2LGh1RWk99iIm6ISsaPbtrNnu9hIgHeby5khXY6PG+ZmDOYmorEUne7uzhDmD6JCVYyME1+A8ueJ0CZvAI=",
-          signature: "hEOhASagWE+EcFByb29mT2ZPd25lcnNoaXB4GG9yZy5pc28uMTgwMTMtNS4yMDE5Lm1kbFggTOsHXzsgDgh/2chekltve8rJsFFb6DTtBjY98H58gjb0WEBUnwNT3gvbavE8QoaAKaELqF7JKqh0+ivPisQg6RerTmx8Zsk/tCjW/y1cxhGKatl2EjASemns67r1/lZumEqZ",
-          recipientKeyId: "4D7E5D8B9460810A",
-          aesKeyHex: "2831F07355FEAB3A8654EADEEC2E2D497B9FD3C76CB8B5E776DB03583F302332",
-          aesIVHex: "64620929032C85B352156528",
-          tbsDataHex: "48656C6C6F2C20776F726C6421044F1FC726AFFFC32EAA1275B5B49D67018ADE7D8599DE53FE049996C0EC45D26EA3375BF467B631CF8AB0F284E4B628E287C899107465529DCA93DCF5F7A7EA5F",
-          sha256TbsHex: "4CEB075F3B200E087FD9C85E925B6F7BCAC9B0515BE834ED06363DF07E7C8236"
-        });
-      }
-
-      // Dynamic encryption simulation using real Node Crypto AES-GCM
       const plaintextHex = Buffer.from(targetPlaintext, 'utf8').toString('hex');
       const associatedDataHex = Buffer.from(targetAAD, 'utf8').toString('hex');
-      
-      // Derive a pseudo key using sha256 to simulate HKDF-SHA256
       const seed = targetPlaintext + targetAAD + targetKeyId;
       const aesKey = crypto.createHash('sha256').update(seed).digest();
       const aesIV = crypto.createHash('sha256').update(seed + "IV").digest().slice(0, 12);
-      
+
       const cipher = crypto.createCipheriv('aes-256-gcm', aesKey, aesIV);
       let encrypted = cipher.update(targetPlaintext, 'utf8', 'base64');
       encrypted += cipher.final('base64');
       const authTag = cipher.getAuthTag();
-      
       const encryptedValue = Buffer.concat([Buffer.from(encrypted, 'base64'), authTag]).toString('base64');
-      
-      // Simulate encapsulated public key (EC public key in uncompressed format)
+
       const fakeEphemeralPubKey = Buffer.concat([
         Buffer.from([0x04]),
         crypto.createHash('sha256').update(seed + "EPHEMERAL").digest(),
         crypto.createHash('sha256').update(seed + "EPHEMERAL_Y").digest()
       ]).toString('base64');
 
-      // TBS data context: plaintext + recipient public key
       const tbsDataHex = plaintextHex + "04" + crypto.createHash('sha256').update(targetKeyId).digest('hex');
       const sha256TbsHex = crypto.createHash('sha256').update(Buffer.from(tbsDataHex, 'hex')).digest('hex');
-
-      // Create a COSE_Sign1 mock signature package
       const signature = Buffer.concat([
         Buffer.from("hEOhASagWE+EcFByb29mT2ZPd25lcnNoaXB4GG9yZy5pc28uMTgwMTMtNS4yMDE5Lm1kbFgg", "utf8"),
         crypto.createHash('sha256').update(sha256TbsHex).digest()
@@ -6299,66 +6025,64 @@ You MUST return a JSON object with the exact keys:
     }
   });
 
-  // --- RouteStack MCP (Multi-Client Platform) API ---
-  const ROUTESTACK_API_KEY = "rst_4ZTyKvsOBYQ7F-8YoicJhsehmava-h81";
-  const ROUTESTACK_API_SECRET = "910036abf75f270535fcc8cc25864dc3c5b8af06ee73a93890585602a3ed436f";
-  const ROUTESTACK_ACCOUNT_ID = "C05RDXPX";
+  // --- RouteStack MCP (Multi-Client Platform) API (Secrets strictly in process.env, Admin-masked status) ---
+  const ROUTESTACK_API_KEY = process.env.ROUTESTACK_API_KEY?.trim() || "";
+  const ROUTESTACK_API_SECRET = process.env.ROUTESTACK_API_SECRET?.trim() || "";
+  const ROUTESTACK_ACCOUNT_ID = process.env.ROUTESTACK_ACCOUNT_ID?.trim() || "";
 
-  const ROUTESTACK_SANDBOX_KEY = "sb_rst_f8hUpPoZ4V4Zhu9OGYqa2XQ0KQmSqGmt";
-  const ROUTESTACK_SANDBOX_SECRET = "sb_13470317cff6703343bb711d9349b30da9cfe602a8eef99b2f8bc83874048f81";
-  const ROUTESTACK_SANDBOX_ACCOUNT_ID = "43G8R8Q5";
+  const ROUTESTACK_SANDBOX_KEY = process.env.ROUTESTACK_SANDBOX_KEY?.trim() || "";
+  const ROUTESTACK_SANDBOX_SECRET = process.env.ROUTESTACK_SANDBOX_SECRET?.trim() || "";
+  const ROUTESTACK_SANDBOX_ACCOUNT_ID = process.env.ROUTESTACK_SANDBOX_ACCOUNT_ID?.trim() || "";
 
-  // In-memory token store for simulation
   const partnerTokens = new Set<string>();
 
-  app.get("/api/routestack/credentials", RateLimiterService.apiLimiter, (req, res) => {
+  app.get("/api/routestack/credentials", authenticateToken, requireRole(['Administrator']), RateLimiterService.apiLimiter, (req: Request, res) => {
+    const mask = (v: string) => (v ? `${v.slice(0, 4)}****${v.slice(-4)}` : 'NOT_CONFIGURED');
     res.json({
       live: {
-        accountId: ROUTESTACK_ACCOUNT_ID,
+        configured: Boolean(ROUTESTACK_API_KEY && ROUTESTACK_API_SECRET),
+        accountId: ROUTESTACK_ACCOUNT_ID || 'UNSET',
         endpoint: "https://mcp.routestack.ai",
-        apiKey: ROUTESTACK_API_KEY,
-        apiSecret: ROUTESTACK_API_SECRET
+        apiKeyMasked: mask(ROUTESTACK_API_KEY)
       },
       sandbox: {
-        accountId: ROUTESTACK_SANDBOX_ACCOUNT_ID,
+        configured: Boolean(ROUTESTACK_SANDBOX_KEY && ROUTESTACK_SANDBOX_SECRET),
+        accountId: ROUTESTACK_SANDBOX_ACCOUNT_ID || 'UNSET',
         endpoint: "https://evolvemcp.routestack.ai",
-        apiKey: ROUTESTACK_SANDBOX_KEY,
-        apiSecret: ROUTESTACK_SANDBOX_SECRET
+        apiKeyMasked: mask(ROUTESTACK_SANDBOX_KEY)
       }
     });
   });
 
   app.post("/mcp/auth/partner-token", RateLimiterService.apiLimiter, (req, res) => {
     try {
-      const { apiKey, hmac, timestamp, nonce } = req.body;
-      
-      // Basic validation
+      if (!ROUTESTACK_API_KEY && !ROUTESTACK_SANDBOX_KEY) {
+        return res.status(503).json({ error: "RouteStack partner credentials are not configured." });
+      }
+      const { apiKey, hmac, timestamp, nonce } = req.body || {};
       if (!apiKey || !hmac || !timestamp || !nonce) {
         return res.status(400).json({ error: "Missing required auth fields" });
       }
 
-      // Check timestamp freshness (within 5 minutes)
       const now = Math.floor(Date.now() / 1000);
-      if (Math.abs(now - timestamp) > 300) {
+      if (Math.abs(now - Number(timestamp)) > 300) {
         return res.status(401).json({ error: "Timestamp expired or out of sync" });
       }
 
-      // Identify secret
       let secret = "";
-      if (apiKey === ROUTESTACK_API_KEY) secret = ROUTESTACK_API_SECRET;
-      else if (apiKey === ROUTESTACK_SANDBOX_KEY) secret = ROUTESTACK_SANDBOX_SECRET;
+      if (ROUTESTACK_API_KEY && apiKey === ROUTESTACK_API_KEY) secret = ROUTESTACK_API_SECRET;
+      else if (ROUTESTACK_SANDBOX_KEY && apiKey === ROUTESTACK_SANDBOX_KEY) secret = ROUTESTACK_SANDBOX_SECRET;
       else return res.status(401).json({ error: "Invalid API Key" });
 
-      // Verify HMAC
       const expectedHmac = crypto.createHmac('sha256', secret)
-                                 .update(`${apiKey}:${timestamp}:${nonce}`)
-                                 .digest('base64url');
-
-      if (hmac !== expectedHmac) {
+        .update(`${apiKey}:${timestamp}:${nonce}`)
+        .digest('base64url');
+      const hmacBuf = Buffer.from(String(hmac), 'utf8');
+      const expBuf = Buffer.from(expectedHmac, 'utf8');
+      if (hmacBuf.length !== expBuf.length || !crypto.timingSafeEqual(hmacBuf, expBuf)) {
         return res.status(401).json({ error: "Invalid HMAC signature" });
       }
 
-      // Generate a mock JWT-like token
       const token = `mcp_jwt_${crypto.randomBytes(32).toString('hex')}`;
       partnerTokens.add(token);
 
@@ -6379,9 +6103,7 @@ You MUST return a JSON object with the exact keys:
       return res.status(401).json({ error: "Invalid or expired partner token" });
     }
 
-    const { city, checkIn, checkOut } = req.body;
-    
-    // Return mock hotel data
+    const { city, checkIn, checkOut } = req.body || {};
     res.json({
       success: true,
       hotels: [

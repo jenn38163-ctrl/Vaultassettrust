@@ -83,6 +83,13 @@ CREATE INDEX IF NOT EXISTS idx_financial_journals_tenant ON financial_journals(t
 CREATE INDEX IF NOT EXISTS idx_financial_journals_tenant_seq ON financial_journals(tenant_id, sequence_num);
 CREATE INDEX IF NOT EXISTS idx_financial_journals_created ON financial_journals(tenant_id, created_at);
 
+-- 2b. Per-Tenant Monotonic Sequence Counter (Cluster-Safe Atomic Counter)
+CREATE TABLE IF NOT EXISTS tenant_ledger_sequences (
+  tenant_id VARCHAR(64) PRIMARY KEY,
+  last_sequence BIGINT NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- 3. Financial Journal Lines (Strict Integer-Cent Debits & Credits)
 CREATE TABLE IF NOT EXISTS financial_journal_lines (
   id VARCHAR(64) PRIMARY KEY,
@@ -156,7 +163,7 @@ CREATE TABLE IF NOT EXISTS reconciliation_events (
   tenant_id VARCHAR(64) NOT NULL,
   provider VARCHAR(32) NOT NULL,
   provider_ref VARCHAR(128) NOT NULL,
-  journal_id VARCHAR(64) NOT NULL REFERENCES financial_journals(id) ON DELETE RESTRICT,
+  journal_id VARCHAR(64) REFERENCES financial_journals(id) ON DELETE RESTRICT,
   settlement_batch_id VARCHAR(128) REFERENCES settlement_batches(id) ON DELETE RESTRICT,
   match_status VARCHAR(32) NOT NULL CHECK (match_status IN ('MATCHED', 'DISCREPANCY', 'UNRECONCILED')),
   variance_cents BIGINT NOT NULL DEFAULT 0,

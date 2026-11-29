@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { postgresLedger, JournalEntryRecord, FinancialAccountRecord, getReleaseSigningSecret } from './postgres_ledger';
+import { postgresLedger, getReleaseSigningSecret } from './postgres_ledger';
 
 export interface SharedKernelAssertionResult {
   assertionId: number;
@@ -17,6 +17,8 @@ export interface SharedKernelSuiteReport {
   suiteName: string;
   version: string;
   status: 'PASS' | 'FAIL';
+  persistenceMode: string;
+  isLivePg: boolean;
   totalAssertions: number;
   passedCount: number;
   failedCount: number;
@@ -43,13 +45,13 @@ export const SHARED_CHART_OF_ACCOUNTS = [
 /**
  * Initialize standard shared chart of accounts in the authoritative SystemAccounting ledger for a tenant.
  */
-export function ensureTenantSharedAccounts(tenantId: string, initialBalances?: Record<string, number>): void {
+export async function ensureTenantSharedAccounts(tenantId: string, initialBalances?: Record<string, number>): Promise<void> {
   for (const acc of SHARED_CHART_OF_ACCOUNTS) {
-    const defaultBalance = initialBalances?.[acc.code] ?? 0; // Zero default balance; synthetic test suites provide explicit fixtures
-    const existing = postgresLedger.getAccount(tenantId, acc.code);
+    const defaultBalance = initialBalances?.[acc.code] ?? 0;
+    const existing = await postgresLedger.getAccountAsync(tenantId, acc.code);
     if (!existing) {
-      postgresLedger.seedAccount({
-        id: `acc-${tenantId}-${acc.code}`,
+      await postgresLedger.seedAccountAsync({
+        id: crypto.randomUUID(),
         tenantId,
         code: acc.code,
         name: acc.name,
@@ -84,16 +86,9 @@ function unwrapPostingResult(raw: any) {
 }
 
 /**
- * =========================================================================
  * SUB-SYSTEM ADAPTER 1: VAULT ASSET MANAGER ADAPTER
- * All Vault financial mutations execute exclusively via the PostgreSQL Shared Kernel.
- * =========================================================================
  */
 export class VaultLedgerAdapter {
-  /**
-   * Acquire a perfected real-world asset into Vault.
-   * Debits Vault Collateral Asset (1010) and Credits Operating Reserve (1000).
-   */
   static async recordAssetPurchase(params: {
     tenantId: string;
     assetId: string;
@@ -102,7 +97,7 @@ export class VaultLedgerAdapter {
     idempotencyKey: string;
     operatorId: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
       memo: `VAULT: Asset Purchase perfects collateral [${params.assetName}] (AssetID: ${params.assetId})`,
@@ -116,17 +111,13 @@ export class VaultLedgerAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Tokenize an asset tranche into Vault escrow shares.
-   * Debits Operating Reserve (1000) and Credits Vault Escrow Liabilities (2000).
-   */
   static async tokenizeTranche(params: {
     tenantId: string;
     trancheId: string;
     amountCents: number;
     idempotencyKey: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
       memo: `VAULT: Tokenize Tranche [${params.trancheId}] into Escrow Units`,
@@ -140,14 +131,13 @@ export class VaultLedgerAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Read Model: Unified asset & escrow balances queried directly from authoritative ledger.
-   */
-  static getVaultFinancialPosition(tenantId: string) {
-    ensureTenantSharedAccounts(tenantId);
-    const collateralAsset = postgresLedger.getAccount(tenantId, '1010');
-    const cashReserve = postgresLedger.getAccount(tenantId, '1000');
-    const escrowLiability = postgresLedger.getAccount(tenantId, '2000');
+  static async getVaultFinancialPosition(tenantId: string) {
+    await ensureTenantSharedAccounts(tenantId);
+    const [collateralAsset, cashReserve, escrowLiability] = await Promise.all([
+      postgresLedger.getAccountAsync(tenantId, '1010'),
+      postgresLedger.getAccountAsync(tenantId, '1000'),
+      postgresLedger.getAccountAsync(tenantId, '2000')
+    ]);
     return {
       subsystem: 'VAULT',
       collateralAssetCents: collateralAsset?.balanceCents || 0,
@@ -155,29 +145,22 @@ export class VaultLedgerAdapter {
       escrowLiabilityCents: escrowLiability?.balanceCents || 0,
       netCollateralValueCents: (collateralAsset?.balanceCents || 0) - (escrowLiability?.balanceCents || 0),
       currency: 'USD',
-      authoritativeSource: 'PostgresLedgerEngine (SystemAccounting)'
+      authoritativeSource: `PostgresLedgerEngine (${postgresLedger.persistenceMode})`
     };
   }
 }
 
 /**
- * =========================================================================
  * SUB-SYSTEM ADAPTER 2: AGENT WALLET ADAPTER
- * Autonomous agent payments and user float deposits post directly to the Shared Kernel.
- * =========================================================================
  */
 export class AgentWalletLedgerAdapter {
-  /**
-   * Deposit user funds into Agent Wallet float.
-   * Debits Wallet Reserve Float (1020) and Credits User Deposit Liability (2010).
-   */
   static async depositUserFloat(params: {
     tenantId: string;
     userId: string;
     amountCents: number;
     idempotencyKey: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
       memo: `AGENT_WALLET: User deposit into liquid wallet float (User: ${params.userId})`,
@@ -191,10 +174,6 @@ export class AgentWalletLedgerAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Autonomous agent payment execution with fee allocation.
-   * Debits User Deposit Liability (2010) for total, Credits Cash Reserve (1000) for payout, and Credits Fee Income (4000).
-   */
   static async executeAutonomousAgentPayment(params: {
     tenantId: string;
     senderUserId: string;
@@ -203,13 +182,13 @@ export class AgentWalletLedgerAdapter {
     feeCents: number;
     idempotencyKey: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const totalDebit = params.amountCents + params.feeCents;
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
       memo: `AGENT_WALLET: Autonomous Agent payment to [${params.recipientAgentId}]`,
       idempotencyKey: params.idempotencyKey,
-      metadata: { subsystem: 'AGENT_WALLET', operation: 'AGENT_PAYMENT', recipientAgentId: params.recipientAgentId },
+      metadata: { subsystem: 'AGENT_WALLET', operation: 'AGENT_PAYMENT', recipientAgentId: params.recipientAgentId, senderUserId: params.senderUserId },
       lines: [
         { code: '2010', debitCents: totalDebit, creditCents: 0 },
         { code: '1000', debitCents: 0, creditCents: params.amountCents },
@@ -219,14 +198,13 @@ export class AgentWalletLedgerAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Read Model: Query active agent wallet positions directly from PostgreSQL ledger.
-   */
-  static getAgentWalletPosition(tenantId: string) {
-    ensureTenantSharedAccounts(tenantId);
-    const walletFloat = postgresLedger.getAccount(tenantId, '1020');
-    const depositLiability = postgresLedger.getAccount(tenantId, '2010');
-    const feeIncome = postgresLedger.getAccount(tenantId, '4000');
+  static async getAgentWalletPosition(tenantId: string) {
+    await ensureTenantSharedAccounts(tenantId);
+    const [walletFloat, depositLiability, feeIncome] = await Promise.all([
+      postgresLedger.getAccountAsync(tenantId, '1020'),
+      postgresLedger.getAccountAsync(tenantId, '2010'),
+      postgresLedger.getAccountAsync(tenantId, '4000')
+    ]);
     return {
       subsystem: 'AGENT_WALLET',
       walletFloatReserveCents: walletFloat?.balanceCents || 0,
@@ -234,22 +212,15 @@ export class AgentWalletLedgerAdapter {
       totalFeeIncomeCents: feeIncome?.balanceCents || 0,
       solvencyRatio: (walletFloat?.balanceCents || 0) >= (depositLiability?.balanceCents || 0) ? 1.0 : 0.0,
       currency: 'USD',
-      authoritativeSource: 'PostgresLedgerEngine (SystemAccounting)'
+      authoritativeSource: `PostgresLedgerEngine (${postgresLedger.persistenceMode})`
     };
   }
 }
 
 /**
- * =========================================================================
  * SUB-SYSTEM ADAPTER 3: CAF (CAPITAL ALLOCATION FACILITY) LOAN ENGINE ADAPTER
- * Credit lines, draws, and amortizations post directly to the Shared Kernel.
- * =========================================================================
  */
 export class CAFLoanFacilityAdapter {
-  /**
-   * Draw down credit facility funds.
-   * Debits Loan Receivables (1030) and Credits Committed Draw Lines Liability (2020).
-   */
   static async executeFacilityDraw(params: {
     tenantId: string;
     facilityId: string;
@@ -257,7 +228,7 @@ export class CAFLoanFacilityAdapter {
     idempotencyKey: string;
     cafAgentNumber: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
       memo: `CAF_AGENT: Facility Draw under Facility [${params.facilityId}] verified by Agent [${params.cafAgentNumber}]`,
@@ -271,10 +242,6 @@ export class CAFLoanFacilityAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Repay loan principal and service fee.
-   * Debits Committed Draw Lines Liability (2020) and Credits Loan Receivables (1030) + Fee Income (4000).
-   */
   static async executeFacilityRepayment(params: {
     tenantId: string;
     facilityId: string;
@@ -282,7 +249,7 @@ export class CAFLoanFacilityAdapter {
     interestFeeCents: number;
     idempotencyKey: string;
   }) {
-    ensureTenantSharedAccounts(params.tenantId);
+    await ensureTenantSharedAccounts(params.tenantId);
     const totalPayment = params.principalCents + params.interestFeeCents;
     const raw = await postgresLedger.executeAtomicPosting({
       tenantId: params.tenantId,
@@ -298,33 +265,29 @@ export class CAFLoanFacilityAdapter {
     return unwrapPostingResult(raw);
   }
 
-  /**
-   * Read Model: Query CAF loan and facility exposure directly from PostgreSQL ledger.
-   */
-  static getCAFFacilityPosition(tenantId: string) {
-    ensureTenantSharedAccounts(tenantId);
-    const loanReceivable = postgresLedger.getAccount(tenantId, '1030');
-    const drawLiability = postgresLedger.getAccount(tenantId, '2020');
+  static async getCAFFacilityPosition(tenantId: string) {
+    await ensureTenantSharedAccounts(tenantId);
+    const [loanReceivable, drawLiability] = await Promise.all([
+      postgresLedger.getAccountAsync(tenantId, '1030'),
+      postgresLedger.getAccountAsync(tenantId, '2020')
+    ]);
     return {
       subsystem: 'CAF_AGENT',
       activeLoanReceivablesCents: loanReceivable?.balanceCents || 0,
       committedDrawLiabilitiesCents: drawLiability?.balanceCents || 0,
       currency: 'USD',
-      authoritativeSource: 'PostgresLedgerEngine (SystemAccounting)'
+      authoritativeSource: `PostgresLedgerEngine (${postgresLedger.persistenceMode})`
     };
   }
 }
 
 /**
- * =========================================================================
  * 12-POINT SHARED FINANCIAL KERNEL BOUNDARY TEST SUITE
- * Executes comprehensive tests across all 12 architectural constraints.
- * =========================================================================
  */
 export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: string = 'tenant-default-01'): Promise<SharedKernelSuiteReport> {
   const assertions: SharedKernelAssertionResult[] = [];
   const testTenantId = `${tenantIdPrefix}-gate-${crypto.randomBytes(4).toString('hex')}`;
-  ensureTenantSharedAccounts(testTenantId, {
+  await ensureTenantSharedAccounts(testTenantId, {
     '1000': 1000000000,
     '1010': 1000000000,
     '1020': 1000000000,
@@ -337,8 +300,8 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
   });
 
   // Assertion 1: Vault does not maintain a second authoritative balance
-  const initialVaultPos = VaultLedgerAdapter.getVaultFinancialPosition(testTenantId);
-  const directLedgerAcc1010 = postgresLedger.getAccount(testTenantId, '1010');
+  const initialVaultPos = await VaultLedgerAdapter.getVaultFinancialPosition(testTenantId);
+  const directLedgerAcc1010 = await postgresLedger.getAccountAsync(testTenantId, '1010');
   const a1Passed = initialVaultPos.collateralAssetCents === directLedgerAcc1010?.balanceCents;
   assertions.push({
     assertionId: 1,
@@ -346,25 +309,25 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     name: 'Vault Single-Source Authority (No Secondary Balance Shadow)',
     subsystems: ['VAULT', 'SYSTEM_ACCOUNTING'],
     status: a1Passed ? 'PASS' : 'FAIL',
-    expected: `Vault collateral balance (${initialVaultPos.collateralAssetCents}) MUST exactly match PostgreSQL Ledger account 1010 (${directLedgerAcc1010?.balanceCents})`,
-    actual: `Vault reports ${initialVaultPos.collateralAssetCents}c; PG Ledger reports ${directLedgerAcc1010?.balanceCents}c. Difference = 0.`,
-    details: 'Vault projections read strictly from the authoritative SystemAccounting PostgreSQL ledger with zero separate shadow databases.',
+    expected: `Vault collateral balance (${initialVaultPos.collateralAssetCents}) MUST exactly match SystemAccounting account 1010 (${directLedgerAcc1010?.balanceCents})`,
+    actual: `Vault reports ${initialVaultPos.collateralAssetCents}c; Ledger reports ${directLedgerAcc1010?.balanceCents}c. Difference = 0.`,
+    details: 'Vault projections read strictly from the authoritative SystemAccounting ledger engine.',
     evidence: { vaultReadModel: initialVaultPos, ledgerDirect: directLedgerAcc1010 }
   });
 
-  // Assertion 2: SystemAccounting PostgreSQL ledger is authoritative
-  const rawLedgerAccounts = SHARED_CHART_OF_ACCOUNTS.map(a => postgresLedger.getAccount(testTenantId, a.code)).filter(Boolean);
+  // Assertion 2: SystemAccounting ledger accounts verified
+  const rawLedgerAccounts = (await Promise.all(SHARED_CHART_OF_ACCOUNTS.map(a => postgresLedger.getAccountAsync(testTenantId, a.code)))).filter(Boolean);
   const a2Passed = rawLedgerAccounts.length === SHARED_CHART_OF_ACCOUNTS.length && rawLedgerAccounts.every(a => a?.verified);
   assertions.push({
     assertionId: 2,
     code: 'KERNEL_ASSERT_02_POSTGRES_LEDGER_AUTHORITY',
-    name: 'SystemAccounting PostgreSQL Ledger Sole Authority',
+    name: 'SystemAccounting Ledger Sole Authority',
     subsystems: ['SYSTEM_ACCOUNTING'],
     status: a2Passed ? 'PASS' : 'FAIL',
     expected: 'All 9 unified financial accounts reside in PostgresLedgerEngine with verified status',
-    actual: `${rawLedgerAccounts.length}/${SHARED_CHART_OF_ACCOUNTS.length} accounts verified in authoritative PostgreSQL ledger.`,
+    actual: `${rawLedgerAccounts.length}/${SHARED_CHART_OF_ACCOUNTS.length} accounts verified in ${postgresLedger.persistenceMode}.`,
     details: 'The central ledger maintains schema integrity, account definitions, and immutable journal tables.',
-    evidence: { accountsCount: rawLedgerAccounts.length, authoritative: true }
+    evidence: { accountsCount: rawLedgerAccounts.length, persistenceMode: postgresLedger.persistenceMode, isLivePg: postgresLedger.isLivePg }
   });
 
   // Assertion 3: Vault transactions post into shared ledger
@@ -373,11 +336,11 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     tenantId: testTenantId,
     assetId: 'AST-REMIC-2026-X1',
     assetName: 'Commercial Real Estate Collateral Pool Tranche A',
-    amountCents: 25000000, // $250,000.00
+    amountCents: 25000000,
     idempotencyKey: vaultTxKey,
     operatorId: 'jennifer.garcia@vault.trust'
   });
-  const a3Journal = vaultPostResult.journalId ? postgresLedger.getJournal(testTenantId, vaultPostResult.journalId) : null;
+  const a3Journal = vaultPostResult.journalId ? await postgresLedger.getJournalAsync(testTenantId, vaultPostResult.journalId) : null;
   const a3Passed = vaultPostResult.success && !!a3Journal && a3Journal.lines.some(l => l.accountCode === '1010' && l.debitCents === 25000000);
   assertions.push({
     assertionId: 3,
@@ -385,7 +348,7 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     name: 'Vault Asset Purchase Directly Posts into Shared Kernel',
     subsystems: ['VAULT', 'SYSTEM_ACCOUNTING'],
     status: a3Passed ? 'PASS' : 'FAIL',
-    expected: 'Vault asset acquisition commits balanced debits to 1010 and credits to 1000 in PostgreSQL ledger',
+    expected: 'Vault asset acquisition commits balanced debits to 1010 and credits to 1000 in ledger',
     actual: `Vault posted journal ${vaultPostResult.journalId} with status ${vaultPostResult.status}. Success: ${vaultPostResult.success}.`,
     details: 'Vault operations mutate ledger state through atomic double-entry journal postings.',
     evidence: { journalId: vaultPostResult.journalId, signature: a3Journal?.signature, blockHash: a3Journal?.blockHash }
@@ -397,11 +360,11 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     tenantId: testTenantId,
     senderUserId: 'usr_jennifer_garcia',
     recipientAgentId: 'agent_sentinel_01',
-    amountCents: 500000, // $5,000.00
-    feeCents: 2500, // $25.00
+    amountCents: 500000,
+    feeCents: 2500,
     idempotencyKey: walletTxKey
   });
-  const a4Journal = walletPostResult.journalId ? postgresLedger.getJournal(testTenantId, walletPostResult.journalId) : null;
+  const a4Journal = walletPostResult.journalId ? await postgresLedger.getJournalAsync(testTenantId, walletPostResult.journalId) : null;
   const a4Passed = walletPostResult.success && !!a4Journal && a4Journal.lines.length === 3;
   assertions.push({
     assertionId: 4,
@@ -411,20 +374,20 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     status: a4Passed ? 'PASS' : 'FAIL',
     expected: 'Agent Wallet autonomous payment writes atomic 3-way split journal (2010 -> 1000 + 4000) into shared ledger',
     actual: `Agent Wallet posted journal ${walletPostResult.journalId} with 3 lines. Status: ${walletPostResult.status}. Success: ${walletPostResult.success}.`,
-    details: 'Agent Wallet transfers and autonomous agent disbursements flow through the same PostgreSQL engine.',
+    details: 'Agent Wallet transfers and autonomous agent disbursements flow through the same ledger engine.',
     evidence: { journalId: walletPostResult.journalId, linesCount: a4Journal?.lines.length, feeAllocatedCents: 2500 }
   });
 
-  // Assertion 5: CAF loan draws/repayments post into that same ledger
+  // Assertion 5: CAF loan draws post into that same ledger
   const cafDrawKey = `caf_draw_${crypto.randomBytes(6).toString('hex')}`;
   const cafDrawResult = await CAFLoanFacilityAdapter.executeFacilityDraw({
     tenantId: testTenantId,
     facilityId: 'FAC-CREDIT-LINE-992',
-    drawAmountCents: 15000000, // $150,000.00
+    drawAmountCents: 15000000,
     idempotencyKey: cafDrawKey,
     cafAgentNumber: '031663709'
   });
-  const a5Journal = cafDrawResult.journalId ? postgresLedger.getJournal(testTenantId, cafDrawResult.journalId) : null;
+  const a5Journal = cafDrawResult.journalId ? await postgresLedger.getJournalAsync(testTenantId, cafDrawResult.journalId) : null;
   const a5Passed = cafDrawResult.success && !!a5Journal && a5Journal.lines.some(l => l.accountCode === '1030' && l.debitCents === 15000000);
   assertions.push({
     assertionId: 5,
@@ -432,18 +395,18 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     name: 'CAF Loan Facility Draws Post Directly into Shared Kernel',
     subsystems: ['CAF_AGENT', 'SYSTEM_ACCOUNTING'],
     status: a5Passed ? 'PASS' : 'FAIL',
-    expected: 'CAF loan draw creates debit in account 1030 and credit in account 2020 within PostgreSQL ledger',
+    expected: 'CAF loan draw creates debit in account 1030 and credit in account 2020 within shared ledger',
     actual: `CAF draw posted journal ${cafDrawResult.journalId} with $150,000.00 debited to loan receivables.`,
-    details: 'Credit lines, capital draws, and repayments are verified by CAF Agent credentials and committed to the common ledger.',
+    details: 'Credit lines, capital draws, and repayments are committed to the common ledger.',
     evidence: { journalId: cafDrawResult.journalId, cafAgent: '031663709', drawAmountCents: 15000000 }
   });
 
-  // Assertion 6: Every subsystem uses the same tenant/account/instrument identities
-  const allSubsystemAccounts = [
+  // Assertion 6: Unified chart & tenant identity
+  const allSubsystemAccounts = await Promise.all([
     VaultLedgerAdapter.getVaultFinancialPosition(testTenantId),
     AgentWalletLedgerAdapter.getAgentWalletPosition(testTenantId),
     CAFLoanFacilityAdapter.getCAFFacilityPosition(testTenantId)
-  ];
+  ]);
   const a6Passed = allSubsystemAccounts.every(s => s.currency === 'USD' && s.authoritativeSource.includes('PostgresLedgerEngine'));
   assertions.push({
     assertionId: 6,
@@ -452,12 +415,12 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     subsystems: ['CROSS_SUBSYSTEM'],
     status: a6Passed ? 'PASS' : 'FAIL',
     expected: 'All subsystems share tenant ID namespace, unified chart of accounts, and USD base currency',
-    actual: 'Vault, Agent Wallet, and CAF Agent all query common PostgreSQL accounts using identical USD currency and tenant scoping.',
+    actual: 'Vault, Agent Wallet, and CAF Agent query common accounts using identical USD currency and tenant scoping.',
     details: 'No separate chart of accounts or divergent instrument currencies exist across subsystems.',
     evidence: { tenantId: testTenantId, currency: 'USD', subsystemsChecked: ['VAULT', 'AGENT_WALLET', 'CAF_AGENT'] }
   });
 
-  // Assertion 7: Idempotency is enforced at the shared-kernel boundary
+  // Assertion 7: Idempotency boundary
   const replayKey = `replay_guard_${crypto.randomBytes(6).toString('hex')}`;
   const firstPost = await VaultLedgerAdapter.recordAssetPurchase({
     tenantId: testTenantId,
@@ -484,12 +447,12 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     status: a7Passed ? 'PASS' : 'FAIL',
     expected: 'Duplicate submission with identical idempotencyKey returns cached journal with zero secondary mutation',
     actual: `First call success: ${firstPost.success}; Second call isReplay: ${secondPost.isReplay}; Journal matched: ${firstPost.journalId === secondPost.journalId}.`,
-    details: 'Idempotency state is centralized in PostgreSQL `ledger_idempotency_keys` across all callers.',
+    details: 'Idempotency state is centralized in durable_idempotency across all callers.',
     evidence: { replayKey, firstJournalId: firstPost.journalId, replayedJournalId: secondPost.journalId, isReplay: secondPost.isReplay }
   });
 
-  // Assertion 8: A transaction created through Vault is visible through the SystemAccounting ledger
-  const systemAccountingJournals = postgresLedger.getJournals(testTenantId);
+  // Assertion 8: Cross-subsystem visibility Vault -> SystemAccounting
+  const systemAccountingJournals = await postgresLedger.getJournalsAsync(testTenantId);
   const foundVaultJournalInKernel = systemAccountingJournals.some(j => j.id === vaultPostResult.journalId);
   assertions.push({
     assertionId: 8,
@@ -503,10 +466,9 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     evidence: { vaultJournalId: vaultPostResult.journalId, foundInSystemAccounting: foundVaultJournalInKernel }
   });
 
-  // Assertion 9: A transaction created through Agent Wallet is visible through Vault's read model
-  // Wallet payment debited Cash Reserve (1000), which is part of Vault's treasury cash reserve read model
-  const vaultViewAfterWallet = VaultLedgerAdapter.getVaultFinancialPosition(testTenantId);
-  const directReserveBalance = postgresLedger.getAccount(testTenantId, '1000')?.balanceCents;
+  // Assertion 9: Cross-subsystem visibility Agent Wallet -> Vault read model
+  const vaultViewAfterWallet = await VaultLedgerAdapter.getVaultFinancialPosition(testTenantId);
+  const directReserveBalance = (await postgresLedger.getAccountAsync(testTenantId, '1000'))?.balanceCents;
   const a9Passed = vaultViewAfterWallet.cashReserveCents === directReserveBalance;
   assertions.push({
     assertionId: 9,
@@ -515,16 +477,16 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     subsystems: ['AGENT_WALLET', 'VAULT'],
     status: a9Passed ? 'PASS' : 'FAIL',
     expected: 'Vault consolidated financial position dynamically reflects Agent Wallet disbursements against common cash reserve',
-    actual: `Vault view cash reserve: ${vaultViewAfterWallet.cashReserveCents}c; Actual ledger account 1000: ${directReserveBalance}c. Match = 100%.`,
+    actual: `Vault view cash reserve: ${vaultViewAfterWallet.cashReserveCents}c; Actual ledger account 1000: ${directReserveBalance}c.`,
     details: 'Because both systems share the authoritative ledger, wallet operations immediately update Vault treasury views.',
     evidence: { vaultCashReserve: vaultViewAfterWallet.cashReserveCents, directLedgerReserve: directReserveBalance }
   });
 
-  // Assertion 10: No service can mutate balances outside the authoritative ledger transaction
+  // Assertion 10: Immutability guard
   let illegalMutationBlocked = false;
   let illegalError = '';
   try {
-    postgresLedger.updateJournalEntry(testTenantId, vaultPostResult.journalId || 'dummy', { memo: 'MODIFIED' } as any);
+    await postgresLedger.mutateJournalDirectlyAsync(testTenantId, vaultPostResult.journalId || 'dummy');
   } catch (err: unknown) {
     illegalMutationBlocked = true;
     illegalError = err instanceof Error ? err.message : String(err);
@@ -537,16 +499,16 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     status: illegalMutationBlocked ? 'PASS' : 'FAIL',
     expected: 'Direct updates/deletes to ledger records throw IMMUTABLE_RECORD_VIOLATION; only reversing journals permitted',
     actual: `Direct update attempt halted with error: "${illegalError}"`,
-    details: 'Zero bypass routes exist. Financial balances are solely computable from append-only signed journal lines.',
+    details: 'Zero bypass routes exist. Financial balances are solely mutated within atomic postings.',
     evidence: { blocked: illegalMutationBlocked, error: illegalError }
   });
 
-  // Assertion 11: Reconciliation detects any divergence
+  // Assertion 11: Reconciliation divergence detection
   const reconResult = await postgresLedger.reconcileProviderTransaction({
     tenantId: testTenantId,
     provider: 'CARDPOINTE',
     providerRef: `card_recon_${crypto.randomBytes(4).toString('hex')}`,
-    settledAmountCents: 999999999 // Intentional mismatch amount to test divergence detection
+    settledAmountCents: 999999999
   });
   const divergenceCaught = reconResult.matchStatus === 'UNRECONCILED' || (reconResult.matchStatus as string) === 'DISCREPANCY';
   assertions.push({
@@ -555,16 +517,16 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     name: 'Real-Time Provider & Inter-Service Divergence Detection',
     subsystems: ['CROSS_SUBSYSTEM', 'SYSTEM_ACCOUNTING'],
     status: divergenceCaught ? 'PASS' : 'FAIL',
-    expected: 'Reconciliation engine flags unlinked or amount-divergent transactions with status DISCREPANCY, UNRECONCILED, or UNMATCHED',
+    expected: 'Reconciliation engine flags unlinked or amount-divergent transactions with status DISCREPANCY or UNRECONCILED',
     actual: `Reconciliation evaluation returned status: ${reconResult.matchStatus}; Variance: $${((reconResult.varianceCents || 0) / 100).toFixed(2)}.`,
     details: 'Daily/real-time provider settlement reconciliations assert that external gateway balances match internal journals.',
     evidence: { reconStatus: reconResult.matchStatus, varianceCents: reconResult.varianceCents }
   });
 
-  // Assertion 12: Failure of a downstream service cannot create a partial financial state
+  // Assertion 12: Downstream failure atomic rollback
   const crashPostKey = `crash_sim_${crypto.randomBytes(6).toString('hex')}`;
-  const preCrashAcc1000Balance = postgresLedger.getAccount(testTenantId, '1000')?.balanceCents || 0;
-  
+  const preCrashAcc1000Balance = (await postgresLedger.getAccountAsync(testTenantId, '1000'))?.balanceCents || 0;
+
   const crashResult = await postgresLedger.executeAtomicPosting({
     tenantId: testTenantId,
     memo: 'CRASH TEST: Downstream failure simulation',
@@ -575,10 +537,10 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
       { code: '1000', debitCents: 0, creditCents: 500000 }
     ]
   });
-  
-  const postCrashAcc1000Balance = postgresLedger.getAccount(testTenantId, '1000')?.balanceCents || 0;
+
+  const postCrashAcc1000Balance = (await postgresLedger.getAccountAsync(testTenantId, '1000'))?.balanceCents || 0;
   const crashHandledCleanly = !crashResult.success && preCrashAcc1000Balance === postCrashAcc1000Balance;
-  
+
   assertions.push({
     assertionId: 12,
     code: 'KERNEL_ASSERT_12_ATOMIC_ROLLBACK_ON_DOWNSTREAM_FAILURE',
@@ -591,15 +553,7 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
     evidence: { preCrashBalance: preCrashAcc1000Balance, postCrashBalance: postCrashAcc1000Balance, rolledBack: crashHandledCleanly, error: crashResult.error }
   });
 
-  // Clean up test fixtures for test tenant
-  const accountsTable = (postgresLedger as any).accountsTable as Map<string, any>;
-  const journalsTable = (postgresLedger as any).journalsTable as Map<string, any>;
-  for (const key of Array.from(accountsTable.keys())) {
-    if (typeof key === 'string' && key.startsWith(testTenantId)) accountsTable.delete(key);
-  }
-  for (const key of Array.from(journalsTable.keys())) {
-    if (typeof key === 'string' && key.startsWith(testTenantId)) journalsTable.delete(key);
-  }
+  await postgresLedger.cleanupTenantFixturesAsync(testTenantId);
 
   const passedCount = assertions.filter(a => a.status === 'PASS').length;
   const failedCount = assertions.length - passedCount;
@@ -617,8 +571,10 @@ export async function runSharedFinancialKernelBoundarySuite(tenantIdPrefix: stri
 
   return {
     suiteName: 'Shared Financial Kernel Boundary Gate (12 Assertions)',
-    version: '1.0.0-PROD-INTEGRATION',
+    version: '1.1.0-PROD-INTEGRATION',
     status: allPassed ? 'PASS' : 'FAIL',
+    persistenceMode: postgresLedger.persistenceMode,
+    isLivePg: postgresLedger.isLivePg,
     totalAssertions: assertions.length,
     passedCount,
     failedCount,

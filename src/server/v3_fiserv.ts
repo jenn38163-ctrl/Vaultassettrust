@@ -3,6 +3,7 @@ import { getDb, collection, addDoc } from '../services/FirestoreService';
 import { v4 as uuidv4 } from 'uuid';
 import { fiservIntegrationHub } from '../services/FiservIntegrationHub';
 import { authenticateToken, requireRole } from '../middleware/auth';
+import { postgresLedger } from './postgres_ledger';
 
 export const fiservRouter = Router();
 
@@ -327,8 +328,13 @@ fiservRouter.post('/fix-discrepancy', requireRole(FISERV_ADMIN_ROLES), async (re
     if (process.env.NODE_ENV === 'production') {
       return res.status(403).json({ success: false, error: 'Sandbox discrepancy auto-resolution is disabled in production.' });
     }
-    const { discrepancyId, overrideAdjustment } = req.body;
-    if (!discrepancyId) {
+    const tenantId = req.user?.tenantId;
+    if (!tenantId) {
+      return res.status(403).json({ success: false, error: 'Access Denied: Missing verified tenantId' });
+    }
+
+    const { discrepancyId, overrideAdjustment } = req.body || {};
+    if (!discrepancyId || typeof discrepancyId !== 'string') {
       return res.status(400).json({ success: false, error: 'discrepancyId is required' });
     }
 
@@ -339,55 +345,99 @@ fiservRouter.post('/fix-discrepancy', requireRole(FISERV_ADMIN_ROLES), async (re
 
     const discrepancy = activeDiscrepancies[discIndex];
     const adjustment = overrideAdjustment || discrepancy.suggestedAdjustment;
+    const amountCents = Math.round(Number(adjustment.amount || 0) * 100);
 
-    // Create the adjusting double-entry bookkeeping journal record
-    const journalId = `JE-RECON-${Date.now().toString(36).toUpperCase()}`;
+    const debitCode = String(adjustment.debitAccount || '1010').split(' ')[0].trim();
+    const creditCode = String(adjustment.creditAccount || '2200').split(' ')[0].trim();
+    const providerRef = discrepancy.fiservRecord?.txnId || `FSV-ADJ-${discrepancy.id}`;
     const timestamp = new Date().toISOString();
 
-    const adjustingJournalRecord = {
-      id: journalId,
-      purchaseId: discrepancy.fiservRecord?.txnId || `ADJ-${uuidv4().substring(0, 8).toUpperCase()}`,
-      provider: 'Fiserv Optis Reconciliation Engine',
-      type: 'RECONCILIATION_ADJUSTMENT',
-      status: 'POSTED',
-      amount: adjustment.amount,
-      currency: discrepancy.currency,
-      debitAccount: adjustment.debitAccount,
-      creditAccount: adjustment.creditAccount,
-      description: adjustment.description || `Adjusting entry for discrepancy ${discrepancyId}`,
-      imadOmadHash: `ADJ-HASH-${uuidv4().substring(0, 12).toUpperCase()}`,
-      postedAt: timestamp,
-      metadata: {
-        discrepancyId: discrepancy.id,
-        type: discrepancy.type,
-        resolvedBy: 'Sovereign Automated Reconciliation Hub'
-      }
-    };
+    let journalId = `JE-RECON-${discrepancy.id}`;
+    let adjustingJournalRecord: any = null;
 
-    // Attempt to write to Firestore general ledger
+    if (amountCents > 0) {
+      // Ensure clearing adjustment accounts exist for sandbox tenant without inventing balances
+      await postgresLedger.seedAccountAsync({
+        id: uuidv4(),
+        tenantId,
+        code: debitCode,
+        name: String(adjustment.debitAccount || debitCode),
+        type: debitCode.startsWith('5') ? 'EXPENSE' : debitCode.startsWith('2') ? 'LIABILITY' : 'ASSET',
+        normal: debitCode.startsWith('2') ? 'CREDIT' : 'DEBIT',
+        balanceCents: 0,
+        allowNegative: true,
+        verified: true
+      });
+      await postgresLedger.seedAccountAsync({
+        id: uuidv4(),
+        tenantId,
+        code: creditCode,
+        name: String(adjustment.creditAccount || creditCode),
+        type: creditCode.startsWith('2') ? 'LIABILITY' : 'ASSET',
+        normal: creditCode.startsWith('2') ? 'CREDIT' : 'DEBIT',
+        balanceCents: 0,
+        allowNegative: true,
+        verified: true
+      });
+
+      const posting = await postgresLedger.executeAtomicPosting({
+        tenantId,
+        memo: adjustment.description || `Adjusting entry for discrepancy ${discrepancyId}`,
+        idempotencyKey: `fiserv-fix-${tenantId}-${discrepancyId}`,
+        lines: [
+          { code: debitCode, name: String(adjustment.debitAccount || debitCode), debitCents: amountCents, creditCents: 0 },
+          { code: creditCode, name: String(adjustment.creditAccount || creditCode), debitCents: 0, creditCents: amountCents }
+        ],
+        providerTx: {
+          provider: 'FISERV',
+          providerRef,
+          internalIntentId: discrepancy.id,
+          amountCents,
+          currency: discrepancy.currency || 'USD',
+          status: 'SETTLED',
+          metadata: { discrepancyType: discrepancy.type }
+        }
+      });
+
+      if (!posting.success) {
+        return res.status(posting.status || 400).json({ success: false, error: posting.error });
+      }
+
+      journalId = posting.data?.journalId || journalId;
+      adjustingJournalRecord = posting.data?.entry;
+    }
+
+    const recEvent = await postgresLedger.reconcileProviderTransaction({
+      tenantId,
+      provider: 'FISERV',
+      providerRef,
+      settledAmountCents: amountCents
+    });
+
+    // Optional audit mirror to Firestore (never authoritative)
     const db = getDb();
-    let dbStatus = 'STANDBY';
-    if (db) {
+    let dbStatus = `AUTHORITATIVE_${postgresLedger.persistenceMode}`;
+    if (db && adjustingJournalRecord) {
       try {
-        await addDoc(collection(db, 'ledger_entries'), adjustingJournalRecord);
-        dbStatus = 'POSTED_TO_FIRESTORE';
-      } catch (dbErr: any) {
-        console.warn('[FIRESTORE_WRITE_DISCREP_WARN] Falling back to in-memory only:', dbErr.message);
-        dbStatus = 'POSTED_TO_MEMORY_FALLBACK';
+        await addDoc(collection(db, 'ledger_entries'), {
+          ...adjustingJournalRecord,
+          source: 'POSTGRES_LEDGER_MIRROR'
+        });
+      } catch {
+        // Firestore mirror is non-blocking audit telemetry
       }
     }
 
-    // Update state to mark discrepancy resolved
     discrepancy.status = 'RESOLVED';
     const resolvedDiscrepancy = {
       ...discrepancy,
       resolvedAt: timestamp,
       reconciliationJournalId: journalId,
+      reconciliationEventId: recEvent.id,
       dbStatus,
       appliedAdjustment: adjustment
     };
 
-    // Move from active array to history logs
     activeDiscrepancies.splice(discIndex, 1);
     resolvedDiscrepanciesHistory.unshift(resolvedDiscrepancy);
 
@@ -395,6 +445,7 @@ fiservRouter.post('/fix-discrepancy', requireRole(FISERV_ADMIN_ROLES), async (re
       success: true,
       message: `Discrepancy ${discrepancyId} successfully resolved. Posted adjusting entry ${journalId}.`,
       journalEntry: adjustingJournalRecord,
+      reconciliationEvent: recEvent,
       resolvedRecord: resolvedDiscrepancy
     });
   } catch (err: any) {

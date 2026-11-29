@@ -13,31 +13,35 @@ const MAX_WALLET_TX_CENTS = 100_000_000_00; // $100,000,000.00 upper single-tx b
 sovereignWalletRouter.get(
   '/dashboard',
   requireRole(['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor']),
-  (req: Request, res: Response) => {
-    const tenantId = req.user?.tenantId;
-    if (!tenantId || typeof tenantId !== 'string' || tenantId.trim() === '') {
-      return res.status(403).json({ error: 'Access Denied: Missing verified tenantId' });
-    }
-
-    ensureTenantSharedAccounts(tenantId);
-    const walletPos = AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId);
-    const vaultPos = VaultLedgerAdapter.getVaultFinancialPosition(tenantId);
-    const directFloatCents = walletPos.walletFloatReserveCents;
-
-    return res.json([
-      {
-        tenantId,
-        owner: req.user?.name || req.user?.email || 'Verified Tenant Account',
-        availableBalance: Number((directFloatCents / 100).toFixed(2)),
-        currency: 'USD',
-        userDepositLiabilities: Number((walletPos.userDepositLiabilitiesCents / 100).toFixed(2)),
-        trustAssets: Number((vaultPos.collateralAssetCents / 100).toFixed(2)),
-        totalFeeIncome: Number((walletPos.totalFeeIncomeCents / 100).toFixed(2)),
-        treasuryHealth: walletPos.solvencyRatio >= 1.0 ? 'HEALTHY' : 'REVIEW_REQUIRED',
-        sharedLedgerLinked: true,
-        ledgerFloatCents: directFloatCents
+  async (req: Request, res: Response) => {
+    try {
+      const tenantId = req.user?.tenantId;
+      if (!tenantId || typeof tenantId !== 'string' || tenantId.trim() === '') {
+        return res.status(403).json({ error: 'Access Denied: Missing verified tenantId' });
       }
-    ]);
+
+      await ensureTenantSharedAccounts(tenantId);
+      const walletPos = await AgentWalletLedgerAdapter.getAgentWalletPosition(tenantId);
+      const vaultPos = await VaultLedgerAdapter.getVaultFinancialPosition(tenantId);
+      const directFloatCents = walletPos.walletFloatReserveCents;
+
+      return res.json([
+        {
+          tenantId,
+          owner: req.user?.name || req.user?.email || 'Verified Tenant Account',
+          availableBalance: Number((directFloatCents / 100).toFixed(2)),
+          currency: 'USD',
+          userDepositLiabilities: Number((walletPos.userDepositLiabilitiesCents / 100).toFixed(2)),
+          trustAssets: Number((vaultPos.collateralAssetCents / 100).toFixed(2)),
+          totalFeeIncome: Number((walletPos.totalFeeIncomeCents / 100).toFixed(2)),
+          treasuryHealth: walletPos.solvencyRatio >= 1.0 ? 'HEALTHY' : 'REVIEW_REQUIRED',
+          sharedLedgerLinked: true,
+          ledgerFloatCents: directFloatCents
+        }
+      ]);
+    } catch (err: unknown) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : String(err) });
+    }
   }
 );
 

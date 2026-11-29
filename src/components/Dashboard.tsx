@@ -31,6 +31,7 @@ import {
 import { liveAssets, liveCircleBalances, SECURE_CONFIG } from '../liveData';
 import { backendCore } from '../services/backendCore';
 import WhitelistApprovalHub from './WhitelistApprovalHub';
+import VaultSearchIndex from './VaultSearchIndex';
 
 type Timeframe = 'Monthly' | 'Quarterly' | 'Yearly';
 
@@ -129,6 +130,9 @@ const Dashboard: React.FC = () => {
           icon={<Zap className="text-indigo-500" />} 
         />
       </div>
+
+      {/* Cross-Category Vault Searchable Index */}
+      <VaultSearchIndex />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Active Cards with Pocket Badges */}

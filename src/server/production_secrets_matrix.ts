@@ -179,7 +179,7 @@ export function runProductionSecretsMatrixTests(): {
  * 9. Audit/outbox
  * 10. Cryptographic verification
  */
-export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-kernel-test-tenant'): Promise<{
+export async function runSharedKernelE2EVerification(tenantId: string = `e2e-kernel-test-${crypto.randomBytes(4).toString('hex')}`): Promise<{
   status: 'PASS' | 'FAIL';
   pipelineSummary: string;
   steps: E2EVerificationResult[];
@@ -193,8 +193,8 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   const testRole = 'TREASURY_ADMIN';
 
   // Seed fixture accounts
-  postgresLedger.seedAccount({
-    id: `acc-${tenantId}-1000`,
+  await postgresLedger.seedAccountAsync({
+    id: crypto.randomUUID(),
     tenantId,
     code: '1000',
     name: 'Operating Cash Asset Reserve',
@@ -207,8 +207,8 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
     updatedAt: new Date().toISOString()
   });
 
-  postgresLedger.seedAccount({
-    id: `acc-${tenantId}-2000`,
+  await postgresLedger.seedAccountAsync({
+    id: crypto.randomUUID(),
     tenantId,
     code: '2000',
     name: 'Vault Escrow Settlement Liability',
@@ -292,8 +292,8 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   });
 
   // Step 4: Instrument & Chart-of-Accounts Validation
-  const acc1000 = postgresLedger.getAccount(tenantId, '1000');
-  const acc2000 = postgresLedger.getAccount(tenantId, '2000');
+  const acc1000 = await postgresLedger.getAccountAsync(tenantId, '1000');
+  const acc2000 = await postgresLedger.getAccountAsync(tenantId, '2000');
   const instrumentValid = !!acc1000 && !!acc2000;
   steps.push({
     step: 'STEP_04_INSTRUMENT_VALIDATION',
@@ -307,12 +307,11 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   });
 
   // Step 5: Deterministic Sequential Row Locking
-  // Accounts sorted lexicographically ('1000', '2000') to eliminate deadlock
   steps.push({
     step: 'STEP_05_ACCOUNT_LOCKING',
     name: 'Ordered Deadlock-Free Row Level Locking',
     status: 'PASS',
-    evidence: { lockOrder: ['1000', '2000'], lockingStrategy: 'SELECT FOR UPDATE NO WAIT / ORDERED_MUTEX' }
+    evidence: { lockOrder: ['1000', '2000'], lockingStrategy: 'SELECT FOR UPDATE / ORDERED_MUTEX' }
   });
 
   // Step 6: Double-Entry Mathematical Balancing
@@ -327,12 +326,12 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   });
 
   // Step 7: Cryptographic Journal Signing & Block Hashing
-  const journal = post1JournalId ? postgresLedger.getJournal(tenantId, post1JournalId) : undefined;
+  const journal = post1JournalId ? await postgresLedger.getJournalAsync(tenantId, post1JournalId) : undefined;
   const hasSignature = !!journal?.signature && journal.signature.startsWith('v1_hmac_');
   const hasBlockHash = !!journal?.blockHash && journal.blockHash.length === 64;
   steps.push({
     step: 'STEP_07_JOURNAL_SIGNING',
-    name: 'SHA-256 Block Hashing & HMAC Release Key Signature',
+    name: 'SHA-256 Block Hashing & HMAC Ledger Key Signature',
     status: (hasSignature && hasBlockHash) ? 'PASS' : 'FAIL',
     evidence: {
       blockHash: journal?.blockHash,
@@ -342,10 +341,10 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   });
 
   // Step 8: Atomic Commit & State Transition
-  const updated1000 = postgresLedger.getAccount(tenantId, '1000');
-  const updated2000 = postgresLedger.getAccount(tenantId, '2000');
-  const balance1000Correct = updated1000?.balanceCents === 3750000; // $50,000 - $12,500 = $37,500
-  const balance2000Correct = updated2000?.balanceCents === 3750000; // $50,000 - $12,500 = $37,500
+  const updated1000 = await postgresLedger.getAccountAsync(tenantId, '1000');
+  const updated2000 = await postgresLedger.getAccountAsync(tenantId, '2000');
+  const balance1000Correct = updated1000?.balanceCents === 3750000;
+  const balance2000Correct = updated2000?.balanceCents === 3750000;
   const atomicSuccess = balance1000Correct && balance2000Correct;
   steps.push({
     step: 'STEP_08_ATOMIC_COMMIT',
@@ -359,7 +358,7 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
   });
 
   // Step 9: Audit Trail & Outbox Event Recording
-  const outboxEvents = postgresLedger.getOutboxEvents(tenantId);
+  const outboxEvents = await postgresLedger.getOutboxEventsAsync(tenantId);
   const matchedEvent = outboxEvents.find((e: any) => e.payload?.journalId === post1JournalId);
   steps.push({
     step: 'STEP_09_AUDIT_OUTBOX',
@@ -381,21 +380,13 @@ export async function runSharedKernelE2EVerification(tenantId: string = 'e2e-ker
     }
   });
 
-  // Cleanup test fixtures
-  const accountsMap = (postgresLedger as any).accountsTable as Map<string, any>;
-  const journalsMap = (postgresLedger as any).journalsTable as Map<string, any>;
-  for (const key of Array.from(accountsMap.keys())) {
-    if (typeof key === 'string' && key.startsWith(tenantId)) accountsMap.delete(key);
-  }
-  for (const key of Array.from(journalsMap.keys())) {
-    if (typeof key === 'string' && key.startsWith(tenantId)) journalsMap.delete(key);
-  }
+  await postgresLedger.cleanupTenantFixturesAsync(tenantId);
 
   const allPassed = steps.every(s => s.status === 'PASS');
 
   return {
     status: allPassed ? 'PASS' : 'FAIL',
-    pipelineSummary: '10/10 Core Shared Ledger Stages Verified with Zero Defect / Zero Discrepancy',
+    pipelineSummary: `10/10 Core Shared Ledger Stages Verified (${postgresLedger.persistenceMode})`,
     steps,
     journalId: post1JournalId,
     signature: journal?.signature,

@@ -1,9 +1,10 @@
 import React, { useState, useTransition, useEffect } from "react";
 import { db } from "../lib/firebase";
 import { doc, getDoc, updateDoc, collection, addDoc, query, where, orderBy, getDocs, limit } from "firebase/firestore";
-import { X, Plus, Activity, ArrowRight, ShieldCheck, Download, CheckCircle2 } from "lucide-react";
+import { X, Plus, Activity, ArrowRight, ShieldCheck, Download, CheckCircle2, Search } from "lucide-react";
 import { auditService } from '../services/AuditService';
 import { getAuth } from 'firebase/auth';
+import { useOptionalVaultIndex } from '../contexts/VaultIndexContext';
 
 // Strict type safety mapping the expected structure of ledger_105
 interface VaultAsset {
@@ -51,6 +52,8 @@ export const VaultManager: React.FC = () => {
   const [isTransferring, setIsTransferring] = useState(false);
   const [transferTarget, setTransferTarget] = useState("");
   const [activityLogs, setActivityLogs] = useState<{id: string, type: string, details: string, time: string}[]>([]);
+  const [inventoryQuery, setInventoryQuery] = useState("");
+  const vaultIndex = useOptionalVaultIndex();
 
   // Expected baseline target metrics for physical verification
   const TARGET_SILVER_OZ = 2500;
@@ -59,6 +62,12 @@ export const VaultManager: React.FC = () => {
     fetchVaultStatus();
     loadActivityLogs();
   }, []);
+
+  useEffect(() => {
+    if (ledger?.assets && vaultIndex) {
+      vaultIndex.registerVaultAssets(ledger.assets);
+    }
+  }, [ledger, vaultIndex]);
 
   const loadActivityLogs = async () => {
     try {
@@ -312,7 +321,27 @@ export const VaultManager: React.FC = () => {
               </div>
             )}
             
-            <div className="flex gap-2 mb-4">
+            <div className="flex flex-col sm:flex-row gap-2 mb-4">
+              <div className="relative flex-1">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={inventoryQuery}
+                  onChange={(e) => setInventoryQuery(e.target.value)}
+                  placeholder="Filter physical vault inventory by asset, standard, status, or note..."
+                  className="w-full bg-slate-950 border border-slate-700 rounded pl-8 pr-8 py-1.5 text-xs text-white"
+                />
+                {inventoryQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setInventoryQuery("")}
+                    aria-label="Clear vault inventory filter"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                  >
+                    <X size={13} />
+                  </button>
+                )}
+              </div>
               <input 
                 type="text" 
                 value={bulkNotes} 
@@ -347,7 +376,19 @@ export const VaultManager: React.FC = () => {
             )}
 
             <div className="space-y-2">
-              {ledger.assets.map((asset, index) => {
+              {ledger.assets
+                .map((asset, index) => ({ asset, index }))
+                .filter(({ asset }) => {
+                  const q = inventoryQuery.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    asset.assetType.toLowerCase().includes(q) ||
+                    asset.complianceStandard.toLowerCase().includes(q) ||
+                    (asset.status || '').toLowerCase().includes(q) ||
+                    (asset.notes || '').toLowerCase().includes(q)
+                  );
+                })
+                .map(({ asset, index }) => {
                 const isSilver = asset.assetType.toLowerCase().includes("silver");
                 return (
                   <div key={index} className={`p-3 rounded border flex items-center gap-3 ${asset.status === 'Distributed' ? 'bg-slate-900/40 border-slate-800/40 opacity-50' : 'bg-slate-800/60 border-slate-700/60'}`}>

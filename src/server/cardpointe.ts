@@ -2,6 +2,7 @@ import { Router, Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import { getDb, collection, addDoc, getDocs, query, where, orderBy, limit } from '../services/FirestoreService';
 import { authenticateToken, requireRole } from '../middleware/auth';
+import { postgresLedger } from './postgres_ledger';
 
 export const cardpointeRouter = Router();
 
@@ -11,10 +12,8 @@ cardpointeRouter.use(authenticateToken);
 const CARDPOINTE_READ_ROLES = ['Administrator', 'TREASURY_ADMIN', 'Operator', 'Auditor'];
 const CARDPOINTE_WRITE_ROLES = ['Administrator', 'TREASURY_ADMIN'];
 
-// In-memory record log fallback if Firestore is unreachable
+// In-memory record log fallback if Firestore is unreachable in non-production
 const inMemoryCardPointeRecords: any[] = [];
-// Scoped durable idempotency registry for CardPointe financial mutations
-const cardpointeIdempotencyCache = new Map<string, { requestHash: string; status: number; payload: any }>();
 
 function isCardPointeLiveConfigured(): boolean {
   return Boolean(process.env.CARDPOINTE_API_URL && process.env.CARDPOINTE_AUTH_HEADER);
@@ -33,30 +32,21 @@ function failClosedIfProductionUnconfigured(req: Request, res: Response, next: N
 
 cardpointeRouter.use(failClosedIfProductionUnconfigured);
 
-type IdempotencyCheckResult =
-  | { kind: 'hit'; status: number; payload: any }
-  | { kind: 'conflict'; error: string }
-  | { kind: 'miss'; cacheKey?: string; requestHash?: string };
-
-function checkIdempotencyReplay(
-  tenantId: string,
-  endpoint: string,
-  idempotencyKey: string | undefined,
-  body: any
-): IdempotencyCheckResult {
-  if (!idempotencyKey || typeof idempotencyKey !== 'string' || idempotencyKey.trim() === '') {
-    return { kind: 'miss' };
+function parseAmountToCents(rawAmount: unknown): number {
+  if (typeof rawAmount === 'number' && Number.isFinite(rawAmount) && rawAmount > 0) {
+    // CardPointe amounts may be decimal string/number ("100.00") or integer cents
+    return Math.round(rawAmount * 100);
   }
-  const cacheKey = `${tenantId}:${endpoint}:${idempotencyKey.trim()}`;
-  const requestHash = crypto.createHash('sha256').update(JSON.stringify(body || {})).digest('hex');
-  const existing = cardpointeIdempotencyCache.get(cacheKey);
-  if (existing) {
-    if (existing.requestHash !== requestHash) {
-      return { kind: 'conflict', error: `Idempotency Conflict: Key '${idempotencyKey}' was already used with a different payload.` };
+  if (typeof rawAmount === 'string') {
+    const cleaned = rawAmount.trim();
+    if (!cleaned) return 0;
+    if (/^\d+$/.test(cleaned)) {
+      return Number(cleaned);
     }
-    return { kind: 'hit', status: existing.status, payload: { ...existing.payload, isReplay: true } };
+    const parsed = Number.parseFloat(cleaned);
+    return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed * 100) : 0;
   }
-  return { kind: 'miss', cacheKey, requestHash };
+  return 0;
 }
 
 /**
@@ -158,7 +148,7 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
   try {
     const tenantId = req.user?.tenantId;
     const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
-    const replay = checkIdempotencyReplay(tenantId, '/auth', idempKey, req.body);
+    const replay = await postgresLedger.checkGatewayIdempotencyAsync(tenantId, '/cardconnect/rest/auth', idempKey, req.body);
     if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
     if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
 
@@ -174,6 +164,8 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
       });
     }
 
+    const amountCents = parseAmountToCents(amount);
+
     if (isCardPointeLiveConfigured()) {
       try {
         const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/auth`, {
@@ -186,8 +178,20 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
         });
         const liveData = await upstreamResp.json();
         await logCardPointeTransaction(tenantId, '/auth', 'POST', req.body, liveData, effectiveMerchId, liveData.respstat === 'A' ? 'APPROVED' : 'DECLINED');
-        if (replay.cacheKey && replay.requestHash) {
-          cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+        if (liveData?.retref && amountCents > 0) {
+          await postgresLedger.upsertProviderTransactionAsync({
+            tenantId,
+            provider: 'CARDPOINTE',
+            providerRef: String(liveData.retref),
+            internalIntentId: String(orderid || liveData.retref),
+            amountCents,
+            currency: currency || 'USD',
+            status: 'AUTHORIZED',
+            metadata: { merchid: effectiveMerchId, respstat: liveData.respstat }
+          });
+        }
+        if (replay.scopedKey && replay.requestHash) {
+          await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, upstreamResp.status, liveData);
         }
         return res.status(upstreamResp.status).json(liveData);
       } catch (upstreamErr: any) {
@@ -199,6 +203,7 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
     // Explicit Sandbox Simulation (non-production only)
     const retref = `CP-${Math.floor(100000000000 + Math.random() * 900000000000)}`;
     const authcode = `A${Math.floor(100000 + Math.random() * 900000)}`;
+    const resolvedOrderId = orderid || `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
 
     const responsePayload = {
       merchid: effectiveMerchId,
@@ -215,7 +220,7 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
       cvvresp: "M",
       emv: "",
       entrymode: "manual",
-      orderid: orderid || `ORD-${Math.floor(100000 + Math.random() * 900000)}`,
+      orderid: resolvedOrderId,
       token: account.startsWith("9") ? account : `94${Math.floor(10000000000000 + Math.random() * 90000000000000)}`,
       user: name || "SOVEREIGN OS",
       sandboxSimulation: true,
@@ -223,8 +228,20 @@ cardpointeRouter.post('/auth', requireRole(CARDPOINTE_WRITE_ROLES), async (req: 
     };
 
     await logCardPointeTransaction(tenantId, '/auth', 'POST', req.body, responsePayload, effectiveMerchId, 'APPROVED');
-    if (replay.cacheKey && replay.requestHash) {
-      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    if (amountCents > 0) {
+      await postgresLedger.upsertProviderTransactionAsync({
+        tenantId,
+        provider: 'CARDPOINTE',
+        providerRef: retref,
+        internalIntentId: resolvedOrderId,
+        amountCents,
+        currency: currency || 'USD',
+        status: 'AUTHORIZED',
+        metadata: { merchid: effectiveMerchId, sandboxSimulation: true }
+      });
+    }
+    if (replay.scopedKey && replay.requestHash) {
+      await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, 200, responsePayload);
     }
     return res.json(responsePayload);
   } catch (error: any) {
@@ -237,7 +254,7 @@ cardpointeRouter.put('/capture', requireRole(CARDPOINTE_WRITE_ROLES), async (req
   try {
     const tenantId = req.user?.tenantId;
     const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
-    const replay = checkIdempotencyReplay(tenantId, '/capture', idempKey, req.body);
+    const replay = await postgresLedger.checkGatewayIdempotencyAsync(tenantId, '/cardconnect/rest/capture', idempKey, req.body);
     if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
     if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
 
@@ -253,6 +270,8 @@ cardpointeRouter.put('/capture', requireRole(CARDPOINTE_WRITE_ROLES), async (req
       });
     }
 
+    const amountCents = parseAmountToCents(amount || '100.00');
+
     if (isCardPointeLiveConfigured()) {
       try {
         const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/capture`, {
@@ -265,8 +284,19 @@ cardpointeRouter.put('/capture', requireRole(CARDPOINTE_WRITE_ROLES), async (req
         });
         const liveData = await upstreamResp.json();
         await logCardPointeTransaction(tenantId, '/capture', 'PUT', req.body, liveData, effectiveMerchId, 'CAPTURED');
-        if (replay.cacheKey && replay.requestHash) {
-          cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+        if (amountCents > 0) {
+          await postgresLedger.upsertProviderTransactionAsync({
+            tenantId,
+            provider: 'CARDPOINTE',
+            providerRef: String(retref),
+            internalIntentId: String(retref),
+            amountCents,
+            status: 'CAPTURED',
+            metadata: { merchid: effectiveMerchId }
+          });
+        }
+        if (replay.scopedKey && replay.requestHash) {
+          await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, upstreamResp.status, liveData);
         }
         return res.status(upstreamResp.status).json(liveData);
       } catch (upstreamErr: any) {
@@ -287,8 +317,19 @@ cardpointeRouter.put('/capture', requireRole(CARDPOINTE_WRITE_ROLES), async (req
     };
 
     await logCardPointeTransaction(tenantId, '/capture', 'PUT', req.body, responsePayload, effectiveMerchId, 'CAPTURED');
-    if (replay.cacheKey && replay.requestHash) {
-      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    if (amountCents > 0) {
+      await postgresLedger.upsertProviderTransactionAsync({
+        tenantId,
+        provider: 'CARDPOINTE',
+        providerRef: String(retref),
+        internalIntentId: String(retref),
+        amountCents,
+        status: 'CAPTURED',
+        metadata: { merchid: effectiveMerchId, sandboxSimulation: true }
+      });
+    }
+    if (replay.scopedKey && replay.requestHash) {
+      await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, 200, responsePayload);
     }
     return res.json(responsePayload);
   } catch (error: any) {
@@ -301,16 +342,18 @@ cardpointeRouter.put('/void', requireRole(CARDPOINTE_WRITE_ROLES), async (req: R
   try {
     const tenantId = req.user?.tenantId;
     const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
-    const replay = checkIdempotencyReplay(tenantId, '/void', idempKey, req.body);
+    const replay = await postgresLedger.checkGatewayIdempotencyAsync(tenantId, '/cardconnect/rest/void', idempKey, req.body);
     if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
     if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
 
-    const { merchid, retref } = req.body;
+    const { merchid, retref, amount } = req.body;
     const effectiveMerchId = merchid || process.env.CARDPOINTE_MERCHANT_ID;
 
     if (!retref) {
       return res.status(400).json({ respstat: "C", respcode: "101", resptext: "Missing retref for void" });
     }
+
+    const amountCents = parseAmountToCents(amount || '100.00');
 
     if (isCardPointeLiveConfigured()) {
       const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/void`, {
@@ -323,8 +366,19 @@ cardpointeRouter.put('/void', requireRole(CARDPOINTE_WRITE_ROLES), async (req: R
       });
       const liveData = await upstreamResp.json();
       await logCardPointeTransaction(tenantId, '/void', 'PUT', req.body, liveData, effectiveMerchId, 'VOIDED');
-      if (replay.cacheKey && replay.requestHash) {
-        cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+      if (amountCents > 0) {
+        await postgresLedger.upsertProviderTransactionAsync({
+          tenantId,
+          provider: 'CARDPOINTE',
+          providerRef: String(retref),
+          internalIntentId: String(retref),
+          amountCents,
+          status: 'VOIDED',
+          metadata: { merchid: effectiveMerchId }
+        });
+      }
+      if (replay.scopedKey && replay.requestHash) {
+        await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, upstreamResp.status, liveData);
       }
       return res.status(upstreamResp.status).json(liveData);
     }
@@ -341,8 +395,19 @@ cardpointeRouter.put('/void', requireRole(CARDPOINTE_WRITE_ROLES), async (req: R
     };
 
     await logCardPointeTransaction(tenantId, '/void', 'PUT', req.body, responsePayload, effectiveMerchId, 'VOIDED');
-    if (replay.cacheKey && replay.requestHash) {
-      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    if (amountCents > 0) {
+      await postgresLedger.upsertProviderTransactionAsync({
+        tenantId,
+        provider: 'CARDPOINTE',
+        providerRef: String(retref),
+        internalIntentId: String(retref),
+        amountCents,
+        status: 'VOIDED',
+        metadata: { merchid: effectiveMerchId, sandboxSimulation: true }
+      });
+    }
+    if (replay.scopedKey && replay.requestHash) {
+      await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, 200, responsePayload);
     }
     return res.json(responsePayload);
   } catch (error: any) {
@@ -355,7 +420,7 @@ cardpointeRouter.put('/refund', requireRole(CARDPOINTE_WRITE_ROLES), async (req:
   try {
     const tenantId = req.user?.tenantId;
     const idempKey = (req.headers['idempotency-key'] as string) || req.body?.idempotencyKey;
-    const replay = checkIdempotencyReplay(tenantId, '/refund', idempKey, req.body);
+    const replay = await postgresLedger.checkGatewayIdempotencyAsync(tenantId, '/cardconnect/rest/refund', idempKey, req.body);
     if (replay.kind === 'conflict') return res.status(409).json({ respstat: 'C', respcode: '409', resptext: replay.error });
     if (replay.kind === 'hit') return res.status(replay.status).json(replay.payload);
 
@@ -365,6 +430,8 @@ cardpointeRouter.put('/refund', requireRole(CARDPOINTE_WRITE_ROLES), async (req:
     if (!retref) {
       return res.status(400).json({ respstat: "C", respcode: "101", resptext: "Missing retref for refund" });
     }
+
+    const amountCents = parseAmountToCents(amount || '50.00');
 
     if (isCardPointeLiveConfigured()) {
       const upstreamResp = await fetch(`${process.env.CARDPOINTE_API_URL}/cardconnect/rest/refund`, {
@@ -377,8 +444,19 @@ cardpointeRouter.put('/refund', requireRole(CARDPOINTE_WRITE_ROLES), async (req:
       });
       const liveData = await upstreamResp.json();
       await logCardPointeTransaction(tenantId, '/refund', 'PUT', req.body, liveData, effectiveMerchId, 'REFUNDED');
-      if (replay.cacheKey && replay.requestHash) {
-        cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: upstreamResp.status, payload: liveData });
+      if (amountCents > 0) {
+        await postgresLedger.upsertProviderTransactionAsync({
+          tenantId,
+          provider: 'CARDPOINTE',
+          providerRef: String(retref),
+          internalIntentId: String(retref),
+          amountCents,
+          status: 'REFUNDED',
+          metadata: { merchid: effectiveMerchId }
+        });
+      }
+      if (replay.scopedKey && replay.requestHash) {
+        await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, upstreamResp.status, liveData);
       }
       return res.status(upstreamResp.status).json(liveData);
     }
@@ -396,8 +474,19 @@ cardpointeRouter.put('/refund', requireRole(CARDPOINTE_WRITE_ROLES), async (req:
     };
 
     await logCardPointeTransaction(tenantId, '/refund', 'PUT', req.body, responsePayload, effectiveMerchId, 'REFUNDED');
-    if (replay.cacheKey && replay.requestHash) {
-      cardpointeIdempotencyCache.set(replay.cacheKey, { requestHash: replay.requestHash, status: 200, payload: responsePayload });
+    if (amountCents > 0) {
+      await postgresLedger.upsertProviderTransactionAsync({
+        tenantId,
+        provider: 'CARDPOINTE',
+        providerRef: String(retref),
+        internalIntentId: String(retref),
+        amountCents,
+        status: 'REFUNDED',
+        metadata: { merchid: effectiveMerchId, sandboxSimulation: true }
+      });
+    }
+    if (replay.scopedKey && replay.requestHash) {
+      await postgresLedger.recordGatewayIdempotencyAsync(tenantId, replay.scopedKey, replay.requestHash, 200, responsePayload);
     }
     return res.json(responsePayload);
   } catch (error: any) {
