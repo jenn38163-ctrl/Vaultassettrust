@@ -10,7 +10,7 @@ import {
   PgClientLike,
   PgQueryResult,
   CrashPoint
-} from '../src/server/postgres_ledger';
+} from '../src/server/ledger_persistence';
 import {
   getJwtSecret,
   registerTenant,

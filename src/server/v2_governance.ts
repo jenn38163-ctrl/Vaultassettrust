@@ -334,9 +334,14 @@ governanceRouter.get('/workflows', async (req: Request, res: Response) => {
 });
 
 governanceRouter.post('/workflows', async (req: Request, res: Response) => {
-  const actor = req.user?.email || 'unknown-actor';
+  const actor = req.user?.email || req.user?.userId || 'unknown-actor';
+  const tenantId = req.user?.tenantId || 'tenant-default-01';
+  const initiatorUserId = req.user?.userId || actor;
   const newWf = {
     id: req.body.id || `wf-${Math.random().toString(36).substring(2, 7)}`,
+    tenantId,
+    initiatorUserId,
+    initiatorActor: actor,
     entity_id: req.body.entityId || req.body.entity_id || 'ent-001',
     workflow_type: req.body.workflowType || req.body.workflow_type || 'TRUST_AMENDMENT',
     current_stage: req.body.currentStage || req.body.current_stage || 'Draft',
@@ -358,61 +363,71 @@ governanceRouter.post('/workflows', async (req: Request, res: Response) => {
 });
 
 governanceRouter.post('/approve', async (req: Request, res: Response) => {
-  const actor = req.user?.email || 'unknown-actor';
+  const actor = req.user?.email || req.user?.userId || 'unknown-actor';
+  const currentUserId = req.user?.userId;
+  const currentTenantId = req.user?.tenantId;
   const { workflowId, step } = req.body;
   
   let targetWf: any = null;
 
   await safeOperation(async () => {
     const db = getDb();
-    // Fetch and update workflow
     const snap = await getDocs(collection(db, 'governance_workflows'));
     const matches = snap.docs.filter(d => d.id === workflowId);
     if (matches.length > 0) {
       targetWf = { id: matches[0].id, ...matches[0].data() };
-      // update step
-      if (targetWf.approval_chain) {
-        targetWf.approval_chain = targetWf.approval_chain.map((c: any) => {
-          if (!step || c.step === Number(step)) {
-            return { ...c, status: 'APPROVED', actor };
-          }
-          return c;
-        });
-        // Check if all approved
-        const allApproved = targetWf.approval_chain.every((c: any) => c.status === 'APPROVED');
-        if (allApproved) {
-          targetWf.status = 'COMPLETED';
-          targetWf.current_stage = 'ARCHIVED';
-        } else {
-          targetWf.current_stage = 'Reviewing';
-        }
-        await setDoc(doc(collection(db, 'governance_workflows'), targetWf.id), targetWf);
-      }
     }
   }, () => {
     const match = localWorkflows.find(w => w.id === workflowId);
-    if (match) {
-      targetWf = match;
-      targetWf.approval_chain = targetWf.approval_chain.map((c: any) => {
-        if (!step || c.step === Number(step)) {
-          return { ...c, status: 'APPROVED', actor };
-        }
-        return c;
-      });
-      const allApproved = targetWf.approval_chain.every((c: any) => c.status === 'APPROVED');
-      if (allApproved) {
-        targetWf.status = 'COMPLETED';
-        targetWf.current_stage = 'ARCHIVED';
-      }
-    }
+    if (match) targetWf = match;
   });
 
-  if (targetWf) {
-    await logGovernanceAuditEvent('APPROVE_WORKFLOW_STEP', { workflowId, step, actor }, actor);
-    res.json({ success: true, workflow: targetWf });
-  } else {
-    res.status(404).json({ error: 'Workflow not found' });
+  if (!targetWf) {
+    return res.status(404).json({ error: 'Workflow not found' });
   }
+
+  // Cross-tenant protection
+  if (targetWf.tenantId && currentTenantId && targetWf.tenantId !== currentTenantId) {
+    return res.status(403).json({ error: 'Access Denied: Cross-tenant workflow approval forbidden.' });
+  }
+
+  // Separation of Duties: Initiator cannot approve their own workflow
+  if (
+    (targetWf.initiatorUserId && currentUserId && targetWf.initiatorUserId === currentUserId) ||
+    (targetWf.initiatorActor && actor && targetWf.initiatorActor === actor)
+  ) {
+    return res.status(403).json({
+      error: 'Access Denied: Separation of Duties Violation: Transaction initiator cannot approve their own workflow.'
+    });
+  }
+
+  // Apply approval
+  if (targetWf.approval_chain) {
+    targetWf.approval_chain = targetWf.approval_chain.map((c: any) => {
+      if (!step || c.step === Number(step)) {
+        return { ...c, status: 'APPROVED', actor };
+      }
+      return c;
+    });
+    const allApproved = targetWf.approval_chain.every((c: any) => c.status === 'APPROVED');
+    if (allApproved) {
+      targetWf.status = 'COMPLETED';
+      targetWf.current_stage = 'ARCHIVED';
+    } else {
+      targetWf.current_stage = 'Reviewing';
+    }
+
+    await safeOperation(async () => {
+      const db = getDb();
+      await setDoc(doc(collection(db, 'governance_workflows'), targetWf.id), targetWf);
+    }, () => {
+      const idx = localWorkflows.findIndex(w => w.id === targetWf.id);
+      if (idx !== -1) localWorkflows[idx] = targetWf;
+    });
+  }
+
+  await logGovernanceAuditEvent('APPROVE_WORKFLOW_STEP', { workflowId, step, actor }, actor);
+  res.json({ success: true, workflow: targetWf });
 });
 
 // --- COMPATIBILITY PORTS FOR EXISTING UI ---
